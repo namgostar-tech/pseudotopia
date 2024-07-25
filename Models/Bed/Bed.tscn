@@ -1,0 +1,37 @@
+[gd_scene load_steps=8 format=3 uid="uid://bnorlqvxrmjgx"]
+
+[ext_resource type="Texture2D" uid="uid://67dnnm11xqy6" path="res://Models/Bed/Diffuse.png" id="1_2q3gw"]
+[ext_resource type="Script" path="res://Scripts/Operable.gd" id="1_7i8om"]
+[ext_resource type="Texture2D" uid="uid://c8r1mmw5ryqwq" path="res://Models/Bed/Normal.png" id="2_t7uob"]
+[ext_resource type="Texture2D" uid="uid://mm0d32x22063" path="res://Models/Bed/Roughness.png" id="3_kx7dh"]
+[ext_resource type="ArrayMesh" uid="uid://dcpcurmv2il12" path="res://Models/Bed/Bed.obj" id="4_dx10y"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_eshf3"]
+albedo_texture = ExtResource("1_2q3gw")
+roughness_texture = ExtResource("3_kx7dh")
+normal_enabled = true
+normal_scale = 0.32
+normal_texture = ExtResource("2_t7uob")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_m1ktl"]
+size = Vector3(1.424, 0.899, 2.496)
+
+[node name="Bed" type="RigidBody3D" node_paths=PackedStringArray("LOOK_FROM", "COLLISION_SHAPE_3D")]
+freeze = true
+script = ExtResource("1_7i8om")
+LOOK_FROM = NodePath("LookFrom")
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
+
+[node name="Bed" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.72, 0, -4.14296e-15, 0, 0.72, 0, 4.14296e-15, 0, 0.72, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_eshf3")
+mesh = ExtResource("4_dx10y")
+skeleton = NodePath("../..")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.238, 0.034)
+shape = SubResource("BoxShape3D_m1ktl")
+
+[node name="LookFrom" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, -7.97805e-09, 0.995827, 0.0912583, 8.7058e-08, 0.0912583, -0.995827, 0, 0.48895, -0.917377)

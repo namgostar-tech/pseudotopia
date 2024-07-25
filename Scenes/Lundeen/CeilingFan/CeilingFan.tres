@@ -1,0 +1,12 @@
+[gd_resource type="StandardMaterial3D" load_steps=4 format=3 uid="uid://bhamx1yqs4gkf"]
+
+[ext_resource type="Texture2D" uid="uid://btsa7bidp5j2g" path="res://Scenes/Lundeen/CeilingFan/Diffuse.png" id="1_md0wa"]
+[ext_resource type="Texture2D" uid="uid://df5tw0e7qcm5v" path="res://Scenes/Lundeen/CeilingFan/Normal.png" id="2_hgnjm"]
+[ext_resource type="Texture2D" uid="uid://rct4k7m3tbva" path="res://Scenes/Lundeen/CeilingFan/Roughness.png" id="3_lwq00"]
+
+[resource]
+albedo_texture = ExtResource("1_md0wa")
+roughness_texture = ExtResource("3_lwq00")
+normal_enabled = true
+normal_texture = ExtResource("2_hgnjm")
+texture_filter = 0

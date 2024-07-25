@@ -1,0 +1,47 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3 uid="uid://dl0vtnxb6nge3"]
+
+[ext_resource type="Texture2D" uid="uid://dp8yhmfho0pg1" path="res://Models/Grass/Grass4.png" id="1_w1a0d"]
+
+[sub_resource type="Gradient" id="Gradient_q6puh"]
+offsets = PackedFloat32Array(0, 0.472924, 1)
+colors = PackedColorArray(0.313726, 0.4, 0.219608, 1, 0.214907, 0.282132, 0.123796, 1, 0.383514, 0.475886, 0.268717, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_xrjrv"]
+frequency = 0.0062
+fractal_type = 2
+fractal_octaves = 7
+fractal_lacunarity = 2.335
+fractal_gain = 0.85
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_36e18"]
+in_3d_space = true
+generate_mipmaps = false
+seamless = true
+seamless_blend_skirt = 0.3
+color_ramp = SubResource("Gradient_q6puh")
+noise = SubResource("FastNoiseLite_xrjrv")
+
+[resource]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 2
+alpha_antialiasing_edge = 0.3
+cull_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_w1a0d")
+emission = Color(0.0666667, 0.145098, 0.129412, 1)
+emission_energy_multiplier = 0.69
+backlight_enabled = true
+backlight = Color(1, 1, 1, 1)
+detail_enabled = true
+detail_blend_mode = 3
+detail_uv_layer = 1
+detail_albedo = SubResource("NoiseTexture2D_36e18")
+uv2_scale = Vector3(0.05, 0.05, 0.05)
+uv2_triplanar = true
+uv2_triplanar_sharpness = 150.0
+uv2_world_triplanar = true
+texture_filter = 0
+distance_fade_mode = 2
+distance_fade_min_distance = 15.0
+distance_fade_max_distance = 4.0

@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://iohoaepx5mvt"
+path="res://.godot/imported/Rock.obj-2c86643c5a5247e8e6ab54708621a410.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Rock.obj-2c86643c5a5247e8e6ab54708621a410.mesh"]
+
+source_file="res://Scenes/Lundeen/Rock.obj"
+dest_files=["res://.godot/imported/Rock.obj-2c86643c5a5247e8e6ab54708621a410.mesh", "res://.godot/imported/Rock.obj-2c86643c5a5247e8e6ab54708621a410.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

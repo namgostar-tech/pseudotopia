@@ -1,0 +1,87 @@
+[gd_scene load_steps=11 format=3 uid="uid://cb2ab1coqidol"]
+
+[ext_resource type="PackedScene" uid="uid://yyj8cyp2e5ay" path="res://Player/player.tscn" id="1_v48fk"]
+[ext_resource type="PackedScene" uid="uid://c576ttxtxi7l0" path="res://Scenes/Lundeen/gltf/House.tscn" id="2_4rgie"]
+[ext_resource type="Script" path="res://Scenes/Lundeen/gltf/Ladder.gd" id="4_7nm8m"]
+[ext_resource type="PackedScene" uid="uid://p6gmxyvao33s" path="res://Scenes/Lundeen/Door1/Door1.tscn" id="4_mq4fs"]
+
+[sub_resource type="Environment" id="Environment_e8e5l"]
+background_mode = 1
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_x2kg5"]
+size = Vector3(1.044, 3.108, 0.0305634)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_js0ws"]
+size = Vector3(1.044, 0.0616904, 0.337669)
+
+[sub_resource type="Curve3D" id="Curve3D_4ci4b"]
+_data = {
+"points": PackedVector3Array(0, 0, 0, 0, 0, 0, 0, -1.605, 0.185, 0, 0, 0, 0, 0, 0, 0, -1.492, 0, 0, 0, 0, 0, 0, 0, 0, 1.585, 0, 0, 0, 0, 0, 0, 0, 0, 1.726, -0.435),
+"tilts": PackedFloat32Array(0, 0, 0, 0)
+}
+point_count = 4
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jycsn"]
+size = Vector3(0.8, 3.43252, 0.109303)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1wabq"]
+size = Vector3(0.8, 0.1, 0.471868)
+
+[node name="Test" type="Node3D"]
+
+[node name="Player" parent="." instance=ExtResource("1_v48fk")]
+
+[node name="House" parent="." instance=ExtResource("2_4rgie")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.01449, 1.7192, 2.3886)
+light_color = Color(1, 0.921569, 0.862745, 1)
+light_energy = 1.5
+light_size = 0.5
+shadow_enabled = true
+omni_range = 11.8501
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_e8e5l")
+
+[node name="Door1" parent="." instance=ExtResource("4_mq4fs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.73, 1.21, -1.458)
+
+[node name="Door2" parent="." instance=ExtResource("4_mq4fs")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 1.11957, 1.21, 0.494726)
+
+[node name="Ladder" type="RigidBody3D" parent="." node_paths=PackedStringArray("PATH", "PATH_FOLLOW", "ENTER_AREA")]
+transform = Transform3D(1, 0, 0, 0, 0.955793, 0.29404, 0, -0.29404, 0.955793, -4.994, 1.478, 0.607)
+freeze = true
+script = ExtResource("4_7nm8m")
+PATH = NodePath("Path3D")
+PATH_FOLLOW = NodePath("Path3D/PathFollow3D")
+ENTER_AREA = NodePath("EnterArea")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ladder"]
+shape = SubResource("BoxShape3D_x2kg5")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Ladder"]
+transform = Transform3D(1, 0, 0, 0, 0.955793, -0.29404, 0, 0.29404, 0.955793, 0, 1.57528, -0.156256)
+shape = SubResource("BoxShape3D_js0ws")
+
+[node name="Path3D" type="Path3D" parent="Ladder"]
+curve = SubResource("Curve3D_4ci4b")
+
+[node name="PathFollow3D" type="PathFollow3D" parent="Ladder/Path3D"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0.0412182, 0)
+progress = 1.75
+
+[node name="EnterArea" type="Area3D" parent="Ladder"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ladder/EnterArea"]
+transform = Transform3D(1, 0, 0, 0, 1, 2.68221e-07, 0, -2.68221e-07, 1, 0, -0.16189, 0.0388709)
+shape = SubResource("BoxShape3D_jycsn")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Ladder/EnterArea"]
+transform = Transform3D(1, 0, 0, 0, 0.955794, -0.29404, 0, 0.29404, 0.955794, 0, 1.61373, -0.215134)
+shape = SubResource("BoxShape3D_1wabq")

@@ -1,0 +1,53 @@
+class_name Inventory
+extends GridContainer
+
+@export var INVENTORY_INTERFACE : InventoryInterface
+@export var ITEM_CONTAINER_COUNT : int = 10
+@export var ITEM_CONTAINER : ItemContainer
+@export var slot_array : Array
+
+var item_containers : Array[ItemContainer]
+
+func _ready():
+	#await get_tree().create_timer(0.02).timeout
+	item_containers.append(ITEM_CONTAINER)
+	for container in ITEM_CONTAINER_COUNT - 1:
+		var new_container = ITEM_CONTAINER.duplicate()
+		new_container.name = "ItemContainer" + str(container + 2)
+		add_child(new_container)
+		item_containers.append(new_container)
+	load_inv_array()
+	#for i in ITEM_CONTAINER_COUNT:
+		#if slot_array[i]:
+			#item_containers[i].put_slot(slot_array[i])
+
+func save_inv_array():
+	var save_array : Array = []
+	for i in ITEM_CONTAINER_COUNT:
+		if item_containers[i].slot:
+			save_array.append({
+				"item" : item_containers[i].slot.item.resource_path,
+				"quantity" : item_containers[i].slot.quantity
+			})
+		else:
+			save_array.append(null)
+	return save_array
+
+func load_inv_array(save_array : Array = []):
+	var new_slot_array : Array = []
+	if !save_array.is_empty():
+		for i in save_array:
+			if i and i["quantity"] > 0:
+				var new_slot : Slot = Slot.new()
+				new_slot.item = load(i["item"])
+				new_slot.quantity = i["quantity"]
+				new_slot_array.append(new_slot)
+			else:
+				new_slot_array.append(null)
+		slot_array = new_slot_array
+	for i in ITEM_CONTAINER_COUNT:
+		item_containers[i].put_slot(null)
+	for i in ITEM_CONTAINER_COUNT:
+		if slot_array[i]:
+			item_containers[i].put_slot(slot_array[i])
+	

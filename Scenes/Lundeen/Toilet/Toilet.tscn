@@ -1,0 +1,27 @@
+[gd_scene load_steps=7 format=3 uid="uid://bijs7e6i2ggqo"]
+
+[ext_resource type="PackedScene" uid="uid://bkkrjcgt371oe" path="res://Scenes/Lundeen/Toilet/Toilet.gltf" id="1_g7a01"]
+[ext_resource type="Texture2D" uid="uid://w8uiq3xa33ac" path="res://Scenes/Lundeen/Toilet/Diffuse.png" id="2_neiy4"]
+[ext_resource type="Texture2D" uid="uid://cadqpoplno0hk" path="res://Scenes/Lundeen/Toilet/Metallic.png" id="3_4visx"]
+[ext_resource type="Texture2D" uid="uid://bbct8d2t25kvw" path="res://Scenes/Lundeen/Toilet/Normal.png" id="4_jtjff"]
+[ext_resource type="Texture2D" uid="uid://c163idmucjfo7" path="res://Scenes/Lundeen/Toilet/Roughness.png" id="5_ral2d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_pfyi1"]
+albedo_texture = ExtResource("2_neiy4")
+metallic = 1.0
+metallic_texture = ExtResource("3_4visx")
+roughness_texture = ExtResource("5_ral2d")
+normal_enabled = true
+normal_texture = ExtResource("4_jtjff")
+texture_filter = 0
+
+[node name="Toilet" instance=ExtResource("1_g7a01")]
+
+[node name="Armature" parent="." index="0"]
+transform = Transform3D(0.25, 0, 0, 0, 0.25, 0, 0, 0, 0.25, 0, 0, 0)
+
+[node name="Skeleton3D" parent="Armature" index="0"]
+bones/1/rotation = Quaternion(1.64901e-09, 0.999288, 0.0377251, 4.36803e-08)
+
+[node name="toilet" parent="Armature/Skeleton3D" index="0"]
+material_override = SubResource("StandardMaterial3D_pfyi1")

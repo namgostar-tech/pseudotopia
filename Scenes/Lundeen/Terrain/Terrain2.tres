@@ -1,0 +1,9 @@
+[gd_resource type="StandardMaterial3D" load_steps=3 format=3 uid="uid://cxeob0y3wnvbd"]
+
+[ext_resource type="Texture2D" uid="uid://0th5lfhmx68h" path="res://Scenes/Lundeen/Terrain/Terrain2_albedo.png" id="1"]
+[ext_resource type="Texture2D" uid="uid://c0e8l56ylriog" path="res://Scenes/Lundeen/Terrain/Terrain2_normal.png" id="3"]
+
+[resource]
+albedo_texture = ExtResource("1")
+normal_enabled = true
+normal_texture = ExtResource("3")

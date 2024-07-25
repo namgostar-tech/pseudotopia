@@ -1,0 +1,538 @@
+[gd_scene load_steps=41 format=3 uid="uid://dua3up0qko2qc"]
+
+[ext_resource type="Script" path="res://Phone/PhoneOS.gd" id="1_o8jqj"]
+[ext_resource type="PackedScene" uid="uid://cm1rjlxcsssi1" path="res://Phone/Apps/lock_screen.tscn" id="2_at4b7"]
+[ext_resource type="PackedScene" uid="uid://c74wc1xqyjp2f" path="res://Phone/Apps/home_screen.tscn" id="2_h7s3l"]
+[ext_resource type="Script" path="res://Phone/DynamicIsland.gd" id="4_gpgvd"]
+[ext_resource type="Texture2D" uid="uid://crf2u3kbgf8nw" path="res://Phone/Untitled-2.png" id="5_1tfop"]
+[ext_resource type="Script" path="res://Phone/BatteryDisplay.gd" id="5_8xdmo"]
+[ext_resource type="Texture2D" uid="uid://crgrvsqqjsa4u" path="res://Phone/Untitled-1.png" id="5_u607a"]
+[ext_resource type="Script" path="res://Phone/DynamicIslandButton.gd" id="5_w5h75"]
+[ext_resource type="Script" path="res://Phone/ServiceDisplay.gd" id="7_tipxm"]
+[ext_resource type="Texture2D" uid="uid://cs065n8jejqrh" path="res://Phone/battery.png" id="8_upm5w"]
+[ext_resource type="Texture2D" uid="uid://1fs727k613yl" path="res://Phone/full_service.png" id="9_3n52v"]
+[ext_resource type="Texture2D" uid="uid://diewqdgipokn8" path="res://Phone/partial_service.png" id="9_aa5sr"]
+[ext_resource type="Texture2D" uid="uid://b6oee04txlyvv" path="res://Phone/minimal_service.png" id="10_v5hwy"]
+[ext_resource type="Texture2D" uid="uid://ckql1ygic2o65" path="res://Phone/no_service.png" id="11_ca0cc"]
+[ext_resource type="Script" path="res://Phone/DynamicIslandSlider.gd" id="14_7enxl"]
+[ext_resource type="Texture2D" uid="uid://cg675oddv2ksi" path="res://Phone/brightness.png" id="14_30vcg"]
+[ext_resource type="Texture2D" uid="uid://caw4x411l5uey" path="res://Phone/volume.png" id="15_nkk2d"]
+[ext_resource type="Script" path="res://Phone/ChargingCircle.gd" id="18_2bp34"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7w5p4"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pdys0"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.294118, 0.294118, 0.294118, 0.160784)
+border_blend = true
+corner_radius_top_left = 24
+corner_radius_top_right = 24
+corner_radius_bottom_right = 24
+corner_radius_bottom_left = 24
+corner_detail = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c133v"]
+bg_color = Color(1, 1, 1, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_nwric"]
+variation_embolden = 0.55
+
+[sub_resource type="LabelSettings" id="LabelSettings_wkdic"]
+font = SubResource("FontVariation_nwric")
+font_size = 20
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_xbvxw"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tecmm"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.619608, 0.619608, 0.619608, 0.160784)
+border_blend = true
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 3
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3pj28"]
+bg_color = Color(0.0470588, 0.0470588, 0.0470588, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.913725, 0.913725, 0.913725, 0.0470588)
+border_blend = true
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 3
+shadow_color = Color(0.180392, 0.180392, 0.180392, 0.4)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_tkhv4"]
+bg_color = Color(0, 0, 0, 1)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.313726, 0.313726, 0.313726, 0.0627451)
+border_blend = true
+corner_radius_top_left = 12
+corner_radius_top_right = 12
+corner_radius_bottom_right = 12
+corner_radius_bottom_left = 12
+corner_detail = 3
+shadow_color = Color(0.0901961, 0.0901961, 0.0901961, 0.6)
+shadow_size = 8
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_ssstm"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mrsnf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_j5ob4"]
+bg_color = Color(0.0823529, 0.0823529, 0.0823529, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.141176, 0.141176, 0.141176, 1)
+border_blend = true
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+corner_detail = 3
+expand_margin_top = 32.0
+expand_margin_bottom = 32.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_20xda"]
+font_size = 42
+
+[sub_resource type="Gradient" id="Gradient_gneix"]
+offsets = PackedFloat32Array(0.703252, 0.707317)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_bcyaf"]
+gradient = SubResource("Gradient_gneix")
+width = 400
+height = 400
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_1dlxj"]
+offsets = PackedFloat32Array(0.560976, 0.569106)
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_u4ejk"]
+gradient = SubResource("Gradient_1dlxj")
+width = 400
+height = 400
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_a5nqn"]
+offsets = PackedFloat32Array(0.646341, 0.654472)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8mb2e"]
+gradient = SubResource("Gradient_a5nqn")
+width = 400
+height = 400
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Gradient" id="Gradient_rmx6s"]
+offsets = PackedFloat32Array(0.112782, 0.266917, 0.447368, 1)
+colors = PackedColorArray(0.999996, 0.517406, 0.458084, 1, 1, 0.847105, 0.46811, 1, 1, 1, 1, 1, 0.621252, 1, 0.515561, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_id3ha"]
+variation_embolden = 0.6
+
+[sub_resource type="LabelSettings" id="LabelSettings_tqgyr"]
+font = SubResource("FontVariation_id3ha")
+font_size = 89
+
+[node name="PhoneOs" type="Control"]
+custom_minimum_size = Vector2(500, 1021)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 500.0
+offset_bottom = 1000.0
+script = ExtResource("1_o8jqj")
+
+[node name="Apps" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="HomeScreen" parent="Apps" instance=ExtResource("2_h7s3l")]
+layout_mode = 1
+
+[node name="DynamicIsland" type="Panel" parent="."]
+layout_mode = 0
+offset_right = 500.0
+offset_bottom = 127.0
+theme_override_styles/panel = SubResource("StyleBoxEmpty_7w5p4")
+script = ExtResource("4_gpgvd")
+lock_app = ExtResource("2_at4b7")
+
+[node name="DynamicIslandContainer" type="Panel" parent="DynamicIsland"]
+clip_contents = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -227.0
+offset_top = 24.0
+offset_right = 225.0
+offset_bottom = 282.0
+grow_horizontal = 2
+mouse_filter = 1
+theme_override_styles/panel = SubResource("StyleBoxFlat_pdys0")
+
+[node name="BatteryDisplay" type="Control" parent="DynamicIsland/DynamicIslandContainer"]
+anchors_preset = 0
+offset_left = 351.0
+offset_top = 34.0
+offset_right = 435.0
+offset_bottom = 64.0
+script = ExtResource("5_8xdmo")
+
+[node name="BatteryIcon" type="TextureRect" parent="DynamicIsland/DynamicIslandContainer/BatteryDisplay"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -37.0
+offset_top = -10.0
+offset_bottom = 10.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("8_upm5w")
+
+[node name="BatteryBar" type="ProgressBar" parent="DynamicIsland/DynamicIslandContainer/BatteryDisplay/BatteryIcon"]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 7.0
+offset_right = 25.0
+offset_bottom = 13.0
+theme_override_styles/fill = SubResource("StyleBoxFlat_c133v")
+step = 1.0
+value = 59.0
+show_percentage = false
+
+[node name="Label" type="Label" parent="DynamicIsland/DynamicIslandContainer/BatteryDisplay"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -105.0
+offset_top = -14.0
+offset_right = -42.0
+offset_bottom = 14.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "39%"
+label_settings = SubResource("LabelSettings_wkdic")
+horizontal_alignment = 2
+
+[node name="ServiceDisplay" type="Control" parent="DynamicIsland/DynamicIslandContainer"]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 470.0
+offset_top = 34.0
+offset_right = 528.0
+offset_bottom = 64.0
+script = ExtResource("7_tipxm")
+service_icons = [ExtResource("9_3n52v"), ExtResource("9_aa5sr"), ExtResource("10_v5hwy"), ExtResource("11_ca0cc")]
+service_strength = 0.0
+
+[node name="BatteryIcon" type="TextureRect" parent="DynamicIsland/DynamicIslandContainer/ServiceDisplay"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -21.0
+offset_top = -10.0
+offset_right = -5.0
+offset_bottom = 10.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("11_ca0cc")
+
+[node name="Label" type="Label" parent="DynamicIsland/DynamicIslandContainer/ServiceDisplay"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -90.0
+offset_top = -14.0
+offset_right = -27.0
+offset_bottom = 14.0
+grow_horizontal = 0
+grow_vertical = 2
+text = "5G"
+label_settings = SubResource("LabelSettings_wkdic")
+horizontal_alignment = 2
+
+[node name="ExpandButton" type="Button" parent="DynamicIsland/DynamicIslandContainer"]
+layout_mode = 0
+offset_left = 14.0
+offset_top = 14.0
+offset_right = 108.0
+offset_bottom = 82.0
+mouse_filter = 1
+theme_override_styles/focus = SubResource("StyleBoxEmpty_xbvxw")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_tecmm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3pj28")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tkhv4")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tecmm")
+script = ExtResource("5_w5h75")
+
+[node name="ArrowTex" type="TextureRect" parent="DynamicIsland/DynamicIslandContainer/ExpandButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.5
+offset_top = -8.5
+offset_right = 13.5
+offset_bottom = 8.5
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(13.5, 8.5)
+mouse_filter = 2
+texture = ExtResource("5_1tfop")
+expand_mode = 1
+
+[node name="BrightnessBar" type="Panel" parent="DynamicIsland/DynamicIslandContainer"]
+clip_children = 2
+clip_contents = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -212.0
+offset_top = -163.0
+offset_right = 212.0
+offset_bottom = -95.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tecmm")
+script = ExtResource("14_7enxl")
+
+[node name="Slider" type="HSlider" parent="DynamicIsland/DynamicIslandContainer/BrightnessBar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_icons/grabber = SubResource("CompressedTexture2D_ssstm")
+theme_override_icons/grabber_highlight = SubResource("CompressedTexture2D_ssstm")
+theme_override_icons/grabber_disabled = SubResource("CompressedTexture2D_ssstm")
+theme_override_styles/slider = SubResource("StyleBoxEmpty_mrsnf")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_j5ob4")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_j5ob4")
+max_value = 1.0
+step = 0.01
+value = 0.8
+
+[node name="BrightnessTex" type="TextureRect" parent="DynamicIsland/DynamicIslandContainer/BrightnessBar"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -18.0
+offset_right = 18.0
+offset_bottom = 18.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(13.5, 8.5)
+mouse_filter = 2
+texture = ExtResource("14_30vcg")
+expand_mode = 1
+
+[node name="VolumeBar" type="Panel" parent="DynamicIsland/DynamicIslandContainer"]
+clip_children = 2
+clip_contents = true
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -212.0
+offset_top = -83.0
+offset_right = 212.0
+offset_bottom = -15.0
+grow_horizontal = 2
+grow_vertical = 0
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_tecmm")
+script = ExtResource("14_7enxl")
+
+[node name="Slider" type="HSlider" parent="DynamicIsland/DynamicIslandContainer/VolumeBar"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 2.0
+offset_top = 2.0
+offset_right = -2.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+theme_override_icons/grabber = SubResource("CompressedTexture2D_ssstm")
+theme_override_icons/grabber_highlight = SubResource("CompressedTexture2D_ssstm")
+theme_override_icons/grabber_disabled = SubResource("CompressedTexture2D_ssstm")
+theme_override_styles/slider = SubResource("StyleBoxEmpty_mrsnf")
+theme_override_styles/grabber_area = SubResource("StyleBoxFlat_j5ob4")
+theme_override_styles/grabber_area_highlight = SubResource("StyleBoxFlat_j5ob4")
+max_value = 1.0
+step = 0.01
+value = 0.8
+
+[node name="VolumeTex" type="TextureRect" parent="DynamicIsland/DynamicIslandContainer/VolumeBar"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -18.0
+offset_top = -13.0
+offset_right = 18.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+pivot_offset = Vector2(13.5, 8.5)
+mouse_filter = 2
+texture = ExtResource("15_nkk2d")
+expand_mode = 1
+
+[node name="Time" type="Label" parent="DynamicIsland/DynamicIslandContainer"]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -25.5
+offset_top = 7.0
+offset_right = 58.5
+offset_bottom = 65.0
+grow_horizontal = 0
+scale = Vector2(0.6, 0.6)
+text = "9:41"
+label_settings = SubResource("LabelSettings_20xda")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LockButton" type="Button" parent="DynamicIsland/DynamicIslandContainer"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -108.0
+offset_top = 14.0
+offset_right = -14.0
+offset_bottom = 82.0
+grow_horizontal = 0
+mouse_filter = 1
+theme_override_styles/focus = SubResource("StyleBoxEmpty_xbvxw")
+theme_override_styles/disabled = SubResource("StyleBoxFlat_tecmm")
+theme_override_styles/hover = SubResource("StyleBoxFlat_3pj28")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_tkhv4")
+theme_override_styles/normal = SubResource("StyleBoxFlat_tecmm")
+script = ExtResource("5_w5h75")
+
+[node name="TextureRect" type="TextureRect" parent="DynamicIsland/DynamicIslandContainer/LockButton"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -12.0
+offset_top = -13.0
+offset_right = 12.0
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("5_u607a")
+expand_mode = 1
+
+[node name="ChargingCircle" type="TextureProgressBar" parent="."]
+visible = false
+modulate = Color(1, 0.892082, 0.624575, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -200.0
+offset_top = -200.0
+offset_right = 200.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+step = 0.1
+value = 32.0
+fill_mode = 4
+nine_patch_stretch = true
+texture_under = SubResource("GradientTexture2D_bcyaf")
+texture_over = SubResource("GradientTexture2D_u4ejk")
+texture_progress = SubResource("GradientTexture2D_8mb2e")
+script = ExtResource("18_2bp34")
+color_gradient = SubResource("Gradient_rmx6s")
+
+[node name="Label" type="Label" parent="ChargingCircle"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "1"
+label_settings = SubResource("LabelSettings_tqgyr")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="mouse_entered" from="DynamicIsland" to="DynamicIsland" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="DynamicIsland" to="DynamicIsland" method="_on_mouse_exited"]
+[connection signal="pressed" from="DynamicIsland/DynamicIslandContainer/ExpandButton" to="DynamicIsland" method="_on_expand_button_pressed"]
+[connection signal="pressed" from="DynamicIsland/DynamicIslandContainer/LockButton" to="DynamicIsland" method="_on_lock_button_pressed"]

@@ -1,0 +1,53 @@
+[gd_scene load_steps=8 format=3 uid="uid://cb2ab1coqidol"]
+
+[ext_resource type="PackedScene" uid="uid://yyj8cyp2e5ay" path="res://Player/player.tscn" id="1_v48fk"]
+[ext_resource type="PackedScene" uid="uid://c576ttxtxi7l0" path="res://Scenes/Lundeen/gltf/House.tscn" id="2_4rgie"]
+[ext_resource type="Script" path="res://Ball.gd" id="3_dy4e1"]
+[ext_resource type="PackedScene" uid="uid://p6gmxyvao33s" path="res://Scenes/Lundeen/Door1/Door1.tscn" id="4_mq4fs"]
+
+[sub_resource type="Environment" id="Environment_e8e5l"]
+background_mode = 1
+ssr_enabled = true
+ssao_enabled = true
+ssil_enabled = true
+sdfgi_enabled = true
+
+[sub_resource type="SphereShape3D" id="SphereShape3D_f7hqn"]
+radius = 0.25
+
+[sub_resource type="SphereMesh" id="SphereMesh_5mkw5"]
+radius = 0.25
+height = 0.5
+radial_segments = 8
+rings = 4
+
+[node name="Test" type="Node3D"]
+
+[node name="Player" parent="." instance=ExtResource("1_v48fk")]
+
+[node name="House" parent="." instance=ExtResource("2_4rgie")]
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.01449, 1.7192, 2.3886)
+light_color = Color(1, 0.921569, 0.862745, 1)
+light_energy = 1.5
+light_size = 0.5
+shadow_enabled = true
+omni_range = 11.8501
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_e8e5l")
+
+[node name="Ball" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.22699, 0.888949, 0)
+script = ExtResource("3_dy4e1")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Ball"]
+shape = SubResource("SphereShape3D_f7hqn")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Ball/CollisionShape3D"]
+mesh = SubResource("SphereMesh_5mkw5")
+skeleton = NodePath("../..")
+
+[node name="Door1" parent="." instance=ExtResource("4_mq4fs")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.73, 1.21, -1.458)

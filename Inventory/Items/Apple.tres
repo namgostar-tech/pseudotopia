@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dc04wkrp1fe51"]
+
+[ext_resource type="PackedScene" uid="uid://b4udhochkvctk" path="res://Models/Apple/Apple.tscn" id="1_kf8rm"]
+[ext_resource type="Script" path="res://Inventory/Item.gd" id="1_y7veg"]
+
+[resource]
+script = ExtResource("1_y7veg")
+title = "Apple"
+description = ""
+stackable = true
+drop = ExtResource("1_kf8rm")

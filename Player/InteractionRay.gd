@@ -1,0 +1,17 @@
+class_name InteractionRay
+extends RayCast3D
+
+var current_collider : Interactable
+
+signal interaction(interactable)
+
+func _process(delta):
+	Global.debug.add_property("Interacting",current_collider, 3)
+	var collider = get_collider()
+	if is_colliding() and collider is Interactable:
+		current_collider = collider
+	else:
+		current_collider = null
+	if Input.is_action_just_pressed("interact") and is_instance_valid(current_collider) and current_collider.can_interact and Global.player.can_interact:
+		current_collider.interact()
+		interaction.emit(current_collider)

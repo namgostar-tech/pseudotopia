@@ -1,0 +1,16 @@
+[gd_resource type="StandardMaterial3D" load_steps=5 format=3 uid="uid://bwg75e5wu8qeb"]
+
+[ext_resource type="Texture2D" uid="uid://bpg3h6heucid7" path="res://Scenes/Lundeen/IronStove/Diffuse.png" id="1_b7gdb"]
+[ext_resource type="Texture2D" uid="uid://5k1bcsllh2b5" path="res://Scenes/Lundeen/IronStove/Normal.png" id="2_22n4m"]
+[ext_resource type="Texture2D" uid="uid://c0t4uv66xbty" path="res://Scenes/Lundeen/IronStove/Roughness.png" id="2_w7q5i"]
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_2gs1c"]
+
+[resource]
+resource_name = "ironstove"
+albedo_texture = ExtResource("1_b7gdb")
+metallic_texture = SubResource("CompressedTexture2D_2gs1c")
+roughness_texture = ExtResource("2_w7q5i")
+normal_enabled = true
+normal_texture = ExtResource("2_22n4m")
+texture_filter = 2

@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://353p8w0jw4l0"
+path="res://.godot/imported/BlackTable.obj-284b8387a95bca803e2cdade904f238c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/BlackTable.obj-284b8387a95bca803e2cdade904f238c.mesh"]
+
+source_file="res://Models/BlackTable/BlackTable.obj"
+dest_files=["res://.godot/imported/BlackTable.obj-284b8387a95bca803e2cdade904f238c.mesh", "res://.godot/imported/BlackTable.obj-284b8387a95bca803e2cdade904f238c.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

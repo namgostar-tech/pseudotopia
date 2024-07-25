@@ -1,0 +1,155 @@
+[gd_scene load_steps=15 format=3 uid="uid://jgx0m150xdbr"]
+
+[ext_resource type="Script" path="res://Models/Phone/Phone.gd" id="1_ar57e"]
+[ext_resource type="Texture2D" uid="uid://bsj1iqppx8n7n" path="res://Models/Phone/Diffuse.png" id="2_5vv4h"]
+[ext_resource type="ArrayMesh" uid="uid://dbpwlngerflw2" path="res://Models/Phone/Phone.obj" id="2_8103q"]
+[ext_resource type="Texture2D" uid="uid://dg56aue334lbp" path="res://Models/Phone/Metallic.png" id="3_8pj4c"]
+[ext_resource type="Texture2D" uid="uid://b6ko5rptw0a8" path="res://Models/Phone/Roughness.png" id="4_mdwkj"]
+[ext_resource type="ArrayMesh" uid="uid://8qrewifgyg32" path="res://Models/Phone/Screen.obj" id="6_uf27k"]
+
+[sub_resource type="Shader" id="Shader_gqry4"]
+code = "// NOTE: Shader automatically converted from Godot Engine 4.2.1.stable's StandardMaterial3D.
+
+shader_type spatial;
+render_mode blend_mix,depth_draw_opaque,cull_back,diffuse_burley,specular_schlick_ggx,depth_prepass_alpha;
+uniform vec4 albedo : source_color;
+uniform sampler2D texture_albedo : source_color,filter_nearest,repeat_enable;
+uniform float point_size : hint_range(0,128);
+uniform float roughness : hint_range(0,1);
+uniform sampler2D texture_metallic : hint_default_white,filter_nearest,repeat_enable;
+uniform vec4 metallic_texture_channel;
+uniform sampler2D texture_roughness : hint_roughness_r,filter_nearest,repeat_enable;
+uniform float specular;
+uniform float metallic;
+uniform sampler2D texture_detail_albedo : source_color,filter_nearest,repeat_enable;
+uniform sampler2D texture_detail_normal : hint_normal,filter_nearest,repeat_enable;
+uniform sampler2D texture_detail_mask : hint_default_white,filter_nearest,repeat_enable;
+varying vec3 uv2_triplanar_pos;
+uniform float uv2_blend_sharpness;
+varying vec3 uv2_power_normal;
+uniform vec3 uv1_scale;
+uniform vec3 uv1_offset;
+uniform vec3 uv2_scale;
+uniform vec3 uv2_offset;
+
+uniform bool in_hand = false;
+
+void vertex() {
+	UV=UV*uv1_scale.xy+uv1_offset.xy;
+	vec3 normal = NORMAL;
+	TANGENT = vec3(0.0,0.0,-1.0) * abs(normal.x);
+	TANGENT+= vec3(1.0,0.0,0.0) * abs(normal.y);
+	TANGENT+= vec3(1.0,0.0,0.0) * abs(normal.z);
+	TANGENT = normalize(TANGENT);
+	BINORMAL = vec3(0.0,1.0,0.0) * abs(normal.x);
+	BINORMAL+= vec3(0.0,0.0,-1.0) * abs(normal.y);
+	BINORMAL+= vec3(0.0,1.0,0.0) * abs(normal.z);
+	BINORMAL = normalize(BINORMAL);
+	uv2_power_normal=pow(abs(NORMAL), vec3(uv2_blend_sharpness));
+	uv2_triplanar_pos = VERTEX * uv2_scale + uv2_offset;
+	uv2_power_normal/=dot(uv2_power_normal,vec3(1.0));
+	uv2_triplanar_pos *= vec3(1.0,-1.0, 1.0);
+	POSITION = PROJECTION_MATRIX * MODELVIEW_MATRIX * vec4(VERTEX.xyz, 1.0);
+	if (in_hand) {
+		POSITION.z = POSITION.z * 3.0;
+	}
+}
+
+vec4 triplanar_texture(sampler2D p_sampler,vec3 p_weights,vec3 p_triplanar_pos) {
+	vec4 samp=vec4(0.0);
+	samp+= texture(p_sampler,p_triplanar_pos.xy) * p_weights.z;
+	samp+= texture(p_sampler,p_triplanar_pos.xz) * p_weights.y;
+	samp+= texture(p_sampler,p_triplanar_pos.zy * vec2(-1.0,1.0)) * p_weights.x;
+	return samp;
+}
+
+void fragment() {
+	vec2 base_uv = UV;
+	vec2 base_uv2 = UV2;
+	vec4 albedo_tex = texture(texture_albedo,base_uv);
+	ALBEDO = albedo.rgb * albedo_tex.rgb;
+	float metallic_tex = dot(texture(texture_metallic,base_uv),metallic_texture_channel);
+	METALLIC = metallic_tex * metallic;
+	vec4 roughness_texture_channel = vec4(1.0,0.0,0.0,0.0);
+	float roughness_tex = dot(texture(texture_roughness,base_uv),roughness_texture_channel);
+	ROUGHNESS = roughness_tex * roughness;
+	SPECULAR = specular;
+	ALPHA *= albedo.a * albedo_tex.a;
+	vec4 detail_tex = triplanar_texture(texture_detail_albedo,uv2_power_normal,uv2_triplanar_pos);
+	vec4 detail_norm_tex = triplanar_texture(texture_detail_normal,uv2_power_normal,uv2_triplanar_pos);
+	vec4 detail_mask_tex = texture(texture_detail_mask,base_uv);
+	vec3 detail = mix(ALBEDO.rgb,ALBEDO.rgb*detail_tex.rgb,detail_tex.a);
+	vec3 detail_norm = mix(NORMAL_MAP,detail_norm_tex.rgb,detail_tex.a);
+	NORMAL_MAP = mix(NORMAL_MAP,detail_norm,detail_mask_tex.r);
+	ALBEDO.rgb = mix(ALBEDO.rgb,detail,detail_mask_tex.r);
+}
+"
+
+[sub_resource type="Gradient" id="Gradient_71mry"]
+colors = PackedColorArray(0.808998, 0.808998, 0.808998, 1, 1, 1, 1, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3gqse"]
+frequency = 0.0045
+fractal_lacunarity = 4.43
+fractal_gain = 0.81
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_tmec7"]
+width = 64
+height = 64
+seamless = true
+color_ramp = SubResource("Gradient_71mry")
+noise = SubResource("FastNoiseLite_3gqse")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_2ocb8"]
+render_priority = 0
+shader = SubResource("Shader_gqry4")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = null
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 1.0
+shader_parameter/uv2_blend_sharpness = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(2, 2, 2)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/in_hand = false
+shader_parameter/texture_albedo = ExtResource("2_5vv4h")
+shader_parameter/texture_metallic = ExtResource("3_8pj4c")
+shader_parameter/texture_roughness = ExtResource("4_mdwkj")
+shader_parameter/texture_detail_albedo = SubResource("NoiseTexture2D_tmec7")
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_f4lri"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vtwys"]
+resource_local_to_scene = true
+albedo_color = Color(0, 0, 0, 1)
+roughness = 0.2
+emission_enabled = true
+emission_texture = SubResource("ViewportTexture_f4lri")
+backlight = Color(1, 1, 1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pyw6w"]
+size = Vector3(0.274964, 0.447811, 0.19136)
+
+[node name="Phone" type="RigidBody3D" node_paths=PackedStringArray("screen_mesh", "mesh", "COLLISION_SHAPE_3D")]
+mass = 3.0
+continuous_cd = true
+script = ExtResource("1_ar57e")
+screen_mesh = NodePath("MeshInstance3D2")
+mesh = NodePath("MeshInstance3D")
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -1.74846e-07, 0, 1, 0, 1.74846e-07, 0, 1, 0, 0, 0)
+material_override = SubResource("ShaderMaterial_2ocb8")
+mesh = ExtResource("2_8103q")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, -1.74846e-07, 0, 1, 0, 1.74846e-07, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_vtwys")
+mesh = ExtResource("6_uf27k")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_pyw6w")

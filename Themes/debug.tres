@@ -1,0 +1,11 @@
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://be13d1sh3oqtp"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7v0tn"]
+bg_color = Color(0.156863, 0.156863, 0.156863, 0.305882)
+
+[resource]
+MarginContainer/constants/margin_bottom = 10
+MarginContainer/constants/margin_left = 10
+MarginContainer/constants/margin_right = 10
+MarginContainer/constants/margin_top = 10
+PanelContainer/styles/panel = SubResource("StyleBoxFlat_7v0tn")

@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b3who5dtt63va"
+path="res://.godot/imported/Gobot.obj-f965492ca841b9faf350ca2363a00fd0.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Gobot.obj-f965492ca841b9faf350ca2363a00fd0.mesh"]
+
+source_file="res://Models/Gobot/Gobot.obj"
+dest_files=["res://.godot/imported/Gobot.obj-f965492ca841b9faf350ca2363a00fd0.mesh", "res://.godot/imported/Gobot.obj-f965492ca841b9faf350ca2363a00fd0.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

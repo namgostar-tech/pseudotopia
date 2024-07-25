@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dbpwlngerflw2"
+path="res://.godot/imported/Phone.obj-dc27f976586e8f04bf7c2e65d246a195.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Phone.obj-dc27f976586e8f04bf7c2e65d246a195.mesh"]
+
+source_file="res://Models/Phone/Phone.obj"
+dest_files=["res://.godot/imported/Phone.obj-dc27f976586e8f04bf7c2e65d246a195.mesh", "res://.godot/imported/Phone.obj-dc27f976586e8f04bf7c2e65d246a195.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false
