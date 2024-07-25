@@ -1,0 +1,158 @@
+[gd_scene load_steps=13 format=3 uid="uid://c633vobdtvd1t"]
+
+[ext_resource type="Script" path="res://JustForFun/model_viewer.gd" id="1_die7v"]
+[ext_resource type="PackedScene" uid="uid://bf4emnncmy6oq" path="res://Models/Abdul/Abdul.tscn" id="2_lnfar"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="3_u1hpn"]
+
+[sub_resource type="Environment" id="Environment_d8r57"]
+background_mode = 1
+background_color = Color(1, 1, 1, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.832368, 0.848982, 0.919628, 1)
+ambient_light_energy = 0.62
+tonemap_mode = 2
+tonemap_exposure = 1.3
+tonemap_white = 1.5
+ssr_enabled = true
+ssao_intensity = 16.0
+ssil_intensity = 16.0
+sdfgi_read_sky_light = false
+adjustment_enabled = true
+adjustment_saturation = 0.9
+
+[sub_resource type="FontVariation" id="FontVariation_5x46l"]
+base_font = ExtResource("3_u1hpn")
+variation_embolden = 0.62
+
+[sub_resource type="LabelSettings" id="LabelSettings_gelxm"]
+font = SubResource("FontVariation_5x46l")
+font_size = 28
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_lvtke"]
+base_font = ExtResource("3_u1hpn")
+variation_embolden = 0.37
+
+[sub_resource type="LabelSettings" id="LabelSettings_lcssi"]
+font = SubResource("FontVariation_lvtke")
+font_size = 15
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_ibdi6"]
+base_font = ExtResource("3_u1hpn")
+variation_embolden = 0.37
+
+[sub_resource type="LabelSettings" id="LabelSettings_afg4i"]
+font = SubResource("FontVariation_ibdi6")
+font_size = 12
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_i3vbx"]
+base_font = ExtResource("3_u1hpn")
+variation_embolden = 0.62
+
+[sub_resource type="LabelSettings" id="LabelSettings_1ahqt"]
+font = SubResource("FontVariation_i3vbx")
+font_size = 13
+font_color = Color(0, 0, 0, 1)
+
+[node name="ModelViewer" type="Node3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 100)
+script = ExtResource("1_die7v")
+
+[node name="CameraOrigin" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.993099, 0.117277, 0, -0.117277, 0.993099, 0, 0.379586, 0)
+
+[node name="Camera3D" type="Camera3D" parent="CameraOrigin"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.23)
+fov = 60.0
+
+[node name="Lights" type="Node3D" parent="CameraOrigin"]
+
+[node name="OmniLight3D2" type="OmniLight3D" parent="CameraOrigin/Lights"]
+transform = Transform3D(1, 0, 0, 0, 0.947048, -0.321092, 0, 0.321092, 0.947048, 3.89805, 0.154835, -3.14188)
+light_energy = 10.806
+light_specular = 0.1
+omni_range = 9.60434
+
+[node name="OmniLight3D3" type="OmniLight3D" parent="CameraOrigin/Lights"]
+transform = Transform3D(1, 0, 0, 0, 0.947048, -0.321092, 0, 0.321092, 0.947048, -0.0521736, 3.81451, -2.70971)
+light_energy = 10.806
+light_specular = 0.1
+omni_range = 9.60434
+
+[node name="OmniLight3D4" type="OmniLight3D" parent="CameraOrigin/Lights"]
+transform = Transform3D(1, 0, 0, 0, 0.947048, -0.321092, 0, 0.321092, 0.947048, -4.4796, 0.312806, -3.12323)
+light_energy = 10.806
+light_specular = 0.1
+omni_range = 9.60434
+
+[node name="OmniLight3D5" type="OmniLight3D" parent="CameraOrigin/Lights"]
+transform = Transform3D(1, 0, 0, 0, 0.947048, -0.321092, 0, 0.321092, 0.947048, 0.0141048, -3.71547, -3.59894)
+light_energy = 10.806
+light_specular = 0.1
+omni_range = 9.60434
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+environment = SubResource("Environment_d8r57")
+
+[node name="Abdul2" parent="." instance=ExtResource("2_lnfar")]
+
+[node name="Name" type="Label" parent="."]
+offset_left = 34.0
+offset_top = 32.0
+offset_right = 168.0
+offset_bottom = 62.0
+text = "Kagami REV2"
+label_settings = SubResource("LabelSettings_gelxm")
+
+[node name="Date" type="Label" parent="."]
+offset_left = 426.0
+offset_top = 36.0
+offset_right = 614.0
+offset_bottom = 74.0
+text = "7.25.2024"
+label_settings = SubResource("LabelSettings_lcssi")
+horizontal_alignment = 2
+
+[node name="Time" type="Label" parent="."]
+offset_left = 426.0
+offset_top = 57.0
+offset_right = 614.0
+offset_bottom = 95.0
+text = "01:28am"
+label_settings = SubResource("LabelSettings_lcssi")
+horizontal_alignment = 2
+
+[node name="Path" type="Label" parent="."]
+offset_left = 374.0
+offset_top = 601.0
+offset_right = 614.0
+offset_bottom = 618.0
+text = "../MyGame/Models/Abdul/Abdul.tscn"
+label_settings = SubResource("LabelSettings_afg4i")
+horizontal_alignment = 2
+
+[node name="Delta" type="Label" parent="."]
+offset_left = 34.0
+offset_top = 568.0
+offset_right = 242.0
+offset_bottom = 592.0
+text = "delta()"
+label_settings = SubResource("LabelSettings_1ahqt")
+
+[node name="Pos" type="Label" parent="."]
+offset_left = 34.0
+offset_top = 584.0
+offset_right = 242.0
+offset_bottom = 608.0
+text = "pos(0.01, 0.01, 0.1"
+label_settings = SubResource("LabelSettings_1ahqt")
+
+[node name="Rot" type="Label" parent="."]
+offset_left = 34.0
+offset_top = 600.0
+offset_right = 242.0
+offset_bottom = 624.0
+text = "rot(0.01, 0.01, 0.01)"
+label_settings = SubResource("LabelSettings_1ahqt")

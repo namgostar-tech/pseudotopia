@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=4 uid="uid://bf4emnncmy6oq"]
+[gd_scene load_steps=7 format=4 uid="uid://bf4emnncmy6oq"]
 
 [ext_resource type="PackedScene" uid="uid://ld20sjvnpql2" path="res://Models/Abdul/Abdul.gltf" id="1_3k4xl"]
 [ext_resource type="Texture2D" uid="uid://cehow55y31yjg" path="res://Models/Abdul/Windows.png" id="2_4gbqe"]
@@ -11,19 +11,10 @@ albedo_texture = ExtResource("2_4gbqe")
 roughness = 0.5
 texture_filter = 2
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_30dsn"]
-resource_name = "Windows"
-transparency = 4
-cull_mode = 1
-depth_draw_mode = 1
-albedo_texture = ExtResource("2_4gbqe")
-roughness = 0.5
-texture_filter = 2
-
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ka4v7"]
 resource_name = "Windows"
 transparency = 4
-cull_mode = 2
+cull_mode = 1
 albedo_texture = ExtResource("2_4gbqe")
 roughness = 0.5
 texture_filter = 2
@@ -96,7 +87,6 @@ material_override = SubResource("StandardMaterial3D_agn0h")
 cast_shadow = 0
 
 [node name="Windows2" type="MeshInstance3D" parent="Abdul/Skeleton3D" index="11"]
-material_override = SubResource("StandardMaterial3D_30dsn")
 cast_shadow = 0
 gi_mode = 0
 mesh = SubResource("ArrayMesh_n14m5")
