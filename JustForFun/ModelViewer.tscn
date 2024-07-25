@@ -1,7 +1,7 @@
 [gd_scene load_steps=13 format=3 uid="uid://c633vobdtvd1t"]
 
 [ext_resource type="Script" path="res://JustForFun/model_viewer.gd" id="1_die7v"]
-[ext_resource type="PackedScene" uid="uid://bf4emnncmy6oq" path="res://Models/Abdul/Abdul.tscn" id="2_lnfar"]
+[ext_resource type="PackedScene" uid="uid://f8xs2lc8ackr" path="res://Models/Gobot/Gobot.tscn" id="2_4jmva"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="3_u1hpn"]
 
 [sub_resource type="Environment" id="Environment_d8r57"]
@@ -29,15 +29,6 @@ font = SubResource("FontVariation_5x46l")
 font_size = 28
 font_color = Color(0, 0, 0, 1)
 
-[sub_resource type="FontVariation" id="FontVariation_lvtke"]
-base_font = ExtResource("3_u1hpn")
-variation_embolden = 0.37
-
-[sub_resource type="LabelSettings" id="LabelSettings_lcssi"]
-font = SubResource("FontVariation_lvtke")
-font_size = 15
-font_color = Color(0, 0, 0, 1)
-
 [sub_resource type="FontVariation" id="FontVariation_ibdi6"]
 base_font = ExtResource("3_u1hpn")
 variation_embolden = 0.37
@@ -45,6 +36,15 @@ variation_embolden = 0.37
 [sub_resource type="LabelSettings" id="LabelSettings_afg4i"]
 font = SubResource("FontVariation_ibdi6")
 font_size = 12
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_lvtke"]
+base_font = ExtResource("3_u1hpn")
+variation_embolden = 0.37
+
+[sub_resource type="LabelSettings" id="LabelSettings_lcssi"]
+font = SubResource("FontVariation_lvtke")
+font_size = 15
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="FontVariation" id="FontVariation_i3vbx"]
@@ -93,66 +93,115 @@ light_energy = 10.806
 light_specular = 0.1
 omni_range = 9.60434
 
+[node name="ModelOrigin" type="Node3D" parent="."]
+
+[node name="Gobot" parent="ModelOrigin" instance=ExtResource("2_4jmva")]
+freeze = true
+
+[node name="MeshInstance3D" parent="ModelOrigin/Gobot" index="0"]
+transform = Transform3D(0.597128, 0, 0, 0, 0.597128, 0, 0, 0, 0.597128, 0, 0, 0)
+
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_d8r57")
 
-[node name="Abdul2" parent="." instance=ExtResource("2_lnfar")]
+[node name="Control" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 
-[node name="Name" type="Label" parent="."]
+[node name="Name" type="Label" parent="Control"]
 offset_left = 34.0
-offset_top = 32.0
-offset_right = 168.0
-offset_bottom = 62.0
+offset_top = 29.0
+offset_right = 222.0
+offset_bottom = 67.0
 text = "Kagami REV2"
 label_settings = SubResource("LabelSettings_gelxm")
 
-[node name="Date" type="Label" parent="."]
-offset_left = 426.0
-offset_top = 36.0
-offset_right = 614.0
-offset_bottom = 74.0
-text = "7.25.2024"
-label_settings = SubResource("LabelSettings_lcssi")
-horizontal_alignment = 2
-
-[node name="Time" type="Label" parent="."]
-offset_left = 426.0
-offset_top = 57.0
-offset_right = 614.0
-offset_bottom = 95.0
-text = "01:28am"
-label_settings = SubResource("LabelSettings_lcssi")
-horizontal_alignment = 2
-
-[node name="Path" type="Label" parent="."]
-offset_left = 374.0
-offset_top = 601.0
-offset_right = 614.0
-offset_bottom = 618.0
+[node name="Path" type="Label" parent="Control"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -272.0
+offset_top = -49.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 0
+grow_vertical = 0
 text = "../MyGame/Models/Abdul/Abdul.tscn"
 label_settings = SubResource("LabelSettings_afg4i")
 horizontal_alignment = 2
 
-[node name="Delta" type="Label" parent="."]
-offset_left = 34.0
-offset_top = 568.0
-offset_right = 242.0
-offset_bottom = 592.0
+[node name="DateTime" type="Control" parent="Control"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -118.0
+offset_top = 32.0
+offset_right = -32.0
+offset_bottom = 72.0
+grow_horizontal = 0
+
+[node name="Date" type="Label" parent="Control/DateTime"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -82.0
+offset_bottom = 21.0
+grow_horizontal = 0
+text = "7.25.2024"
+label_settings = SubResource("LabelSettings_lcssi")
+horizontal_alignment = 2
+
+[node name="Time" type="Label" parent="Control/DateTime"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -64.0
+offset_top = 18.0
+offset_bottom = 39.0
+grow_horizontal = 0
+text = "01:28am"
+label_settings = SubResource("LabelSettings_lcssi")
+horizontal_alignment = 2
+
+[node name="Values" type="Control" parent="Control"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -83.0
+offset_right = 198.0
+offset_bottom = -32.0
+grow_vertical = 0
+
+[node name="Delta" type="Label" parent="Control/Values"]
+offset_right = 208.0
+offset_bottom = 24.0
 text = "delta()"
 label_settings = SubResource("LabelSettings_1ahqt")
 
-[node name="Pos" type="Label" parent="."]
-offset_left = 34.0
-offset_top = 584.0
-offset_right = 242.0
-offset_bottom = 608.0
+[node name="Pos" type="Label" parent="Control/Values"]
+offset_top = 16.0
+offset_right = 208.0
+offset_bottom = 40.0
 text = "pos(0.01, 0.01, 0.1"
 label_settings = SubResource("LabelSettings_1ahqt")
 
-[node name="Rot" type="Label" parent="."]
-offset_left = 34.0
-offset_top = 600.0
-offset_right = 242.0
-offset_bottom = 624.0
+[node name="Rot" type="Label" parent="Control/Values"]
+offset_top = 32.0
+offset_right = 208.0
+offset_bottom = 56.0
 text = "rot(0.01, 0.01, 0.01)"
 label_settings = SubResource("LabelSettings_1ahqt")
+
+[editable path="ModelOrigin/Gobot"]
