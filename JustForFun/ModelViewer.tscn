@@ -1,8 +1,10 @@
-[gd_scene load_steps=13 format=3 uid="uid://c633vobdtvd1t"]
+[gd_scene load_steps=23 format=3 uid="uid://c633vobdtvd1t"]
 
 [ext_resource type="Script" path="res://JustForFun/model_viewer.gd" id="1_die7v"]
-[ext_resource type="PackedScene" uid="uid://f8xs2lc8ackr" path="res://Models/Gobot/Gobot.tscn" id="2_4jmva"]
+[ext_resource type="PackedScene" uid="uid://bf4emnncmy6oq" path="res://Models/Abdul/Abdul.tscn" id="2_odmlc"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="3_u1hpn"]
+[ext_resource type="ArrayMesh" uid="uid://byo2e0dasr1vr" path="res://Models/Abdul/ABDUL.obj" id="3_vfxa3"]
+[ext_resource type="FontFile" uid="uid://cpogw5xl8rsgc" path="res://JustForFun/3OF9_NEW.TTF" id="4_eg1t5"]
 
 [sub_resource type="Environment" id="Environment_d8r57"]
 background_mode = 1
@@ -18,7 +20,36 @@ ssao_intensity = 16.0
 ssil_intensity = 16.0
 sdfgi_read_sky_light = false
 adjustment_enabled = true
+adjustment_contrast = 0.8
 adjustment_saturation = 0.9
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_igtf8"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+draw_center = false
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.76, 0.76, 0.76, 1)
+expand_margin_left = 1.0
+expand_margin_top = 1.0
+expand_margin_right = 1.0
+expand_margin_bottom = 1.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_bj3sh"]
+font_size = 12
+font_color = Color(0.76662, 0.766619, 0.76662, 1)
+
+[sub_resource type="Gradient" id="Gradient_i720y"]
+offsets = PackedFloat32Array(0.735577, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gv8f5"]
+gradient = SubResource("Gradient_i720y")
+fill = 2
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.5)
+metadata/_snap_enabled = true
 
 [sub_resource type="FontVariation" id="FontVariation_5x46l"]
 base_font = ExtResource("3_u1hpn")
@@ -27,6 +58,25 @@ variation_embolden = 0.62
 [sub_resource type="LabelSettings" id="LabelSettings_gelxm"]
 font = SubResource("FontVariation_5x46l")
 font_size = 28
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_f7737"]
+base_font = ExtResource("3_u1hpn")
+variation_embolden = 0.1
+spacing_bottom = -10
+
+[sub_resource type="LabelSettings" id="LabelSettings_nt7kq"]
+font = SubResource("FontVariation_f7737")
+font_size = 11
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_3ip0f"]
+base_font = ExtResource("4_eg1t5")
+variation_transform = Transform2D(1, 0, 0, 0.57, 0, 0)
+
+[sub_resource type="LabelSettings" id="LabelSettings_f0vjh"]
+font = SubResource("FontVariation_3ip0f")
+font_size = 33
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="FontVariation" id="FontVariation_ibdi6"]
@@ -56,69 +106,176 @@ font = SubResource("FontVariation_i3vbx")
 font_size = 13
 font_color = Color(0, 0, 0, 1)
 
-[node name="ModelViewer" type="Node3D"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, 100)
+[node name="ModelViewer" type="Node3D" node_paths=PackedStringArray("mesh")]
 script = ExtResource("1_die7v")
+mesh = NodePath("SubViewportContainer/SubViewport/ModelOrigin/MeshInstance3D")
 
-[node name="CameraOrigin" type="Node3D" parent="."]
+[node name="ColorRect" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.980392, 0.980392, 0.980392, 1)
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -300.0
+offset_right = 300.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 2
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(1624, 1624)
+render_target_update_mode = 4
+
+[node name="CameraOrigin" type="Node3D" parent="SubViewportContainer/SubViewport"]
 transform = Transform3D(1, 0, 0, 0, 0.993099, 0.117277, 0, -0.117277, 0.993099, 0, 0.379586, 0)
 
-[node name="Camera3D" type="Camera3D" parent="CameraOrigin"]
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/CameraOrigin"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5.23)
 fov = 60.0
 
-[node name="Lights" type="Node3D" parent="CameraOrigin"]
+[node name="Lights" type="Node3D" parent="SubViewportContainer/SubViewport/CameraOrigin"]
 
-[node name="OmniLight3D2" type="OmniLight3D" parent="CameraOrigin/Lights"]
+[node name="OmniLight3D2" type="OmniLight3D" parent="SubViewportContainer/SubViewport/CameraOrigin/Lights"]
 transform = Transform3D(1, 0, 0, 0, 0.947048, -0.321092, 0, 0.321092, 0.947048, 3.89805, 0.154835, -3.14188)
 light_energy = 10.806
 light_specular = 0.1
 omni_range = 9.60434
 
-[node name="OmniLight3D3" type="OmniLight3D" parent="CameraOrigin/Lights"]
+[node name="OmniLight3D3" type="OmniLight3D" parent="SubViewportContainer/SubViewport/CameraOrigin/Lights"]
 transform = Transform3D(1, 0, 0, 0, 0.947048, -0.321092, 0, 0.321092, 0.947048, -0.0521736, 3.81451, -2.70971)
 light_energy = 10.806
 light_specular = 0.1
 omni_range = 9.60434
 
-[node name="OmniLight3D4" type="OmniLight3D" parent="CameraOrigin/Lights"]
+[node name="OmniLight3D4" type="OmniLight3D" parent="SubViewportContainer/SubViewport/CameraOrigin/Lights"]
 transform = Transform3D(1, 0, 0, 0, 0.947048, -0.321092, 0, 0.321092, 0.947048, -4.4796, 0.312806, -3.12323)
 light_energy = 10.806
 light_specular = 0.1
 omni_range = 9.60434
 
-[node name="OmniLight3D5" type="OmniLight3D" parent="CameraOrigin/Lights"]
+[node name="OmniLight3D5" type="OmniLight3D" parent="SubViewportContainer/SubViewport/CameraOrigin/Lights"]
 transform = Transform3D(1, 0, 0, 0, 0.947048, -0.321092, 0, 0.321092, 0.947048, 0.0141048, -3.71547, -3.59894)
 light_energy = 10.806
 light_specular = 0.1
 omni_range = 9.60434
 
-[node name="ModelOrigin" type="Node3D" parent="."]
+[node name="ModelOrigin" type="Node3D" parent="SubViewportContainer/SubViewport"]
 
-[node name="Gobot" parent="ModelOrigin" instance=ExtResource("2_4jmva")]
-freeze = true
+[node name="KagamiREV2" parent="SubViewportContainer/SubViewport/ModelOrigin" instance=ExtResource("2_odmlc")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
 
-[node name="MeshInstance3D" parent="ModelOrigin/Gobot" index="0"]
-transform = Transform3D(0.597128, 0, 0, 0, 0.597128, 0, 0, 0, 0.597128, 0, 0, 0)
+[node name="Abdul" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2" index="0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00822306, 0.0355412, 0.0222133)
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="Windows2" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2/Abdul/Skeleton3D" index="11"]
+visible = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/ModelOrigin"]
+transform = Transform3D(2.0064, 0, 0, 0, 2.0064, 0, 0, 0, 2.0064, 0, 0, 0)
+visible = false
+mesh = ExtResource("3_vfxa3")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport"]
 environment = SubResource("Environment_d8r57")
+
+[node name="MinCrosshair" type="Line2D" parent="SubViewportContainer/SubViewport"]
+points = PackedVector2Array(3000, 0, 0, 0, -3000, 0, 0, 0, 0, 3000, 0, 0, 0, -3000)
+width = 2.0
+default_color = Color(0.81, 0.81, 0.81, 1)
+
+[node name="MaxCrosshair" type="Line2D" parent="SubViewportContainer/SubViewport"]
+points = PackedVector2Array(3000, 0, 0, 0, -3000, 0, 0, 0, 0, 3000, 0, 0, 0, -3000)
+width = 2.0
+default_color = Color(0.811765, 0.811765, 0.811765, 1)
+
+[node name="LineToCenter" type="Line2D" parent="SubViewportContainer/SubViewport"]
+visible = false
+points = PackedVector2Array(0, 0, 0, 0)
+width = 2.0
+default_color = Color(0.99, 0, 0.0164997, 0.6)
+
+[node name="BoundingBox" type="Panel" parent="SubViewportContainer/SubViewport"]
+offset_right = 100.0
+offset_bottom = 100.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_igtf8")
+
+[node name="Label" type="Label" parent="SubViewportContainer/SubViewport/BoundingBox"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -124.51
+offset_top = 5.735
+offset_right = -6.51
+offset_bottom = 28.7351
+grow_horizontal = 0
+grow_vertical = 0
+text = "bounds()"
+label_settings = SubResource("LabelSettings_bj3sh")
+horizontal_alignment = 2
+
+[node name="TextureRect" type="TextureRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_gv8f5")
 
 [node name="Control" type="Control" parent="."]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_left = 1.0
+offset_right = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
 [node name="Name" type="Label" parent="Control"]
+layout_mode = 0
 offset_left = 34.0
 offset_top = 29.0
 offset_right = 222.0
 offset_bottom = 67.0
-text = "Kagami REV2"
+text = "KagamiREV2.tres"
 label_settings = SubResource("LabelSettings_gelxm")
+
+[node name="Signature" type="Label" parent="Control/Name"]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 67.0
+offset_right = 175.0
+offset_bottom = 116.0
+text = "roshan_namgostar
+arcata_ca_usa"
+label_settings = SubResource("LabelSettings_nt7kq")
+
+[node name="Barcode" type="Label" parent="Control/Name"]
+layout_mode = 0
+offset_left = 2.0
+offset_top = 31.0
+offset_right = 193.0
+offset_bottom = 57.0
+text = "KagamiREV2"
+label_settings = SubResource("LabelSettings_f0vjh")
+
+[node name="Line2D" type="Line2D" parent="Control/Name"]
+position = Vector2(3, 66)
+points = PackedVector2Array(0, 0, 0, 40, 14, 40)
+width = 1.0
+default_color = Color(0.572988, 0.572988, 0.572988, 1)
 
 [node name="Path" type="Label" parent="Control"]
 layout_mode = 1
@@ -185,12 +342,14 @@ offset_bottom = -32.0
 grow_vertical = 0
 
 [node name="Delta" type="Label" parent="Control/Values"]
+layout_mode = 0
 offset_right = 208.0
 offset_bottom = 24.0
 text = "delta()"
 label_settings = SubResource("LabelSettings_1ahqt")
 
 [node name="Pos" type="Label" parent="Control/Values"]
+layout_mode = 0
 offset_top = 16.0
 offset_right = 208.0
 offset_bottom = 40.0
@@ -198,10 +357,11 @@ text = "pos(0.01, 0.01, 0.1"
 label_settings = SubResource("LabelSettings_1ahqt")
 
 [node name="Rot" type="Label" parent="Control/Values"]
+layout_mode = 0
 offset_top = 32.0
 offset_right = 208.0
 offset_bottom = 56.0
 text = "rot(0.01, 0.01, 0.01)"
 label_settings = SubResource("LabelSettings_1ahqt")
 
-[editable path="ModelOrigin/Gobot"]
+[editable path="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2"]
