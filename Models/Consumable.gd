@@ -9,4 +9,5 @@ func eat():
 	if quantity > 1:
 		quantity -= 1
 	else:
+		await get_tree().create_timer(0.02).timeout
 		queue_free()

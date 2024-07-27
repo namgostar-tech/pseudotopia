@@ -45,6 +45,7 @@ var head_bobbing_vector : Vector2
 var hand_bobbing_vector : Vector2
 var head_bobbing_index : float = 0.0
 var curr_event : InputEvent
+var food_tween : Tween
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -145,13 +146,23 @@ func _physics_process(delta):
 		position.y = 200
 
 func player_eat():
-	var tween = get_tree().create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).set_parallel(false).set_loops(3)
-	if eating:
-		tween.tween_property(FOOD_REFERENCE, "position:y", food_ref_at_start.y + 0.03, 0.2)
-		tween.tween_property(FOOD_REFERENCE, "position:y", food_ref_at_start.y, 0.2)
-		await tween.finished
-	tween.kill()
 	FOOD_REFERENCE.position.y = food_ref_at_start.y
+	var eating_time = 1.0
+	if HAND.get_child_count() > 0 and HAND.get_child(0) is Consumable:
+		eating_time = HAND.get_child(0).EATING_TIME
+	if food_tween:
+		food_tween.kill()
+		food_tween = null
+	food_tween = get_tree().create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).set_parallel(false).set_loops(4)
+	if eating:
+		food_tween.tween_property(FOOD_REFERENCE, "position:y", food_ref_at_start.y + 0.03, eating_time / 8.0)
+		food_tween.tween_property(FOOD_REFERENCE, "position:y", food_ref_at_start.y, eating_time / 8.0)
+		await food_tween.finished
+	food_tween.kill()
+	food_tween = null
+	if HAND.get_child_count() > 0 and HAND.get_child(0) is Consumable and !food_tween and eating:
+		HAND.get_child(0).eat()
+		eating = false
 
 func tween_hand(new_reference : Node3D, duration, hpi):
 	if hand_pos_index != hpi and hand_new_pos_index != hpi:
@@ -160,7 +171,8 @@ func tween_hand(new_reference : Node3D, duration, hpi):
 		tween.tween_property(CAMERA, "rotation", Vector3.ZERO, duration)
 		tween.tween_property(HAND, "transform", new_reference.transform, duration)
 		await get_tree().create_timer(duration).timeout
-		player_eat()
+		if eating:
+			player_eat()
 		hand_pos_index = hpi
 	elif hand_pos_index == hpi and hand_new_pos_index == hpi:
 		CAMERA.rotation = Vector3.ZERO

@@ -32,7 +32,7 @@ radius = 0.1
 [node name="Apple" type="RigidBody3D" node_paths=PackedStringArray("mesh", "COLLISION_SHAPE_3D")]
 continuous_cd = true
 script = ExtResource("1_5cjmf")
-EATING_TIME = 2.0
+EATING_TIME = 10.0
 CALORIES = 95.0
 mesh = NodePath("MeshInstance3D")
 COLLISION_SHAPE_3D = NodePath("CollisionShape3D")

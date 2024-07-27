@@ -20,7 +20,6 @@ ssao_intensity = 16.0
 ssil_intensity = 16.0
 sdfgi_read_sky_light = false
 adjustment_enabled = true
-adjustment_contrast = 0.8
 adjustment_saturation = 0.9
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_igtf8"]
@@ -119,6 +118,7 @@ grow_vertical = 2
 color = Color(0.980392, 0.980392, 0.980392, 1)
 
 [node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -133,7 +133,7 @@ stretch = true
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
 handle_input_locally = false
 size = Vector2i(1624, 1624)
-render_target_update_mode = 4
+render_target_update_mode = 0
 
 [node name="CameraOrigin" type="Node3D" parent="SubViewportContainer/SubViewport"]
 transform = Transform3D(1, 0, 0, 0, 0.993099, 0.117277, 0, -0.117277, 0.993099, 0, 0.379586, 0)
@@ -171,7 +171,7 @@ omni_range = 9.60434
 [node name="ModelOrigin" type="Node3D" parent="SubViewportContainer/SubViewport"]
 
 [node name="KagamiREV2" parent="SubViewportContainer/SubViewport/ModelOrigin" instance=ExtResource("2_odmlc")]
-transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0, 0)
+transform = Transform3D(0.663164, 0, 0, 0, 0.663164, 0, 0, 0, 0.663164, 0, 0, 0)
 
 [node name="Abdul" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00822306, 0.0355412, 0.0222133)
@@ -180,7 +180,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00822306, 0.0355412, 0.0222
 visible = false
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/ModelOrigin"]
-transform = Transform3D(2.0064, 0, 0, 0, 2.0064, 0, 0, 0, 2.0064, 0, 0, 0)
+transform = Transform3D(2.21762, 0, 0, 0, 2.21762, 0, 0, 0, 2.21762, 0, 0, 0)
 visible = false
 mesh = ExtResource("3_vfxa3")
 
