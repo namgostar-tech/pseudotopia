@@ -34,7 +34,7 @@ var current_menu
 func _ready() -> void:
 	menus = [main_menu, video_settings_menu, game_settings_menu]
 	current_menu = main_menu
-	var current_video_settings = Global.load_video_settings()
+	var current_video_settings : Dictionary = Global.load_video_settings()
 	if current_video_settings:
 		vsync_mode = current_video_settings["vsync_mode"]
 		window_mode = current_video_settings["window_mode"]
@@ -51,7 +51,7 @@ func _ready() -> void:
 		gui_scale = 1.0
 	_on_apply_changes_pressed()
 	if in_game:
-		var current_game_settings = Global.load_game_settings()
+		var current_game_settings : Dictionary = Global.load_game_settings()
 		if current_game_settings:
 			fov = current_game_settings["fov"]
 			sensitivity = current_game_settings["sensitivity"]

@@ -1,6 +1,7 @@
 extends Node3D
 
 @export var mesh : MeshInstance3D
+@export var screen_size : Vector2i
 
 @onready var sub_viewport_container: SubViewportContainer = $SubViewportContainer
 @onready var sub_viewport: SubViewport = $SubViewportContainer/SubViewport
@@ -26,9 +27,13 @@ var model : Node3D
 var bounds : Vector4
 
 func _ready() -> void:
+	DisplayServer.window_set_size(screen_size)
+	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
+	get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
+	get_viewport().content_scale_size = screen_size
 	model = model_origin.get_child(0)
 	var tween = get_tree().create_tween().set_parallel(false)
-	tween.tween_property(camera_origin, "rotation_degrees:y", 360, 5)
+	tween.tween_property(camera_origin, "rotation_degrees:y", 360, 30)
 	await tween.finished
 	get_tree().quit()
 
@@ -40,7 +45,7 @@ func _physics_process(delta: float) -> void:
 	bounding_box.size = Vector2(bounds.z, bounds.w) - bounding_box.position
 	line_to_center.set_point_position(0, sub_viewport.size / 2.0)
 	line_to_center.set_point_position(1, bounding_box.position + bounding_box.size / 2.0)
-	sub_viewport_container.position = ((DisplayServer.window_get_size() / 2.0) - (bounding_box.position + bounding_box.size / 2.0))
+	sub_viewport_container.position = ((screen_size / 2.0) - (bounding_box.position + bounding_box.size / 2.0))
 
 func _process(delta: float) -> void:
 	name_label.text = str(model.name) + ".tres"

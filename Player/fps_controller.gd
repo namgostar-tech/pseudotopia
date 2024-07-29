@@ -57,8 +57,14 @@ func _unhandled_input(event: InputEvent) -> void:
 	_mouse_input = curr_event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
 	_controller_input = curr_event is InputEventJoypadMotion
 	if _mouse_input:
-		_rotation_input = -curr_event.relative.x * MOUSE_SENSITIVITY * get_tree().root.content_scale_factor * 0.5
-		_tilt_input = -curr_event.relative.y * MOUSE_SENSITIVITY * get_tree().root.content_scale_factor * 0.5
+		var screen_size
+		if get_tree().root.content_scale_mode == Window.CONTENT_SCALE_MODE_VIEWPORT:
+			screen_size = get_viewport().content_scale_size
+		else:
+			screen_size = DisplayServer.window_get_size()
+		_rotation_input = (-curr_event.relative.x * MOUSE_SENSITIVITY) / (screen_size.y) * 70
+		_tilt_input = (-curr_event.relative.y * MOUSE_SENSITIVITY) / (screen_size.y) * 70
+		print(get_viewport().content_scale_size)
 
 func _input(event):
 	if event.is_action_pressed("exit"):

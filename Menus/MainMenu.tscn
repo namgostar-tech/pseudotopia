@@ -1,8 +1,7 @@
-[gd_scene load_steps=11 format=3 uid="uid://bv23s47auwton"]
+[gd_scene load_steps=10 format=3 uid="uid://bv23s47auwton"]
 
 [ext_resource type="Script" path="res://Menus/main_menu.gd" id="1_et3sl"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="1_ftnd6"]
-[ext_resource type="PackedScene" uid="uid://djpirppul2m27" path="res://Menus/PauseMenu.tscn" id="3_p7bb3"]
 
 [sub_resource type="Gradient" id="Gradient_6tmjh"]
 colors = PackedColorArray(0.93, 0.93, 0.93, 1, 0.95, 0.95, 0.95, 1)
@@ -114,15 +113,6 @@ text = "Enter Model Viewer"
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 text = "Pause Menu"
-
-[node name="PauseMenu" parent="." instance=ExtResource("3_p7bb3")]
-visible = false
-layout_mode = 2
-anchors_preset = 0
-offset_left = -101.0
-offset_top = -189.5
-offset_right = 101.0
-offset_bottom = 189.5
 
 [node name="EyesClosed" type="ColorRect" parent="."]
 visible = false

@@ -507,6 +507,7 @@ font_color = Color(0, 0, 0, 1)
 [node name="ModelViewer" type="Node3D" node_paths=PackedStringArray("mesh")]
 script = ExtResource("1_die7v")
 mesh = NodePath("SubViewportContainer/SubViewport/ModelOrigin/MeshInstance3D")
+screen_size = Vector2i(1024, 1024)
 
 [node name="ColorRect" type="ColorRect" parent="."]
 anchors_preset = 15

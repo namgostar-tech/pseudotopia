@@ -1,11 +1,11 @@
 extends Control
 
-@onready var pause_menu: PanelContainer = $PauseMenu
+#@onready var pause_menu: PanelContainer = $PauseMenu
 @onready var main: VBoxContainer = $Main
 @onready var eyes_closed: ColorRect = $EyesClosed
 
 func _on_settings_pressed() -> void:
-	pause_menu.show()
+	#pause_menu.show()
 	main.hide()
 
 func _on_enter_home_pressed() -> void:
@@ -18,3 +18,4 @@ func _on_enter_home_pressed() -> void:
 
 func _on_enter_model_viewer_pressed() -> void:
 	get_tree().change_scene_to_file("res://JustForFun/ModelViewer.tscn")
+	
