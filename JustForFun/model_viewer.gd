@@ -28,7 +28,7 @@ var bounds : Vector4
 func _ready() -> void:
 	model = model_origin.get_child(0)
 	var tween = get_tree().create_tween().set_parallel(false)
-	tween.tween_property(camera_origin, "rotation_degrees:y", 360, 30)
+	tween.tween_property(camera_origin, "rotation_degrees:y", 360, 5)
 	await tween.finished
 	get_tree().quit()
 
