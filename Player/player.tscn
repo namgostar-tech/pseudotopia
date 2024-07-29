@@ -1,4 +1,4 @@
-[gd_scene load_steps=43 format=3 uid="uid://yyj8cyp2e5ay"]
+[gd_scene load_steps=38 format=3 uid="uid://yyj8cyp2e5ay"]
 
 [ext_resource type="Script" path="res://Player/fps_controller.gd" id="1_wdnj8"]
 [ext_resource type="Script" path="res://Player/InteractionRay.gd" id="2_q05cu"]
@@ -15,14 +15,11 @@
 [ext_resource type="Script" path="res://Player/CrouchingPlayerState.gd" id="8_07r8x"]
 [ext_resource type="Script" path="res://Inventory/ItemContainer.gd" id="8_t66ul"]
 [ext_resource type="Script" path="res://Player/JumpingPlayerState.gd" id="9_vebri"]
-[ext_resource type="Script" path="res://Inventory/Slot.gd" id="10_5ab66"]
 [ext_resource type="Script" path="res://Inventory/Selector.gd" id="10_aeaei"]
 [ext_resource type="PackedScene" uid="uid://dwm1nfkthahg8" path="res://Inventory/item_viewer.tscn" id="11_p8liy"]
 [ext_resource type="Script" path="res://Player/ClimbingPlayerState.gd" id="14_ca6xu"]
 [ext_resource type="Script" path="res://Player/OperatingPlayerState.gd" id="15_8yb1g"]
-[ext_resource type="Resource" uid="uid://dc04wkrp1fe51" path="res://Inventory/Items/Apple.tres" id="19_exu3o"]
 [ext_resource type="Script" path="res://Player/InMenuPlayerState.gd" id="19_qd0hp"]
-[ext_resource type="Resource" uid="uid://bciep8v2pkmxa" path="res://Inventory/Items/Phone.tres" id="20_b4y2q"]
 [ext_resource type="PackedScene" uid="uid://dua3up0qko2qc" path="res://Phone/PhoneOS.tscn" id="24_h4fam"]
 [ext_resource type="Script" path="res://Player/PhoneContainer.gd" id="24_ld7lj"]
 
@@ -281,16 +278,6 @@ _data = {
 "Walking": SubResource("Animation_1bue1")
 }
 
-[sub_resource type="Resource" id="Resource_psqqy"]
-script = ExtResource("10_5ab66")
-item = ExtResource("19_exu3o")
-quantity = 1
-
-[sub_resource type="Resource" id="Resource_dwgiu"]
-script = ExtResource("10_5ab66")
-item = ExtResource("20_b4y2q")
-quantity = 1
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o700a"]
 texture = ExtResource("5_q3t4r")
 
@@ -350,7 +337,7 @@ shader_parameter/radius = 0.0
 shader_parameter/steps = 32
 shader_parameter/brightness = 1.0
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("CAMERA_CONTROLLER", "CAMERA", "ANIMATION_PLAYER", "CROUCH_SHAPECAST", "PAUSE_MENU", "RETICLE", "INTERACTION_RAY", "STATE_MACHINE", "INVENTORY_INTERFACE", "HAND", "HAND_REFERENCE", "PHONE_REFERENCE", "FOOD_REFERENCE", "PHONE_VIEWPORT")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("CAMERA_CONTROLLER", "CAMERA", "ANIMATION_PLAYER", "CROUCH_SHAPECAST", "PAUSE_MENU", "RETICLE", "INTERACTION_RAY", "STATE_MACHINE", "INVENTORY_INTERFACE", "HAND", "HAND_REFERENCE", "PHONE_REFERENCE", "FOOD_REFERENCE", "PHONE_VIEWPORT", "EYES_CLOSED")]
 floor_snap_length = 0.02
 platform_on_leave = 2
 script = ExtResource("1_wdnj8")
@@ -368,6 +355,7 @@ HAND_REFERENCE = NodePath("CameraController/HandReference")
 PHONE_REFERENCE = NodePath("CameraController/PhoneReference")
 FOOD_REFERENCE = NodePath("CameraController/FoodReference")
 PHONE_VIEWPORT = NodePath("UserInterface/PhoneContainer/PhoneViewport")
+EYES_CLOSED = NodePath("EyesClosed")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -469,9 +457,10 @@ CALORIES_COST = 0.2
 [node name="Reticle" parent="UserInterface" index="0"]
 visible = true
 
-[node name="PauseMenu" parent="UserInterface" index="2" node_paths=PackedStringArray("blur")]
+[node name="PauseMenu" parent="UserInterface" index="2" node_paths=PackedStringArray("blur", "user_interface")]
 visible = false
 blur = NodePath("../Blur")
+user_interface = NodePath("..")
 
 [node name="PhoneContainer" type="SubViewportContainer" parent="UserInterface"]
 modulate = Color(1, 1, 1, 0)
@@ -531,7 +520,7 @@ columns = 5
 script = ExtResource("6_h056l")
 INVENTORY_INTERFACE = NodePath("..")
 ITEM_CONTAINER = NodePath("ItemContainer1")
-slot_array = [null, null, null, SubResource("Resource_psqqy"), null, null, SubResource("Resource_dwgiu"), null, null, null]
+slot_array = [null, null, null, null, null, null, null, null, null, null]
 
 [node name="ItemContainer1" type="PanelContainer" parent="UserInterface/InventoryInterface/PrimaryInventory"]
 texture_filter = 1
@@ -621,6 +610,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="EyesClosed" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
 
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]
 

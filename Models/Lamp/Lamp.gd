@@ -13,3 +13,11 @@ func interact():
 func toggle_light():
 	on = !on
 	light.visible = on
+
+func turn_on():
+	on = true
+	light.visible = true
+
+func turn_off():
+	on = false
+	light.visible = false

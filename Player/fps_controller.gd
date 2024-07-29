@@ -21,6 +21,7 @@ extends CharacterBody3D
 @export var PHONE_REFERENCE : Node3D
 @export var FOOD_REFERENCE : Node3D
 @export var PHONE_VIEWPORT : SubViewport
+@export var EYES_CLOSED : ColorRect
 
 enum {IDLE, WALKING, SPRINTING, CROUCHING, JUMPING, CLIMBING, OPERATING, IN_MENU}
 
@@ -186,6 +187,13 @@ func move_hand(new_reference : Node3D, time_mult, delta):
 	HAND.global_rotation.x = lerp_angle(HAND.global_rotation.x, new_reference.global_rotation.x, delta * time_mult)
 	HAND.global_rotation.y = lerp_angle(HAND.global_rotation.y, new_reference.global_rotation.y, delta * time_mult)
 	HAND.global_rotation.z = lerp_angle(HAND.global_rotation.z, new_reference.global_rotation.z, delta * time_mult)
+
+func open_eyes():
+	await get_tree().create_timer(0.3).timeout
+	var tween = get_tree().create_tween().set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
+	tween.tween_property(EYES_CLOSED, "modulate", Color(1.0, 1.0, 1.0, 0.0), 1)
+	await tween.finished
+	EYES_CLOSED.hide()
 
 func update_gravity(delta) -> void:
 	velocity.y -= gravity * delta

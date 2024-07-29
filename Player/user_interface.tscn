@@ -1,55 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://cdwyxt511xha1"]
+[gd_scene load_steps=6 format=3 uid="uid://cdwyxt511xha1"]
 
 [ext_resource type="Script" path="res://Player/user_interface.gd" id="1_7wfbt"]
 [ext_resource type="Script" path="res://Player/Reticle.gd" id="1_s1rri"]
 [ext_resource type="Theme" uid="uid://be13d1sh3oqtp" path="res://Themes/debug.tres" id="2_8jlgv"]
 [ext_resource type="Script" path="res://Player/debug.gd" id="3_yf0mv"]
-[ext_resource type="Script" path="res://Player/PauseMenu.gd" id="4_7ir54"]
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kpux0"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.225, 0.225, 0.225, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k3343"]
-content_margin_left = 4.0
-content_margin_top = 4.0
-content_margin_right = 4.0
-content_margin_bottom = 4.0
-bg_color = Color(0.1, 0.1, 0.1, 0.6)
-corner_radius_top_left = 3
-corner_radius_top_right = 3
-corner_radius_bottom_right = 3
-corner_radius_bottom_left = 3
-corner_detail = 5
-
-[sub_resource type="Theme" id="Theme_y34ym"]
-CheckButton/styles/hover = SubResource("StyleBoxFlat_kpux0")
-CheckButton/styles/normal = SubResource("StyleBoxFlat_k3343")
-CheckButton/styles/pressed = SubResource("StyleBoxFlat_k3343")
-LineEdit/styles/normal = SubResource("StyleBoxFlat_k3343")
-MarginContainer/constants/margin_bottom = 10
-MarginContainer/constants/margin_left = 10
-MarginContainer/constants/margin_right = 10
-MarginContainer/constants/margin_top = 10
-PanelContainer/styles/panel = SubResource("StyleBoxFlat_k3343")
-VBoxContainer/constants/separation = 10
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hlrfk"]
-bg_color = Color(0, 0, 0, 0.207843)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jx17k"]
+[ext_resource type="PackedScene" uid="uid://djpirppul2m27" path="res://Menus/PauseMenu.tscn" id="5_k5s2s"]
 
 [node name="UserInterface" type="Control"]
 process_mode = 3
@@ -122,191 +77,17 @@ layout_mode = 2
 [node name="VBoxContainer" type="VBoxContainer" parent="DebugPanel/MarginContainer"]
 layout_mode = 2
 
-[node name="PauseMenu" type="PanelContainer" parent="."]
-process_mode = 3
-top_level = true
-z_index = 1
-custom_minimum_size = Vector2(100, 0)
-layout_mode = 1
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -100.0
-offset_top = -109.5
-offset_right = 100.0
-offset_bottom = 109.5
-grow_horizontal = 2
-grow_vertical = 2
-theme = SubResource("Theme_y34ym")
-theme_override_styles/panel = SubResource("StyleBoxFlat_hlrfk")
-script = ExtResource("4_7ir54")
-
-[node name="MarginContainer" type="MarginContainer" parent="PauseMenu"]
-layout_mode = 2
-
-[node name="MainMenu" type="VBoxContainer" parent="PauseMenu/MarginContainer"]
-layout_mode = 2
-
-[node name="Resume" type="Button" parent="PauseMenu/MarginContainer/MainMenu"]
-layout_mode = 2
-text = "Resume"
-
-[node name="VideoSettings" type="Button" parent="PauseMenu/MarginContainer/MainMenu"]
-layout_mode = 2
-text = "Video Settings"
-
-[node name="GameSettings" type="Button" parent="PauseMenu/MarginContainer/MainMenu"]
-layout_mode = 2
-text = "Game Settings"
-
-[node name="Save" type="Button" parent="PauseMenu/MarginContainer/MainMenu"]
-layout_mode = 2
-text = "Save"
-
-[node name="Quit" type="Button" parent="PauseMenu/MarginContainer/MainMenu"]
-layout_mode = 2
-text = "Quit"
-
-[node name="VideoSettingsMenu" type="VBoxContainer" parent="PauseMenu/MarginContainer"]
-layout_mode = 2
-
-[node name="Back" type="Button" parent="PauseMenu/MarginContainer/VideoSettingsMenu"]
-layout_mode = 2
-text = "Back"
-
-[node name="VSync" type="CheckButton" parent="PauseMenu/MarginContainer/VideoSettingsMenu"]
-layout_mode = 2
-text = " V-Sync"
-
-[node name="MaxFPS" type="SpinBox" parent="PauseMenu/MarginContainer/VideoSettingsMenu"]
-layout_mode = 2
-min_value = 10.0
-max_value = 999.0
-value = 60.0
-prefix = " Max FPS: "
-select_all_on_focus = true
-
-[node name="Window" type="OptionButton" parent="PauseMenu/MarginContainer/VideoSettingsMenu"]
-layout_mode = 2
-selected = 0
-item_count = 3
-popup/item_0/text = "Windowed"
-popup/item_1/text = "Maximized"
-popup/item_1/id = 1
-popup/item_2/text = "Fullscreen"
-popup/item_2/id = 2
-
-[node name="Stretch" type="CheckButton" parent="PauseMenu/MarginContainer/VideoSettingsMenu"]
-layout_mode = 2
-text = " Force Resolution"
-
-[node name="Width" type="SpinBox" parent="PauseMenu/MarginContainer/VideoSettingsMenu"]
-layout_mode = 2
-min_value = 640.0
-max_value = 7680.0
-value = 1920.0
-prefix = " Width:"
-suffix = "px"
-select_all_on_focus = true
-
-[node name="Height" type="SpinBox" parent="PauseMenu/MarginContainer/VideoSettingsMenu"]
-layout_mode = 2
-min_value = 320.0
-max_value = 4320.0
-value = 1080.0
-prefix = " Height:"
-suffix = "px"
-select_all_on_focus = true
-
-[node name="GuiScale" type="SpinBox" parent="PauseMenu/MarginContainer/VideoSettingsMenu"]
-layout_mode = 2
-min_value = 0.3
-max_value = 3.0
-step = 0.1
-value = 1.0
-prefix = " GUI Scale:"
-select_all_on_focus = true
-
-[node name="ApplyChanges" type="Button" parent="PauseMenu/MarginContainer/VideoSettingsMenu"]
-layout_mode = 2
-text = "Apply Changes"
-
-[node name="GameSettingsMenu" type="VBoxContainer" parent="PauseMenu/MarginContainer"]
-visible = false
-layout_mode = 2
-
-[node name="Back" type="Button" parent="PauseMenu/MarginContainer/GameSettingsMenu"]
-layout_mode = 2
-text = "Back"
-
-[node name="FOV" type="PanelContainer" parent="PauseMenu/MarginContainer/GameSettingsMenu"]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/MarginContainer/GameSettingsMenu/FOV"]
-layout_mode = 2
-
-[node name="FovLabel" type="Label" parent="PauseMenu/MarginContainer/GameSettingsMenu/FOV/VBoxContainer"]
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 2
-text = "Field of View: 70"
-horizontal_alignment = 1
-vertical_alignment = 2
-
-[node name="FovSlider" type="HSlider" parent="PauseMenu/MarginContainer/GameSettingsMenu/FOV/VBoxContainer"]
-custom_minimum_size = Vector2(145, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-min_value = 40.0
-max_value = 120.0
-value = 70.0
-
-[node name="HSeparator" type="HSeparator" parent="PauseMenu/MarginContainer/GameSettingsMenu/FOV/VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 0
-theme_override_styles/separator = SubResource("StyleBoxEmpty_jx17k")
-
-[node name="Sensitivity" type="PanelContainer" parent="PauseMenu/MarginContainer/GameSettingsMenu"]
-layout_mode = 2
-
-[node name="VBoxContainer" type="VBoxContainer" parent="PauseMenu/MarginContainer/GameSettingsMenu/Sensitivity"]
-layout_mode = 2
-
-[node name="SensitivityLabel" type="Label" parent="PauseMenu/MarginContainer/GameSettingsMenu/Sensitivity/VBoxContainer"]
-custom_minimum_size = Vector2(0, 30)
-layout_mode = 2
-text = "Sensitivity: 1.0"
-horizontal_alignment = 1
-vertical_alignment = 2
-
-[node name="SensitivitySlider" type="HSlider" parent="PauseMenu/MarginContainer/GameSettingsMenu/Sensitivity/VBoxContainer"]
-custom_minimum_size = Vector2(145, 0)
-layout_mode = 2
-size_flags_horizontal = 4
-min_value = 0.2
-max_value = 2.0
-step = 0.1
-value = 1.3
-
-[node name="HSeparator" type="HSeparator" parent="PauseMenu/MarginContainer/GameSettingsMenu/Sensitivity/VBoxContainer"]
-layout_mode = 2
-theme_override_constants/separation = 0
-theme_override_styles/separator = SubResource("StyleBoxEmpty_jx17k")
-
-[connection signal="pressed" from="PauseMenu/MarginContainer/MainMenu/Resume" to="PauseMenu" method="_on_resume_pressed"]
-[connection signal="pressed" from="PauseMenu/MarginContainer/MainMenu/VideoSettings" to="PauseMenu" method="_on_video_settings_pressed"]
-[connection signal="pressed" from="PauseMenu/MarginContainer/MainMenu/GameSettings" to="PauseMenu" method="_on_game_settings_pressed"]
-[connection signal="pressed" from="PauseMenu/MarginContainer/MainMenu/Save" to="PauseMenu" method="_on_quit_pressed"]
-[connection signal="pressed" from="PauseMenu/MarginContainer/MainMenu/Quit" to="PauseMenu" method="_on_quit_pressed"]
-[connection signal="pressed" from="PauseMenu/MarginContainer/VideoSettingsMenu/Back" to="PauseMenu" method="_on_back_pressed"]
-[connection signal="toggled" from="PauseMenu/MarginContainer/VideoSettingsMenu/VSync" to="PauseMenu" method="_on_v_sync_toggled"]
-[connection signal="item_selected" from="PauseMenu/MarginContainer/VideoSettingsMenu/Window" to="PauseMenu" method="_on_window_item_selected"]
-[connection signal="toggled" from="PauseMenu/MarginContainer/VideoSettingsMenu/Stretch" to="PauseMenu" method="_on_stretch_toggled"]
-[connection signal="value_changed" from="PauseMenu/MarginContainer/VideoSettingsMenu/Width" to="PauseMenu" method="_on_width_changed"]
-[connection signal="value_changed" from="PauseMenu/MarginContainer/VideoSettingsMenu/Height" to="PauseMenu" method="_on_height_changed"]
-[connection signal="value_changed" from="PauseMenu/MarginContainer/VideoSettingsMenu/GuiScale" to="PauseMenu" method="_on_gui_scale_value_changed"]
-[connection signal="pressed" from="PauseMenu/MarginContainer/VideoSettingsMenu/ApplyChanges" to="PauseMenu" method="_on_apply_changes_pressed"]
-[connection signal="pressed" from="PauseMenu/MarginContainer/GameSettingsMenu/Back" to="PauseMenu" method="_on_back_pressed"]
-[connection signal="value_changed" from="PauseMenu/MarginContainer/GameSettingsMenu/FOV/VBoxContainer/FovSlider" to="PauseMenu" method="_on_fov_slider_value_changed"]
-[connection signal="value_changed" from="PauseMenu/MarginContainer/GameSettingsMenu/Sensitivity/VBoxContainer/SensitivitySlider" to="PauseMenu" method="_on_sensitivity_slider_value_changed"]
+[node name="PauseMenu" parent="." instance=ExtResource("5_k5s2s")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_top = 0.0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 200.0
+offset_bottom = 219.0
+grow_horizontal = 1
+grow_vertical = 1
+in_game = true

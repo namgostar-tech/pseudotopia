@@ -1,8 +1,9 @@
 extends PanelContainer
 
 @export var blur : Panel
+@export var user_interface: Control
+@export var in_game : bool = false
 
-@onready var user_interface: Control = $".."
 @onready var resume_button : Button = $MarginContainer/MainMenu/Resume
 @onready var main_menu: VBoxContainer = $MarginContainer/MainMenu
 @onready var video_settings_menu: VBoxContainer = $MarginContainer/VideoSettingsMenu
@@ -49,15 +50,16 @@ func _ready() -> void:
 		window_height = 648
 		gui_scale = 1.0
 	_on_apply_changes_pressed()
-	var current_game_settings = Global.load_game_settings()
-	if current_game_settings:
-		fov = current_game_settings["fov"]
-		sensitivity = current_game_settings["sensitivity"]
-	else:
-		fov = 75
-		sensitivity = 1.0
-	await get_tree().create_timer(0.1).timeout
-	apply_game_settings()
+	if in_game:
+		var current_game_settings = Global.load_game_settings()
+		if current_game_settings:
+			fov = current_game_settings["fov"]
+			sensitivity = current_game_settings["sensitivity"]
+		else:
+			fov = 75
+			sensitivity = 1.0
+		await get_tree().create_timer(0.1).timeout
+		apply_game_settings()
 	
 func _process(delta: float) -> void:
 	for menu in menus:
@@ -153,7 +155,8 @@ func _on_apply_changes_pressed() -> void:
 	DisplayServer.window_set_mode(window_mode)
 	get_tree().root.content_scale_mode = scale_mode
 	get_viewport().content_scale_size = Vector2i(window_width, window_height)
-	user_interface.scale = Vector2.ONE * gui_scale
+	if user_interface:
+		user_interface.scale = Vector2.ONE * gui_scale
 	var video_settings_dict = {
 		"vsync_mode" : vsync_mode,
 		"window_mode" : window_mode,

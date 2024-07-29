@@ -1,6 +1,7 @@
-[gd_scene load_steps=94 format=3 uid="uid://be2ht0bej1j4l"]
+[gd_scene load_steps=95 format=3 uid="uid://be2ht0bej1j4l"]
 
 [ext_resource type="PackedScene" uid="uid://yyj8cyp2e5ay" path="res://Player/player.tscn" id="1_ckais"]
+[ext_resource type="Script" path="res://Scenes/Lundeen/Home.gd" id="1_hyiu8"]
 [ext_resource type="Texture2D" uid="uid://b116nnqtotby2" path="res://Scenes/Lundeen/Diffuse.png" id="2_mo23c"]
 [ext_resource type="Script" path="res://Scenes/Lundeen/Environment.gd" id="2_ujflg"]
 [ext_resource type="Texture2D" uid="uid://o8ul15quofxy" path="res://placeholder_sun.png" id="3_oiya1"]
@@ -307,8 +308,9 @@ world_background = 0
 texture_filtering = 1
 auto_shader = true
 
-[node name="Main" type="Node3D"]
+[node name="Home" type="Node3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0660514, 0)
+script = ExtResource("1_hyiu8")
 
 [node name="Player" parent="." instance=ExtResource("1_ckais")]
 transform = Transform3D(0.380425, 0, -0.924812, 0, 1, 0, 0.924812, 0, 0.380425, 0.669617, 1.03779, -1.90015)
@@ -516,7 +518,7 @@ skeleton = NodePath("../../../..")
 [node name="Bed" parent="House" instance=ExtResource("21_1rga1")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -2.47573, 3.66953, -2.7031)
 
-[node name="Lamp" parent="House" instance=ExtResource("22_micer")]
+[node name="Lamp" parent="House" groups=["Lamps"] instance=ExtResource("22_micer")]
 transform = Transform3D(0.984768, 0, 0.173872, 0, 1, 0, -0.173872, 0, 0.984768, -1.53312, 3.75225, -0.607829)
 
 [node name="Chair" type="MeshInstance3D" parent="House"]
@@ -531,13 +533,13 @@ material_override = SubResource("StandardMaterial3D_vl8h4")
 mesh = ExtResource("34_w7t7e")
 skeleton = NodePath("../Lamp2")
 
-[node name="Lamp2" parent="House" instance=ExtResource("22_micer")]
+[node name="Lamp2" parent="House" groups=["Lamps"] instance=ExtResource("22_micer")]
 transform = Transform3D(0.984768, 0, 0.173872, 0, 1, 0, -0.173872, 0, 0.984768, -1.53135, 0.920369, -2.17069)
 
-[node name="Lamp4" parent="House" instance=ExtResource("22_micer")]
+[node name="Lamp4" parent="House" groups=["Lamps"] instance=ExtResource("22_micer")]
 transform = Transform3D(0.984768, 0, 0.173872, 0, 1, 0, -0.173872, 0, 0.984768, 2.00253, 0.95027, -4.24242)
 
-[node name="Lamp3" parent="House" instance=ExtResource("22_micer")]
+[node name="Lamp3" parent="House" groups=["Lamps"] instance=ExtResource("22_micer")]
 transform = Transform3D(0.984768, 0, 0.173872, 0, 1, 0, -0.173872, 0, 0.984768, -8.55357, 0.9894, -2.2505)
 
 [node name="BedsideTable" type="StaticBody3D" parent="House"]
@@ -571,7 +573,7 @@ transform = Transform3D(0.85127, -0.0177061, 0.524428, 0.0188056, 0.999818, 0.00
 freeze = true
 item = SubResource("Resource_tpj8f")
 
-[node name="Abdul" type="Node3D" parent="." instance=ExtResource("28_rmgv4")]
+[node name="Abdul" parent="." instance=ExtResource("28_rmgv4")]
 transform = Transform3D(0.974695, -0.0783814, 0.209348, 0.077624, 0.996912, 0.0118448, -0.20963, 0.0047054, 0.977769, 5.4846, 0.581258, 2.22101)
 
 [node name="Terrain3D" type="Terrain3D" parent="."]

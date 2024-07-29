@@ -526,7 +526,7 @@ stretch = true
 
 [node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
 handle_input_locally = false
-size = Vector2i(2, 2)
+size = Vector2i(1152, 648)
 render_target_update_mode = 4
 
 [node name="CameraOrigin" type="Node3D" parent="SubViewportContainer/SubViewport"]
@@ -572,145 +572,80 @@ transform = Transform3D(0.94782, 0, 0, 0, 0.94782, 0, 0, 0, 0.94782, 0, 0, 0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00822306, 0.0355412, 0.0222133)
 
 [node name="Skeleton3D" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2/Abdul" index="0"]
-bones/0/name = "Root"
-bones/0/parent = -1
-bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
-bones/0/enabled = true
-bones/0/position = Vector3(0, 0, 0)
-bones/0/rotation = Quaternion(0, 0, 0, 1)
-bones/0/scale = Vector3(1, 1, 1)
-bones/1/name = "TireFL"
-bones/1/parent = 0
 bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82025, -0.198067, 1.33593)
-bones/1/enabled = true
 bones/1/position = Vector3(0.82025, -0.198067, 1.33593)
-bones/1/rotation = Quaternion(0, 0, 0, 1)
-bones/1/scale = Vector3(1, 1, 1)
-bones/2/name = "TireBL"
-bones/2/parent = 0
 bones/2/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.82025, -0.198067, -1.30233)
-bones/2/enabled = true
 bones/2/position = Vector3(0.82025, -0.198067, -1.30233)
-bones/2/rotation = Quaternion(0, 0, 0, 1)
-bones/2/scale = Vector3(1, 1, 1)
-bones/3/name = "TireFR"
-bones/3/parent = 0
 bones/3/rest = Transform3D(1, -1.31248e-07, 1.31248e-07, 1.31248e-07, 1, 1.72261e-14, -1.31248e-07, 0, 1, -0.837637, -0.198067, 1.33593)
-bones/3/enabled = true
 bones/3/position = Vector3(-0.837637, -0.198067, 1.33593)
 bones/3/rotation = Quaternion(-4.30653e-15, 6.56242e-08, 6.56242e-08, 1)
-bones/3/scale = Vector3(1, 1, 1)
-bones/4/name = "TireBR"
-bones/4/parent = 0
 bones/4/rest = Transform3D(1, -1.31248e-07, 1.31248e-07, 1.31248e-07, 1, 1.72261e-14, -1.31248e-07, 0, 1, -0.837637, -0.198067, -1.30233)
-bones/4/enabled = true
 bones/4/position = Vector3(-0.837637, -0.198067, -1.30233)
 bones/4/rotation = Quaternion(-4.30653e-15, 6.56242e-08, 6.56242e-08, 1)
-bones/4/scale = Vector3(1, 1, 1)
-bones/5/name = "DoorL"
-bones/5/parent = 0
 bones/5/rest = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, 1.00276, 0.246918, 0.747855)
-bones/5/enabled = true
 bones/5/position = Vector3(1.00276, 0.246918, 0.747855)
 bones/5/rotation = Quaternion(-0.707107, 0, 0, 0.707107)
-bones/5/scale = Vector3(1, 1, 1)
-bones/6/name = "DoorR"
-bones/6/parent = 0
 bones/6/rest = Transform3D(1, 0, 0, 0, 0, 1, 0, -1, 0, -1.00276, 0.246918, 0.747855)
-bones/6/enabled = true
 bones/6/position = Vector3(-1.00276, 0.246918, 0.747855)
 bones/6/rotation = Quaternion(-0.707107, 0, 0, 0.707107)
-bones/6/scale = Vector3(1, 1, 1)
-bones/7/name = "DoorB"
-bones/7/parent = 0
 bones/7/rest = Transform3D(0, 1, 0, 0, 0, 1, 1, 0, 0, -0.729946, 0.530061, -1.99287)
-bones/7/enabled = true
 bones/7/position = Vector3(-0.729946, 0.530061, -1.99287)
-bones/7/rotation = Quaternion(0.5, 0.5, 0.5, -0.5)
 bones/7/scale = Vector3(1, 1, 1)
-bones/8/name = "TireB"
-bones/8/parent = 7
 bones/8/rest = Transform3D(0, -1, 4.14593e-08, 1, 0, -5.32907e-15, 3.55271e-15, 4.14593e-08, 1, -0.133957, 0.540383, -0.0494718)
-bones/8/enabled = true
 bones/8/position = Vector3(-0.133957, 0.540383, -0.0494718)
-bones/8/rotation = Quaternion(1.46581e-08, 1.46581e-08, 0.707107, 0.707107)
-bones/8/scale = Vector3(1, 1, 1)
-bones/9/name = "SteeringWheel"
-bones/9/parent = 0
 bones/9/rest = Transform3D(1, -3.17665e-06, 5.47922e-07, 5.47924e-07, 0.335002, 0.942217, -3.17665e-06, -0.942217, 0.335002, 0.415806, 0.479601, 0.486993)
-bones/9/enabled = true
 bones/9/position = Vector3(0.415806, 0.479601, 0.486993)
 bones/9/rotation = Quaternion(-0.576627, 1.1397e-06, 1.1397e-06, 0.817007)
-bones/9/scale = Vector3(1, 1, 1)
-bones/10/name = "StickShift"
-bones/10/parent = 0
 bones/10/rest = Transform3D(1, -3.24169e-07, 2.51726e-07, 2.51726e-07, 0.968845, 0.247668, -3.24169e-07, -0.247668, 0.968845, -0.00869354, 0.271759, 0.389536)
-bones/10/enabled = true
 bones/10/position = Vector3(-0.00869354, 0.271759, 0.389536)
-bones/10/rotation = Quaternion(-0.12481, 1.45108e-07, 1.45108e-07, 0.992181)
-bones/10/scale = Vector3(1, 1, 1)
 
 [node name="BackLeftTire" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2/Abdul/Skeleton3D" index="0"]
-gi_mode = 0
 mesh = SubResource("ArrayMesh_35kcx")
 skin = SubResource("Skin_rnvt6")
 
 [node name="BackLicense" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2/Abdul/Skeleton3D" index="1"]
-gi_mode = 0
 mesh = SubResource("ArrayMesh_orvvs")
 skin = SubResource("Skin_rnvt6")
 
 [node name="BackRightTire" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2/Abdul/Skeleton3D" index="2"]
-gi_mode = 0
 mesh = SubResource("ArrayMesh_qn1oj")
 skin = SubResource("Skin_rnvt6")
 
 [node name="Body" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2/Abdul/Skeleton3D" index="3"]
-gi_mode = 0
 mesh = SubResource("ArrayMesh_oo0lx")
 skin = SubResource("Skin_rnvt6")
 
 [node name="FrontLeftTire" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2/Abdul/Skeleton3D" index="4"]
-gi_mode = 0
 mesh = SubResource("ArrayMesh_d6y44")
 skin = SubResource("Skin_rnvt6")
 
 [node name="FrontLeftTire_001" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2/Abdul/Skeleton3D" index="5"]
-gi_mode = 0
 mesh = SubResource("ArrayMesh_wqvor")
 skin = SubResource("Skin_rnvt6")
 
 [node name="FrontLicense" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2/Abdul/Skeleton3D" index="6"]
-gi_mode = 0
 mesh = SubResource("ArrayMesh_w88b4")
 skin = SubResource("Skin_rnvt6")
 
 [node name="Interior" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2/Abdul/Skeleton3D" index="7"]
-gi_mode = 0
 mesh = SubResource("ArrayMesh_gqnje")
 skin = SubResource("Skin_rnvt6")
 
 [node name="Kagami" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2/Abdul/Skeleton3D" index="8"]
-gi_mode = 0
 mesh = SubResource("ArrayMesh_sa7rq")
 skin = SubResource("Skin_rnvt6")
 
 [node name="SpareTire" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2/Abdul/Skeleton3D" index="9"]
-gi_mode = 0
 mesh = SubResource("ArrayMesh_lordo")
 skin = SubResource("Skin_rnvt6")
 
 [node name="Windows" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2/Abdul/Skeleton3D" index="10"]
 material_override = SubResource("StandardMaterial3D_agn0h")
-cast_shadow = 0
-gi_mode = 0
 mesh = SubResource("ArrayMesh_dr7c0")
 skin = SubResource("Skin_rnvt6")
 
 [node name="Windows2" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2/Abdul/Skeleton3D" index="11"]
 visible = false
-cast_shadow = 0
-gi_mode = 0
 mesh = SubResource("ArrayMesh_n14m5")
 skin = SubResource("Skin_kxuws")
 
