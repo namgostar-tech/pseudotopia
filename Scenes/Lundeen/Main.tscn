@@ -571,7 +571,7 @@ transform = Transform3D(0.85127, -0.0177061, 0.524428, 0.0188056, 0.999818, 0.00
 freeze = true
 item = SubResource("Resource_tpj8f")
 
-[node name="Abdul" parent="." instance=ExtResource("28_rmgv4")]
+[node name="Abdul" type="Node3D" parent="." instance=ExtResource("28_rmgv4")]
 transform = Transform3D(0.974695, -0.0783814, 0.209348, 0.077624, 0.996912, 0.0118448, -0.20963, 0.0047054, 0.977769, 5.4846, 0.581258, 2.22101)
 
 [node name="Terrain3D" type="Terrain3D" parent="."]
