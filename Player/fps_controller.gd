@@ -121,14 +121,13 @@ func update_camera(delta) -> void:
 	_tilt_input = 0.0
 	
 func _ready():
-	Global.player = self
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	CROUCH_SHAPECAST.add_exception($".")
 	INTERACTION_RAY.interaction.connect(on_player_interaction)
 	player_ready.emit()
 	food_ref_at_start = FOOD_REFERENCE.position
 	await get_tree().create_timer(0.01).timeout
-	Global.load_data()
+	get_tree().current_scene.load_data()
 	
 func on_player_interaction(interactable : Interactable):
 	pass

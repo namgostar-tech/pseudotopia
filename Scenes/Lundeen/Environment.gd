@@ -26,7 +26,7 @@ var dusk : bool
 
 func _physics_process(delta):
 	if use_global_time:
-		game_time = Global.game_time
+		game_time = get_tree().current_scene.game_time
 	var game_minutes = (game_time.x + game_time.y * 60)
 	dawn = game_minutes < (sunrise.x + sunrise.y * 60)
 	dusk = game_minutes > (sunset.x + sunset.y * 60)

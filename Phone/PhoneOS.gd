@@ -14,7 +14,7 @@ var brightness : float = 0.8
 var app_switching : bool = false
 
 func _process(delta):
-	os_time = Global.game_time
+	os_time = get_tree().current_scene.game_time
 	charging_circle.value = battery
 	if charging:
 		battery += delta

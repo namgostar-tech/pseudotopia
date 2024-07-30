@@ -91,11 +91,17 @@ text = "Game Settings"
 layout_mode = 2
 text = "Save"
 
-[node name="Quit" type="Button" parent="MarginContainer/MainMenu"]
+[node name="QuitToMenu" type="Button" parent="MarginContainer/MainMenu"]
 layout_mode = 2
-text = "Quit"
+text = "Quit to Menu"
+
+[node name="Exit" type="Button" parent="MarginContainer/MainMenu"]
+layout_mode = 2
+text = "Exit
+"
 
 [node name="VideoSettingsMenu" type="VBoxContainer" parent="MarginContainer"]
+visible = false
 layout_mode = 2
 
 [node name="Back" type="Button" parent="MarginContainer/VideoSettingsMenu"]
@@ -224,7 +230,10 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_jx17k")
 [connection signal="pressed" from="MarginContainer/MainMenu/VideoSettings" to="." method="_on_video_settings_pressed"]
 [connection signal="pressed" from="MarginContainer/MainMenu/GameSettings" to="." method="_on_game_settings_pressed"]
 [connection signal="pressed" from="MarginContainer/MainMenu/Save" to="." method="_on_quit_pressed"]
-[connection signal="pressed" from="MarginContainer/MainMenu/Quit" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="MarginContainer/MainMenu/QuitToMenu" to="." method="_on_quit_to_menu_pressed"]
+[connection signal="pressed" from="MarginContainer/MainMenu/QuitToMenu" to="." method="_on_quit_pressed"]
+[connection signal="pressed" from="MarginContainer/MainMenu/Exit" to="." method="_on_exit_pressed"]
+[connection signal="pressed" from="MarginContainer/MainMenu/Exit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="MarginContainer/VideoSettingsMenu/Back" to="." method="_on_back_pressed"]
 [connection signal="toggled" from="MarginContainer/VideoSettingsMenu/VSync" to="." method="_on_v_sync_toggled"]
 [connection signal="item_selected" from="MarginContainer/VideoSettingsMenu/Window" to="." method="_on_window_item_selected"]

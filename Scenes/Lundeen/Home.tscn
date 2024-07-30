@@ -308,9 +308,12 @@ world_background = 0
 texture_filtering = 1
 auto_shader = true
 
-[node name="Home" type="Node3D"]
+[node name="Home" type="Node3D" node_paths=PackedStringArray("player", "world_environment")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0660514, 0)
 script = ExtResource("1_hyiu8")
+save_path = "user://home_save.tres"
+player = NodePath("Player")
+world_environment = NodePath("Environment/WorldEnvironment")
 
 [node name="Player" parent="." instance=ExtResource("1_ckais")]
 transform = Transform3D(0.380425, 0, -0.924812, 0, 1, 0, 0.924812, 0, 0.380425, 0.669617, 1.03779, -1.90015)

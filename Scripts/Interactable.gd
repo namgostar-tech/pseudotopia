@@ -8,7 +8,8 @@ var PLAYER : Player
 var can_interact : bool = true
 
 func _ready():
-	PLAYER = Global.player
+	PLAYER = get_tree().current_scene.player
+	print(get_tree().current_scene)
 
 func interact():
 	# print("Interacted with " + name)

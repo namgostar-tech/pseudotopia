@@ -29,7 +29,7 @@ func toggle_door():
 		target_rot = start_rot
 		open = false
 	else:
-		var facing = global_basis.x.dot(Global.player.position - position) >= 0
+		var facing = global_basis.x.dot(get_tree().current_scene.player.position - position) >= 0
 		if facing and opens_away:
 			target_rot = start_rot + (90 * (-1 + (2 * int(opens_opposite))))
 		else:

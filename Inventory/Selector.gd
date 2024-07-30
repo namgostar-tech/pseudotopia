@@ -23,7 +23,6 @@ func select(new_selection):
 		global_position = selection.global_position
 	else:
 		global_position = Vector2.ONE * -(size)
-		
 
 func put_slot(new_slot : Slot) -> bool:
 	var succeed : bool

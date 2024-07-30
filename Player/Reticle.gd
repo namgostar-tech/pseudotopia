@@ -27,10 +27,10 @@ func _ready():
 	set_ret(0.01, min_alpha)
 
 func _physics_process(delta):
-	looking_at = Global.player.can_interact\
-	and is_instance_valid(Global.player.INTERACTION_RAY.current_collider)\
-	and Global.player.INTERACTION_RAY.current_collider != null\
-	and Global.player.INTERACTION_RAY.current_collider.can_interact
+	looking_at = get_tree().current_scene.player.can_interact\
+	and is_instance_valid(get_tree().current_scene.player.INTERACTION_RAY.current_collider)\
+	and get_tree().current_scene.player.INTERACTION_RAY.current_collider != null\
+	and get_tree().current_scene.player.INTERACTION_RAY.current_collider.can_interact
 	
 	if looking_at != now_turning:
 		now_turning = looking_at

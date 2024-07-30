@@ -5,9 +5,10 @@ extends Drop
 @export var os : OperatingSystem
 
 func _ready():
-	if Global.player:
-		screen_mesh.material_override.emission_texture.viewport_path = Global.player.PHONE_VIEWPORT.get_path()
-		os = Global.player.PHONE_VIEWPORT.get_child(0)
+	super._ready()
+	if PLAYER:
+		screen_mesh.material_override.emission_texture.viewport_path = PLAYER.PHONE_VIEWPORT.get_path()
+		os = PLAYER.PHONE_VIEWPORT.get_child(0)
 
 func _process(delta):
 	if os:

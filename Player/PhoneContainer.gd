@@ -15,8 +15,8 @@ func _process(delta):
 		else:
 			window_size = get_viewport().content_scale_size
 		update_container(window_size, in_use)
-	if in_use != Global.player.looking_at_phone:
-		in_use = Global.player.looking_at_phone
+	if in_use != get_tree().current_scene.player.looking_at_phone:
+		in_use = get_tree().current_scene.player.looking_at_phone
 		update_container(window_size, in_use)
 
 func update_container(win_size, using):

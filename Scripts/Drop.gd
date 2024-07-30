@@ -7,4 +7,4 @@ extends Interactable
 
 func interact():
 	super.interact()
-	Global.player.INVENTORY_INTERFACE.pick_up(self)
+	PLAYER.INVENTORY_INTERFACE.pick_up(self)

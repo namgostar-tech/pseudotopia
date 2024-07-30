@@ -13,25 +13,25 @@ func _process(delta):
 		spotlight.show()
 	else:
 		spotlight.hide()
-	can_interact = phone_position.get_child_count() > 0 and Global.player.HAND.get_child_count() == 0 \
-	or Global.player.HAND.get_child_count() > 0 and Global.player.HAND.get_child(0) is Phone
+	can_interact = phone_position.get_child_count() > 0 and PLAYER.HAND.get_child_count() == 0 \
+	or PLAYER.HAND.get_child_count() > 0 and PLAYER.HAND.get_child(0) is Phone
 
 func interact():
 	super.interact()
-	if phone_position.get_child_count() > 0 and Global.player.HAND.get_child_count() == 0:
+	if phone_position.get_child_count() > 0 and PLAYER.HAND.get_child_count() == 0:
 		phone = phone_position.get_child(0)
 		phone_position.remove_child(phone)
 		into_hand(phone)
-		Global.player.HAND.add_child(phone)
+		PLAYER.HAND.add_child(phone)
 		phone.rotation = Vector3.ZERO
 	else:
-		if Global.player.HAND.get_child_count() > 0:
-			phone = Global.player.HAND.get_child(0)
+		if PLAYER.HAND.get_child_count() > 0:
+			phone = PLAYER.HAND.get_child(0)
 		if phone is Phone:
-			Global.player.HAND.remove_child(phone)
+			PLAYER.HAND.remove_child(phone)
 			out_of_hand(phone)
 			phone_position.add_child(phone)
-			player_xz = Vector3(Global.player.global_position.x, phone.global_position.y, Global.player.global_position.z)
+			player_xz = Vector3(PLAYER.global_position.x, phone.global_position.y, PLAYER.global_position.z)
 			phone.look_at_from_position(phone.global_position, player_xz, Vector3.UP)
 			phone.rotation_degrees.x -= 90
 			phone.rotation_degrees.y += 180

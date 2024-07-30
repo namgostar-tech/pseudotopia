@@ -18,7 +18,7 @@ var expanded : bool = false
 
 func _physics_process(delta):
 	time_label.text = phone_os.time_string
-	if !Global.player.looking_at_phone:
+	if !get_tree().current_scene.player.looking_at_phone:
 		open = false
 		expanded = false
 	if expanded:

@@ -5,9 +5,9 @@ extends Interactable
 
 func interact():
 	super.interact()
-	if !(Global.player.STATE_MACHINE.CURRENT_STATE is CrouchingPlayerState) and \
-	!(Global.player.STATE_MACHINE.CURRENT_STATE is ClimbingPlayerState) and \
-	!(Global.player.STATE_MACHINE.CURRENT_STATE is JumpingPlayerState)  and \
-	!(Global.player.STATE_MACHINE.CURRENT_STATE is OperatingPlayerState):
-		Global.player.STATE_MACHINE.on_child_transition("OperatingPlayerState", self)
+	if !(PLAYER.STATE_MACHINE.CURRENT_STATE is CrouchingPlayerState) and \
+	!(PLAYER.STATE_MACHINE.CURRENT_STATE is ClimbingPlayerState) and \
+	!(PLAYER.STATE_MACHINE.CURRENT_STATE is JumpingPlayerState)  and \
+	!(PLAYER.STATE_MACHINE.CURRENT_STATE is OperatingPlayerState):
+		PLAYER.STATE_MACHINE.on_child_transition("OperatingPlayerState", self)
 	pass
