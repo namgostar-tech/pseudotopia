@@ -8,6 +8,7 @@ extends PlayerMovementState
 var hold_ready : bool = false
 
 func enter(argument = null) -> void:
+	super.enter(argument)
 	PLAYER.current_state = PLAYER.IDLE
 	PLAYER.can_interact = true
 	#ANIMATION_TREE["parameters/TimeScale/scale"] = 0.0
@@ -28,7 +29,7 @@ func physics_update(delta):
 		transition.emit("JumpingPlayerState")
 	
 	if Input.is_action_just_pressed("inventory"):
-		transition.emit("InMenuPlayerState", "inventory")
+		transition.emit("InMenuPlayerState", {"menu" : "inventory"})
 	
 	if !Input.is_action_pressed("ui_place_one"):
 		hold_ready = true
@@ -37,7 +38,7 @@ func physics_update(delta):
 		PLAYER.can_eat = true
 	
 	if hold_ready and Input.is_action_just_pressed("ui_place_one") and PLAYER.HAND.get_child_count() > 0 and PLAYER.HAND.get_child(0) is Phone:
-		transition.emit("InMenuPlayerState", "phone")
+		transition.emit("InMenuPlayerState", {"menu" : "phone"})
 	
 	if Input.is_key_pressed(KEY_Q):
 		var APPLE : Drop = load("res://Models/Apple/Apple.tscn").instantiate()

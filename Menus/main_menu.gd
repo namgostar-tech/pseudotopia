@@ -14,7 +14,6 @@ func _ready() -> void:
 	get_tree().paused = false
 
 func _on_enter_home_pressed() -> void:
-	print("BRUH!")
 	eyes_closed.show()
 	Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
 	var tween = get_tree().create_tween().set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)

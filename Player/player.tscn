@@ -413,16 +413,12 @@ CALORIES_COST = 0.2
 script = ExtResource("6_pbru5")
 SPEED = 2.5
 ACCELERATION = 0.25
-DECELERATION = null
-TOP_ANIM_SPEED = null
 CALORIES_COST = 5.0
 
 [node name="SprintingPlayerState" type="Node" parent="PlayerStateMachine"]
 script = ExtResource("7_5x470")
 SPEED = 4.0
 ACCELERATION = 0.25
-DECELERATION = null
-TOP_ANIM_SPEED = null
 CALORIES_COST = 10.0
 
 [node name="CrouchingPlayerState" type="Node" parent="PlayerStateMachine"]
@@ -434,10 +430,7 @@ CALORIES_COST = 0.3
 [node name="JumpingPlayerState" type="Node" parent="PlayerStateMachine"]
 script = ExtResource("9_vebri")
 SPEED = 3.0
-ACCELERATION = null
-DECELERATION = null
 JUMP_VELOCITY = 4.0
-INPUT_MULTIPLIER = null
 CALORIES_COST = 10.0
 
 [node name="ClimbingPlayerState" type="Node" parent="PlayerStateMachine"]

@@ -63,7 +63,7 @@ func _input(event):
 			elif selection and selection.slot:
 				drop(selection, false, true)
 				selection.put_slot(null)
-				get_tree().current_scene.player.STATE_MACHINE.on_child_transition("IdlePlayerState", self)
+				get_tree().current_scene.player.STATE_MACHINE.on_child_transition("IdlePlayerState", {"menu" : self})
 		elif event.is_action_pressed("ui_drop"):
 			if !PREV_SELECTOR.selection and selection and selection.slot:
 				drop(selection)

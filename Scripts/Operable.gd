@@ -9,5 +9,5 @@ func interact():
 	!(PLAYER.STATE_MACHINE.CURRENT_STATE is ClimbingPlayerState) and \
 	!(PLAYER.STATE_MACHINE.CURRENT_STATE is JumpingPlayerState)  and \
 	!(PLAYER.STATE_MACHINE.CURRENT_STATE is OperatingPlayerState):
-		PLAYER.STATE_MACHINE.on_child_transition("OperatingPlayerState", self)
+		PLAYER.STATE_MACHINE.on_child_transition("OperatingPlayerState", {"operable" : self})
 	pass

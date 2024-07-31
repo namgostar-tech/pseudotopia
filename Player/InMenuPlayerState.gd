@@ -4,7 +4,8 @@ extends PlayerMovementState
 var arg : String
 
 func enter(argument = null) -> void:
-	arg = argument
+	super.enter(argument)
+	arg = argument["menu"]
 	PLAYER.current_state = PLAYER.IN_MENU
 	#ANIMATION_TREE["parameters/Blend3/blend_amount"] = -1
 	PLAYER.can_interact = false
@@ -22,6 +23,7 @@ func enter(argument = null) -> void:
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 func exit(argument = null):
+	super.exit(argument)
 	match arg:
 		"inventory":
 			PLAYER.INVENTORY_INTERFACE.disable()

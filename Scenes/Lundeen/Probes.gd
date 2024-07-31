@@ -1,7 +1,9 @@
+class_name ProbeCollection
 extends Node3D
 
 var probe_dict : Dictionary
 var i : int = 0
+
 @onready var reflection_probe : ReflectionProbe = $ReflectionProbe
 
 func _ready():
@@ -19,3 +21,8 @@ func update_probe():
 	var curr_position : Vector3 = probe_dict[curr_probe]
 	curr_probe.global_position = curr_position + Vector3(randf_range(-0.001, 0.001), randf_range(-0.001, 0.001), randf_range(-0.001, 0.001))
 	i = (i + 1) % probe_dict.keys().size()
+
+func update_all_probes():
+	for probe : ReflectionProbe in probe_dict.keys():
+		var curr_position : Vector3 = probe_dict[probe]
+		probe.global_position = curr_position + Vector3(randf_range(-0.001, 0.001), randf_range(-0.001, 0.001), randf_range(-0.001, 0.001))

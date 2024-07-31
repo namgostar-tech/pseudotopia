@@ -8,9 +8,10 @@ var initial_position : Vector3
 var initial_rotation : Vector3
 
 func enter(argument = null) -> void:
+	super.enter(argument)
 	PLAYER.current_state = PLAYER.OPERATING
 	#ANIMATION_TREE["parameters/Blend3/blend_amount"] = -1
-	OPERABLE = argument
+	OPERABLE = argument["operable"]
 	initial_position = PLAYER.CAMERA_CONTROLLER.position
 	initial_rotation = PLAYER.CAMERA_CONTROLLER.rotation
 	PLAYER.can_interact = false

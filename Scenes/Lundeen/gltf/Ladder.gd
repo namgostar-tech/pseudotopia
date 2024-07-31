@@ -13,7 +13,7 @@ func interact():
 	super.interact()
 	if !(get_tree().current_scene.player.STATE_MACHINE.CURRENT_STATE is CrouchingPlayerState) and \
 	!(get_tree().current_scene.player.STATE_MACHINE.CURRENT_STATE is ClimbingPlayerState):
-		get_tree().current_scene.player.STATE_MACHINE.on_child_transition("ClimbingPlayerState", self)
+		get_tree().current_scene.player.STATE_MACHINE.on_child_transition("ClimbingPlayerState", {"ladder" : self})
 	pass
 
 func entered(body):

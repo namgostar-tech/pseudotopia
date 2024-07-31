@@ -9,7 +9,7 @@ extends PlayerMovementState
 @onready var CROUCH_SHAPECAST : ShapeCast3D = $"../../ShapeCast3D"
 
 func enter(argument = null) -> void:
-	#ANIMATION_TREE["parameters/Blend3/blend_amount"] = -1
+	super.enter(argument)
 	ANIMATION_PLAYER.play("Crouch", -1.0, CROUCH_SPEED)
 	PLAYER.current_state = PLAYER.CROUCHING
 	PLAYER.can_interact = false

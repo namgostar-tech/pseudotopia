@@ -7,6 +7,7 @@ extends PlayerMovementState
 @export var TOP_ANIM_SPEED : float = 3.0
 
 func enter(argument = null) -> void:
+	super.enter(argument)
 	PLAYER.current_state = PLAYER.SPRINTING
 	PLAYER.can_interact = true
 	PLAYER.can_eat = true
@@ -31,7 +32,7 @@ func physics_update(delta):
 		transition.emit("JumpingPlayerState")
 	
 	if Input.is_action_just_pressed("inventory"):
-		transition.emit("InMenuPlayerState", "inventory")
+		transition.emit("InMenuPlayerState", {"menu" : "inventory"})
 	
 	if Input.is_action_just_pressed("ui_place_one") and PLAYER.HAND.get_child_count() > 0 and PLAYER.HAND.get_child(0) is Phone:
-		transition.emit("InMenuPlayerState", "phone")
+		transition.emit("InMenuPlayerState", {"menu" : "phone"})

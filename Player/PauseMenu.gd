@@ -34,7 +34,7 @@ var current_menu
 func _ready() -> void:
 	menus = [main_menu, video_settings_menu, game_settings_menu]
 	current_menu = main_menu
-	var current_video_settings : Dictionary = Global.load_video_settings()
+	var current_video_settings = Global.load_video_settings()
 	if current_video_settings:
 		vsync_mode = current_video_settings["vsync_mode"]
 		window_mode = current_video_settings["window_mode"]

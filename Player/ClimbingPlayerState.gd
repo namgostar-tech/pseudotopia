@@ -4,13 +4,13 @@ extends PlayerMovementState
 @export var SPEED : float = 0.4
 
 var LADDER : Climbable
-
 var progress : float = 1.0
 
 func enter(argument = null) -> void:
+	super.enter(argument)
 	PLAYER.current_state = PLAYER.CLIMBING
 	#ANIMATION_TREE["parameters/Blend3/blend_amount"] = -1
-	LADDER = argument
+	LADDER = argument["ladder"]
 	LADDER.PATH_FOLLOW.progress = LADDER.PATH.curve.get_closest_offset(PLAYER.global_position - Vector3(0, 1.5, 0))
 	progress = LADDER.PATH_FOLLOW.progress_ratio
 	PLAYER.can_interact = false
