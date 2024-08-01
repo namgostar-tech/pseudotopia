@@ -1,4 +1,4 @@
-[gd_scene load_steps=95 format=3 uid="uid://be2ht0bej1j4l"]
+[gd_scene load_steps=90 format=3 uid="uid://be2ht0bej1j4l"]
 
 [ext_resource type="PackedScene" uid="uid://yyj8cyp2e5ay" path="res://Player/player.tscn" id="1_ckais"]
 [ext_resource type="Script" path="res://Scenes/Lundeen/Home.gd" id="1_hyiu8"]
@@ -37,10 +37,6 @@
 [ext_resource type="ArrayMesh" uid="uid://bswm41xol8jos" path="res://Models/Bedside/Bedside.obj" id="26_bd7vu"]
 [ext_resource type="PackedScene" uid="uid://wwng0jbmob26" path="res://Models/Charger/Charger.tscn" id="27_2jmte"]
 [ext_resource type="PackedScene" uid="uid://bf4emnncmy6oq" path="res://Models/Abdul/Abdul.tscn" id="28_rmgv4"]
-[ext_resource type="Texture2D" uid="uid://n3eka7bk222x" path="res://Models/Chair/ChairDiffuse.png" id="31_pusgg"]
-[ext_resource type="Texture2D" uid="uid://y4l3vdg6y3ry" path="res://Models/Chair/ChairNormal.png" id="32_jgsxi"]
-[ext_resource type="Texture2D" uid="uid://besmushdooutx" path="res://Models/Chair/ChairRoughness.png" id="33_ofrk4"]
-[ext_resource type="ArrayMesh" uid="uid://vgcteqbei0ru" path="res://Models/Chair/Chair.obj" id="34_w7t7e"]
 [ext_resource type="Texture2D" uid="uid://bpeyhxsv44gu8" path="res://Models/Couch/CouchDiffuse.png" id="36_hu1tx"]
 [ext_resource type="Texture2D" uid="uid://mdudp337dpf0" path="res://Models/BlackTable/BlackTableDiffuse.png" id="36_wl85a"]
 [ext_resource type="Texture2D" uid="uid://dh6g8yivd2qy1" path="res://Models/Couch/CouchNormal.png" id="37_lxf2a"]
@@ -223,13 +219,6 @@ size = Vector3(0.8, 3.43252, 0.109303)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_3sh3x"]
 size = Vector3(0.8, 0.1, 0.471868)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_vl8h4"]
-albedo_texture = ExtResource("31_pusgg")
-roughness_texture = ExtResource("33_ofrk4")
-normal_enabled = true
-normal_texture = ExtResource("32_jgsxi")
-texture_filter = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_oxarj"]
 albedo_texture = ExtResource("23_2ly4c")
@@ -525,18 +514,6 @@ transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -2.475
 
 [node name="Lamp" parent="House" groups=["Lamps"] instance=ExtResource("22_micer")]
 transform = Transform3D(0.984768, 0, 0.173872, 0, 1, 0, -0.173872, 0, 0.984768, -1.53312, 3.75225, -0.607829)
-
-[node name="Chair" type="MeshInstance3D" parent="House"]
-transform = Transform3D(0.694407, 0, -0.719582, 0, 1, 0, 0.719582, 0, 0.694407, -1.76148, 0.260672, 1.21774)
-material_override = SubResource("StandardMaterial3D_vl8h4")
-mesh = ExtResource("34_w7t7e")
-skeleton = NodePath("../Lamp2")
-
-[node name="Chair2" type="MeshInstance3D" parent="House"]
-transform = Transform3D(-0.452871, 0, -0.891577, 0, 1, 0, 0.891577, 0, -0.452871, -3.5341, 0.260672, 2.74261)
-material_override = SubResource("StandardMaterial3D_vl8h4")
-mesh = ExtResource("34_w7t7e")
-skeleton = NodePath("../Lamp2")
 
 [node name="Lamp2" parent="House" groups=["Lamps"] instance=ExtResource("22_micer")]
 transform = Transform3D(0.984768, 0, 0.173872, 0, 1, 0, -0.173872, 0, 0.984768, -1.53135, 0.920369, -2.17069)

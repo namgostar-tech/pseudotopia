@@ -11,5 +11,5 @@ func _ready():
 		os = PLAYER.PHONE_VIEWPORT.get_child(0)
 
 func _process(delta):
-	if os:
+	if is_instance_valid(os):
 		screen_mesh.material_override.emission_energy_multiplier = os.brightness + 0.1

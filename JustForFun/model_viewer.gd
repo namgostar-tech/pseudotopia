@@ -27,10 +27,10 @@ var model : Node3D
 var bounds : Vector4
 
 func _ready() -> void:
-	DisplayServer.window_set_size(screen_size)
-	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_EXCLUSIVE_FULLSCREEN)
-	get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
-	get_viewport().content_scale_size = screen_size
+	#DisplayServer.window_set_size(screen_size)
+	#DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_FULLSCREEN)
+	#get_tree().root.content_scale_mode = Window.CONTENT_SCALE_MODE_VIEWPORT
+	#get_viewport().content_scale_size = screen_size
 	model = model_origin.get_child(0)
 	var tween = get_tree().create_tween().set_parallel(false)
 	tween.tween_property(camera_origin, "rotation_degrees:y", 360, 30)
@@ -59,8 +59,8 @@ func _process(delta: float) -> void:
 	bounds_label.text = "bounds" + str(Vector4i(bounds))
 
 func get_bounds(mesh : MeshInstance3D) -> Vector4:
-	var min : Vector2 = sub_viewport.size / 2.0
-	var max : Vector2 = sub_viewport.size / 2.0
+	var min : Vector2 = screen_size / 2.0
+	var max : Vector2 = screen_size / 2.0
 	for vert in mesh.mesh.get_faces():
 		var unproj : Vector2 = camera_3d.unproject_position(vert * mesh.scale)
 		if unproj.x < min.x:

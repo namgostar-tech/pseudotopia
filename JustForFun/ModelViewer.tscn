@@ -507,7 +507,7 @@ font_color = Color(0, 0, 0, 1)
 [node name="ModelViewer" type="Node3D" node_paths=PackedStringArray("mesh")]
 script = ExtResource("1_die7v")
 mesh = NodePath("SubViewportContainer/SubViewport/ModelOrigin/MeshInstance3D")
-screen_size = Vector2i(1024, 1024)
+screen_size = Vector2i(1080, 1080)
 
 [node name="ColorRect" type="ColorRect" parent="."]
 anchors_preset = 15
@@ -567,7 +567,7 @@ omni_range = 9.60434
 [node name="ModelOrigin" type="Node3D" parent="SubViewportContainer/SubViewport"]
 
 [node name="KagamiREV2" parent="SubViewportContainer/SubViewport/ModelOrigin" instance=ExtResource("2_odmlc")]
-transform = Transform3D(0.94782, 0, 0, 0, 0.94782, 0, 0, 0, 0.94782, 0, 0, 0)
+transform = Transform3D(0.909465, 0, 0, 0, 0.909465, 0, 0, 0, 0.909465, 0, 0, 0)
 
 [node name="Abdul" parent="SubViewportContainer/SubViewport/ModelOrigin/KagamiREV2" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00822306, 0.0355412, 0.0222133)
@@ -651,7 +651,7 @@ mesh = SubResource("ArrayMesh_n14m5")
 skin = SubResource("Skin_kxuws")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/ModelOrigin"]
-transform = Transform3D(3.16951, 0, 0, 0, 3.16951, 0, 0, 0, 3.16951, 0, 0, 0)
+transform = Transform3D(3.04125, 0, 0, 0, 3.04125, 0, 0, 0, 3.04125, 0, 0, 0)
 visible = false
 mesh = ExtResource("3_vfxa3")
 
@@ -697,18 +697,51 @@ label_settings = SubResource("LabelSettings_bj3sh")
 horizontal_alignment = 2
 
 [node name="TextureRect" type="TextureRect" parent="."]
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+custom_minimum_size = Vector2(1080, 1080)
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -540.0
+offset_top = -540.0
+offset_right = 540.0
+offset_bottom = 540.0
 grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_gv8f5")
 
+[node name="ColorRect" type="ColorRect" parent="TextureRect"]
+custom_minimum_size = Vector2(1080, 1080)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -540.0
+offset_top = -1080.0
+offset_right = 540.0
+grow_horizontal = 2
+
+[node name="ColorRect2" type="ColorRect" parent="TextureRect"]
+custom_minimum_size = Vector2(1080, 1080)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -540.0
+offset_top = 1080.0
+offset_right = 540.0
+offset_bottom = 2160.0
+grow_horizontal = 2
+
 [node name="Control" type="Control" parent="."]
+custom_minimum_size = Vector2(1080, 1080)
 layout_mode = 3
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 
