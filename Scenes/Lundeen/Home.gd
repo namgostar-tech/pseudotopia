@@ -61,6 +61,10 @@ func load_data():
 		var file = FileAccess.open(save_path, FileAccess.READ)
 		var load_dictionary : Dictionary = file.get_var()
 		var player_state_args : Dictionary = {}
+		
+		for drop in get_tree().get_nodes_in_group("Drops"):
+			drop.queue_free()
+		
 		if load_dictionary.has("game_time"):
 			game_time = load_dictionary["game_time"]
 		if load_dictionary.has("player_global_transform"):
@@ -114,4 +118,5 @@ func load_data():
 					new_drop.angular_velocity = drop_dict["angular_velocity"]
 					get_tree().root.add_child(new_drop)
 				new_drop.quantity = drop_dict["quantity"]
+			print(load_dictionary["instanced_drops"].size())
 	ready_to_save = true
