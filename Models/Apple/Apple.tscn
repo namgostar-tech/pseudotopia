@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://b4udhochkvctk"]
+[gd_scene load_steps=11 format=3 uid="uid://b4udhochkvctk"]
 
 [ext_resource type="Script" path="res://Models/Consumable.gd" id="1_5cjmf"]
 [ext_resource type="Texture2D" uid="uid://br4314mrtwwwc" path="res://Models/Apple/applealbedo.png" id="2_4w5d5"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://ckxjopu8bvkei" path="res://Models/Apple/applenormal.png" id="3_81soa"]
 [ext_resource type="Texture2D" uid="uid://d1onl62ivllo1" path="res://Models/Apple/appleroughness.png" id="4_a68np"]
 [ext_resource type="ArrayMesh" uid="uid://yxv24c7lt7ml" path="res://Models/Apple/apple.obj" id="5_5ruvl"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="7_co1fc"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7nrv6"]
 render_priority = 0
@@ -29,11 +30,21 @@ shader_parameter/texture_normal = ExtResource("3_81soa")
 [sub_resource type="SphereShape3D" id="SphereShape3D_0ljna"]
 radius = 0.1
 
-[node name="Apple" type="RigidBody3D" node_paths=PackedStringArray("mesh", "COLLISION_SHAPE_3D")]
+[sub_resource type="FontVariation" id="FontVariation_8hdqc"]
+base_font = ExtResource("7_co1fc")
+variation_embolden = 0.2
+opentype_features = {
+2053468783: 1
+}
+
+[node name="Apple" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "COLLISION_SHAPE_3D")]
 continuous_cd = true
 script = ExtResource("1_5cjmf")
+EATING_TIME = null
 CALORIES = 95.0
+quantity = null
 mesh = NodePath("MeshInstance3D")
+quantity_label = NodePath("QuantityLabel")
 COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
@@ -44,3 +55,21 @@ mesh = ExtResource("5_5ruvl")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("SphereShape3D_0ljna")
+
+[node name="QuantityLabel" type="Label3D" parent="."]
+sorting_offset = 1.0
+visibility_range_end = 4.0
+visibility_range_end_margin = 2.0
+visibility_range_fade_mode = 1
+pixel_size = 0.0025
+offset = Vector2(42, -28)
+billboard = 1
+double_sided = false
+no_depth_test = true
+render_priority = 1
+outline_render_priority = 0
+outline_modulate = Color(0, 0, 0, 0.384314)
+text = "0"
+font = SubResource("FontVariation_8hdqc")
+font_size = 64
+outline_size = 16

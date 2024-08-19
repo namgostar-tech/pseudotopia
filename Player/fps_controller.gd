@@ -199,6 +199,12 @@ func open_eyes():
 	await tween.finished
 	EYES_CLOSED.hide()
 
+func close_eyes():
+	EYES_CLOSED.show()
+	var tween = get_tree().create_tween().set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
+	tween.tween_property(EYES_CLOSED, "modulate", Color(1.0, 1.0, 1.0, 1.0), 1)
+	await tween.finished
+
 func update_gravity(delta) -> void:
 	velocity.y -= gravity * delta
 	

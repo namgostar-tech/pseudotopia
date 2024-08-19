@@ -1,3 +1,4 @@
+class_name GameScene
 extends Node3D
 
 @export var save_path : String = "user://save.tres"
@@ -22,7 +23,7 @@ func _process(delta):
 	if game_time.y >= 24:
 		game_time.y -= 24
 	if ready_to_save:
-		save_data({"game_time" : Vector2(45, 6)})
+		save_data()
 
 func save_data(dict_arg : Dictionary = {}):
 	var file = FileAccess.open(save_path, FileAccess.WRITE)
@@ -64,13 +65,16 @@ func load_data():
 		
 		for drop in get_tree().get_nodes_in_group("Drops"):
 			drop.queue_free()
-		
-		if load_dictionary.has("game_time"):
+		if Global.carry_over_data.has("game_time"):
+			game_time = Global.carry_over_data["game_time"]
+		elif load_dictionary.has("game_time"):
 			game_time = load_dictionary["game_time"]
+		if Global.carry_over_data.has("player_inventory"):
+			player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.load_inv_array(Global.carry_over_data["player_inventory"])
+		elif load_dictionary.has("player_inventory"):
+			player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.load_inv_array(load_dictionary["player_inventory"])
 		if load_dictionary.has("player_global_transform"):
 			player.global_transform = load_dictionary["player_global_transform"]
-		if load_dictionary.has("player_inventory"):
-			player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.load_inv_array(load_dictionary["player_inventory"])
 		if load_dictionary.has("player_camera_rotation"):
 			player._camera_rotation = load_dictionary["player_camera_rotation"]
 		if load_dictionary.has("player_camera_height"):
@@ -92,6 +96,7 @@ func load_data():
 				var new_drop_scene : PackedScene = load(drop_dict["path"])
 				var new_drop : Drop = new_drop_scene.instantiate()
 				new_drop.item = load(drop_dict["item"])
+				new_drop.quantity = drop_dict["quantity"]
 				if drop_dict["in_hand"]:
 					var new_material = new_drop.mesh.material_override.duplicate()
 					new_material.set_shader_parameter("in_hand", true)
@@ -117,6 +122,5 @@ func load_data():
 					new_drop.linear_velocity = drop_dict["linear_velocity"]
 					new_drop.angular_velocity = drop_dict["angular_velocity"]
 					get_tree().root.add_child(new_drop)
-				new_drop.quantity = drop_dict["quantity"]
 			print(load_dictionary["instanced_drops"].size())
 	ready_to_save = true

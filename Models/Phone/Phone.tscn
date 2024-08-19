@@ -1,4 +1,4 @@
-[gd_scene load_steps=15 format=3 uid="uid://jgx0m150xdbr"]
+[gd_scene load_steps=17 format=3 uid="uid://jgx0m150xdbr"]
 
 [ext_resource type="Script" path="res://Models/Phone/Phone.gd" id="1_ar57e"]
 [ext_resource type="Texture2D" uid="uid://bsj1iqppx8n7n" path="res://Models/Phone/Diffuse.png" id="2_5vv4h"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://dg56aue334lbp" path="res://Models/Phone/Metallic.png" id="3_8pj4c"]
 [ext_resource type="Texture2D" uid="uid://b6ko5rptw0a8" path="res://Models/Phone/Roughness.png" id="4_mdwkj"]
 [ext_resource type="ArrayMesh" uid="uid://8qrewifgyg32" path="res://Models/Phone/Screen.obj" id="6_uf27k"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="7_no32h"]
 
 [sub_resource type="Shader" id="Shader_gqry4"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.2.1.stable's StandardMaterial3D.
@@ -133,12 +134,20 @@ backlight = Color(1, 1, 1, 1)
 [sub_resource type="BoxShape3D" id="BoxShape3D_pyw6w"]
 size = Vector3(0.274964, 0.447811, 0.19136)
 
-[node name="Phone" type="RigidBody3D" node_paths=PackedStringArray("screen_mesh", "mesh", "COLLISION_SHAPE_3D")]
+[sub_resource type="FontVariation" id="FontVariation_ysw3x"]
+base_font = ExtResource("7_no32h")
+variation_embolden = 0.2
+opentype_features = {
+2053468783: 1
+}
+
+[node name="Phone" type="RigidBody3D" node_paths=PackedStringArray("screen_mesh", "mesh", "quantity_label", "COLLISION_SHAPE_3D")]
 mass = 3.0
 continuous_cd = true
 script = ExtResource("1_ar57e")
 screen_mesh = NodePath("MeshInstance3D2")
 mesh = NodePath("MeshInstance3D")
+quantity_label = NodePath("QuantityLabel")
 COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
@@ -153,3 +162,21 @@ mesh = ExtResource("6_uf27k")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 shape = SubResource("BoxShape3D_pyw6w")
+
+[node name="QuantityLabel" type="Label3D" parent="."]
+sorting_offset = 1.0
+visibility_range_end = 4.0
+visibility_range_end_margin = 2.0
+visibility_range_fade_mode = 1
+pixel_size = 0.0025
+offset = Vector2(42, -64)
+billboard = 1
+double_sided = false
+no_depth_test = true
+render_priority = 1
+outline_render_priority = 0
+outline_modulate = Color(0, 0, 0, 0.384314)
+text = "0"
+font = SubResource("FontVariation_ysw3x")
+font_size = 64
+outline_size = 16

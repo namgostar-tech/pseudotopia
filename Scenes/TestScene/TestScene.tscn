@@ -1,0 +1,257 @@
+[gd_scene load_steps=33 format=3 uid="uid://dkwbhrjh10sr2"]
+
+[ext_resource type="Script" path="res://Scenes/Lundeen/Home.gd" id="1_ib1ws"]
+[ext_resource type="PackedScene" uid="uid://yyj8cyp2e5ay" path="res://Player/player.tscn" id="2_pxbsv"]
+[ext_resource type="Script" path="res://Scenes/Lundeen/Environment.gd" id="3_ed3ke"]
+[ext_resource type="Texture2D" uid="uid://bekkjej06t2g" path="res://sun.png" id="4_al2gm"]
+[ext_resource type="Texture2D" uid="uid://o8ul15quofxy" path="res://placeholder_sun.png" id="5_l84yy"]
+[ext_resource type="Terrain3DStorage" uid="uid://cybaxna24mp5o" path="res://Scenes/TestScene/TerrainStorage.res" id="6_4qtvc"]
+[ext_resource type="PackedScene" uid="uid://pa82dqw55lro" path="res://Models/Launchpad/LaunchPad.tscn" id="52_ykrac"]
+
+[sub_resource type="Curve" id="Curve_boogx"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.153846, 1), 0.0, 0.0, 0, 0, Vector2(0.854701, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="Gradient" id="Gradient_nfbia"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.00555352, 0.00718067, 0.0225581, 1, 0.47451, 0.560784, 0.701961, 1, 0.314025, 0.427968, 0.626053, 1)
+
+[sub_resource type="Gradient" id="Gradient_rd6ej"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.032559, 0.0420446, 0.101251, 1, 1, 0.611976, 0.462598, 1, 0.629706, 0.674794, 0.817177, 1)
+
+[sub_resource type="Gradient" id="Gradient_kec4d"]
+offsets = PackedFloat32Array(0, 0.5, 1)
+colors = PackedColorArray(0.00555352, 0.00718067, 0.0225581, 1, 0.414992, 0.501576, 0.643505, 1, 0.232876, 0.328968, 0.496487, 1)
+
+[sub_resource type="Gradient" id="Gradient_8itpx"]
+offsets = PackedFloat32Array(0.260062, 0.616099, 1)
+colors = PackedColorArray(0, 0, 0, 1, 1, 0.569798, 0.359683, 1, 1, 0.937255, 0.843137, 1)
+
+[sub_resource type="Gradient" id="Gradient_gbxd2"]
+offsets = PackedFloat32Array(0.232198, 0.328173, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 0.941898, 0.878961, 1, 1, 0.937255, 0.843137, 1)
+
+[sub_resource type="Gradient" id="Gradient_4l03g"]
+offsets = PackedFloat32Array(0.201238, 0.365325, 1)
+colors = PackedColorArray(1, 0.682353, 0.262745, 0, 1, 0.682353, 0.262745, 1, 1, 0.937255, 0.843137, 1)
+
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_dsq87"]
+sky_top_color = Color(0.314025, 0.427968, 0.626053, 1)
+sky_horizon_color = Color(0.629706, 0.674794, 0.817177, 1)
+ground_horizon_color = Color(0.629706, 0.674794, 0.817177, 1)
+sun_angle_max = 0.0
+
+[sub_resource type="Sky" id="Sky_7i6wa"]
+sky_material = SubResource("ProceduralSkyMaterial_dsq87")
+
+[sub_resource type="Environment" id="Environment_i5mpx"]
+background_mode = 2
+sky = SubResource("Sky_7i6wa")
+tonemap_mode = 2
+tonemap_white = 5.0
+ssr_enabled = true
+ssao_radius = 0.32
+ssao_intensity = 1.0
+sdfgi_enabled = true
+sdfgi_use_occlusion = true
+sdfgi_bounce_feedback = 0.9
+glow_enabled = true
+fog_mode = 1
+fog_light_color = Color(0.261951, 0.28694, 0.326222, 1)
+fog_density = 1.0
+fog_depth_begin = 0.0
+fog_depth_end = 15.0
+volumetric_fog_enabled = true
+volumetric_fog_density = 0.0
+volumetric_fog_length = 128.0
+
+[sub_resource type="Gradient" id="Gradient_07i28"]
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_h43ha"]
+frequency = 0.0021
+fractal_type = 3
+fractal_octaves = 10
+fractal_gain = 0.66
+fractal_weighted_strength = 0.47
+fractal_ping_pong_strength = 1.685
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_2li2m"]
+color_ramp = SubResource("Gradient_07i28")
+noise = SubResource("FastNoiseLite_h43ha")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hohhl"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+diffuse_mode = 2
+albedo_texture = SubResource("NoiseTexture2D_2li2m")
+texture_filter = 0
+distance_fade_mode = 1
+distance_fade_min_distance = 300.0
+distance_fade_max_distance = 0.0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_4qlqr"]
+size = Vector2(500, 500)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_jdja6"]
+seed = 2
+frequency = 0.0094
+fractal_type = 3
+fractal_octaves = 10
+fractal_gain = 0.66
+fractal_weighted_strength = 0.47
+fractal_ping_pong_strength = 1.685
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_qhq6v"]
+color_ramp = SubResource("Gradient_07i28")
+noise = SubResource("FastNoiseLite_jdja6")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_u7dhq"]
+transparency = 1
+blend_mode = 1
+cull_mode = 2
+diffuse_mode = 2
+albedo_texture = SubResource("NoiseTexture2D_qhq6v")
+texture_filter = 0
+distance_fade_mode = 1
+distance_fade_min_distance = 300.0
+distance_fade_max_distance = 0.0
+
+[sub_resource type="Gradient" id="Gradient_62gss"]
+offsets = PackedFloat32Array(0.2, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_a2ucq"]
+noise_type = 2
+frequency = 0.03
+cellular_jitter = 3.0
+cellular_return_type = 0
+domain_warp_enabled = true
+domain_warp_type = 1
+domain_warp_amplitude = 50.0
+domain_warp_fractal_type = 2
+domain_warp_fractal_lacunarity = 1.5
+domain_warp_fractal_gain = 1.0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gyarb"]
+seamless = true
+color_ramp = SubResource("Gradient_62gss")
+noise = SubResource("FastNoiseLite_a2ucq")
+
+[sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_rooy1"]
+_shader_parameters = {
+"blend_sharpness": 0.87,
+"height_blending": true,
+"macro_variation1": Color(1, 1, 1, 1),
+"macro_variation2": Color(1, 1, 1, 1),
+"noise1_angle": 0.0,
+"noise1_offset": Vector2(0.5, 0.5),
+"noise1_scale": 0.04,
+"noise2_scale": 0.076,
+"noise3_scale": 0.225,
+"noise_texture": SubResource("NoiseTexture2D_gyarb"),
+"vertex_normals_distance": 128.0
+}
+show_checkered = true
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_p71a7"]
+cull_mode = 2
+vertex_color_use_as_albedo = true
+backlight_enabled = true
+backlight = Color(0.5, 0.5, 0.5, 1)
+
+[sub_resource type="Terrain3DMeshAsset" id="Terrain3DMeshAsset_4mhko"]
+height_offset = 0.5
+density = 10.0
+material_override = SubResource("StandardMaterial3D_p71a7")
+generated_type = 1
+
+[sub_resource type="Terrain3DAssets" id="Terrain3DAssets_shlme"]
+mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_4mhko")])
+
+[node name="TestScene" type="Node3D" node_paths=PackedStringArray("player", "world_environment")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.0660514, 0)
+script = ExtResource("1_ib1ws")
+save_path = "user://test_scene_save.tres"
+player = NodePath("Player")
+world_environment = NodePath("Environment/WorldEnvironment")
+
+[node name="Player" parent="." instance=ExtResource("2_pxbsv")]
+transform = Transform3D(0.380425, 0, -0.924812, 0, 1, 0, 0.924812, 0, 0.380425, 4.38735, 1.16472, 9.05876)
+
+[node name="Environment" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00319195, -0.0325727, 0.00364113)
+script = ExtResource("3_ed3ke")
+use_global_time = true
+sunrise = Vector2(10, 6)
+sunset = Vector2(30, 18)
+curve = SubResource("Curve_boogx")
+top_color = SubResource("Gradient_nfbia")
+bottom_color = SubResource("Gradient_rd6ej")
+top_color_foggy = SubResource("Gradient_kec4d")
+bottom_color_foggy = SubResource("Gradient_kec4d")
+sun_color = SubResource("Gradient_8itpx")
+sun_sprite_color = SubResource("Gradient_gbxd2")
+sun_flare_sprite_color = SubResource("Gradient_4l03g")
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Environment"]
+environment = SubResource("Environment_i5mpx")
+
+[node name="SunAngle" type="Node3D" parent="Environment"]
+transform = Transform3D(0.441506, 0, -0.897258, 0, 1, 0, 0.897258, 0, 0.441506, 0, 0, 0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Environment/SunAngle"]
+transform = Transform3D(0.780636, -0.0293074, 0.6243, -0.43994, -0.735265, 0.515594, 0.443916, -0.677143, -0.586871, 0, 0, 0)
+light_color = Color(1, 0.937255, 0.843137, 1)
+light_energy = 2.0
+light_indirect_energy = 6.0
+shadow_enabled = true
+shadow_bias = 0.05
+
+[node name="SunSprite" type="Sprite3D" parent="Environment/SunAngle/DirectionalLight3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1000)
+modulate = Color(1, 0.937255, 0.843137, 1)
+pixel_size = 10.0
+texture = ExtResource("4_al2gm")
+
+[node name="SunFlareSprite" type="Sprite3D" parent="Environment/SunAngle/DirectionalLight3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1001)
+modulate = Color(1, 0.937255, 0.843137, 1)
+pixel_size = 10.0
+texture = ExtResource("5_l84yy")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 84.6924, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_hohhl")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("PlaneMesh_4qlqr")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="Environment"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30.6236, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_u7dhq")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("PlaneMesh_4qlqr")
+
+[node name="MeshInstance3D3" type="MeshInstance3D" parent="Environment"]
+transform = Transform3D(-2.98023e-08, 0, 1, 0, 1, 0, -1, 0, -2.98023e-08, 0, 60.1982, 0)
+visible = false
+material_override = SubResource("StandardMaterial3D_u7dhq")
+cast_shadow = 0
+gi_mode = 0
+mesh = SubResource("PlaneMesh_4qlqr")
+
+[node name="Terrain3D" type="Terrain3D" parent="."]
+storage = ExtResource("6_4qtvc")
+material = SubResource("Terrain3DMaterial_rooy1")
+assets = SubResource("Terrain3DAssets_shlme")
+mesh_lods = 2
+mesh_size = 18
+
+[node name="LaunchPad" parent="." instance=ExtResource("52_ykrac")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12463, -0.0660514, 9.00437)
+to_scene = "res://Scenes/Lundeen/Home.tscn"

@@ -8,6 +8,7 @@ func eat():
 	PLAYER.total_calories += CALORIES
 	if quantity > 1:
 		quantity -= 1
+		update_quantity_label()
 	else:
 		await get_tree().create_timer(0.02).timeout
 		queue_free()

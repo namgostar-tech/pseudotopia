@@ -1,4 +1,4 @@
-[gd_scene load_steps=90 format=3 uid="uid://be2ht0bej1j4l"]
+[gd_scene load_steps=93 format=3 uid="uid://be2ht0bej1j4l"]
 
 [ext_resource type="PackedScene" uid="uid://yyj8cyp2e5ay" path="res://Player/player.tscn" id="1_ckais"]
 [ext_resource type="Script" path="res://Scenes/Lundeen/Home.gd" id="1_hyiu8"]
@@ -16,6 +16,7 @@
 [ext_resource type="Script" path="res://Scenes/Lundeen/gltf/Ladder.gd" id="10_l0to0"]
 [ext_resource type="Texture2D" uid="uid://dad4x8mohy3bv" path="res://Scenes/Lundeen/Exterior/ExteriorDiffuse.png" id="10_mhd86"]
 [ext_resource type="PackedScene" uid="uid://dhc7gjhks2n6k" path="res://Scenes/Lundeen/CeilingFan/CeilingFan.tscn" id="11_24rl2"]
+[ext_resource type="ArrayOccluder3D" uid="uid://bl5qbx1cyfh3h" path="res://Scenes/Lundeen/House.occ" id="11_fi6qw"]
 [ext_resource type="Texture2D" uid="uid://db0ibtd83qnt1" path="res://Scenes/Lundeen/Exterior/ExteriorNormal.png" id="11_hqk18"]
 [ext_resource type="PackedScene" uid="uid://bijs7e6i2ggqo" path="res://Scenes/Lundeen/Toilet/Toilet.tscn" id="12_rcdpd"]
 [ext_resource type="Texture2D" uid="uid://b5s3ofdosvv8j" path="res://Scenes/Lundeen/Exterior/ExternalRoughness.png" id="12_v1tde"]
@@ -25,6 +26,7 @@
 [ext_resource type="Texture2D" uid="uid://cget7j0hvt8ab" path="res://Scenes/Lundeen/Exterior/RoofNormal.png" id="15_x0vk0"]
 [ext_resource type="ArrayMesh" uid="uid://gprof5mi21ot" path="res://Scenes/Lundeen/BathroomMirror/bathroom_mirror.mesh" id="16_0j8pn"]
 [ext_resource type="ArrayMesh" uid="uid://dii7il7bjuo3r" path="res://Scenes/Lundeen/Exterior/Roof.obj" id="16_6xits"]
+[ext_resource type="ArrayOccluder3D" uid="uid://b04bq5ky7ynj3" path="res://Scenes/Lundeen/Outer.occ" id="16_407k5"]
 [ext_resource type="Texture2D" uid="uid://bfs0f6ak7c6r" path="res://Scenes/Lundeen/Exterior/DeckDiffuse.png" id="17_nx1g7"]
 [ext_resource type="Texture2D" uid="uid://c5i1cp7liw4b0" path="res://Scenes/Lundeen/Exterior/DeckNormal.png" id="18_04iha"]
 [ext_resource type="Texture2D" uid="uid://r506eayom8by" path="res://Scenes/Lundeen/Exterior/DeckRoughness.png" id="19_4q3r5"]
@@ -49,6 +51,7 @@
 [ext_resource type="Script" path="res://Inventory/Item.gd" id="50_wbtb4"]
 [ext_resource type="Terrain3DAssets" uid="uid://dal3jhw6241qg" path="res://demo/data/assets.tres" id="51_jsj4k"]
 [ext_resource type="Terrain3DStorage" uid="uid://bo1b5pttgs2fo" path="res://Scenes/Lundeen/TerrainStorage.res" id="51_qka7s"]
+[ext_resource type="PackedScene" uid="uid://pa82dqw55lro" path="res://Models/Launchpad/LaunchPad.tscn" id="52_da8ff"]
 
 [sub_resource type="Curve" id="Curve_boogx"]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.153846, 1), 0.0, 0.0, 0, 0, Vector2(0.854701, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
@@ -418,6 +421,9 @@ skeleton = NodePath("../..")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="House/HouseMesh/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_sq8yx")
 
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="House/HouseMesh"]
+occluder = ExtResource("11_fi6qw")
+
 [node name="ExteriorMesh" type="MeshInstance3D" parent="House"]
 material_override = SubResource("StandardMaterial3D_t7fgw")
 mesh = ExtResource("13_gv7ii")
@@ -427,6 +433,9 @@ skeleton = NodePath("../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="House/ExteriorMesh/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_svcw4")
+
+[node name="OccluderInstance3D" type="OccluderInstance3D" parent="House/ExteriorMesh"]
+occluder = ExtResource("16_407k5")
 
 [node name="RoofMesh" type="MeshInstance3D" parent="House"]
 material_override = SubResource("StandardMaterial3D_6kifr")
@@ -564,3 +573,7 @@ material = SubResource("Terrain3DMaterial_galpx")
 assets = ExtResource("51_jsj4k")
 mesh_lods = 2
 mesh_size = 18
+
+[node name="LaunchPad" parent="." instance=ExtResource("52_da8ff")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12463, -0.0660514, 9.00437)
+to_scene = "res://Scenes/TestScene/TestScene.tscn"
