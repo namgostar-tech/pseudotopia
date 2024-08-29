@@ -23,7 +23,7 @@ func _process(delta):
 	if game_time.y >= 24:
 		game_time.y -= 24
 	if ready_to_save:
-		save_data()
+		save_data({"game_time" : Vector2(30, 6)})
 
 func save_data(dict_arg : Dictionary = {}):
 	var file = FileAccess.open(save_path, FileAccess.WRITE)
@@ -43,18 +43,21 @@ func save_data(dict_arg : Dictionary = {}):
 		save_dictionary[key] = dict_arg[key]
 	file.store_var(save_dictionary)
 
-func get_instanced_drops_as_dicts_array() -> Array:
+func get_instanced_drops_as_dicts_array(hand_only : bool = false) -> Array:
 	var drop_dicts_array : Array = []
-	for drop : Drop in get_tree().get_nodes_in_group("Drops"):
-		var drop_dict : Dictionary = {}
-		drop_dict["path"] = drop.scene_file_path
-		drop_dict["item"] = drop.item.resource_path
-		drop_dict["quantity"] = drop.quantity
-		drop_dict["global_transform"] = drop.global_transform
-		drop_dict["linear_velocity"] = drop.linear_velocity
-		drop_dict["angular_velocity"] = drop.angular_velocity
-		drop_dict["in_hand"] = drop.get_parent() == player.HAND
-		drop_dicts_array.append(drop_dict)
+	for drop in get_tree().get_nodes_in_group("Drops"):
+		var in_hand = drop.get_parent() == player.HAND
+		if hand_only == in_hand:
+			var drop_dict: Dictionary = {
+				"path": drop.scene_file_path,
+				"item": drop.item.resource_path,
+				"quantity": drop.quantity,
+				"global_transform": drop.global_transform,
+				"linear_velocity": drop.linear_velocity,
+				"angular_velocity": drop.angular_velocity,
+				"in_hand": in_hand
+			}
+			drop_dicts_array.append(drop_dict)
 	return drop_dicts_array
 
 func load_data():
@@ -92,35 +95,40 @@ func load_data():
 		if load_dictionary.has("player_state"):
 			player.STATE_MACHINE.on_child_transition(load_dictionary["player_state"], player_state_args)
 		if load_dictionary.has("instanced_drops"):
+			var already_in_hand : bool = Global.carry_over_data.has("player_hand") and Global.carry_over_data["player_hand"].size() > 0
+			if already_in_hand:
+				var new_drop_dict : Dictionary = Global.carry_over_data["player_hand"][0]
+				var new_drop_scene : PackedScene = load(new_drop_dict["path"])
+				var new_drop : Drop = new_drop_scene.instantiate()
+				new_drop.item = load(new_drop_dict["item"])
+				new_drop.quantity = new_drop_dict["quantity"]
+				var new_material = new_drop.mesh.material_override.duplicate()
+				new_material.set_shader_parameter("in_hand", true)
+				new_drop.mesh.material_override = new_material
+				new_drop.mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+				if new_drop is Phone:
+					var new_screen_material = new_drop.screen_mesh.material_override.duplicate()
+					new_screen_material.set_flag(0, true)
+					new_drop.screen_mesh.material_override = new_screen_material
+				new_drop.freeze = true
+				new_drop.COLLISION_SHAPE_3D.disabled = true
+				player.HAND.add_child(new_drop)
 			for drop_dict in load_dictionary["instanced_drops"]:
 				var new_drop_scene : PackedScene = load(drop_dict["path"])
 				var new_drop : Drop = new_drop_scene.instantiate()
 				new_drop.item = load(drop_dict["item"])
 				new_drop.quantity = drop_dict["quantity"]
-				if drop_dict["in_hand"]:
-					var new_material = new_drop.mesh.material_override.duplicate()
-					new_material.set_shader_parameter("in_hand", true)
-					new_drop.mesh.material_override = new_material
-					new_drop.mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
-					if new_drop is Phone:
-						var new_screen_material = new_drop.screen_mesh.material_override.duplicate()
-						new_screen_material.set_flag(0, true)
-						new_drop.screen_mesh.material_override = new_screen_material
-					new_drop.freeze = true
-					new_drop.COLLISION_SHAPE_3D.disabled = true
-					player.HAND.add_child(new_drop)
-				else:
-					var new_material = new_drop.mesh.material_override.duplicate()
-					new_material.set_shader_parameter("in_hand", false)
-					new_drop.mesh.material_override = new_material
-					new_drop.mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
-					if new_drop is Phone:
-						var new_screen_material = new_drop.screen_mesh.material_override.duplicate()
-						new_screen_material.set_flag(0, false)
-						new_drop.screen_mesh.material_override = new_screen_material
-					new_drop.global_transform = drop_dict["global_transform"]
-					new_drop.linear_velocity = drop_dict["linear_velocity"]
-					new_drop.angular_velocity = drop_dict["angular_velocity"]
-					get_tree().root.add_child(new_drop)
+				var new_material = new_drop.mesh.material_override.duplicate()
+				new_material.set_shader_parameter("in_hand", false)
+				new_drop.mesh.material_override = new_material
+				new_drop.mesh.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_ON
+				if new_drop is Phone:
+					var new_screen_material = new_drop.screen_mesh.material_override.duplicate()
+					new_screen_material.set_flag(0, false)
+					new_drop.screen_mesh.material_override = new_screen_material
+				new_drop.global_transform = drop_dict["global_transform"]
+				new_drop.linear_velocity = drop_dict["linear_velocity"]
+				new_drop.angular_velocity = drop_dict["angular_velocity"]
+				get_tree().root.add_child(new_drop)
 			print(load_dictionary["instanced_drops"].size())
 	ready_to_save = true

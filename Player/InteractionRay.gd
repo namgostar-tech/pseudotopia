@@ -1,14 +1,14 @@
 class_name InteractionRay
 extends RayCast3D
 
-var current_collider : Interactable
+var current_collider
 
 signal interaction(interactable)
 
 func _process(delta):
 	Global.debug.add_property("Interacting",current_collider, 3)
 	var collider = get_collider()
-	if is_colliding() and collider is Interactable:
+	if is_colliding() and (collider is Interactable or collider is Entity) :
 		current_collider = collider
 	else:
 		current_collider = null

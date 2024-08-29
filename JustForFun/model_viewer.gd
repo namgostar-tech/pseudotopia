@@ -58,6 +58,10 @@ func _process(delta: float) -> void:
 	rot_label.text = "rot" + str(camera_3d.global_rotation)
 	bounds_label.text = "bounds" + str(Vector4i(bounds))
 
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton:
+		get_tree().change_scene_to_file("res://Menus/MainMenu.tscn")
+
 func get_bounds(mesh : MeshInstance3D) -> Vector4:
 	var min : Vector2 = screen_size / 2.0
 	var max : Vector2 = screen_size / 2.0

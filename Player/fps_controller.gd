@@ -128,7 +128,7 @@ func _ready():
 	await get_tree().create_timer(0.01).timeout
 	get_tree().current_scene.load_data()
 	
-func on_player_interaction(interactable : Interactable):
+func on_player_interaction(interactable):
 	pass
 
 func _physics_process(delta):
