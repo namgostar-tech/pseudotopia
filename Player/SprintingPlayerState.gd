@@ -11,13 +11,15 @@ func enter(argument = null) -> void:
 	PLAYER.current_state = PLAYER.SPRINTING
 	PLAYER.can_interact = true
 	PLAYER.can_eat = true
-	
+
+func update(delta):
+	PLAYER.update_camera(delta)
+
 func physics_update(delta):
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	PLAYER.update_gravity(delta)
 	PLAYER.update_input(SPEED, ACCELERATION, DECELERATION)
 	PLAYER.update_velocity(delta)
-	PLAYER.update_camera(delta)
 	PLAYER.update_animations(delta)
 	
 	set_animation_speed(SPEED, PLAYER.velocity.length(), TOP_ANIM_SPEED)

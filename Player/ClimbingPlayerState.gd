@@ -15,10 +15,12 @@ func enter(argument = null) -> void:
 	progress = LADDER.PATH_FOLLOW.progress_ratio
 	PLAYER.can_interact = false
 	PLAYER.can_eat = false
-	
+
+func update(delta):
+	PLAYER.update_camera(delta)
+
 func physics_update(delta):
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	PLAYER.update_camera(delta)
 	PLAYER.update_animations(delta)
 	PLAYER.global_position = lerp(PLAYER.global_position, LADDER.PATH_FOLLOW.global_position, delta * 10)
 	

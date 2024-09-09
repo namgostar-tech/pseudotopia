@@ -15,12 +15,14 @@ func enter(argument = null) -> void:
 	PLAYER.can_interact = false
 	PLAYER.can_eat = false
 
+func update(delta):
+	PLAYER.update_camera(delta)
+
 func physics_update(delta):
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	PLAYER.update_gravity(delta)
 	PLAYER.update_input(SPEED * INPUT_MULTIPLIER, ACCELERATION, DECELERATION)
 	PLAYER.update_velocity(delta)
-	PLAYER.update_camera(delta)
 	PLAYER.update_animations(delta)
 	
 	if PLAYER.is_on_floor():
