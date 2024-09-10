@@ -9,6 +9,7 @@ extends PanelContainer
 @onready var video_settings_menu: VBoxContainer = $MarginContainer/VideoSettingsMenu
 @onready var game_settings_menu: VBoxContainer = $MarginContainer/GameSettingsMenu
 @onready var v_sync: CheckButton = $MarginContainer/VideoSettingsMenu/VSync
+@onready var max_fps_box: SpinBox = $MarginContainer/VideoSettingsMenu/MaxFPS
 @onready var window: OptionButton = $MarginContainer/VideoSettingsMenu/Window
 @onready var stretch: CheckButton = $MarginContainer/VideoSettingsMenu/Stretch
 @onready var width: SpinBox = $MarginContainer/VideoSettingsMenu/Width
@@ -20,6 +21,7 @@ extends PanelContainer
 @onready var sensitivity_slider: HSlider = $MarginContainer/GameSettingsMenu/Sensitivity/VBoxContainer/SensitivitySlider
 
 var vsync_mode : int
+var max_fps : int
 var window_mode : int
 var scale_mode : int
 var window_width : int
@@ -37,6 +39,7 @@ func _ready() -> void:
 	var current_video_settings = Global.load_video_settings()
 	if current_video_settings:
 		vsync_mode = current_video_settings["vsync_mode"]
+		max_fps = current_video_settings["max_fps"]
 		window_mode = current_video_settings["window_mode"]
 		scale_mode = current_video_settings["scale_mode"]
 		window_width = current_video_settings["window_width"]
@@ -44,6 +47,7 @@ func _ready() -> void:
 		gui_scale = current_video_settings["gui_scale"]
 	else:
 		vsync_mode = DisplayServer.VSYNC_ENABLED
+		max_fps = 0
 		window_mode = DisplayServer.WINDOW_MODE_WINDOWED
 		scale_mode = Window.CONTENT_SCALE_MODE_DISABLED
 		window_width = 1152
@@ -103,6 +107,7 @@ func _on_exit_pressed():
 func _on_video_settings_pressed():
 	current_menu = video_settings_menu
 	v_sync.button_pressed = vsync_mode == DisplayServer.VSYNC_ENABLED
+	
 	if window_mode == DisplayServer.WINDOW_MODE_WINDOWED:
 		window.select(0)
 	elif window_mode == DisplayServer.WINDOW_MODE_MAXIMIZED:
@@ -130,6 +135,9 @@ func _on_v_sync_toggled(toggled_on: bool) -> void:
 	else:
 		vsync_mode = DisplayServer.VSYNC_DISABLED
 
+func _on_max_fps_value_changed(value: float) -> void:
+	max_fps = value
+
 func _on_window_item_selected(index: int) -> void:
 	if index == 0:
 		window_mode = DisplayServer.WINDOW_MODE_WINDOWED
@@ -155,6 +163,7 @@ func _on_gui_scale_value_changed(value: float) -> void:
 
 func _on_apply_changes_pressed() -> void:
 	DisplayServer.window_set_vsync_mode(vsync_mode)
+	Engine.max_fps = max_fps
 	DisplayServer.window_set_mode(window_mode)
 	get_tree().root.content_scale_mode = scale_mode
 	get_viewport().content_scale_size = Vector2i(window_width, window_height)
@@ -162,6 +171,7 @@ func _on_apply_changes_pressed() -> void:
 		user_interface.scale = Vector2.ONE * gui_scale
 	var video_settings_dict = {
 		"vsync_mode" : vsync_mode,
+		"max_fps" : max_fps,
 		"window_mode" : window_mode,
 		"scale_mode" : scale_mode,
 		"window_width" : window_width,

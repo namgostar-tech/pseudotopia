@@ -16,13 +16,13 @@ func enter(argument = null) -> void:
 	PLAYER.can_eat = true
 
 func update(delta):
-	PLAYER.update_camera(delta)
+	PLAYER.update_input()
 
 func physics_update(delta):
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	PLAYER.update_gravity(delta)
-	PLAYER.update_input(SPEED, ACCELERATION, DECELERATION)
-	PLAYER.update_velocity(delta)
+	PLAYER.update_velocity(SPEED, ACCELERATION, DECELERATION, delta)
+	PLAYER.update_camera(delta)
 	PLAYER.update_animations(delta)
 	
 	if Input.is_action_just_released("crouch"):

@@ -35,6 +35,7 @@ var can_eat : bool = false
 var hand_pos_index : int = 0
 var hand_new_pos_index : int = 0
 var food_ref_at_start : Vector3
+var input_dir : Vector2
 var _mouse_input : bool = false
 var _controller_input : bool = false
 var _rotation_input : float
@@ -70,23 +71,11 @@ func _input(event):
 		PAUSE_MENU.pause()
 
 func update_camera(delta) -> void:
-	if _controller_input:
-		var _joystick_input = Input.get_vector("look_left", "look_right", "look_up", "look_down")
-		_rotation_input = -_joystick_input.x * JOYSTICK_SENSITIVITY
-		_tilt_input = -_joystick_input.y * JOYSTICK_SENSITIVITY
+	CAMERA_CONTROLLER.rotation.z = 0.0
+	CAMERA_CONTROLLER.position.x = lerpf(CAMERA_CONTROLLER.position.x, head_bobbing_vector.x, delta * 5)
+	CAMERA_CONTROLLER.position.y = lerpf(CAMERA_CONTROLLER.position.y, head_bobbing_vector.y +  + camera_height, delta * 5)
 	
-	_mouse_rotation.x += _tilt_input * delta
-	_mouse_rotation.y += _rotation_input * delta
-	
-	Global.debug.add_property("Rotation Input", _mouse_rotation, 5)
-	
-	_player_rotation += Vector3(0.0,_mouse_rotation.y,0.0)
-	_camera_rotation += Vector3(_mouse_rotation.x,0.0,0.0)
-	
-	_camera_rotation.x = clamp(_camera_rotation.x, TILT_LOWER_LIMIT, TILT_UPPER_LIMIT)
-
-	CAMERA_CONTROLLER.transform.basis = Basis.from_euler(_camera_rotation)
-	global_transform.basis = Basis.from_euler(_player_rotation)
+	# FIX SWAY IMPLEMENTATION! :D
 	
 	head_bobbing_index += delta * clampf(velocity.length(), 0, 4) * 3
 	head_bobbing_vector.x = sin(head_bobbing_index) * 0.01 * clampf(Vector2(velocity.x, velocity.z).length(), 0, 3) * int(is_on_floor())
@@ -94,11 +83,6 @@ func update_camera(delta) -> void:
 	hand_bobbing_vector.x = cos(head_bobbing_index) * -0.002 * clampf(Vector2(velocity.x, velocity.z).length(), 0, 3) * int(is_on_floor())
 	hand_bobbing_vector.y = ((cos(head_bobbing_index * 2) * -0.0075 * clampf(Vector2(velocity.x, velocity.z).length(), 0, 3)) * int(is_on_floor()))
 	
-	CAMERA_CONTROLLER.rotation.z = 0.0
-	CAMERA_CONTROLLER.position.x = lerpf(CAMERA_CONTROLLER.position.x, head_bobbing_vector.x, delta * 5)
-	CAMERA_CONTROLLER.position.y = lerpf(CAMERA_CONTROLLER.position.y, head_bobbing_vector.y +  + camera_height, delta * 5)
-	CAMERA.rotation.z = lerpf(CAMERA.rotation.z, _rotation_input * -0.003, delta * 20)
-	CAMERA.rotation.x = lerpf(CAMERA.rotation.x, _tilt_input * -0.02, delta * 1)
 	if HAND.get_child_count() > 0:
 		var item = HAND.get_child(0)
 		if looking_at_phone:
@@ -114,10 +98,6 @@ func update_camera(delta) -> void:
 			item.rotation.z = lerpf(item.rotation.z, _rotation_input * -0.002, delta * 20)
 			item.rotation.x = lerpf(item.rotation.x, _tilt_input * -0.14, delta * 1)
 
-		
-	_mouse_rotation = Vector3.ZERO
-	_rotation_input = 0.0	
-	_tilt_input = 0.0
 	
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
@@ -133,7 +113,7 @@ func on_player_interaction(interactable):
 
 func _physics_process(delta):
 	Global.debug.add_property("Velocity","%.2f" % velocity.length(), 2)
-	Global.debug.add_property("Calories", total_calories, 6)
+	Global.debug.add_property("Calories", total_calories, 5)
 	total_calories -= STATE_MACHINE.CURRENT_STATE.CALORIES_COST * delta
 	if looking_at_phone:
 		#move_hand(PHONE_REFERENCE, 5, delta)
@@ -208,19 +188,38 @@ func close_eyes():
 func update_gravity(delta) -> void:
 	velocity.y -= gravity * delta
 	
-func update_input(speed: float, acceleration: float, deceleration: float) -> void:
-	var input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+func update_input() -> void:
+	input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	if _controller_input:
+		var _joystick_input = Input.get_vector("look_left", "look_right", "look_up", "look_down")
+		_rotation_input = -_joystick_input.x * JOYSTICK_SENSITIVITY
+		_tilt_input = -_joystick_input.y * JOYSTICK_SENSITIVITY
 	
+	Global.debug.add_property("RotationInput", _rotation_input, 6)
+	
+	_mouse_rotation.x += _tilt_input * 0.01
+	_mouse_rotation.y += _rotation_input * 0.01
+	
+	_player_rotation += Vector3(0.0,_mouse_rotation.y,0.0)
+	_camera_rotation += Vector3(_mouse_rotation.x,0.0,0.0)
+	
+	_camera_rotation.x = clamp(_camera_rotation.x, TILT_LOWER_LIMIT, TILT_UPPER_LIMIT)
+
+	CAMERA_CONTROLLER.transform.basis = Basis.from_euler(_camera_rotation)
+	global_transform.basis = Basis.from_euler(_player_rotation)
+	
+	_mouse_rotation = Vector3.ZERO
+	_rotation_input = 0.0	
+	_tilt_input = 0.0
+	
+func update_velocity(speed: float, acceleration: float, deceleration: float, delta) -> void:
 	var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
-	
 	if direction:
 		velocity.x = lerp(velocity.x,direction.x * speed, acceleration)
 		velocity.z = lerp(velocity.z,direction.z * speed, acceleration)
 	else:
 		velocity.x = move_toward(velocity.x, 0, deceleration)
 		velocity.z = move_toward(velocity.z, 0, deceleration)
-	
-func update_velocity(delta) -> void:
 	move_and_slide()
 	for col_idx in get_slide_collision_count():
 		var col := get_slide_collision(col_idx)

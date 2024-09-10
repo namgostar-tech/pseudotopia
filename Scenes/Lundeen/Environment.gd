@@ -31,7 +31,6 @@ func _physics_process(delta):
 	dawn = game_minutes < (sunrise.x + sunrise.y * 60)
 	dusk = game_minutes > (sunset.x + sunset.y * 60)
 	daytime = !dawn and !dusk
-	#Global.debug.add_property("Daylight Factor", daylight_factor, 7)
 	if daytime:
 		sun.rotation_degrees.x = remap(game_minutes, (sunrise.x + sunrise.y * 60), (sunset.x + sunset.y * 60), 0, -180)
 	elif dusk:

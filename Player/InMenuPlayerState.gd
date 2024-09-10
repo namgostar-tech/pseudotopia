@@ -3,6 +3,10 @@ extends PlayerMovementState
 
 var arg : String
 
+@export var SPEED: float = 5.0
+@export var ACCELERATION : float = 0.1
+@export var DECELERATION : float = 0.25
+
 func enter(argument = null) -> void:
 	super.enter(argument)
 	arg = argument["menu"]
@@ -33,7 +37,7 @@ func exit(argument = null):
 	
 func physics_update(delta):
 	PLAYER.update_gravity(delta)
-	PLAYER.update_velocity(delta)
+	PLAYER.update_velocity(SPEED, ACCELERATION, DECELERATION, delta)
 	PLAYER.update_animations(delta)
 	PLAYER.velocity.x = 0
 	PLAYER.velocity.z = 0
