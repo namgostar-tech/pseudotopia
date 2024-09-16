@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://dkwbhrjh10sr2"]
+[gd_scene load_steps=33 format=3 uid="uid://dkwbhrjh10sr2"]
 
 [ext_resource type="Script" path="res://Scenes/Lundeen/Home.gd" id="1_ib1ws"]
 [ext_resource type="PackedScene" uid="uid://yyj8cyp2e5ay" path="res://Player/player.tscn" id="2_pxbsv"]
@@ -6,7 +6,6 @@
 [ext_resource type="Texture2D" uid="uid://bekkjej06t2g" path="res://sun.png" id="4_al2gm"]
 [ext_resource type="Texture2D" uid="uid://o8ul15quofxy" path="res://placeholder_sun.png" id="5_l84yy"]
 [ext_resource type="Terrain3DStorage" uid="uid://cybaxna24mp5o" path="res://Scenes/TestScene/TerrainStorage.res" id="6_4qtvc"]
-[ext_resource type="PackedScene" uid="uid://1e08illahthv" path="res://Entities/Entity.tscn" id="8_he5kk"]
 [ext_resource type="PackedScene" uid="uid://pa82dqw55lro" path="res://Models/Launchpad/LaunchPad.tscn" id="52_ykrac"]
 
 [sub_resource type="Curve" id="Curve_boogx"]
@@ -256,6 +255,3 @@ mesh_size = 18
 [node name="LaunchPad" parent="." instance=ExtResource("52_ykrac")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.12463, -0.0660514, 9.00437)
 to_scene = "res://Scenes/Lundeen/Home.tscn"
-
-[node name="Entity" parent="." instance=ExtResource("8_he5kk")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.97494, -0.0660514, 8.59693)
