@@ -14,17 +14,17 @@ generated_type = 1
 generated_faces = 3
 generated_size = Vector2(0.65, 0.5)
 
-[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_en05o"]
-name = "Terrain1_albedo"
-albedo_texture = ExtResource("4_23emp")
-normal_texture = ExtResource("5_8v2ay")
-
 [sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_w0sn4"]
 name = "Terrain1_albedo"
-id = 1
 albedo_texture = ExtResource("2_ewqhq")
 normal_texture = ExtResource("3_5b5pi")
 
+[sub_resource type="Terrain3DTextureAsset" id="Terrain3DTextureAsset_en05o"]
+name = "Terrain1_albedo"
+id = 1
+albedo_texture = ExtResource("4_23emp")
+normal_texture = ExtResource("5_8v2ay")
+
 [resource]
 mesh_list = Array[Terrain3DMeshAsset]([SubResource("Terrain3DMeshAsset_78kj0")])
-texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_en05o"), SubResource("Terrain3DTextureAsset_w0sn4")])
+texture_list = Array[Terrain3DTextureAsset]([SubResource("Terrain3DTextureAsset_w0sn4"), SubResource("Terrain3DTextureAsset_en05o")])

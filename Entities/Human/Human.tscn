@@ -1,0 +1,162 @@
+[gd_scene load_steps=18 format=3 uid="uid://lvnxjijm51w7"]
+
+[ext_resource type="Script" path="res://Entities/Entity.gd" id="1_q2xvs"]
+[ext_resource type="PackedScene" uid="uid://bhiaan8imb7ht" path="res://Models/Human/Human.blend" id="2_qb22x"]
+[ext_resource type="Script" path="res://addons/beehave/nodes/beehave_tree.gd" id="3_02v6w"]
+[ext_resource type="Texture2D" uid="uid://c1hwag6f13paq" path="res://Models/Human/Albedo - Copy.png" id="3_d616p"]
+[ext_resource type="Script" path="res://addons/beehave/nodes/composites/selector_reactive.gd" id="4_sulwb"]
+[ext_resource type="Script" path="res://addons/beehave/nodes/composites/sequence_reactive.gd" id="5_cxe68"]
+[ext_resource type="Script" path="res://addons/beehave/nodes/decorators/inverter.gd" id="7_5flme"]
+[ext_resource type="Script" path="res://Entities/walk.gd" id="7_rlsid"]
+[ext_resource type="Script" path="res://Entities/look_at_player.gd" id="8_0mnw6"]
+[ext_resource type="Script" path="res://Entities/is_player_in_range.gd" id="8_thk8k"]
+[ext_resource type="Script" path="res://Entities/idle.gd" id="8_w0qy3"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_lgat6"]
+specular_mode = 2
+albedo_texture = ExtResource("3_d616p")
+texture_filter = 0
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lxngb"]
+radius = 0.25
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0g5fg"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lg7we"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_n63w7"]
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2vjow"]
+nodes/Animation/node = SubResource("AnimationNodeAnimation_0g5fg")
+nodes/Animation/position = Vector2(-180, 240)
+nodes/idle/node = SubResource("AnimationNodeAnimation_lg7we")
+nodes/idle/position = Vector2(-180, 100)
+nodes/idletowalk/node = SubResource("AnimationNodeBlend2_n63w7")
+nodes/idletowalk/position = Vector2(40, 80)
+nodes/output/position = Vector2(280, 120)
+node_connections = [&"idletowalk", 0, &"idle", &"idletowalk", 1, &"Animation", &"output", 0, &"idletowalk"]
+
+[node name="Human" type="CharacterBody3D" node_paths=PackedStringArray("COLLISION_SHAPE_3D")]
+motion_mode = 1
+script = ExtResource("1_q2xvs")
+speed = 0.0
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
+
+[node name="Human" parent="." instance=ExtResource("2_qb22x")]
+
+[node name="Skeleton3D" parent="Human/metarig" index="0"]
+bones/0/position = Vector3(0, 1.0099, -0.0552)
+bones/1/scale = Vector3(1, 1, 1)
+bones/2/rotation = Quaternion(-0.0722757, -6.64183e-20, -1.45159e-18, 0.997385)
+bones/3/rotation = Quaternion(-0.00189668, -2.78334e-20, 9.21635e-19, 0.999998)
+bones/4/rotation = Quaternion(0.201738, 0, 0, 0.97944)
+bones/5/rotation = Quaternion(-0.0878996, -5.34183e-19, -1.83897e-18, 0.996129)
+bones/6/rotation = Quaternion(-0.0937119, 0, 0, 0.995599)
+bones/7/rotation = Quaternion(-0.611034, -0.335377, -0.366185, 0.616496)
+bones/7/scale = Vector3(1, 1, 1)
+bones/8/rotation = Quaternion(-0.331426, 0.703774, -0.503358, 0.376151)
+bones/8/scale = Vector3(1, 1, 1)
+bones/9/rotation = Quaternion(0.181814, 0.00134157, -0.0405032, 0.982498)
+bones/9/scale = Vector3(1, 1, 1)
+bones/10/scale = Vector3(1, 1, 1)
+bones/11/rotation = Quaternion(-0.611034, 0.335377, 0.366185, 0.616496)
+bones/11/scale = Vector3(1, 1, 1)
+bones/12/rotation = Quaternion(-0.331426, -0.703774, 0.503358, 0.376151)
+bones/12/scale = Vector3(1, 1, 1)
+bones/13/rotation = Quaternion(0.181814, -0.00134157, 0.0405032, 0.982498)
+bones/13/scale = Vector3(1, 1, 1)
+bones/14/scale = Vector3(1, 1, 1)
+bones/15/scale = Vector3(1, 1, 1)
+bones/16/scale = Vector3(1, 1, 1)
+bones/17/rotation = Quaternion(-0.152455, -0.793331, -0.285504, 0.515627)
+bones/17/scale = Vector3(1, 1, 1)
+bones/18/rotation = Quaternion(-0.152455, 0.793331, 0.285504, 0.515627)
+bones/18/scale = Vector3(1, 1, 1)
+bones/19/position = Vector3(0.098, 0.0708184, 0.0259423)
+bones/19/rotation = Quaternion(0.986515, 0, 0, 0.163672)
+bones/19/scale = Vector3(1, 1, 0.999997)
+bones/20/rotation = Quaternion(0.0875415, 0, 0, 0.996161)
+bones/22/rotation = Quaternion(-1.20504e-08, 0.961249, -0.275682, 4.20175e-08)
+bones/22/scale = Vector3(1, 1, 1)
+bones/24/position = Vector3(-0.098, 0.0708184, 0.0259423)
+bones/24/rotation = Quaternion(0.986515, 0, 0, 0.163672)
+bones/24/scale = Vector3(1, 1, 0.999997)
+bones/25/rotation = Quaternion(0.0875415, 0, 0, 0.996161)
+bones/27/rotation = Quaternion(-1.20504e-08, 0.961249, -0.275682, 4.20175e-08)
+bones/27/scale = Vector3(1, 1, 1)
+
+[node name="Cube_Cube_001" parent="Human/metarig/Skeleton3D" index="0"]
+material_override = SubResource("StandardMaterial3D_lgat6")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_lxngb")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.8
+path_height_offset = 0.8
+debug_enabled = true
+debug_path_custom_point_size = 8.0
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("../Human")
+tree_root = SubResource("AnimationNodeBlendTree_2vjow")
+anim_player = NodePath("../Human/AnimationPlayer")
+parameters/idletowalk/blend_amount = 0.0
+
+[node name="BeehaveTree" type="Node" parent="." node_paths=PackedStringArray("blackboard", "actor")]
+script = ExtResource("3_02v6w")
+blackboard = NodePath("@Node@17564")
+actor = NodePath("..")
+
+[node name="SelectorReactiveComposite" type="Node" parent="BeehaveTree"]
+script = ExtResource("4_sulwb")
+
+[node name="IdleFar" type="Node" parent="BeehaveTree/SelectorReactiveComposite"]
+script = ExtResource("5_cxe68")
+
+[node name="InverterDecorator" type="Node" parent="BeehaveTree/SelectorReactiveComposite/IdleFar"]
+script = ExtResource("7_5flme")
+
+[node name="IsPlayerInRange" type="Node" parent="BeehaveTree/SelectorReactiveComposite/IdleFar/InverterDecorator"]
+script = ExtResource("8_thk8k")
+detection_range = 25.0
+
+[node name="Idle" type="Node" parent="BeehaveTree/SelectorReactiveComposite/IdleFar"]
+script = ExtResource("8_w0qy3")
+
+[node name="WalkToPlayer" type="Node" parent="BeehaveTree/SelectorReactiveComposite"]
+script = ExtResource("5_cxe68")
+
+[node name="InverterDecorator" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WalkToPlayer"]
+script = ExtResource("7_5flme")
+
+[node name="IsPlayerInRange" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WalkToPlayer/InverterDecorator"]
+script = ExtResource("8_thk8k")
+detection_range = 2.0
+
+[node name="LookAtPlayer" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WalkToPlayer"]
+script = ExtResource("8_0mnw6")
+
+[node name="WalkTo" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WalkToPlayer"]
+script = ExtResource("7_rlsid")
+
+[node name="IdleNear" type="Node" parent="BeehaveTree/SelectorReactiveComposite"]
+script = ExtResource("5_cxe68")
+
+[node name="Idle" type="Node" parent="BeehaveTree/SelectorReactiveComposite/IdleNear"]
+script = ExtResource("8_w0qy3")
+
+[node name="LookAtPlayer" type="Node" parent="BeehaveTree/SelectorReactiveComposite/IdleNear"]
+script = ExtResource("8_0mnw6")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 32.0
+offset_top = 265.0
+offset_right = 126.0
+offset_bottom = 288.0
+text = "COLLIDERS: "
+
+[editable path="Human"]

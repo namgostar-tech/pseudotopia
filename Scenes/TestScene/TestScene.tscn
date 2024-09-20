@@ -118,11 +118,11 @@ distance_fade_mode = 1
 distance_fade_min_distance = 300.0
 distance_fade_max_distance = 0.0
 
-[sub_resource type="Gradient" id="Gradient_62gss"]
+[sub_resource type="Gradient" id="Gradient_l7kco"]
 offsets = PackedFloat32Array(0.2, 1)
 colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
 
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_a2ucq"]
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_gww0w"]
 noise_type = 2
 frequency = 0.03
 cellular_jitter = 3.0
@@ -134,10 +134,10 @@ domain_warp_fractal_type = 2
 domain_warp_fractal_lacunarity = 1.5
 domain_warp_fractal_gain = 1.0
 
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_gyarb"]
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_5nch1"]
 seamless = true
-color_ramp = SubResource("Gradient_62gss")
-noise = SubResource("FastNoiseLite_a2ucq")
+color_ramp = SubResource("Gradient_l7kco")
+noise = SubResource("FastNoiseLite_gww0w")
 
 [sub_resource type="Terrain3DMaterial" id="Terrain3DMaterial_rooy1"]
 _shader_parameters = {
@@ -150,7 +150,7 @@ _shader_parameters = {
 "noise1_scale": 0.04,
 "noise2_scale": 0.076,
 "noise3_scale": 0.225,
-"noise_texture": SubResource("NoiseTexture2D_gyarb"),
+"noise_texture": SubResource("NoiseTexture2D_5nch1"),
 "vertex_normals_distance": 128.0
 }
 show_checkered = true

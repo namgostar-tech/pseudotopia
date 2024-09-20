@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 [autoload]
 
 Global="*res://global.gd"
+BeehaveGlobalMetrics="*res://addons/beehave/metrics/beehave_global_metrics.gd"
+BeehaveGlobalDebugger="*res://addons/beehave/debug/global_debugger.gd"
 
 [debug]
 
@@ -41,7 +43,7 @@ movie_writer/movie_file="C:/Users/nexag/OneDrive/Desktop/Recordings/Movie.avi"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/anthonyec.camera_preview/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
+enabled=PackedStringArray("res://addons/anthonyec.camera_preview/plugin.cfg", "res://addons/beehave/plugin.cfg", "res://addons/terrain_3d/plugin.cfg")
 
 [importer_defaults]
 
@@ -63,6 +65,9 @@ texture={
 "process/size_limit": 0,
 "roughness/mode": 1,
 "roughness/src_normal": "res://Scenes/Lundeen/BathroomSink/Normal.png"
+}
+animation_library={
+"blender/animation/always_sample": false
 }
 
 [input]
@@ -196,6 +201,10 @@ eat={
 "events": [Object(InputEventMouseButton,"resource_local_to_scene":false,"resource_name":"","device":-1,"window_id":0,"alt_pressed":false,"shift_pressed":false,"ctrl_pressed":false,"meta_pressed":false,"button_mask":0,"position":Vector2(0, 0),"global_position":Vector2(0, 0),"factor":1.0,"button_index":2,"canceled":false,"pressed":false,"double_click":false,"script":null)
 ]
 }
+
+[navigation]
+
+3d/default_cell_size=0.15
 
 [physics]
 

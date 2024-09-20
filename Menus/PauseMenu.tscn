@@ -114,7 +114,7 @@ text = " V-Sync"
 
 [node name="MaxFPS" type="SpinBox" parent="MarginContainer/VideoSettingsMenu"]
 layout_mode = 2
-min_value = 10.0
+min_value = 1.0
 max_value = 999.0
 value = 60.0
 prefix = " Max FPS: "
