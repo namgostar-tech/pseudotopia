@@ -35,25 +35,20 @@ func increment_step(nav_path_array : PackedVector3Array, delta : float):
 		current_step = 0
 		global_position = nav_path_array[0]
 	global_position = global_position.move_toward(nav_path_array[current_step], 0.1)
-
+	
 func update_colliders(nav_path_array : PackedVector3Array):
 	for collider in get_overlapping_bodies():
 		if collider is Interactable and (testing_colliders.is_empty() or !testing_colliders.has(collider)):
 			testing_colliders.append(collider)
+		if collider is Interactable and (current_colliders.is_empty() or !current_colliders.has(collider)):
+			current_colliders.append(collider)
 	if current_step == last_step and global_position.distance_to(nav_path_array[last_step]) < radius / 2.0:
-		# At the end of the path, this will move all the tested colliders
-		# into the current_colliders array
-		for collider in testing_colliders:
-			if current_colliders.is_empty() or !current_colliders.has(collider):
-				current_colliders.append(collider)
-		# This creates an array containing colliders that are still
-		# in current_colliders but no longer in testing_colliders
 		var colliders_to_erase : Array = []
 		for collider in current_colliders:
 			if testing_colliders.is_empty() or !testing_colliders.has(collider):
 				colliders_to_erase.append(collider)
-		# This erases all colliders_to_erase from current_colliders
+		testing_colliders = []
 		for collider in colliders_to_erase:
 			if !current_colliders.is_empty() and current_colliders.has(collider):
 				current_colliders.erase(collider)
-		testing_colliders = []
+		

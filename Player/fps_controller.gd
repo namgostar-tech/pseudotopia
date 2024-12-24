@@ -71,7 +71,7 @@ func _input(event):
 func update_camera(delta) -> void:
 	CAMERA_CONTROLLER.rotation.z = 0.0
 	CAMERA_CONTROLLER.position.x = lerpf(CAMERA_CONTROLLER.position.x, head_bobbing_vector.x, delta * 5)
-	CAMERA_CONTROLLER.position.y = lerpf(CAMERA_CONTROLLER.position.y, head_bobbing_vector.y +  + camera_height, delta * 5)
+	CAMERA_CONTROLLER.position.y = lerpf(CAMERA_CONTROLLER.position.y, head_bobbing_vector.y + camera_height, delta * 5)
 	
 	# FIX SWAY IMPLEMENTATION! :D
 	

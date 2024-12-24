@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bnwcmypn0vl2s"
-path="res://.godot/imported/Gilly.png-1a2d094c75e686152c0ac7fad9833bde.ctex"
+uid="uid://bvkifhm1wpycp"
+path="res://.godot/imported/Curtain.png-ff77dcfcd211826d027d837e9cd7785e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Models/Human/Gilly.png"
-dest_files=["res://.godot/imported/Gilly.png-1a2d094c75e686152c0ac7fad9833bde.ctex"]
+source_file="res://Scenes/Apartment/Bathtub/Curtain.png"
+dest_files=["res://.godot/imported/Curtain.png-ff77dcfcd211826d027d837e9cd7785e.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bj3injxjrk7aw"
-path="res://.godot/imported/Leaf.png-eef88269110340706497d6213858ad62.ctex"
+uid="uid://bh8a3cvgfbod7"
+path="res://.godot/imported/ToiletPaper.png-578505afaf5dc7adc0b23f5ca0561e5c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Models/Human/Leaf.png"
-dest_files=["res://.godot/imported/Leaf.png-eef88269110340706497d6213858ad62.ctex"]
+source_file="res://Scenes/Apartment/Toilet/ToiletPaper.png"
+dest_files=["res://.godot/imported/ToiletPaper.png-578505afaf5dc7adc0b23f5ca0561e5c.ctex"]
 
 [params]
 

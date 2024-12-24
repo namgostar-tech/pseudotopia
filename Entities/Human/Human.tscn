@@ -1,4 +1,4 @@
-[gd_scene load_steps=18 format=3 uid="uid://lvnxjijm51w7"]
+[gd_scene load_steps=20 format=3 uid="uid://lvnxjijm51w7"]
 
 [ext_resource type="Script" path="res://Entities/Entity.gd" id="1_q2xvs"]
 [ext_resource type="PackedScene" uid="uid://bhiaan8imb7ht" path="res://Models/Human/Human.blend" id="2_qb22x"]
@@ -20,72 +20,84 @@ texture_filter = 0
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lxngb"]
 radius = 0.25
 
-[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0g5fg"]
-animation = &"walk"
-
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lg7we"]
 animation = &"idle"
 
 [sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_n63w7"]
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4alcx"]
+animation = &"interact"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_s3c8l"]
+mix_mode = 1
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0g5fg"]
+animation = &"walk"
+
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2vjow"]
-nodes/Animation/node = SubResource("AnimationNodeAnimation_0g5fg")
-nodes/Animation/position = Vector2(-180, 240)
+graph_offset = Vector2(-491.737, 33.9085)
 nodes/idle/node = SubResource("AnimationNodeAnimation_lg7we")
 nodes/idle/position = Vector2(-180, 100)
 nodes/idletowalk/node = SubResource("AnimationNodeBlend2_n63w7")
 nodes/idletowalk/position = Vector2(40, 80)
-nodes/output/position = Vector2(280, 120)
-node_connections = [&"idletowalk", 0, &"idle", &"idletowalk", 1, &"Animation", &"output", 0, &"idletowalk"]
+nodes/interact/node = SubResource("AnimationNodeAnimation_4alcx")
+nodes/interact/position = Vector2(40, 300)
+nodes/interact_oneshot/node = SubResource("AnimationNodeOneShot_s3c8l")
+nodes/interact_oneshot/position = Vector2(220, 160)
+nodes/output/position = Vector2(600, 100)
+nodes/walk/node = SubResource("AnimationNodeAnimation_0g5fg")
+nodes/walk/position = Vector2(-180, 240)
+node_connections = [&"idletowalk", 0, &"idle", &"idletowalk", 1, &"walk", &"interact_oneshot", 0, &"idletowalk", &"interact_oneshot", 1, &"interact", &"output", 0, &"interact_oneshot"]
 
-[node name="Human" type="CharacterBody3D" node_paths=PackedStringArray("COLLISION_SHAPE_3D")]
+[node name="Human" type="CharacterBody3D" node_paths=PackedStringArray("animation_tree", "animation_player", "COLLISION_SHAPE_3D")]
 motion_mode = 1
 script = ExtResource("1_q2xvs")
 speed = 0.0
+animation_tree = NodePath("AnimationTree")
+animation_player = NodePath("Human/AnimationPlayer")
 COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
 
 [node name="Human" parent="." instance=ExtResource("2_qb22x")]
 
 [node name="Skeleton3D" parent="Human/metarig" index="0"]
-bones/0/position = Vector3(0, 1.0099, -0.0552)
 bones/1/scale = Vector3(1, 1, 1)
-bones/2/rotation = Quaternion(-0.0722757, -6.64183e-20, -1.45159e-18, 0.997385)
-bones/3/rotation = Quaternion(-0.00189668, -2.78334e-20, 9.21635e-19, 0.999998)
+bones/2/rotation = Quaternion(-0.0715865, 0, 0, 0.997434)
+bones/3/rotation = Quaternion(-0.00278431, -2.36021e-22, 7.81524e-21, 0.999996)
 bones/4/rotation = Quaternion(0.201738, 0, 0, 0.97944)
-bones/5/rotation = Quaternion(-0.0878996, -5.34183e-19, -1.83897e-18, 0.996129)
+bones/5/rotation = Quaternion(-0.086928, -3.34895e-20, -1.1529e-19, 0.996215)
 bones/6/rotation = Quaternion(-0.0937119, 0, 0, 0.995599)
-bones/7/rotation = Quaternion(-0.611034, -0.335377, -0.366185, 0.616496)
+bones/7/rotation = Quaternion(-0.611912, -0.333778, -0.367727, 0.615576)
 bones/7/scale = Vector3(1, 1, 1)
-bones/8/rotation = Quaternion(-0.331426, 0.703774, -0.503358, 0.376151)
-bones/8/scale = Vector3(1, 1, 1)
-bones/9/rotation = Quaternion(0.181814, 0.00134157, -0.0405032, 0.982498)
+bones/9/rotation = Quaternion(0.181814, 0.00134158, -0.0405032, 0.982498)
 bones/9/scale = Vector3(1, 1, 1)
+bones/10/rotation = Quaternion(-0.0250467, -0.00355399, -0.0281865, 0.999283)
 bones/10/scale = Vector3(1, 1, 1)
-bones/11/rotation = Quaternion(-0.611034, 0.335377, 0.366185, 0.616496)
+bones/11/rotation = Quaternion(-0.611912, 0.333778, 0.367727, 0.615576)
 bones/11/scale = Vector3(1, 1, 1)
-bones/12/rotation = Quaternion(-0.331426, -0.703774, 0.503358, 0.376151)
+bones/12/rotation = Quaternion(0.331426, 0.703774, -0.503358, -0.376151)
 bones/12/scale = Vector3(1, 1, 1)
-bones/13/rotation = Quaternion(0.181814, -0.00134157, 0.0405032, 0.982498)
+bones/13/rotation = Quaternion(0.181814, -0.0013416, 0.0405032, 0.982498)
 bones/13/scale = Vector3(1, 1, 1)
+bones/14/rotation = Quaternion(-0.0250467, 0.00355388, 0.0281864, 0.999283)
 bones/14/scale = Vector3(1, 1, 1)
-bones/15/scale = Vector3(1, 1, 1)
-bones/16/scale = Vector3(1, 1, 1)
+bones/15/rotation = Quaternion(5.41421e-08, 0.696936, 0.717133, 5.26172e-08)
+bones/16/rotation = Quaternion(5.41421e-08, 0.696936, 0.717133, 5.26172e-08)
 bones/17/rotation = Quaternion(-0.152455, -0.793331, -0.285504, 0.515627)
 bones/17/scale = Vector3(1, 1, 1)
 bones/18/rotation = Quaternion(-0.152455, 0.793331, 0.285504, 0.515627)
 bones/18/scale = Vector3(1, 1, 1)
-bones/19/position = Vector3(0.098, 0.0708184, 0.0259423)
-bones/19/rotation = Quaternion(0.986515, 0, 0, 0.163672)
 bones/19/scale = Vector3(1, 1, 0.999997)
 bones/20/rotation = Quaternion(0.0875415, 0, 0, 0.996161)
-bones/22/rotation = Quaternion(-1.20504e-08, 0.961249, -0.275682, 4.20175e-08)
+bones/21/scale = Vector3(1, 1, 1)
+bones/22/rotation = Quaternion(-2.08134e-08, 0.961249, -0.275682, 7.25723e-08)
 bones/22/scale = Vector3(1, 1, 1)
-bones/24/position = Vector3(-0.098, 0.0708184, 0.0259423)
-bones/24/rotation = Quaternion(0.986515, 0, 0, 0.163672)
+bones/23/rotation = Quaternion(0.679706, 0.679706, -0.194936, 0.194936)
 bones/24/scale = Vector3(1, 1, 0.999997)
 bones/25/rotation = Quaternion(0.0875415, 0, 0, 0.996161)
-bones/27/rotation = Quaternion(-1.20504e-08, 0.961249, -0.275682, 4.20175e-08)
+bones/26/scale = Vector3(1, 1, 1)
+bones/27/rotation = Quaternion(-2.08134e-08, 0.961249, -0.275682, 7.25723e-08)
 bones/27/scale = Vector3(1, 1, 1)
+bones/28/rotation = Quaternion(-0.679706, 0.679706, -0.194936, -0.194936)
 
 [node name="Cube_Cube_001" parent="Human/metarig/Skeleton3D" index="0"]
 material_override = SubResource("StandardMaterial3D_lgat6")
@@ -105,10 +117,13 @@ root_node = NodePath("../Human")
 tree_root = SubResource("AnimationNodeBlendTree_2vjow")
 anim_player = NodePath("../Human/AnimationPlayer")
 parameters/idletowalk/blend_amount = 0.0
+parameters/interact_oneshot/active = false
+parameters/interact_oneshot/internal_active = false
+parameters/interact_oneshot/request = 0
 
 [node name="BeehaveTree" type="Node" parent="." node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("3_02v6w")
-blackboard = NodePath("@Node@17564")
+blackboard = NodePath("@Node@17565")
 actor = NodePath("..")
 
 [node name="SelectorReactiveComposite" type="Node" parent="BeehaveTree"]

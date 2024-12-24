@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bphrkel10qk53"
+path="res://.godot/imported/Bathtub.obj-e8f95b536f158d4ccc05d7544bb3e2cc.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Bathtub.obj-e8f95b536f158d4ccc05d7544bb3e2cc.mesh"]
+
+source_file="res://Scenes/Apartment/Bathtub/Bathtub.obj"
+dest_files=["res://.godot/imported/Bathtub.obj-e8f95b536f158d4ccc05d7544bb3e2cc.mesh", "res://.godot/imported/Bathtub.obj-e8f95b536f158d4ccc05d7544bb3e2cc.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

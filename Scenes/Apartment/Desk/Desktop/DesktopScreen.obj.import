@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://kyqsd4f4uely"
+path="res://.godot/imported/DesktopScreen.obj-296381bae5d58d97045984daa2296bb2.mesh"
+
+[deps]
+
+files=["res://.godot/imported/DesktopScreen.obj-296381bae5d58d97045984daa2296bb2.mesh"]
+
+source_file="res://Scenes/Apartment/Desk/Desktop/DesktopScreen.obj"
+dest_files=["res://.godot/imported/DesktopScreen.obj-296381bae5d58d97045984daa2296bb2.mesh", "res://.godot/imported/DesktopScreen.obj-296381bae5d58d97045984daa2296bb2.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

@@ -1,0 +1,26 @@
+[gd_scene load_steps=6 format=3 uid="uid://qmqwre3ppgkx"]
+
+[ext_resource type="Texture2D" uid="uid://hlc0hi130mf4" path="res://Scenes/Apartment/Desk/Desktop/Desktop.png" id="1_ueekx"]
+[ext_resource type="ArrayMesh" uid="uid://tmqfhr0t1evv" path="res://Scenes/Apartment/Desk/Desktop/Desktop.obj" id="2_8pxnx"]
+[ext_resource type="ArrayMesh" uid="uid://kyqsd4f4uely" path="res://Scenes/Apartment/Desk/Desktop/DesktopScreen.obj" id="3_6fj3d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_a1dye"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_ueekx")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7sdfe"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+
+[node name="Desktop" type="Node3D"]
+
+[node name="Desktop" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_a1dye")
+mesh = ExtResource("2_8pxnx")
+
+[node name="DesktopScreen" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_7sdfe")
+mesh = ExtResource("3_6fj3d")

@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b1wjxpdm2ja61"
+path="res://.godot/imported/Foldout.obj-281e2098a79301eb34c341f2954bba78.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Foldout.obj-281e2098a79301eb34c341f2954bba78.mesh"]
+
+source_file="res://Scenes/Apartment/Foldout/Foldout.obj"
+dest_files=["res://.godot/imported/Foldout.obj-281e2098a79301eb34c341f2954bba78.mesh", "res://.godot/imported/Foldout.obj-281e2098a79301eb34c341f2954bba78.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

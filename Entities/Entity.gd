@@ -5,9 +5,10 @@ extends CharacterBody3D
 @export var speed : float = 1.3
 @export var acceleration : float = 10
 
+@export var animation_tree : AnimationTree
+@export var animation_player : AnimationPlayer
 @export var COLLISION_SHAPE_3D : CollisionShape3D
 
-@onready var animation_tree: AnimationTree = $AnimationTree
 @onready var navigation: NavigationAgent3D = $NavigationAgent3D
 @onready var skeleton: Skeleton3D = $Human/metarig/Skeleton3D
 @onready var label: Label = $Label
@@ -69,11 +70,14 @@ func get_nav_path_colliders(delta : float):
 		else:
 			bullet = get_tree().current_scene.get_node("NavPathBullet")
 		bullet.increment_step(nav_path_array, delta)
-		label.text = str(bullet.current_colliders)
+		label.text = str("Current Colliders: " + str(bullet.current_colliders) + "\nTesting Colliders: " + str(bullet.testing_colliders))
 
 func _process(delta: float) -> void:
 	get_nav_path_colliders(delta)
-
+	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+		play_animation("interact")
+		print("YIPPEE!!")
+		
 func run():
 	# Sprinting, increased movement speeds
 	pass
@@ -184,7 +188,7 @@ func get_inventory():
 
 # Animation & Visuals
 
-func play_animation(animation_name, duration):
+func play_animation(animation_name, duration : float = 0.0):
 	var parameter_path : String
 	var new_param_value : float
 	match animation_name:
@@ -194,10 +198,12 @@ func play_animation(animation_name, duration):
 		"walk":
 			parameter_path = "parameters/idletowalk/blend_amount"
 			new_param_value = 1
-	var tween = get_tree().create_tween()
-	tween.tween_property(animation_tree, parameter_path, new_param_value, duration)
-	pass
-
+		"interact":
+			animation_tree["parameters/interact_oneshot/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
+	if duration != 0.0:
+		var tween = get_tree().create_tween()
+		tween.tween_property(animation_tree, parameter_path, new_param_value, duration)
+		
 func play_sound(sound_name):
 	# Plays a sound effect based on the given name
 	pass

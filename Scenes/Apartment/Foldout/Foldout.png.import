@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://crnp0uvclj7v1"
-path="res://.godot/imported/Untitled-1.png-51163424c2f17cc9be3a7f612d5b2af4.ctex"
+uid="uid://cm6ni1l61orap"
+path="res://.godot/imported/Foldout.png-950a7d694f5b4b65d0712f450c652395.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Models/Human/Untitled-1.png"
-dest_files=["res://.godot/imported/Untitled-1.png-51163424c2f17cc9be3a7f612d5b2af4.ctex"]
+source_file="res://Scenes/Apartment/Foldout/Foldout.png"
+dest_files=["res://.godot/imported/Foldout.png-950a7d694f5b4b65d0712f450c652395.ctex"]
 
 [params]
 

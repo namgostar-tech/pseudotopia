@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://csk7mroj84r7l"
+path="res://.godot/imported/KitchenBar.obj-9dd40313633139784c58a5f5a2089aaf.mesh"
+
+[deps]
+
+files=["res://.godot/imported/KitchenBar.obj-9dd40313633139784c58a5f5a2089aaf.mesh"]
+
+source_file="res://Scenes/Apartment/KitchenBar.obj"
+dest_files=["res://.godot/imported/KitchenBar.obj-9dd40313633139784c58a5f5a2089aaf.mesh", "res://.godot/imported/KitchenBar.obj-9dd40313633139784c58a5f5a2089aaf.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

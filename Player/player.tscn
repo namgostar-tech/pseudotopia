@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://yyj8cyp2e5ay"]
+[gd_scene load_steps=40 format=3 uid="uid://yyj8cyp2e5ay"]
 
 [ext_resource type="Script" path="res://Player/fps_controller.gd" id="1_wdnj8"]
 [ext_resource type="Script" path="res://Player/InteractionRay.gd" id="2_q05cu"]
@@ -25,6 +25,11 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_drjis"]
 radius = 0.25
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1tohl"]
+radius = 0.25
+
+[sub_resource type="BoxMesh" id="BoxMesh_mxewq"]
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ls8lb"]
 radius = 0.25
@@ -361,6 +366,10 @@ EYES_CLOSED = NodePath("EyesClosed")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 shape = SubResource("CapsuleShape3D_drjis")
 
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CollisionShape3D"]
+visible = false
+mesh = SubResource("CapsuleMesh_1tohl")
+
 [node name="CameraController" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
@@ -370,6 +379,12 @@ near = 0.02
 
 [node name="Hand" type="Node3D" parent="CameraController/Camera3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CameraController/Camera3D"]
+transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0, 0, 0)
+visible = false
+mesh = SubResource("BoxMesh_mxewq")
+skeleton = NodePath("../..")
 
 [node name="InteractionRay" type="RayCast3D" parent="CameraController"]
 target_position = Vector3(0, 0, -2)
