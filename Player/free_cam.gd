@@ -4,7 +4,7 @@ extends Control
 @onready var camera: Camera3D = $SubViewportContainer/SubViewport/Camera3D
 @onready var sub: SubViewportContainer = $SubViewportContainer
 
-@export var speed : float = 5
+@export var speed : float = 25
 
 enum state {CLOSED, MINIMIZED, MAXIMIZED}
 
@@ -31,6 +31,9 @@ func _physics_process(delta: float) -> void:
 				change_to_state(state.MAXIMIZED)
 			state.MAXIMIZED:
 				change_to_state(state.CLOSED)
+	
+	if Input.is_action_just_pressed("ui_home"):
+		get_tree().current_scene.player.global_position = camera.global_position
 
 func  _process(delta: float) -> void:
 	size = DisplayServer.screen_get_size()

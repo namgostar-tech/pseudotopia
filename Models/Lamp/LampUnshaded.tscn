@@ -1,0 +1,46 @@
+[gd_scene load_steps=8 format=3 uid="uid://erojb668yg5e"]
+
+[ext_resource type="Script" path="res://Models/Lamp/Lamp.gd" id="1_6kna7"]
+[ext_resource type="Texture2D" uid="uid://cuk8bcy3hgkmp" path="res://Models/Lamp/Diffuse.png" id="2_i6rgh"]
+[ext_resource type="Texture2D" uid="uid://qq4qgvbh012k" path="res://Models/Lamp/Emission.png" id="3_owa6f"]
+[ext_resource type="Texture2D" uid="uid://dxyqxnckru6fq" path="res://Models/Lamp/Normal.png" id="5_rk2p1"]
+[ext_resource type="ArrayMesh" uid="uid://b5reo1jyrakdk" path="res://Models/Lamp/Lamp.obj" id="7_2glxi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_niwy4"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("2_i6rgh")
+emission_texture = ExtResource("3_owa6f")
+normal_texture = ExtResource("5_rk2p1")
+backlight_enabled = true
+backlight_texture = ExtResource("3_owa6f")
+texture_filter = 0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_a41jj"]
+points = PackedVector3Array(0.0599318, 0.299344, -1.07483, 0.0600503, 3.01218, 1.96297, -0.0983614, 3.00882, 1.94232, 0.141171, 5.27408, -0.925245, -1.71471, 3.01483, -1.00652, 1.75927, 2.935, 1.01275, -0.903074, 0.123236, 0.523644, 1.6575, 2.93197, -1.07586, 0.873188, 0.0928925, 0.529802, -1.71147, 3.01423, 1.00857, -0.827874, 5.27834, 0.526886, 0.0601312, 3.01283, -1.96264, 0.859193, 5.25005, 0.521144, -0.904108, 0.120359, -0.520299, 0.874887, 0.0877148, -0.526929, -0.905053, 5.18671, -0.520833, 0.0602788, 0.117022, 1.00789, 0.860747, 5.25478, -0.518175, 0.0603172, 5.18979, 1.00885, 1.75927, 2.935, -1.00882, -0.418254, 2.93152, -1.79151, -0.09936, 5.16767, -0.996006, -0.259674, 2.93249, 1.88262, -1.69243, 2.852, 0.997504, 0.139586, 2.93118, 1.95253, 1.18424, 1.0067, 0.684205, -0.0991719, 0.141399, -0.994437, -1.69646, 2.85237, -0.995914, 0.139829, 2.93167, -1.95218, -0.01993, 0.926166, 1.327, 1.18452, 1.0063, -0.680436, -1.1403, 0.931788, 0.682247)
+
+[node name="Lamp" type="RigidBody3D"]
+freeze = true
+script = ExtResource("1_6kna7")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.13, 0, 0, 0, 0.13, 0, 0, 0, 0.13, 0, 0, 0)
+layers = 3
+material_override = SubResource("StandardMaterial3D_niwy4")
+cast_shadow = 0
+gi_mode = 0
+mesh = ExtResource("7_2glxi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(0.13, 0, 0, 0, 0.13, 0, 0, 0, 0.13, 0, 0, 0)
+shape = SubResource("ConvexPolygonShape3D_a41jj")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.463278, 0)
+light_color = Color(1, 0.681, 0.42, 1)
+light_energy = 5.0
+light_indirect_energy = 8.0
+light_specular = 0.0
+shadow_blur = 3.0
+omni_range = 30.0
+omni_attenuation = 1.7411

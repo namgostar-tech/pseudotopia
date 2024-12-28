@@ -5,6 +5,7 @@ extends Interactable
 @onready var collision = $CollisionShape3D
 
 @export var opens_away : bool = true
+@export var locked : bool = false
 @export var opens_opposite : bool = true
 
 var open : bool = false
@@ -18,7 +19,8 @@ func _ready():
 
 func interact():
 	super.interact()
-	toggle_door()
+	if !locked:
+		toggle_door()
 
 func _physics_process(delta):
 	rotation_degrees.y = lerpf(rotation_degrees.y, target_rot, delta * 10)

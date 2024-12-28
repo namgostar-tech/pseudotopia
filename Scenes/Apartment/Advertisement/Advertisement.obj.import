@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bmy4bgm66vvwi"
+path="res://.godot/imported/Advertisement.obj-6339c1503b4865f1d6ef330ca1cc8e3b.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Advertisement.obj-6339c1503b4865f1d6ef330ca1cc8e3b.mesh"]
+
+source_file="res://Scenes/Apartment/Advertisement/Advertisement.obj"
+dest_files=["res://.godot/imported/Advertisement.obj-6339c1503b4865f1d6ef330ca1cc8e3b.mesh", "res://.godot/imported/Advertisement.obj-6339c1503b4865f1d6ef330ca1cc8e3b.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

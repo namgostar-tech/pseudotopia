@@ -1,26 +1,26 @@
-[gd_scene load_steps=6 format=3 uid="uid://bf43xgnjvag7l"]
+[gd_scene load_steps=6 format=3 uid="uid://be3th6kp62a4e"]
 
-[ext_resource type="Script" path="res://Scripts/Door.gd" id="1_xax3e"]
-[ext_resource type="ArrayMesh" uid="uid://cpjqyqlswoc4o" path="res://Scenes/Apartment/Door/Door.obj" id="2_ui3bj"]
-[ext_resource type="Texture2D" uid="uid://dla74emdknoip" path="res://Scenes/Apartment/Door/Door.png" id="2_xegml"]
+[ext_resource type="Script" path="res://Scripts/Door.gd" id="1_nnyvi"]
+[ext_resource type="Texture2D" uid="uid://dla74emdknoip" path="res://Scenes/Apartment/WoodenDoor/WoodenDoor.png" id="2_t2wpj"]
+[ext_resource type="ArrayMesh" uid="uid://cpjqyqlswoc4o" path="res://Scenes/Apartment/WoodenDoor/WoodenDoor.obj" id="3_p3m8d"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0g51m"]
 diffuse_mode = 2
 specular_mode = 2
-albedo_texture = ExtResource("2_xegml")
+albedo_texture = ExtResource("2_t2wpj")
 texture_filter = 0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_yhw8g"]
 size = Vector3(0.063, 2.5, 1)
 
-[node name="Door1" type="RigidBody3D"]
+[node name="WoodenDoor" type="RigidBody3D"]
 freeze = true
-script = ExtResource("1_xax3e")
+script = ExtResource("1_nnyvi")
 
-[node name="Door" type="MeshInstance3D" parent="."]
+[node name="WoodenDoor" type="MeshInstance3D" parent="."]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_0g51m")
-mesh = ExtResource("2_ui3bj")
+mesh = ExtResource("3_p3m8d")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)

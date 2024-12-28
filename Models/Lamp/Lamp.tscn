@@ -41,7 +41,7 @@ shape = SubResource("ConvexPolygonShape3D_a41jj")
 
 [node name="OmniLight3D" type="OmniLight3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.463278, 0)
-light_color = Color(1, 0.752941, 0.541176, 1)
+light_color = Color(1, 0.722667, 0.48, 1)
 light_energy = 0.8
 light_indirect_energy = 8.0
 shadow_enabled = true

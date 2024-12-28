@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://cycrpfufhivsw"]
+
+[ext_resource type="Script" path="res://Scripts/Door.gd" id="1_3jflu"]
+[ext_resource type="Texture2D" uid="uid://rf18x7qd8a6p" path="res://Scenes/Apartment/MetalDoor/MetalDoor.png" id="2_p8a83"]
+[ext_resource type="ArrayMesh" uid="uid://cktk0adve4jil" path="res://Scenes/Apartment/MetalDoor/MetalDoor.obj" id="3_bvvqm"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_orm5h"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("2_p8a83")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yhw8g"]
+size = Vector3(0.063, 2.5, 1)
+
+[node name="MetalDoor" type="RigidBody3D"]
+freeze = true
+script = ExtResource("1_3jflu")
+
+[node name="MetalDoor" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_orm5h")
+mesh = ExtResource("3_bvvqm")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+shape = SubResource("BoxShape3D_yhw8g")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+shape = SubResource("BoxShape3D_yhw8g")

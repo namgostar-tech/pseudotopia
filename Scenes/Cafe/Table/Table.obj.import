@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://5qfcovb7y02u"
+path="res://.godot/imported/Table.obj-4499341ac08ba4318bc4db5547cfc024.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Table.obj-4499341ac08ba4318bc4db5547cfc024.mesh"]
+
+source_file="res://Scenes/Cafe/Table/Table.obj"
+dest_files=["res://.godot/imported/Table.obj-4499341ac08ba4318bc4db5547cfc024.mesh", "res://.godot/imported/Table.obj-4499341ac08ba4318bc4db5547cfc024.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

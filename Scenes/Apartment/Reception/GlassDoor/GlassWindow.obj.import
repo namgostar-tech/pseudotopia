@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b3mejnoywt0so"
+path="res://.godot/imported/GlassWindow.obj-229d7a63a49301e9dddca15e0216d193.mesh"
+
+[deps]
+
+files=["res://.godot/imported/GlassWindow.obj-229d7a63a49301e9dddca15e0216d193.mesh"]
+
+source_file="res://Scenes/Apartment/Reception/GlassDoor/GlassWindow.obj"
+dest_files=["res://.godot/imported/GlassWindow.obj-229d7a63a49301e9dddca15e0216d193.mesh", "res://.godot/imported/GlassWindow.obj-229d7a63a49301e9dddca15e0216d193.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

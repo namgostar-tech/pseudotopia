@@ -1,0 +1,49 @@
+[gd_scene load_steps=8 format=3 uid="uid://bpspuqhjjmrpr"]
+
+[ext_resource type="Script" path="res://Scenes/Apartment/Reception/GlassDoor/glass_door.gd" id="1_mqmnf"]
+[ext_resource type="Texture2D" uid="uid://ddbvpwxnywbk8" path="res://Scenes/Apartment/Reception/GlassDoor/GlassDoor.png" id="2_fbgm4"]
+[ext_resource type="ArrayMesh" uid="uid://cm1qfn5ofafgn" path="res://Scenes/Apartment/Reception/GlassDoor/GlassDoor.obj" id="3_0yx3q"]
+[ext_resource type="ArrayMesh" uid="uid://b3mejnoywt0so" path="res://Scenes/Apartment/Reception/GlassDoor/GlassWindow.obj" id="4_jtl26"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nrku4"]
+transparency = 4
+cull_mode = 2
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("2_fbgm4")
+texture_filter = 0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_d2nmo"]
+points = PackedVector3Array(2, -1.25, -0.03125, 2.5, -1.25, -0.03125, 2, -1.25, 0.03125, 2, 1.25, -0.03125, 2.5, -1.25, 0.03125, 2.5, 1.25, -0.03125, 2, 1.25, 0.03125, 2.5, 1.25, 0.03125)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yhw8g"]
+size = Vector3(0.063, 2.5, 1)
+
+[node name="GlassDoor" type="RigidBody3D"]
+freeze = true
+script = ExtResource("1_mqmnf")
+
+[node name="GlassDoor" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_nrku4")
+mesh = ExtResource("3_0yx3q")
+
+[node name="GlassWindow" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_nrku4")
+mesh = ExtResource("4_jtl26")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="GlassWindow"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="GlassWindow/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_d2nmo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+shape = SubResource("BoxShape3D_yhw8g")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+shape = SubResource("BoxShape3D_yhw8g")

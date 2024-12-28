@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dla74emdknoip"
-path="res://.godot/imported/Door.png-a033e2909874d8be157fa8044292bfa2.ctex"
+uid="uid://b56i87h2rgrvv"
+path="res://.godot/imported/ReceptionSign.png-3c0d5d8b70e9ec25f2b565b2d0f277cf.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Scenes/Apartment/Door/Door.png"
-dest_files=["res://.godot/imported/Door.png-a033e2909874d8be157fa8044292bfa2.ctex"]
+source_file="res://Scenes/Apartment/Reception/ReceptionSign/ReceptionSign.png"
+dest_files=["res://.godot/imported/ReceptionSign.png-3c0d5d8b70e9ec25f2b565b2d0f277cf.ctex"]
 
 [params]
 

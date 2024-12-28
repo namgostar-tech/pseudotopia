@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://ue64cio3us4l"
+path="res://.godot/imported/ReceptionSign.obj-df36c8209e8fee297b1d42a010217b68.mesh"
+
+[deps]
+
+files=["res://.godot/imported/ReceptionSign.obj-df36c8209e8fee297b1d42a010217b68.mesh"]
+
+source_file="res://Scenes/Apartment/Reception/ReceptionSign/ReceptionSign.obj"
+dest_files=["res://.godot/imported/ReceptionSign.obj-df36c8209e8fee297b1d42a010217b68.mesh", "res://.godot/imported/ReceptionSign.obj-df36c8209e8fee297b1d42a010217b68.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

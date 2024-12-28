@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=4 uid="uid://bf4emnncmy6oq"]
 
 [ext_resource type="PackedScene" uid="uid://ld20sjvnpql2" path="res://Models/Abdul/Abdul.gltf" id="1_3k4xl"]
-[ext_resource type="Texture2D" uid="uid://cehow55y31yjg" path="res://Models/Abdul/Windows.png" id="2_4gbqe"]
+[ext_resource type="Texture2D" uid="uid://c3exleo7wsqtm" path="res://Models/Abdul/Windows.png" id="2_4gbqe"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_agn0h"]
 resource_name = "Windows"

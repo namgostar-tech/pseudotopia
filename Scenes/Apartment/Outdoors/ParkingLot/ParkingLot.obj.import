@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://c5n8k8vj4yjb6"
+path="res://.godot/imported/ParkingLot.obj-e40f7a765a3113bb4740db453aabff61.mesh"
+
+[deps]
+
+files=["res://.godot/imported/ParkingLot.obj-e40f7a765a3113bb4740db453aabff61.mesh"]
+
+source_file="res://Scenes/Apartment/Outdoors/ParkingLot/ParkingLot.obj"
+dest_files=["res://.godot/imported/ParkingLot.obj-e40f7a765a3113bb4740db453aabff61.mesh", "res://.godot/imported/ParkingLot.obj-e40f7a765a3113bb4740db453aabff61.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

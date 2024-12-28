@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://1srspe7a3fpa"
+path="res://.godot/imported/Entrance.obj-3fff5d894c5a4b3fdd120c2555f05800.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Entrance.obj-3fff5d894c5a4b3fdd120c2555f05800.mesh"]
+
+source_file="res://Scenes/Apartment/Outdoors/Entrance/Entrance.obj"
+dest_files=["res://.godot/imported/Entrance.obj-3fff5d894c5a4b3fdd120c2555f05800.mesh", "res://.godot/imported/Entrance.obj-3fff5d894c5a4b3fdd120c2555f05800.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

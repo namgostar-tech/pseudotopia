@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://re8n0vg0eky6"]
+
+[ext_resource type="Texture2D" uid="uid://b56i87h2rgrvv" path="res://Scenes/Apartment/Reception/ReceptionSign/ReceptionSign.png" id="1_sr75h"]
+[ext_resource type="ArrayMesh" uid="uid://ue64cio3us4l" path="res://Scenes/Apartment/Reception/ReceptionSign/ReceptionSign.obj" id="2_2t7n0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kvcq1"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_sr75h")
+texture_filter = 0
+
+[sub_resource type="FontVariation" id="FontVariation_cq83r"]
+variation_embolden = 0.5
+
+[node name="WelcomeSign" type="Node3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+
+[node name="WelcomeSign" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_kvcq1")
+mesh = ExtResource("2_2t7n0")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -0.138898, -0.00813796, -0.00311559)
+pixel_size = 0.0175
+shaded = true
+texture_filter = 0
+modulate = Color(0.17942, 0.148128, 0.12614, 1)
+outline_modulate = Color(0.164051, 0.0719409, 0.0251731, 0.388235)
+text = "WELCOME"
+font = SubResource("FontVariation_cq83r")
+font_size = 24
+outline_size = 5

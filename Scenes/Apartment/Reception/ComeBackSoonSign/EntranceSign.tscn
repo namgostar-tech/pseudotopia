@@ -1,0 +1,31 @@
+[gd_scene load_steps=5 format=3 uid="uid://dk4s5ychfflru"]
+
+[ext_resource type="Texture2D" uid="uid://cfhelmw83wmcp" path="res://Scenes/Apartment/Reception/ComeBackSoonSign/ComeBackSoonSign.png" id="1_potdm"]
+[ext_resource type="ArrayMesh" uid="uid://v8rt5j1lx1f3" path="res://Scenes/Apartment/Reception/ComeBackSoonSign/ComeBackSoonSign.obj" id="2_fnpmv"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_asvxi"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_potdm")
+texture_filter = 0
+
+[sub_resource type="FontVariation" id="FontVariation_cq83r"]
+variation_embolden = 0.5
+
+[node name="EntranceSign" type="Node3D"]
+
+[node name="EntranceSign" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_asvxi")
+mesh = ExtResource("2_fnpmv")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, -0.0174868, -0.136498)
+pixel_size = 0.018
+shaded = true
+texture_filter = 0
+modulate = Color(0.17942, 0.148128, 0.12614, 1)
+outline_modulate = Color(0.164051, 0.0719409, 0.0251731, 0.388235)
+text = "UTOPI APARTMENTS"
+font = SubResource("FontVariation_cq83r")
+font_size = 24
+outline_size = 5

@@ -1,0 +1,17 @@
+[gd_scene load_steps=4 format=3 uid="uid://djwc1rd2rewwe"]
+
+[ext_resource type="Texture2D" uid="uid://ry26cnrn5sdk" path="res://Scenes/Apartment/Advertisement/Advertisement.png" id="1_wvo6o"]
+[ext_resource type="ArrayMesh" uid="uid://bmy4bgm66vvwi" path="res://Scenes/Apartment/Advertisement/Advertisement.obj" id="2_abdt1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bs8f5"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_wvo6o")
+texture_filter = 0
+
+[node name="Advertisement" type="Node3D"]
+
+[node name="Advertisement" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_bs8f5")
+mesh = ExtResource("2_abdt1")
