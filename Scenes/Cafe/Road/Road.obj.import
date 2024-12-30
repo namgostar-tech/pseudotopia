@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b6lxdt1y22whm"
+path="res://.godot/imported/Road.obj-f924cc79dadb79606bf8ed5a35df44b6.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Road.obj-f924cc79dadb79606bf8ed5a35df44b6.mesh"]
+
+source_file="res://Scenes/Cafe/Road/Road.obj"
+dest_files=["res://.godot/imported/Road.obj-f924cc79dadb79606bf8ed5a35df44b6.mesh", "res://.godot/imported/Road.obj-f924cc79dadb79606bf8ed5a35df44b6.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://ctdrra0xc6f41"
+path="res://.godot/imported/Leaves.obj-ac30522e0afff53447791d7bdf12c953.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Leaves.obj-ac30522e0afff53447791d7bdf12c953.mesh"]
+
+source_file="res://Scenes/Cafe/FirNoSpec/Leaves.obj"
+dest_files=["res://.godot/imported/Leaves.obj-ac30522e0afff53447791d7bdf12c953.mesh", "res://.godot/imported/Leaves.obj-ac30522e0afff53447791d7bdf12c953.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dgqndo13rolfs"
+path="res://.godot/imported/Bottle.obj-a3b5d2c2ef56c0c4ddeb43c605a2ef30.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Bottle.obj-a3b5d2c2ef56c0c4ddeb43c605a2ef30.mesh"]
+
+source_file="res://Scenes/Cafe/Bottle/Bottle.obj"
+dest_files=["res://.godot/imported/Bottle.obj-a3b5d2c2ef56c0c4ddeb43c605a2ef30.mesh", "res://.godot/imported/Bottle.obj-a3b5d2c2ef56c0c4ddeb43c605a2ef30.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

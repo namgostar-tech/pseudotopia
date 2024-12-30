@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dq52rboo26poo"
+path="res://.godot/imported/OtherWindows.obj-d8fc48c1e4eb18f0b276abf56b242341.mesh"
+
+[deps]
+
+files=["res://.godot/imported/OtherWindows.obj-d8fc48c1e4eb18f0b276abf56b242341.mesh"]
+
+source_file="res://Scenes/Cafe/Window/OtherWindows.obj"
+dest_files=["res://.godot/imported/OtherWindows.obj-d8fc48c1e4eb18f0b276abf56b242341.mesh", "res://.godot/imported/OtherWindows.obj-d8fc48c1e4eb18f0b276abf56b242341.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

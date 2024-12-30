@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://k6vjoex03xc"
+path="res://.godot/imported/Roof.obj-d6fd364e2d19f9d5a8681ec6a2d6cd6b.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Roof.obj-d6fd364e2d19f9d5a8681ec6a2d6cd6b.mesh"]
+
+source_file="res://Scenes/Cafe/Roof/Roof.obj"
+dest_files=["res://.godot/imported/Roof.obj-d6fd364e2d19f9d5a8681ec6a2d6cd6b.mesh", "res://.godot/imported/Roof.obj-d6fd364e2d19f9d5a8681ec6a2d6cd6b.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

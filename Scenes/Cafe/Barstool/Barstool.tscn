@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://c7r24pyh0a4og"]
+
+[ext_resource type="Texture2D" uid="uid://bs3n4xc4mvqlh" path="res://Scenes/Cafe/Barstool/Barstool.png" id="1_rns43"]
+[ext_resource type="ArrayMesh" uid="uid://bqbe5me0wuqkl" path="res://Scenes/Cafe/Barstool/Barstool.obj" id="2_twkf2"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l5rw7"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_rns43")
+texture_filter = 0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_amek7"]
+points = PackedVector3Array(-0.270896, -0.0380915, -5.30481e-05, -0.191558, -0.0380915, 0.191505, -0.270896, 0.0334647, -5.30481e-05, -0.191558, -0.0380915, -0.191558, -0.251804, -0.647061, -0.036275, -0.251804, -0.647061, 0.036222, -5.30481e-05, -0.0380915, 0.270896, -0.191558, 0.0334647, 0.191505, -0.036275, -0.647061, 0.251751, -0.14563, 0.074576, 0.145577, -0.20593, 0.074576, -5.30481e-05, -0.14563, 0.074576, -0.14563, -0.191558, 0.0334647, -0.191558, -5.30481e-05, -0.0380915, -0.270896, -0.036275, -0.647061, -0.251804, 0.191505, -0.0380915, 0.191505, -5.30481e-05, 0.0334647, 0.270896, 0.036222, -0.647061, 0.251751, -5.30481e-05, 0.074576, 0.205877, -5.30481e-05, 0.074576, -0.20593, -5.30481e-05, 0.0334647, -0.270896, 0.191505, -0.0380915, -0.191558, 0.036222, -0.647061, -0.251804, 0.270896, -0.0380915, -5.30481e-05, 0.191505, 0.0334647, 0.191505, 0.251751, -0.647061, 0.036222, 0.145577, 0.074576, 0.145577, 0.145577, 0.074576, -0.14563, 0.191505, 0.0334647, -0.191558, 0.251751, -0.647061, -0.036275, 0.270896, 0.0334647, -5.30481e-05, 0.205877, 0.074576, -5.30481e-05)
+
+[node name="Barstool" type="Node3D"]
+
+[node name="Barstool" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_l5rw7")
+mesh = ExtResource("2_twkf2")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Barstool"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Barstool/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_amek7")

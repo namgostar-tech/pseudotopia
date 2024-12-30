@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://ds2jucl1ja2ti"
+path="res://.godot/imported/Wall.obj-5888f78a3d7118005850facc924fdbf2.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Wall.obj-5888f78a3d7118005850facc924fdbf2.mesh"]
+
+source_file="res://Scenes/Cafe/Houses/Wall.obj"
+dest_files=["res://.godot/imported/Wall.obj-5888f78a3d7118005850facc924fdbf2.mesh", "res://.godot/imported/Wall.obj-5888f78a3d7118005850facc924fdbf2.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

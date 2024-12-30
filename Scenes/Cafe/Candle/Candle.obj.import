@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cbytu2aphdkcl"
+path="res://.godot/imported/Candle.obj-3b29683a6ef8f74223e8d72022a578c9.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Candle.obj-3b29683a6ef8f74223e8d72022a578c9.mesh"]
+
+source_file="res://Scenes/Cafe/Candle/Candle.obj"
+dest_files=["res://.godot/imported/Candle.obj-3b29683a6ef8f74223e8d72022a578c9.mesh", "res://.godot/imported/Candle.obj-3b29683a6ef8f74223e8d72022a578c9.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

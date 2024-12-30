@@ -1,0 +1,171 @@
+[gd_scene load_steps=25 format=3 uid="uid://ev572oho307b"]
+
+[ext_resource type="Texture2D" uid="uid://q2diiv6elnt" path="res://Scenes/Cafe/Houses/House.png" id="1_14rs8"]
+[ext_resource type="ArrayMesh" uid="uid://bavay70gy87o0" path="res://Scenes/Cafe/Houses/House.obj" id="2_8j72y"]
+[ext_resource type="PackedScene" uid="uid://cycrpfufhivsw" path="res://Scenes/Apartment/MetalDoor/MetalDoor.tscn" id="3_826tf"]
+[ext_resource type="Texture2D" uid="uid://ba5ottyft1xte" path="res://Scenes/Cafe/Houses/Wall.png" id="3_o17ox"]
+[ext_resource type="ArrayMesh" uid="uid://ds2jucl1ja2ti" path="res://Scenes/Cafe/Houses/Wall.obj" id="4_pxv6q"]
+[ext_resource type="Texture2D" uid="uid://ctyjiwiay436y" path="res://Scenes/Apartment/Window/Window.png" id="4_qpqur"]
+[ext_resource type="ArrayMesh" uid="uid://cdcjrfax2ni7n" path="res://Scenes/Apartment/Window/Window.obj" id="5_6x0yr"]
+[ext_resource type="Texture2D" uid="uid://v66ba2as4uf0" path="res://Scenes/Apartment/Fence/Fence.png" id="6_koytb"]
+[ext_resource type="Texture2D" uid="uid://prvqsvakowwl" path="res://Scenes/Apartment/Fence/BarbedWire.png" id="7_0kfre"]
+[ext_resource type="PackedScene" uid="uid://i0f661a2qwy2" path="res://Scenes/Cafe/FirNoSpec/Fir.tscn" id="8_x0jdw"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ht5mr"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_14rs8")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2i2xm"]
+cull_mode = 1
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("3_o17ox")
+texture_filter = 0
+
+[sub_resource type="Gradient" id="Gradient_eia46"]
+colors = PackedColorArray(0.490978, 0.524518, 0.390618, 1, 0.625977, 0.71431, 0.59957, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1mf7q"]
+frequency = 0.0069
+fractal_octaves = 9
+fractal_gain = 0.839
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jcwu4"]
+in_3d_space = true
+seamless = true
+color_ramp = SubResource("Gradient_eia46")
+noise = SubResource("FastNoiseLite_1mf7q")
+
+[sub_resource type="Gradient" id="Gradient_jjwau"]
+offsets = PackedFloat32Array(0, 0.162963, 0.392593, 0.607407, 0.814815, 1)
+colors = PackedColorArray(0.834097, 0.803808, 0.774421, 1, 1, 1, 1, 1, 0.773114, 0.734702, 0.69734, 1, 0.91969, 0.913339, 0.907113, 1, 0.768631, 0.740833, 0.713701, 1, 0.858437, 0.847242, 0.836267, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pqa24"]
+frequency = 0.1066
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_y0qy3"]
+in_3d_space = true
+seamless = true
+color_ramp = SubResource("Gradient_jjwau")
+noise = SubResource("FastNoiseLite_pqa24")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8udl5"]
+albedo_texture = SubResource("NoiseTexture2D_jcwu4")
+detail_enabled = true
+detail_blend_mode = 3
+detail_albedo = SubResource("NoiseTexture2D_y0qy3")
+uv1_scale = Vector3(0.045, 0.045, 0.045)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+distance_fade_min_distance = 200.0
+distance_fade_max_distance = 75.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jr83l"]
+transparency = 4
+cull_mode = 2
+albedo_texture = ExtResource("4_qpqur")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s5f4v"]
+transparency = 4
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("6_koytb")
+uv1_scale = Vector3(0.111, 0.333, 0.333)
+uv1_offset = Vector3(0, -0.5, 0)
+uv1_triplanar = true
+texture_filter = 0
+distance_fade_mode = 1
+distance_fade_min_distance = 200.0
+distance_fade_max_distance = 75.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_2bnn2"]
+size = Vector2(22.2, 3)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7oofe"]
+transparency = 4
+cull_mode = 2
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("7_0kfre")
+uv1_scale = Vector3(0.111, 1, 0.333)
+uv1_offset = Vector3(0, -0.856, 0)
+uv1_triplanar = true
+texture_filter = 0
+distance_fade_mode = 1
+distance_fade_min_distance = 200.0
+distance_fade_max_distance = 75.0
+
+[sub_resource type="QuadMesh" id="QuadMesh_asane"]
+size = Vector2(22.2, 0.844)
+center_offset = Vector3(0, 0.422, 0)
+
+[node name="House1" type="Node3D"]
+
+[node name="House" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
+material_override = SubResource("StandardMaterial3D_ht5mr")
+mesh = ExtResource("2_8j72y")
+
+[node name="Wall" type="MeshInstance3D" parent="."]
+transform = Transform3D(1.00772, 0, 0, 0, 1.00772, 0, 0, 0, 1.00772, 0, 1.4774, 3.15776)
+material_override = SubResource("StandardMaterial3D_2i2xm")
+mesh = ExtResource("4_pxv6q")
+
+[node name="CSGBox3D" type="CSGBox3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.476884, 0)
+material_override = SubResource("StandardMaterial3D_8udl5")
+size = Vector3(22.2, 1, 25)
+
+[node name="MetalDoor" parent="." instance=ExtResource("3_826tf")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -3.79634, 1.25111, 9.36634)
+
+[node name="Window" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -1.26159, 2.54885, 9.37751)
+material_override = SubResource("StandardMaterial3D_jr83l")
+mesh = ExtResource("5_6x0yr")
+
+[node name="Window2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 1.9158, 1.9983, 9.37751)
+material_override = SubResource("StandardMaterial3D_jr83l")
+mesh = ExtResource("5_6x0yr")
+
+[node name="Window3" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 5.64069, 0.999592, 7.97799)
+material_override = SubResource("StandardMaterial3D_jr83l")
+mesh = ExtResource("5_6x0yr")
+
+[node name="Window4" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -5.45174, 2.42578, 8.04037)
+material_override = SubResource("StandardMaterial3D_jr83l")
+mesh = ExtResource("5_6x0yr")
+
+[node name="Window5" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -5.45174, 1.37499, 5.53306)
+material_override = SubResource("StandardMaterial3D_jr83l")
+mesh = ExtResource("5_6x0yr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 1.06581e-14, 0, 1, 0, -1.06581e-14, 0, 1, 0, 1.416, 12.3268)
+material_override = SubResource("StandardMaterial3D_s5f4v")
+mesh = SubResource("QuadMesh_2bnn2")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, -2.8533e-08, 1.05972e-08, 2.8533e-08, 0.757565, -0.65276, 1.05972e-08, 0.65276, 0.757565, 0, 2.91381, 12.3268)
+material_override = SubResource("StandardMaterial3D_7oofe")
+mesh = SubResource("QuadMesh_asane")
+
+[node name="Fir9" parent="." instance=ExtResource("8_x0jdw")]
+transform = Transform3D(-1.09489, 0, -0.715763, 0, 1.30809, 0, 0.715763, 0, -1.09489, -8.4572, 1.416, 7.18073)
+
+[node name="Fir10" parent="." instance=ExtResource("8_x0jdw")]
+transform = Transform3D(-1.09489, 0, -0.715763, 0, 1.30809, 0, 0.715763, 0, -1.09489, 8.10186, 1.416, 10.2722)
+
+[node name="Fir11" parent="." instance=ExtResource("8_x0jdw")]
+transform = Transform3D(-0.856531, 0, -0.988663, 0, 1.30809, 0, 0.988663, 0, -0.856531, 8.70595, 0.874815, -0.49472)
+
+[node name="Fir12" parent="." instance=ExtResource("8_x0jdw")]
+transform = Transform3D(-0.391589, 0, -1.2481, 0, 1.30809, 0, 1.2481, 0, -0.391589, -8.27953, 0.620188, -2.9466)

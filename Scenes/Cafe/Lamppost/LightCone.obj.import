@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dsl5tk66ke55m"
+path="res://.godot/imported/LightCone.obj-7287a34689c710c4a6510ddd9640ccf5.mesh"
+
+[deps]
+
+files=["res://.godot/imported/LightCone.obj-7287a34689c710c4a6510ddd9640ccf5.mesh"]
+
+source_file="res://Scenes/Cafe/Lamppost/LightCone.obj"
+dest_files=["res://.godot/imported/LightCone.obj-7287a34689c710c4a6510ddd9640ccf5.mesh", "res://.godot/imported/LightCone.obj-7287a34689c710c4a6510ddd9640ccf5.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

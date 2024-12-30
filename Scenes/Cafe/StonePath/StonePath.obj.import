@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://snijurgycfdg"
+path="res://.godot/imported/StonePath.obj-ec0259682f60bee5abbe5eca6a60e82d.mesh"
+
+[deps]
+
+files=["res://.godot/imported/StonePath.obj-ec0259682f60bee5abbe5eca6a60e82d.mesh"]
+
+source_file="res://Scenes/Cafe/StonePath/StonePath.obj"
+dest_files=["res://.godot/imported/StonePath.obj-ec0259682f60bee5abbe5eca6a60e82d.mesh", "res://.godot/imported/StonePath.obj-ec0259682f60bee5abbe5eca6a60e82d.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

@@ -1,0 +1,31 @@
+[gd_scene load_steps=7 format=3 uid="uid://bym5yhshakugr"]
+
+[ext_resource type="Texture2D" uid="uid://djec27xwtjsn5" path="res://Scenes/Cafe/Sign/Sign.png" id="1_uduqw"]
+[ext_resource type="ArrayMesh" uid="uid://6es6mapsfhx" path="res://Scenes/Cafe/Sign/Sign.obj" id="2_fhnul"]
+[ext_resource type="Texture2D" uid="uid://whg1vrol1hp1" path="res://Scenes/Cafe/Sign/CafeSairas.png" id="3_55pu8"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ggq6h"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_uduqw")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ghu3l"]
+transparency = 4
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("3_55pu8")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_u6hur"]
+
+[node name="Sign" type="Node3D"]
+
+[node name="Sign" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_ggq6h")
+mesh = ExtResource("2_fhnul")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.655941, 0, 0, 0, -1.40396e-08, -0.321189, 0, 0.321189, -1.40396e-08, 0, 0.125193, 0.063194)
+material_override = SubResource("StandardMaterial3D_ghu3l")
+mesh = SubResource("PlaneMesh_u6hur")

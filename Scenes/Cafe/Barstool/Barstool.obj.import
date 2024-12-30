@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://bqbe5me0wuqkl"
+path="res://.godot/imported/Barstool.obj-a28cd4cac2817fe95773f6363f766458.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Barstool.obj-a28cd4cac2817fe95773f6363f766458.mesh"]
+
+source_file="res://Scenes/Cafe/Barstool/Barstool.obj"
+dest_files=["res://.godot/imported/Barstool.obj-a28cd4cac2817fe95773f6363f766458.mesh", "res://.godot/imported/Barstool.obj-a28cd4cac2817fe95773f6363f766458.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

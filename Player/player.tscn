@@ -1,4 +1,4 @@
-[gd_scene load_steps=40 format=3 uid="uid://yyj8cyp2e5ay"]
+[gd_scene load_steps=43 format=3 uid="uid://yyj8cyp2e5ay"]
 
 [ext_resource type="Script" path="res://Player/fps_controller.gd" id="1_wdnj8"]
 [ext_resource type="Script" path="res://Player/InteractionRay.gd" id="2_q05cu"]
@@ -342,6 +342,21 @@ shader_parameter/radius = 0.0
 shader_parameter/steps = 32
 shader_parameter/brightness = 1.0
 
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_447ye"]
+blend_mode = 3
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_jrbss"]
+interpolation_mode = 2
+interpolation_color_space = 1
+offsets = PackedFloat32Array(0.762376, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.277528, 0.277528, 0.277528, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fnrbv"]
+gradient = SubResource("Gradient_jrbss")
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("CAMERA_CONTROLLER", "CAMERA", "ANIMATION_PLAYER", "CROUCH_SHAPECAST", "PAUSE_MENU", "RETICLE", "INTERACTION_RAY", "STATE_MACHINE", "INVENTORY_INTERFACE", "HAND", "HAND_REFERENCE", "PHONE_REFERENCE", "FOOD_REFERENCE", "PHONE_VIEWPORT", "EYES_CLOSED")]
 floor_snap_length = 0.02
 platform_on_leave = 2
@@ -627,6 +642,16 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+material = SubResource("CanvasItemMaterial_447ye")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("GradientTexture2D_fnrbv")
 
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]
 

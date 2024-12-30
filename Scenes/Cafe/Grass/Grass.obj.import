@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://crm2coo72r672"
+path="res://.godot/imported/Grass.obj-04976d0f1def1f7db9978c8ada648da6.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Grass.obj-04976d0f1def1f7db9978c8ada648da6.mesh"]
+
+source_file="res://Scenes/Cafe/Grass/Grass.obj"
+dest_files=["res://.godot/imported/Grass.obj-04976d0f1def1f7db9978c8ada648da6.mesh", "res://.godot/imported/Grass.obj-04976d0f1def1f7db9978c8ada648da6.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false
