@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://f5ng3qu4fpms"
+path="res://.godot/imported/DataCenter.obj-c8622ba459bc328f093c2788acdf508c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/DataCenter.obj-c8622ba459bc328f093c2788acdf508c.mesh"]
+
+source_file="res://Scenes/DataCenter/DataCenter.obj"
+dest_files=["res://.godot/imported/DataCenter.obj-c8622ba459bc328f093c2788acdf508c.mesh", "res://.godot/imported/DataCenter.obj-c8622ba459bc328f093c2788acdf508c.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

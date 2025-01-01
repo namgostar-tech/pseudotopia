@@ -150,3 +150,20 @@ func pick_up(new_drop : Drop):
 				container.put_slot(new_slot)
 				new_drop.queue_free()
 				break
+
+func give(item : Item, quantity : int):
+	var new_slot = Slot.new()
+	new_slot.item = item
+	new_slot.quantity = quantity
+	var same_item_container : ItemContainer
+	for container in PRIMARY_INVENTORY.item_containers:
+		if container.slot and container.slot.item == new_slot.item:
+			same_item_container = container
+			break
+	if same_item_container and same_item_container.slot.item.stackable:
+		same_item_container.slot.quantity += new_slot.quantity
+	else:
+		for container in PRIMARY_INVENTORY.item_containers:
+			if !container.slot:
+				container.put_slot(new_slot)
+				break

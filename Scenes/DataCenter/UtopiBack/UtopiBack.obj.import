@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dl7bu0gvvi8ga"
+path="res://.godot/imported/UtopiBack.obj-1beba1a74cd7006f80eaa240fc22b6fd.mesh"
+
+[deps]
+
+files=["res://.godot/imported/UtopiBack.obj-1beba1a74cd7006f80eaa240fc22b6fd.mesh"]
+
+source_file="res://Scenes/DataCenter/UtopiBack/UtopiBack.obj"
+dest_files=["res://.godot/imported/UtopiBack.obj-1beba1a74cd7006f80eaa240fc22b6fd.mesh", "res://.godot/imported/UtopiBack.obj-1beba1a74cd7006f80eaa240fc22b6fd.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

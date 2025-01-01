@@ -1,7 +1,8 @@
-[gd_scene load_steps=5 format=3 uid="uid://dk4s5ychfflru"]
+[gd_scene load_steps=6 format=3 uid="uid://dk4s5ychfflru"]
 
 [ext_resource type="Texture2D" uid="uid://cfhelmw83wmcp" path="res://Scenes/Apartment/Reception/ComeBackSoonSign/ComeBackSoonSign.png" id="1_potdm"]
 [ext_resource type="ArrayMesh" uid="uid://v8rt5j1lx1f3" path="res://Scenes/Apartment/Reception/ComeBackSoonSign/ComeBackSoonSign.obj" id="2_fnpmv"]
+[ext_resource type="Texture2D" uid="uid://c0qev2whqtdlf" path="res://Scenes/UtopiSmall.png" id="3_i6mr6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_asvxi"]
 diffuse_mode = 2
@@ -19,13 +20,20 @@ material_override = SubResource("StandardMaterial3D_asvxi")
 mesh = ExtResource("2_fnpmv")
 
 [node name="Label3D" type="Label3D" parent="."]
-transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, -0.0174868, -0.136498)
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.0504377, -0.0174868, -0.136498)
 pixel_size = 0.018
 shaded = true
 texture_filter = 0
 modulate = Color(0.17942, 0.148128, 0.12614, 1)
 outline_modulate = Color(0.164051, 0.0719409, 0.0251731, 0.388235)
-text = "UTOPI APARTMENTS"
+text = "             APARTMENTS"
 font = SubResource("FontVariation_cq83r")
 font_size = 24
 outline_size = 5
+
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(-0.842091, 0, -7.36179e-08, 0, 0.842091, 0, 7.36179e-08, 0, -0.842091, 1.47504, -0.0480471, -0.140918)
+modulate = Color(0.18701, 0.163933, 0.154043, 1)
+shaded = true
+texture_filter = 0
+texture = ExtResource("3_i6mr6")

@@ -1,0 +1,22 @@
+[gd_scene load_steps=5 format=3 uid="uid://ox7l37ymqcxx"]
+
+[ext_resource type="Texture2D" uid="uid://t2gyeq1210hp" path="res://Scenes/Apartment/Reception/Bench/Bench.png" id="1_s43tk"]
+[ext_resource type="ArrayMesh" uid="uid://dhfnrdvt0apjl" path="res://Scenes/Apartment/Reception/Bench/Bench.obj" id="2_yhqxd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_esp1t"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_s43tk")
+texture_filter = 0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_yqj5w"]
+points = PackedVector3Array(0.277229, 0.2517, 1.14357, -0.3, -0.366638, -1.33167, -0.3, 0.0909894, -1.33167, -0.3, 0.0909894, 1.33167, 0.273863, -0.357272, 1.2917, 0.294219, 0.0967929, -1.38476, -0.3, -0.366638, 1.33167, 0.273863, -0.357272, -1.2917, -0.294622, 0.2517, -1.14357, -0.294622, 0.2517, 1.14357, 0.277229, 0.2517, -1.14357, 0.294219, 0.0967929, 1.38476, 0.295811, 0.184565, -1.34843, 0.295811, 0.184565, 1.34843, -0.3, 0.215797, -1.24825, -0.3, 0.215797, 1.24825, 0.287233, 0.220091, 1.26807, 0.287233, 0.220091, -1.26807, -0.3, 0.174194, 1.28996, -0.3, 0.174194, -1.28996)
+
+[node name="Bench" type="StaticBody3D"]
+
+[node name="Bench" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_esp1t")
+mesh = ExtResource("2_yhqxd")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_yqj5w")

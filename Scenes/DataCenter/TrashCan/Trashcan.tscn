@@ -1,0 +1,23 @@
+[gd_scene load_steps=5 format=3 uid="uid://b2mhkd54q2qa3"]
+
+[ext_resource type="Texture2D" uid="uid://bl1mjmld66hju" path="res://Scenes/DataCenter/TrashCan/TrashCan.png" id="1_11gke"]
+[ext_resource type="ArrayMesh" uid="uid://bocujv1pqwm4l" path="res://Scenes/DataCenter/TrashCan/Trashcan.obj" id="2_wmgmn"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_huxlb"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_11gke")
+texture_filter = 0
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ee628"]
+height = 1.01004
+radius = 0.422026
+
+[node name="Trashcan" type="StaticBody3D"]
+
+[node name="Trashcan" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_huxlb")
+mesh = ExtResource("2_wmgmn")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_ee628")

@@ -21,6 +21,13 @@ func _ready():
 		#if slot_array[i]:
 			#item_containers[i].put_slot(slot_array[i])
 
+func clear_inv():
+	slot_array.clear()
+	for item_container in item_containers:
+		item_container.slot = null
+		if item_container.item_holder.get_child_count() > 0:
+			item_container.item_holder.get_child(0).queue_free()
+
 func save_inv_array():
 	var save_array : Array = []
 	for i in ITEM_CONTAINER_COUNT:

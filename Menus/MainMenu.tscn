@@ -1,26 +1,23 @@
-[gd_scene load_steps=10 format=3 uid="uid://bv23s47auwton"]
+[gd_scene load_steps=11 format=3 uid="uid://bv23s47auwton"]
 
 [ext_resource type="Script" path="res://Menus/main_menu.gd" id="1_et3sl"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="1_ftnd6"]
+[ext_resource type="Texture2D" uid="uid://bfowv3ys5wuy4" path="res://Menus/pseudotopia.png" id="2_23l3p"]
 
-[sub_resource type="Gradient" id="Gradient_6tmjh"]
-colors = PackedColorArray(0.93, 0.93, 0.93, 1, 0.95, 0.95, 0.95, 1)
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e7nmd"]
+bg_color = Color(0.0562916, 0.0562916, 0.0562916, 1)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_myjig"]
-gradient = SubResource("Gradient_6tmjh")
-width = 256
-height = 256
-fill = 1
-fill_from = Vector2(0.5, 0.5)
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mp6ft"]
 
-[sub_resource type="FontVariation" id="FontVariation_q7sr6"]
-base_font = ExtResource("1_ftnd6")
-variation_embolden = 0.21
+[sub_resource type="SystemFont" id="SystemFont_kskoe"]
+font_names = PackedStringArray("Sans-Serif")
+font_stretch = 75
+oversampling = 10.0
 
-[sub_resource type="LabelSettings" id="LabelSettings_4hon8"]
-font = SubResource("FontVariation_q7sr6")
-font_size = 72
-font_color = Color(0, 0, 0, 1)
+[sub_resource type="Theme" id="Theme_fsme0"]
+default_font = SubResource("SystemFont_kskoe")
+Button/styles/hover = SubResource("StyleBoxFlat_e7nmd")
+Button/styles/normal = SubResource("StyleBoxEmpty_mp6ft")
 
 [sub_resource type="FontVariation" id="FontVariation_708to"]
 base_font = ExtResource("1_ftnd6")
@@ -28,7 +25,7 @@ variation_embolden = -0.21
 
 [sub_resource type="LabelSettings" id="LabelSettings_st31m"]
 font = SubResource("FontVariation_708to")
-font_size = 20
+font_size = 12
 font_color = Color(0, 0, 0, 1)
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x8xc2"]
@@ -45,6 +42,7 @@ offset_left = -150.0
 offset_right = 150.0
 grow_horizontal = 2
 grow_vertical = 2
+theme = SubResource("Theme_fsme0")
 script = ExtResource("1_et3sl")
 
 [node name="TextureRect" type="TextureRect" parent="."]
@@ -57,7 +55,6 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
-texture = SubResource("GradientTexture2D_myjig")
 
 [node name="Main" type="VBoxContainer" parent="."]
 layout_mode = 1
@@ -67,37 +64,38 @@ anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
 offset_left = -152.0
-offset_top = -120.0
+offset_top = -110.0
 offset_right = 152.0
-offset_bottom = 120.0
+offset_bottom = 110.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/separation = 12
 
-[node name="Label" type="Label" parent="Main"]
+[node name="TextureRect" type="TextureRect" parent="Main"]
+custom_minimum_size = Vector2(0, 120)
 layout_mode = 2
-text = "UtopiOS"
-label_settings = SubResource("LabelSettings_4hon8")
-horizontal_alignment = 1
+texture = ExtResource("2_23l3p")
+expand_mode = 1
+stretch_mode = 6
 
-[node name="Label2" type="Label" parent="Main/Label"]
+[node name="Label2" type="Label" parent="Main/TextureRect"]
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -137.5
-offset_top = -3.0
-offset_right = 137.5
-offset_bottom = 24.0
+offset_left = -82.5
+offset_top = -8.99998
+offset_right = 82.5
+offset_bottom = 8.00002
 grow_horizontal = 2
 grow_vertical = 0
 text = "v0.1 - Roshan Namgostar"
 label_settings = SubResource("LabelSettings_st31m")
 
 [node name="HSeparator" type="HSeparator" parent="Main"]
-custom_minimum_size = Vector2(0, 20)
+custom_minimum_size = Vector2(0, 3.259)
 layout_mode = 2
 theme_override_styles/separator = SubResource("StyleBoxEmpty_x8xc2")
 

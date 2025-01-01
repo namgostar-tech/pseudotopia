@@ -1,0 +1,24 @@
+[gd_scene load_steps=6 format=3 uid="uid://by78rciku2cxs"]
+
+[ext_resource type="Script" path="res://Scenes/DataCenter/Fan/fan.gd" id="1_b5gcf"]
+[ext_resource type="Texture2D" uid="uid://dbi8xinu5b81u" path="res://Scenes/DataCenter/Fan/Fan.png" id="1_h24h8"]
+[ext_resource type="ArrayMesh" uid="uid://dohh8dmprecld" path="res://Scenes/DataCenter/Fan/Fan.obj" id="2_722rv"]
+[ext_resource type="ArrayMesh" uid="uid://oj5v2qwomee7" path="res://Scenes/DataCenter/Fan/Blades.obj" id="3_emrve"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_depkm"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_h24h8")
+texture_filter = 0
+
+[node name="Fan" type="Node3D"]
+script = ExtResource("1_b5gcf")
+
+[node name="Fan" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_depkm")
+mesh = ExtResource("2_722rv")
+
+[node name="Blades" type="MeshInstance3D" parent="Fan"]
+material_override = SubResource("StandardMaterial3D_depkm")
+mesh = ExtResource("3_emrve")
+skeleton = NodePath("../..")

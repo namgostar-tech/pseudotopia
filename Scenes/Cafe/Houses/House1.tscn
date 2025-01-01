@@ -116,9 +116,9 @@ material_override = SubResource("StandardMaterial3D_2i2xm")
 mesh = ExtResource("4_pxv6q")
 
 [node name="CSGBox3D" type="CSGBox3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.476884, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.476884, 1.42383)
 material_override = SubResource("StandardMaterial3D_8udl5")
-size = Vector3(22.2, 1, 25)
+size = Vector3(22.2, 1, 22.2)
 
 [node name="MetalDoor" parent="." instance=ExtResource("3_826tf")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -3.79634, 1.25111, 9.36634)

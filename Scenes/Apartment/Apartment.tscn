@@ -1,4 +1,4 @@
-[gd_scene load_steps=160 format=3 uid="uid://bpu5f3ir3c2n7"]
+[gd_scene load_steps=162 format=3 uid="uid://bpu5f3ir3c2n7"]
 
 [ext_resource type="Script" path="res://Scenes/Apartment/Apartment.gd" id="1_ctcc6"]
 [ext_resource type="Texture2D" uid="uid://dbcekuovda1n" path="res://Scenes/Apartment/ApartmentTexture.png" id="2_hxpil"]
@@ -73,10 +73,11 @@
 [ext_resource type="Texture2D" uid="uid://cj23t3hhfvm7r" path="res://Scenes/Apartment/Outdoors/ParkingLot/ParkingLot.png" id="71_8maoc"]
 [ext_resource type="ArrayMesh" uid="uid://c5n8k8vj4yjb6" path="res://Scenes/Apartment/Outdoors/ParkingLot/ParkingLot.obj" id="72_bhwas"]
 [ext_resource type="Texture2D" uid="uid://v66ba2as4uf0" path="res://Scenes/Apartment/Fence/Fence.png" id="73_aj1dg"]
+[ext_resource type="PackedScene" uid="uid://0ohvfsvq8veu" path="res://Scenes/Cafe/Lamppost/LamppostPlus.tscn" id="73_loucw"]
 [ext_resource type="Texture2D" uid="uid://prvqsvakowwl" path="res://Scenes/Apartment/Fence/BarbedWire.png" id="74_6fsk3"]
 [ext_resource type="PackedScene" uid="uid://pa82dqw55lro" path="res://Models/Launchpad/LaunchPad.tscn" id="75_3fv7w"]
 
-[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w8llp"]
+[sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oydo7"]
 sky_top_color = Color(0.298089, 0.32032, 0.352071, 1)
 sky_horizon_color = Color(0.200911, 0.21762, 0.241484, 1)
 sky_curve = 1.47737
@@ -85,16 +86,24 @@ ground_horizon_color = Color(0.203922, 0.215686, 0.243137, 1)
 ground_curve = 0.342968
 
 [sub_resource type="Sky" id="Sky_ori8j"]
-sky_material = SubResource("ProceduralSkyMaterial_w8llp")
+sky_material = SubResource("ProceduralSkyMaterial_oydo7")
 
-[sub_resource type="Environment" id="Environment_1cvop"]
+[sub_resource type="Environment" id="Environment_ifrwd"]
 background_mode = 2
-background_energy_multiplier = 0.5
+background_energy_multiplier = 0.3
 sky = SubResource("Sky_ori8j")
 glow_enabled = true
+glow_normalized = true
 glow_bloom = 1.0
+fog_enabled = true
 fog_mode = 1
+fog_light_color = Color(0.09, 0.05022, 0.0198, 1)
 fog_density = 1.0
+fog_aerial_perspective = 1.0
+fog_sky_affect = 0.0
+fog_height_density = -0.03
+fog_depth_begin = 20.0
+fog_depth_end = 250.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_ab6o3"]
 size = Vector3(16.629, 3.75351, 51.103)
@@ -538,18 +547,27 @@ center_offset = Vector3(0, 0.422, 0)
 [sub_resource type="QuadMesh" id="QuadMesh_lcr7o"]
 size = Vector2(9.71, 3)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_b1kr1"]
+shading_mode = 0
+specular_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+uv1_offset = Vector3(0, 1.492, 0)
+uv1_triplanar = true
+
 [node name="Apartment" type="Node3D" node_paths=PackedStringArray("player", "world_environment")]
 script = ExtResource("1_ctcc6")
+save_path = "user://apartment_save.tres"
 player = NodePath("Player")
 world_environment = NodePath("WorldEnvironment")
 
 [node name="Player" parent="." instance=ExtResource("4_6ped5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.29683, 145.249, 1.55168)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.07814, -26.2014, 14.5158)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
-environment = SubResource("Environment_1cvop")
+environment = SubResource("Environment_ifrwd")
 
 [node name="FreeCam" parent="." instance=ExtResource("5_n4mq6")]
+visible = false
 
 [node name="YourFloor" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 145, 0)
@@ -1688,6 +1706,14 @@ skeleton = NodePath("../../..")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Outside/ParkingLot/Row/ParkingLot11/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_uuu5x")
 
+[node name="Lamppost" parent="Outside/ParkingLot/Row" instance=ExtResource("73_loucw")]
+
+[node name="Lamppost2" parent="Outside/ParkingLot/Row" instance=ExtResource("73_loucw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.19558, 0, -19.2892)
+
+[node name="Lamppost3" parent="Outside/ParkingLot/Row" instance=ExtResource("73_loucw")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -7.13976, 0, -19.2892)
+
 [node name="Row2" type="Node3D" parent="Outside/ParkingLot"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.991, 0, 0)
 
@@ -2165,5 +2191,104 @@ material_override = SubResource("StandardMaterial3D_12dua")
 mesh = SubResource("QuadMesh_dmm4m")
 
 [node name="LaunchPad" parent="." instance=ExtResource("75_3fv7w")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.85097, -26.1691, 13.0861)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.30367, -26.1691, 15.884)
+visible = false
 to_scene = "res://Scenes/Cafe/Cafe.tscn"
+
+[node name="Buildings" type="Node3D" parent="."]
+transform = Transform3D(-3.39642, 0, 2.96924e-07, 0, 3.39642, 0, -2.96924e-07, 0, -3.39642, -1.60953, -1.68764, 7.93201)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.689, 0, -334.97)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.5482, 0, -230.727)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 284.19, 0, -426.448)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -293.162, 0, -426.448)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.2348, -108.346, -672.267)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -297.921, 0, -201.795)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, -2.84217e-14, 0, 1, 0, 2.84217e-14, 0, 1, 796.935, 356.087, 579.812)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 952.283, 100)
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1691.82, 65.6599, 579.812)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 1000, 100)
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, -2.84217e-14, 0, 1, 0, 2.84217e-14, 0, 1, 1006.19, 86.3977, -6.67102)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 958.524, 100)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, -2.84217e-14, 0, 1, 0, 2.84217e-14, 0, 1, 1006.19, 306.709, 70.7316)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 926.418, 100)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 325.174, -31.7202, 206.847)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 536.25, 0, -86.97)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, -7.10543e-15, 0, 1, 0, 7.10543e-15, 0, 1, 536.25, 0, 142.761)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 536.25, -35.0364, -582.769)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 536.25, -43.3333, -203.865)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 536.25, -43.3333, -1096.72)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -613.69, 0, -135.249)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -613.69, -55.6986, -77.6566)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 261.007, 225.453, -155.444)
+material_override = SubResource("StandardMaterial3D_b1kr1")
+size = Vector3(100, 500, 100)

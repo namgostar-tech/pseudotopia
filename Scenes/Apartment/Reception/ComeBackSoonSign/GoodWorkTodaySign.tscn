@@ -1,0 +1,32 @@
+[gd_scene load_steps=5 format=3 uid="uid://bqqlik21gm7wn"]
+
+[ext_resource type="Texture2D" uid="uid://cfhelmw83wmcp" path="res://Scenes/Apartment/Reception/ComeBackSoonSign/ComeBackSoonSign.png" id="1_3qpth"]
+[ext_resource type="ArrayMesh" uid="uid://v8rt5j1lx1f3" path="res://Scenes/Apartment/Reception/ComeBackSoonSign/ComeBackSoonSign.obj" id="2_2i85l"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hgpm2"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_color = Color(0.248071, 0.296308, 0.331216, 1)
+albedo_texture = ExtResource("1_3qpth")
+texture_filter = 0
+
+[sub_resource type="FontVariation" id="FontVariation_cq83r"]
+variation_embolden = 0.5
+
+[node name="GoodWorkTodaySign" type="Node3D"]
+
+[node name="ComeBackSoonSign" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_hgpm2")
+mesh = ExtResource("2_2i85l")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, -0.0174868, -0.136498)
+pixel_size = 0.0195
+shaded = true
+texture_filter = 0
+modulate = Color(0.86543, 0.869749, 0.839528, 1)
+outline_modulate = Color(0.52, 0.5083, 0.442, 1)
+text = "GOOD WORK TODAY"
+font = SubResource("FontVariation_cq83r")
+font_size = 22
+outline_size = 5

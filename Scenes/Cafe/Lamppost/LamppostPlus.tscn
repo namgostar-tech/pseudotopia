@@ -1,0 +1,49 @@
+[gd_scene load_steps=7 format=3 uid="uid://0ohvfsvq8veu"]
+
+[ext_resource type="Script" path="res://Scenes/Cafe/Lamppost/lamppost.gd" id="1_754a7"]
+[ext_resource type="Texture2D" uid="uid://br0tnnj0ru417" path="res://Scenes/Cafe/Lamppost/Lamppost.png" id="2_i251e"]
+[ext_resource type="ArrayMesh" uid="uid://02r5buk181dl" path="res://Scenes/Cafe/Lamppost/Lamppost.obj" id="3_7cs3u"]
+[ext_resource type="ArrayMesh" uid="uid://dsl5tk66ke55m" path="res://Scenes/Cafe/Lamppost/LightCone.obj" id="4_qqxa6"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gnjsf"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("2_i251e")
+backlight_enabled = true
+backlight_texture = ExtResource("2_i251e")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6igvb"]
+transparency = 4
+blend_mode = 1
+diffuse_mode = 2
+specular_mode = 2
+albedo_color = Color(1, 1, 1, 0.027451)
+albedo_texture = ExtResource("2_i251e")
+backlight_enabled = true
+backlight_texture = ExtResource("2_i251e")
+texture_filter = 0
+
+[node name="Lamppost" type="Node3D"]
+script = ExtResource("1_754a7")
+
+[node name="Lamppost" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_gnjsf")
+mesh = ExtResource("3_7cs3u")
+
+[node name="Lightcone" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_6igvb")
+mesh = ExtResource("4_qqxa6")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.04017, 4.62087, 0)
+light_color = Color(1, 0.944, 0.86, 1)
+omni_range = 15.0
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, -1.04017, 5.05322, 0)
+light_color = Color(1, 0.959078, 0.903321, 1)
+light_energy = 16.0
+spot_range = 5.83976
+spot_angle = 32.3583
+spot_angle_attenuation = 3.73213

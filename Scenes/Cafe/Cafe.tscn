@@ -1,4 +1,4 @@
-[gd_scene load_steps=137 format=3 uid="uid://d1c5lp7ccnvi7"]
+[gd_scene load_steps=139 format=3 uid="uid://d1c5lp7ccnvi7"]
 
 [ext_resource type="Script" path="res://Scenes/Cafe/Cafe.gd" id="1_ltmnw"]
 [ext_resource type="PackedScene" uid="uid://yyj8cyp2e5ay" path="res://Player/player.tscn" id="2_k38qh"]
@@ -74,6 +74,7 @@
 [ext_resource type="PackedScene" uid="uid://ev572oho307b" path="res://Scenes/Cafe/Houses/House1.tscn" id="72_2jixe"]
 [ext_resource type="PackedScene" uid="uid://owwrnh1kh1fs" path="res://Scenes/Cafe/Houses/House2.tscn" id="73_5d4t8"]
 [ext_resource type="PackedScene" uid="uid://bqddybj6ed2ph" path="res://Scenes/Cafe/Houses/House3.tscn" id="74_mov3v"]
+[ext_resource type="PackedScene" uid="uid://pa82dqw55lro" path="res://Models/Launchpad/LaunchPad.tscn" id="75_xd3xl"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_w8llp"]
 sky_top_color = Color(0.298089, 0.32032, 0.352071, 1)
@@ -83,13 +84,13 @@ ground_bottom_color = Color(0.21, 0.21, 0.21, 1)
 ground_horizon_color = Color(0.203922, 0.215686, 0.243137, 1)
 ground_curve = 0.342968
 
-[sub_resource type="Sky" id="Sky_ori8j"]
+[sub_resource type="Sky" id="Sky_j115p"]
 sky_material = SubResource("ProceduralSkyMaterial_w8llp")
 
 [sub_resource type="Environment" id="Environment_1cvop"]
 background_mode = 2
-background_energy_multiplier = 0.25
-sky = SubResource("Sky_ori8j")
+background_energy_multiplier = 0.3
+sky = SubResource("Sky_j115p")
 glow_enabled = true
 glow_normalized = true
 glow_bloom = 1.0
@@ -158,66 +159,6 @@ diffuse_mode = 2
 specular_mode = 2
 albedo_texture = ExtResource("6_1uf5a")
 texture_filter = 0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skjmi"]
-diffuse_mode = 2
-specular_mode = 2
-albedo_texture = ExtResource("12_u1lvv")
-texture_filter = 0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6sdug"]
-diffuse_mode = 2
-specular_mode = 2
-albedo_texture = ExtResource("14_gdmdo")
-texture_filter = 0
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tde0q"]
-diffuse_mode = 2
-specular_mode = 2
-albedo_texture = ExtResource("16_yw2o5")
-texture_filter = 0
-
-[sub_resource type="Gradient" id="Gradient_eia46"]
-colors = PackedColorArray(0.490978, 0.524518, 0.390618, 1, 0.625977, 0.71431, 0.59957, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_1mf7q"]
-frequency = 0.0069
-fractal_octaves = 9
-fractal_gain = 0.839
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jcwu4"]
-in_3d_space = true
-seamless = true
-color_ramp = SubResource("Gradient_eia46")
-noise = SubResource("FastNoiseLite_1mf7q")
-
-[sub_resource type="Gradient" id="Gradient_jjwau"]
-offsets = PackedFloat32Array(0, 0.162963, 0.392593, 0.607407, 0.814815, 1)
-colors = PackedColorArray(0.834097, 0.803808, 0.774421, 1, 1, 1, 1, 1, 0.773114, 0.734702, 0.69734, 1, 0.91969, 0.913339, 0.907113, 1, 0.768631, 0.740833, 0.713701, 1, 0.858437, 0.847242, 0.836267, 1)
-
-[sub_resource type="FastNoiseLite" id="FastNoiseLite_pqa24"]
-frequency = 0.1066
-
-[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_y0qy3"]
-in_3d_space = true
-seamless = true
-color_ramp = SubResource("Gradient_jjwau")
-noise = SubResource("FastNoiseLite_pqa24")
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l5y4v"]
-albedo_texture = SubResource("NoiseTexture2D_jcwu4")
-detail_enabled = true
-detail_blend_mode = 3
-detail_albedo = SubResource("NoiseTexture2D_y0qy3")
-uv1_scale = Vector3(0.045, 0.045, 0.045)
-uv1_triplanar = true
-uv1_world_triplanar = true
-texture_filter = 0
-distance_fade_min_distance = 200.0
-distance_fade_max_distance = 75.0
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7245v"]
-points = PackedVector3Array(-14.4042, -2.02249, -8.87164, -4.51238, -2.02249, -8.87164, -14.4042, -2.02249, 9.6959, 7.78881, -2.02249, -8.87164, -1.81837, -2.02249, -8.87164, -3.13279, -2.02249, -5.30026, 7.78881, -2.02249, 9.69408)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wg2p2"]
 transparency = 4
@@ -540,240 +481,288 @@ texture_filter = 0
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_r1bop"]
 data = PackedVector3Array(-11.0976, 0.0857, -12.5, 11.0972, 0.0857, -12.5, -11.0976, 0.0857, -10.0002, -11.0976, 0.0857, -10.0002, 11.0972, 0.0857, -12.5, 11.0976, 0.0857, -10.0002, -11.0976, 0.0857, -10.0002, 11.0976, 0.0857, -10.0002, -11.0976, -0.1143, -10.0002, -11.0976, -0.1143, -10.0002, 11.0976, 0.0857, -10.0002, 11.0976, -0.1143, -10.0002, -11.0976, -0.1143, -10.0002, 11.0976, -0.1143, -10.0002, -11.0976, -0.1143, -0.0002, -11.0976, -0.1143, -0.0002, 11.0976, -0.1143, -10.0002, 11.0972, -0.1143, -0.0002, 11.0972, 0.0857, 9.9998, 11.0972, 0.0857, 12.5, -11.0976, 0.0857, 9.9998, -11.0976, 0.0857, 9.9998, 11.0972, 0.0857, 12.5, -11.0976, 0.0857, 12.4996, 11.0972, -0.1143, 9.9998, 11.0972, 0.0857, 9.9998, -11.0976, -0.1143, 9.9998, -11.0976, -0.1143, 9.9998, 11.0972, 0.0857, 9.9998, -11.0976, 0.0857, 9.9998, 11.0972, -0.1143, -0.0002, 11.0972, -0.1143, 9.9998, -11.0976, -0.1143, -0.0002, -11.0976, -0.1143, -0.0002, 11.0972, -0.1143, 9.9998, -11.0976, -0.1143, 9.9998)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skjmi"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("12_u1lvv")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6sdug"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("14_gdmdo")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tde0q"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("16_yw2o5")
+texture_filter = 0
+
+[sub_resource type="Gradient" id="Gradient_eia46"]
+colors = PackedColorArray(0.490978, 0.524518, 0.390618, 1, 0.625977, 0.71431, 0.59957, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_1mf7q"]
+frequency = 0.0069
+fractal_octaves = 9
+fractal_gain = 0.839
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_jcwu4"]
+in_3d_space = true
+seamless = true
+color_ramp = SubResource("Gradient_eia46")
+noise = SubResource("FastNoiseLite_1mf7q")
+
+[sub_resource type="Gradient" id="Gradient_jjwau"]
+offsets = PackedFloat32Array(0, 0.162963, 0.392593, 0.607407, 0.814815, 1)
+colors = PackedColorArray(0.834097, 0.803808, 0.774421, 1, 1, 1, 1, 1, 0.773114, 0.734702, 0.69734, 1, 0.91969, 0.913339, 0.907113, 1, 0.768631, 0.740833, 0.713701, 1, 0.858437, 0.847242, 0.836267, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_pqa24"]
+frequency = 0.1066
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_y0qy3"]
+in_3d_space = true
+seamless = true
+color_ramp = SubResource("Gradient_jjwau")
+noise = SubResource("FastNoiseLite_pqa24")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l5y4v"]
+albedo_texture = SubResource("NoiseTexture2D_jcwu4")
+detail_enabled = true
+detail_blend_mode = 3
+detail_albedo = SubResource("NoiseTexture2D_y0qy3")
+uv1_scale = Vector3(0.045, 0.045, 0.045)
+uv1_triplanar = true
+uv1_world_triplanar = true
+texture_filter = 0
+distance_fade_min_distance = 200.0
+distance_fade_max_distance = 75.0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_7245v"]
+points = PackedVector3Array(-14.4042, -2.02249, -8.87164, -4.51238, -2.02249, -8.87164, -14.4042, -2.02249, 9.6959, 7.78881, -2.02249, -8.87164, -1.81837, -2.02249, -8.87164, -3.13279, -2.02249, -5.30026, 7.78881, -2.02249, 9.69408)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j5f88"]
+shading_mode = 0
+specular_mode = 2
+albedo_color = Color(0, 0, 0, 1)
+
 [node name="Cafe" type="Node3D" node_paths=PackedStringArray("player", "world_environment")]
 script = ExtResource("1_ltmnw")
+save_path = "user://cafe_save.tres"
 player = NodePath("Player")
 world_environment = NodePath("WorldEnvironment")
 
 [node name="Player" parent="." instance=ExtResource("2_k38qh")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.60953, -1.68764, 7.93201)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.20585, -1.68764, 11.9004)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_1cvop")
 
 [node name="FreeCam" parent="." instance=ExtResource("3_nrfvy")]
+visible = false
 
-[node name="Cafe" type="MeshInstance3D" parent="."]
+[node name="Inside" type="Node3D" parent="."]
+
+[node name="Cafe" type="MeshInstance3D" parent="Inside"]
 material_override = SubResource("StandardMaterial3D_j4mvd")
 mesh = ExtResource("5_e4ds8")
+skeleton = NodePath("../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cafe"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Inside/Cafe"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cafe/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Inside/Cafe/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_b31ur")
 
-[node name="Stove" type="MeshInstance3D" parent="Cafe"]
+[node name="Stove" type="MeshInstance3D" parent="Inside/Cafe"]
 transform = Transform3D(-5.44097e-08, 0, -1.24475, 0, 1.24475, 0, 1.24475, 0, -5.44097e-08, -3.86776, -0.554572, -6.15057)
 material_override = SubResource("StandardMaterial3D_fbb0v")
 mesh = ExtResource("7_ba1yy")
-skeleton = NodePath("../../..")
+skeleton = NodePath("../../../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cafe/Stove"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Inside/Cafe/Stove"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cafe/Stove/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Inside/Cafe/Stove/StaticBody3D"]
 shape = SubResource("ConvexPolygonShape3D_abau6")
 
-[node name="Fridge" type="MeshInstance3D" parent="Cafe/Stove"]
+[node name="Fridge" type="MeshInstance3D" parent="Inside/Cafe/Stove"]
 transform = Transform3D(-8.74228e-08, -4.37114e-08, 1, -1, -4.37114e-08, -8.74228e-08, 4.37114e-08, -1, -4.37114e-08, -0.308054, -0.702146, 1.51479)
 material_override = SubResource("StandardMaterial3D_251u0")
 mesh = ExtResource("9_4o2kd")
-skeleton = NodePath("../../..")
+skeleton = NodePath("../../../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Cafe/Stove/Fridge"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Inside/Cafe/Stove/Fridge"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Cafe/Stove/Fridge/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Inside/Cafe/Stove/Fridge/StaticBody3D"]
 shape = SubResource("ConvexPolygonShape3D_tn0ya")
 
-[node name="OctagonWindow" type="MeshInstance3D" parent="."]
+[node name="OctagonWindow" type="MeshInstance3D" parent="Inside"]
 material_override = SubResource("StandardMaterial3D_vdocp")
 mesh = ExtResource("7_wt3ge")
 skeleton = NodePath("../Cafe/StaticBody3D")
 
-[node name="Roof" type="MeshInstance3D" parent="."]
-material_override = SubResource("StandardMaterial3D_skjmi")
-mesh = ExtResource("13_bv8rn")
-skeleton = NodePath("../Cafe/StaticBody3D")
-
-[node name="StonePath" type="MeshInstance3D" parent="."]
-material_override = SubResource("StandardMaterial3D_6sdug")
-mesh = ExtResource("15_0re3n")
-skeleton = NodePath("../Cafe/StaticBody3D")
-
-[node name="Fence" type="MeshInstance3D" parent="."]
-material_override = SubResource("StandardMaterial3D_tde0q")
-mesh = ExtResource("17_kh8wf")
-skeleton = NodePath("../Cafe/StaticBody3D")
-
-[node name="Grass" type="MeshInstance3D" parent="."]
-material_override = SubResource("StandardMaterial3D_l5y4v")
-mesh = ExtResource("16_83osd")
-skeleton = NodePath("../Cafe/StaticBody3D")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="Grass"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Grass/StaticBody3D"]
-shape = SubResource("ConvexPolygonShape3D_7245v")
-
-[node name="ArcWindow" type="MeshInstance3D" parent="."]
+[node name="ArcWindow" type="MeshInstance3D" parent="Inside"]
 material_override = SubResource("StandardMaterial3D_wg2p2")
 mesh = ExtResource("9_bc7la")
 skeleton = NodePath("../Cafe/StaticBody3D")
 
-[node name="ArcWindow2" type="MeshInstance3D" parent="."]
+[node name="ArcWindow2" type="MeshInstance3D" parent="Inside"]
 material_override = SubResource("StandardMaterial3D_wg2p2")
 mesh = ExtResource("10_lne5u")
 skeleton = NodePath("../Cafe/StaticBody3D")
 
-[node name="Sinks" type="MeshInstance3D" parent="."]
+[node name="Sinks" type="MeshInstance3D" parent="Inside"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.71954, -1.23854, -0.759461)
 material_override = SubResource("StandardMaterial3D_bluug")
 mesh = ExtResource("11_noy6h")
 skeleton = NodePath("../Cafe/StaticBody3D")
 
-[node name="FloorMat" type="Node3D" parent="."]
+[node name="FloorMat" type="Node3D" parent="Inside"]
 
-[node name="FloorMat" type="MeshInstance3D" parent="FloorMat"]
+[node name="FloorMat" type="MeshInstance3D" parent="Inside/FloorMat"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.43115, -2.0225, 4.40182)
 material_override = SubResource("StandardMaterial3D_do0ic")
 mesh = ExtResource("14_ir18a")
 skeleton = NodePath("../../Cafe/StaticBody3D")
 
-[node name="FloorMat7" type="MeshInstance3D" parent="FloorMat"]
+[node name="FloorMat7" type="MeshInstance3D" parent="Inside/FloorMat"]
 transform = Transform3D(0.999387, 0, -0.0350042, 0, 1, 0, 0.0350042, 0, 0.999387, -1.2458, -2.0225, -4.27151)
 material_override = SubResource("StandardMaterial3D_do0ic")
 mesh = ExtResource("14_ir18a")
 skeleton = NodePath("../../Cafe/StaticBody3D")
 
-[node name="FloorMat8" type="MeshInstance3D" parent="FloorMat"]
+[node name="FloorMat8" type="MeshInstance3D" parent="Inside/FloorMat"]
 transform = Transform3D(-0.0656507, 0, 0.981215, 0, 1, 0, -0.806453, 0, -0.0798775, -8.16747, -2.0225, -5.98487)
 material_override = SubResource("StandardMaterial3D_do0ic")
 mesh = ExtResource("14_ir18a")
 skeleton = NodePath("../../Cafe/StaticBody3D")
 
-[node name="FloorMat5" type="MeshInstance3D" parent="FloorMat"]
+[node name="FloorMat5" type="MeshInstance3D" parent="Inside/FloorMat"]
 transform = Transform3D(-0.0196337, 0, 0.999807, 0, 1, 0, -0.999807, 0, -0.0196337, -7.73391, -2.0225, 2.36475)
 material_override = SubResource("StandardMaterial3D_do0ic")
 mesh = ExtResource("14_ir18a")
 skeleton = NodePath("../../Cafe/StaticBody3D")
 
-[node name="FloorMat6" type="MeshInstance3D" parent="FloorMat"]
+[node name="FloorMat6" type="MeshInstance3D" parent="Inside/FloorMat"]
 transform = Transform3D(0.0515516, 0, 0.99867, 0, 1, 0, -0.99867, 0, 0.0515516, -7.6184, -2.0225, -0.392767)
 material_override = SubResource("StandardMaterial3D_do0ic")
 mesh = ExtResource("14_ir18a")
 skeleton = NodePath("../../Cafe/StaticBody3D")
 
-[node name="FloorMat2" type="MeshInstance3D" parent="FloorMat"]
+[node name="FloorMat2" type="MeshInstance3D" parent="Inside/FloorMat"]
 transform = Transform3D(0.999194, 0, -0.0401318, 0, 1, 0, 0.0401318, 0, 0.999194, -4.60248, -2.0225, -1.14934)
 material_override = SubResource("StandardMaterial3D_do0ic")
 mesh = ExtResource("14_ir18a")
 skeleton = NodePath("../../Cafe/StaticBody3D")
 
-[node name="FloorMat3" type="MeshInstance3D" parent="FloorMat"]
+[node name="FloorMat3" type="MeshInstance3D" parent="Inside/FloorMat"]
 transform = Transform3D(0.99454, 0, 0.104355, 0, 1, 0, -0.104355, 0, 0.99454, -4.60248, -2.0225, -2.60978)
 material_override = SubResource("StandardMaterial3D_do0ic")
 mesh = ExtResource("14_ir18a")
 skeleton = NodePath("../../Cafe/StaticBody3D")
 
-[node name="FloorMat4" type="MeshInstance3D" parent="FloorMat"]
+[node name="FloorMat4" type="MeshInstance3D" parent="Inside/FloorMat"]
 transform = Transform3D(0.999691, 0, -0.0248684, 0, 1, 0, 0.0248684, 0, 0.999691, -4.60248, -2.0225, -4.1054)
 material_override = SubResource("StandardMaterial3D_do0ic")
 mesh = ExtResource("14_ir18a")
 skeleton = NodePath("../../Cafe/StaticBody3D")
 
-[node name="FloorMat10" type="MeshInstance3D" parent="FloorMat"]
+[node name="FloorMat10" type="MeshInstance3D" parent="Inside/FloorMat"]
 transform = Transform3D(1.25037, 0, 0.0108228, 0, 1, 0, -0.0136181, 0, 0.993711, -5.78588, -0.806953, -6.54784)
 material_override = SubResource("StandardMaterial3D_do0ic")
 mesh = ExtResource("14_ir18a")
 skeleton = NodePath("../../Cafe/StaticBody3D")
 
-[node name="FloorMat9" type="MeshInstance3D" parent="FloorMat"]
+[node name="FloorMat9" type="MeshInstance3D" parent="Inside/FloorMat"]
 transform = Transform3D(0.0982255, 0, -0.995164, 0, 1, 0, 0.995164, 0, 0.0982255, 1.59709, -2.0225, -0.042862)
 material_override = SubResource("StandardMaterial3D_do0ic")
 mesh = ExtResource("14_ir18a")
 skeleton = NodePath("../../Cafe/StaticBody3D")
 
-[node name="Counter" type="MeshInstance3D" parent="."]
+[node name="Counter" type="MeshInstance3D" parent="Inside"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.02527, -1.03079, -0.516604)
 material_override = SubResource("StandardMaterial3D_a74ig")
 mesh = ExtResource("7_xldek")
+skeleton = NodePath("../..")
 
-[node name="Gina" type="MeshInstance3D" parent="."]
+[node name="Gina" type="MeshInstance3D" parent="Inside"]
 transform = Transform3D(-0.993923, 0, -0.110081, 0, 1, 0, 0.110081, 0, -0.993923, -3.67434, -0.674065, 0.162591)
 material_override = SubResource("StandardMaterial3D_c0dps")
 mesh = ExtResource("13_dfjxy")
+skeleton = NodePath("../..")
 
-[node name="Lamp" parent="." instance=ExtResource("8_vhrsy")]
+[node name="Lamp" parent="Inside" instance=ExtResource("8_vhrsy")]
 transform = Transform3D(-1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 0, 0, 1, -3.20151, 2.0124, 1.00386)
 
-[node name="Lamp3" parent="." instance=ExtResource("8_vhrsy")]
+[node name="Lamp3" parent="Inside" instance=ExtResource("8_vhrsy")]
 transform = Transform3D(-1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 0, 0, 1, -7.57574, 1.01469, -0.831147)
 
-[node name="Lamp2" parent="." instance=ExtResource("8_vhrsy")]
+[node name="Lamp2" parent="Inside" instance=ExtResource("8_vhrsy")]
 transform = Transform3D(-1, 8.74228e-08, 0, -8.74228e-08, -1, 0, 0, 0, 1, -3.20151, 2.0124, -2.99614)
 
-[node name="Shelves" type="Node3D" parent="."]
+[node name="Shelves" type="Node3D" parent="Inside"]
 
-[node name="Shelf" type="MeshInstance3D" parent="Shelves"]
+[node name="Shelf" type="MeshInstance3D" parent="Inside/Shelves"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.35408, 1.23851, -2.33337)
 material_override = SubResource("StandardMaterial3D_1aprb")
 mesh = ExtResource("11_vl5ek")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Shelf9" type="MeshInstance3D" parent="Shelves"]
+[node name="Shelf9" type="MeshInstance3D" parent="Inside/Shelves"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.07085, 0.547416, 0.199042)
 material_override = SubResource("StandardMaterial3D_1aprb")
 mesh = ExtResource("11_vl5ek")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Shelf2" type="MeshInstance3D" parent="Shelves"]
+[node name="Shelf2" type="MeshInstance3D" parent="Inside/Shelves"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.354, 1.239, 2.76163)
 material_override = SubResource("StandardMaterial3D_1aprb")
 mesh = ExtResource("11_vl5ek")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Shelf3" type="MeshInstance3D" parent="Shelves"]
+[node name="Shelf3" type="MeshInstance3D" parent="Inside/Shelves"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.354, 0.319448, 3.53716)
 material_override = SubResource("StandardMaterial3D_1aprb")
 mesh = ExtResource("11_vl5ek")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Shelf4" type="MeshInstance3D" parent="Shelves"]
+[node name="Shelf4" type="MeshInstance3D" parent="Inside/Shelves"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.354, 0.319448, -3.1121)
 material_override = SubResource("StandardMaterial3D_1aprb")
 mesh = ExtResource("11_vl5ek")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Shelf5" type="MeshInstance3D" parent="Shelves"]
+[node name="Shelf5" type="MeshInstance3D" parent="Inside/Shelves"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -6.06217, 0.573945, -3.23468)
 material_override = SubResource("StandardMaterial3D_1aprb")
 mesh = ExtResource("11_vl5ek")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Shelf6" type="MeshInstance3D" parent="Shelves"]
+[node name="Shelf6" type="MeshInstance3D" parent="Inside/Shelves"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -6.06217, 0.573945, -1.22978)
 material_override = SubResource("StandardMaterial3D_1aprb")
 mesh = ExtResource("11_vl5ek")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Shelf7" type="MeshInstance3D" parent="Shelves"]
+[node name="Shelf7" type="MeshInstance3D" parent="Inside/Shelves"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -6.06217, -0.4031, -3.23468)
 material_override = SubResource("StandardMaterial3D_1aprb")
 mesh = ExtResource("11_vl5ek")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Shelf8" type="MeshInstance3D" parent="Shelves"]
+[node name="Shelf8" type="MeshInstance3D" parent="Inside/Shelves"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -6.06217, -0.4031, -1.22978)
 material_override = SubResource("StandardMaterial3D_1aprb")
 mesh = ExtResource("11_vl5ek")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Fireplace" type="MeshInstance3D" parent="."]
+[node name="Fireplace" type="MeshInstance3D" parent="Inside"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.68744, 1.498, 0.21)
 material_override = SubResource("StandardMaterial3D_g5tm2")
 mesh = ExtResource("13_fu3mf")
+skeleton = NodePath("../..")
 script = ExtResource("35_5dcjg")
 
-[node name="OmniLight3D" type="OmniLight3D" parent="Fireplace"]
+[node name="OmniLight3D" type="OmniLight3D" parent="Inside/Fireplace"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.324203, -2.65936, 0)
 light_color = Color(1, 0.560833, 0.15, 1)
 light_energy = 2.15
@@ -782,1003 +771,1177 @@ shadow_blur = 10.0
 omni_range = 2.939
 omni_attenuation = 2.078
 
-[node name="Table" type="MeshInstance3D" parent="."]
+[node name="Table" type="MeshInstance3D" parent="Inside"]
 transform = Transform3D(0.902578, 0, -0.430527, 0, 1, 0, 0.430527, 0, 0.902578, 1.43544, -1.38785, -3.97374)
 material_override = SubResource("StandardMaterial3D_7qwry")
 mesh = ExtResource("15_trvnh")
+skeleton = NodePath("../..")
 
-[node name="Table2" type="MeshInstance3D" parent="."]
+[node name="Table2" type="MeshInstance3D" parent="Inside"]
 transform = Transform3D(0.902578, 0, -0.430527, 0, 1, 0, 0.430527, 0, 0.902578, 0.973492, -1.38785, 3.46538)
 material_override = SubResource("StandardMaterial3D_7qwry")
 mesh = ExtResource("15_trvnh")
+skeleton = NodePath("../..")
 
-[node name="Chairs" type="Node3D" parent="."]
+[node name="Chairs" type="Node3D" parent="Inside"]
 
-[node name="Barstool" parent="Chairs" instance=ExtResource("17_eqqhv")]
+[node name="Barstool" parent="Inside/Chairs" instance=ExtResource("17_eqqhv")]
 transform = Transform3D(0.90545, 0, 0.424452, 0, 1, 0, -0.424452, 0, 0.90545, -2.07557, -1.37508, -0.279882)
 
-[node name="Barstool2" parent="Chairs" instance=ExtResource("17_eqqhv")]
+[node name="Barstool2" parent="Inside/Chairs" instance=ExtResource("17_eqqhv")]
 transform = Transform3D(0.601731, 0, 0.798699, 0, 1, 0, -0.798699, 0, 0.601731, -2.08782, -1.37508, -1.26748)
 
-[node name="Barstool3" parent="Chairs" instance=ExtResource("17_eqqhv")]
+[node name="Barstool3" parent="Inside/Chairs" instance=ExtResource("17_eqqhv")]
 transform = Transform3D(0.99955, 0, 0.0300151, 0, 1, 0, -0.0300151, 0, 0.99955, -2.065, -1.37508, -2.1976)
 
-[node name="Barstool4" parent="Chairs" instance=ExtResource("17_eqqhv")]
+[node name="Barstool4" parent="Inside/Chairs" instance=ExtResource("17_eqqhv")]
 transform = Transform3D(0.80997, 0, 0.586471, 0, 1, 0, -0.586471, 0, 0.80997, -2.10356, -1.37508, -3.23504)
 
-[node name="Chair" parent="Chairs" instance=ExtResource("16_ccif0")]
+[node name="Chair" parent="Inside/Chairs" instance=ExtResource("16_ccif0")]
 transform = Transform3D(-0.912891, 0, 0.408203, 0, 1, 0, -0.408203, 0, -0.912891, 0.761971, -1.76137, -0.669637)
 
-[node name="Chair8" parent="Chairs" instance=ExtResource("16_ccif0")]
+[node name="Chair8" parent="Inside/Chairs" instance=ExtResource("16_ccif0")]
 transform = Transform3D(-0.0243449, 0, 0.999704, 0, 1, 0, -0.999704, 0, -0.0243449, -4.9716, -1.76137, 1.37163)
 
-[node name="Chair9" parent="Chairs" instance=ExtResource("16_ccif0")]
+[node name="Chair9" parent="Inside/Chairs" instance=ExtResource("16_ccif0")]
 transform = Transform3D(0.0264945, 0.0027943, 0.999645, 0.109595, -0.993976, -0.000126252, 0.993623, 0.10956, -0.0266412, -4.9704, -1.08174, 1.41844)
 
-[node name="Chair10" parent="Chairs" instance=ExtResource("16_ccif0")]
+[node name="Chair10" parent="Inside/Chairs" instance=ExtResource("16_ccif0")]
 transform = Transform3D(0.128605, 0, 0.991696, 0, 1, 0, -0.991696, 0, 0.128605, -4.11803, -1.75591, 1.36511)
 
-[node name="Chair11" parent="Chairs" instance=ExtResource("16_ccif0")]
+[node name="Chair11" parent="Inside/Chairs" instance=ExtResource("16_ccif0")]
 transform = Transform3D(-0.125552, -0.0139693, 0.991989, 0.109595, -0.993976, -0.000126251, 0.986015, 0.108702, 0.126327, -4.124, -1.07629, 1.41156)
 
-[node name="Chair12" parent="Chairs" instance=ExtResource("16_ccif0")]
+[node name="Chair12" parent="Inside/Chairs" instance=ExtResource("16_ccif0")]
 transform = Transform3D(0.0458687, 0, 0.998947, 0, 1, 0, -0.998947, 0, 0.0458687, -3.34937, -1.75591, 1.36494)
 
-[node name="Chair13" parent="Chairs" instance=ExtResource("16_ccif0")]
+[node name="Chair13" parent="Inside/Chairs" instance=ExtResource("16_ccif0")]
 transform = Transform3D(-0.0432976, -0.00490088, 0.99905, 0.109595, -0.993976, -0.000126252, 0.993033, 0.109486, 0.043574, -3.35147, -1.07629, 1.41173)
 
-[node name="Chair5" parent="Chairs" instance=ExtResource("16_ccif0")]
+[node name="Chair5" parent="Inside/Chairs" instance=ExtResource("16_ccif0")]
 transform = Transform3D(-0.34957, 0, -0.93691, 0, 1, 0, 0.93691, 0, -0.34957, 0.57301, -1.76137, 4.22243)
 
-[node name="Chair6" parent="Chairs" instance=ExtResource("16_ccif0")]
+[node name="Chair6" parent="Inside/Chairs" instance=ExtResource("16_ccif0")]
 transform = Transform3D(0.725038, 0, -0.688709, 0, 1, 0, 0.688709, 0, 0.725038, 1.75467, -1.76137, 4.13712)
 
-[node name="Chair7" parent="Chairs" instance=ExtResource("16_ccif0")]
+[node name="Chair7" parent="Inside/Chairs" instance=ExtResource("16_ccif0")]
 transform = Transform3D(0.212775, 0, 0.977101, 0, 1, 0, -0.977101, 0, 0.212775, 1.08444, -1.76137, 2.76407)
 
-[node name="Chair2" parent="Chairs" instance=ExtResource("16_ccif0")]
+[node name="Chair2" parent="Inside/Chairs" instance=ExtResource("16_ccif0")]
 transform = Transform3D(0.861656, 0, -0.507493, 0, 1, 0, 0.507493, 0, 0.861656, 1.93189, -1.76137, -3.27976)
 
-[node name="Chair3" parent="Chairs" instance=ExtResource("16_ccif0")]
+[node name="Chair3" parent="Inside/Chairs" instance=ExtResource("16_ccif0")]
 transform = Transform3D(0.758407, 0, 0.651781, 0, 1, 0, -0.651781, 0, 0.758407, 2.04822, -1.76137, -4.4424)
 
-[node name="Chair4" parent="Chairs" instance=ExtResource("16_ccif0")]
+[node name="Chair4" parent="Inside/Chairs" instance=ExtResource("16_ccif0")]
 transform = Transform3D(-0.532374, 0, 0.846509, 0, 1, 0, -0.846509, 0, -0.532374, 0.722346, -1.76137, -4.49159)
 
-[node name="Doors" type="Node3D" parent="."]
+[node name="Doors" type="Node3D" parent="Inside"]
 
-[node name="WoodenDoor" parent="Doors" instance=ExtResource("22_lgr4n")]
+[node name="WoodenDoor" parent="Inside/Doors" instance=ExtResource("22_lgr4n")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -2.45564, -0.771416, 5.15545)
 
-[node name="WoodenDoor2" parent="Doors" instance=ExtResource("22_lgr4n")]
+[node name="WoodenDoor2" parent="Inside/Doors" instance=ExtResource("22_lgr4n")]
 transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -0.45564, -0.771416, 5.15545)
 
-[node name="WoodenDoor3" parent="Doors" instance=ExtResource("22_lgr4n")]
+[node name="WoodenDoor3" parent="Inside/Doors" instance=ExtResource("22_lgr4n")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -2.45564, -0.771416, -5.17521)
 locked = true
 
-[node name="WoodenDoor4" parent="Doors" instance=ExtResource("22_lgr4n")]
+[node name="WoodenDoor4" parent="Inside/Doors" instance=ExtResource("22_lgr4n")]
 transform = Transform3D(1.31134e-07, 0, 1, 0, 1, 0, -1, 0, 1.31134e-07, -0.45564, -0.771416, -5.17521)
 locked = true
 
-[node name="WoodenDoor5" parent="Doors" instance=ExtResource("22_lgr4n")]
+[node name="WoodenDoor5" parent="Inside/Doors" instance=ExtResource("22_lgr4n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.68661, -0.771416, 3.50179)
 locked = true
 
-[node name="WoodenDoor6" parent="Doors" instance=ExtResource("22_lgr4n")]
+[node name="WoodenDoor6" parent="Inside/Doors" instance=ExtResource("22_lgr4n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.68661, -0.771416, 1.50179)
 locked = true
 
-[node name="WoodenDoor7" parent="Doors" instance=ExtResource("22_lgr4n")]
+[node name="WoodenDoor7" parent="Inside/Doors" instance=ExtResource("22_lgr4n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.68661, -0.771416, -0.498212)
 locked = true
 
-[node name="WoodenDoor8" parent="Doors" instance=ExtResource("22_lgr4n")]
+[node name="WoodenDoor8" parent="Inside/Doors" instance=ExtResource("22_lgr4n")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.13119, -0.771416, -5.49821)
 locked = true
 
-[node name="Grinder" type="MeshInstance3D" parent="."]
+[node name="Grinder" type="MeshInstance3D" parent="Inside"]
 transform = Transform3D(-0.644551, 0, 0.764562, 0, 1, 0, -0.764562, 0, -0.644551, -4.92765, -0.13107, 0.206983)
 material_override = SubResource("StandardMaterial3D_p4hpb")
 mesh = ExtResource("26_w4awg")
+skeleton = NodePath("../..")
 
-[node name="TeaBoxes" type="Node3D" parent="."]
+[node name="TeaBoxes" type="Node3D" parent="Inside"]
 
-[node name="TeaBox" type="MeshInstance3D" parent="TeaBoxes"]
+[node name="TeaBox" type="MeshInstance3D" parent="Inside/TeaBoxes"]
 transform = Transform3D(-0.0224082, 0, 0.999749, 0, 1, 0, -0.999749, 0, -0.0224082, -6.09273, -0.279497, -0.485143)
 material_override = SubResource("StandardMaterial3D_ycbs4")
 mesh = ExtResource("31_clopf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="TeaBox7" type="MeshInstance3D" parent="TeaBoxes"]
+[node name="TeaBox7" type="MeshInstance3D" parent="Inside/TeaBoxes"]
 transform = Transform3D(-0.36421, 0, -0.931317, 0, 1, 0, 0.931317, 0, -0.36421, -6.09273, -0.279497, -1.56085)
 material_override = SubResource("StandardMaterial3D_jvsma")
 mesh = ExtResource("31_clopf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="TeaBox5" type="MeshInstance3D" parent="TeaBoxes"]
+[node name="TeaBox5" type="MeshInstance3D" parent="Inside/TeaBoxes"]
 transform = Transform3D(-0.0224082, 0, 0.999749, 0, 1, 0, -0.999749, 0, -0.0224082, -6.09273, -0.279497, -1.20129)
 material_override = SubResource("StandardMaterial3D_tuldt")
 mesh = ExtResource("31_clopf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="TeaBox2" type="MeshInstance3D" parent="TeaBoxes"]
+[node name="TeaBox2" type="MeshInstance3D" parent="Inside/TeaBoxes"]
 transform = Transform3D(-0.152158, 0, 0.988356, 8.64048e-08, -1, 1.33021e-08, 0.988356, 8.74228e-08, 0.152158, -6.09273, -0.121093, -0.502099)
 material_override = SubResource("StandardMaterial3D_tkrep")
 mesh = ExtResource("31_clopf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="TeaBox6" type="MeshInstance3D" parent="TeaBoxes"]
+[node name="TeaBox6" type="MeshInstance3D" parent="Inside/TeaBoxes"]
 transform = Transform3D(-0.362406, 0, -0.93202, 0, 1, 0, 0.93202, 0, -0.362406, -6.06088, -0.121093, -1.22591)
 material_override = SubResource("StandardMaterial3D_b3dyw")
 mesh = ExtResource("31_clopf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="TeaBox3" type="MeshInstance3D" parent="TeaBoxes"]
+[node name="TeaBox3" type="MeshInstance3D" parent="Inside/TeaBoxes"]
 transform = Transform3D(-0.167199, 0, -0.985923, 0, 1, 0, 0.985923, 0, -0.167199, -6.07165, -0.279497, -0.855143)
 material_override = SubResource("StandardMaterial3D_ptkag")
 mesh = ExtResource("31_clopf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="TeaBox4" type="MeshInstance3D" parent="TeaBoxes"]
+[node name="TeaBox4" type="MeshInstance3D" parent="Inside/TeaBoxes"]
 transform = Transform3D(0.0613621, 0, 0.998116, 0, 1, 0, -0.998116, 0, 0.0613621, -6.09273, -0.121093, -0.863898)
 material_override = SubResource("StandardMaterial3D_24wrk")
 mesh = ExtResource("31_clopf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="TeaBox8" type="MeshInstance3D" parent="TeaBoxes"]
+[node name="TeaBox8" type="MeshInstance3D" parent="Inside/TeaBoxes"]
 transform = Transform3D(0.00785387, 0, 0.999969, 0, 1, 0, -0.999969, 0, 0.00785387, -6.10965, -0.121093, -1.55455)
 material_override = SubResource("StandardMaterial3D_0b8ka")
 mesh = ExtResource("31_clopf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="TeaBox9" type="MeshInstance3D" parent="TeaBoxes"]
+[node name="TeaBox9" type="MeshInstance3D" parent="Inside/TeaBoxes"]
 transform = Transform3D(0.110758, 0, 0.993847, 0, 1, 0, -0.993847, 0, 0.110758, -6.09273, 0.0374515, -0.712363)
 material_override = SubResource("StandardMaterial3D_jeor4")
 mesh = ExtResource("31_clopf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="TeaBox10" type="MeshInstance3D" parent="TeaBoxes"]
+[node name="TeaBox10" type="MeshInstance3D" parent="Inside/TeaBoxes"]
 transform = Transform3D(0.00785387, 0, 0.999969, 0, 1, 0, -0.999969, 0, 0.00785387, -6.10965, 0.195856, -0.873114)
 material_override = SubResource("StandardMaterial3D_2kovg")
 mesh = ExtResource("31_clopf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="TeaBox11" type="MeshInstance3D" parent="TeaBoxes"]
+[node name="TeaBox11" type="MeshInstance3D" parent="Inside/TeaBoxes"]
 transform = Transform3D(-0.182339, 0, 0.983236, -8.59572e-08, -1, -1.59405e-08, 0.983236, -8.74228e-08, 0.182339, -6.09401, 0.0374515, -1.07122)
 material_override = SubResource("StandardMaterial3D_cn5a8")
 mesh = ExtResource("31_clopf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="TeaBox12" type="MeshInstance3D" parent="TeaBoxes"]
+[node name="TeaBox12" type="MeshInstance3D" parent="Inside/TeaBoxes"]
 transform = Transform3D(-0.194148, -0.324078, 0.925894, -0.79292, 0.607558, 0.0463905, -0.577568, -0.725153, -0.374924, -6.10837, 0.128121, -1.32056)
 material_override = SubResource("StandardMaterial3D_tkrep")
 mesh = ExtResource("31_clopf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Plates" type="Node3D" parent="."]
+[node name="Plates" type="Node3D" parent="Inside"]
 
-[node name="Plate" type="MeshInstance3D" parent="Plates"]
+[node name="Plate" type="MeshInstance3D" parent="Inside/Plates"]
 transform = Transform3D(0.84992, 0, 0.526911, 0, 1, 0, -0.526911, 0, 0.84992, -3.17593, -0.923667, -0.903289)
 material_override = SubResource("StandardMaterial3D_fcx7m")
 mesh = ExtResource("38_mdqgw")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Plate4" type="MeshInstance3D" parent="Plates"]
+[node name="Plate4" type="MeshInstance3D" parent="Inside/Plates"]
 transform = Transform3D(0.372199, 0, 0.550687, 0, 0.664672, 0, -0.550687, 0, 0.372199, 0.970171, -1.00777, 3.47481)
 material_override = SubResource("StandardMaterial3D_gkmti")
 mesh = ExtResource("38_mdqgw")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Plate3" type="MeshInstance3D" parent="Plates"]
+[node name="Plate3" type="MeshInstance3D" parent="Inside/Plates"]
 transform = Transform3D(0.84992, 0, 0.526911, 0, 1, 0, -0.526911, 0, 0.84992, 1.64979, -0.948205, -3.98133)
 material_override = SubResource("StandardMaterial3D_fcx7m")
 mesh = ExtResource("38_mdqgw")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Plate2" type="MeshInstance3D" parent="Plates"]
+[node name="Plate2" type="MeshInstance3D" parent="Inside/Plates"]
 transform = Transform3D(0.750792, 0, 0.660539, 0, 1, 0, -0.660539, 0, 0.750792, -2.88306, -0.923667, -0.203925)
 material_override = SubResource("StandardMaterial3D_fcx7m")
 mesh = ExtResource("38_mdqgw")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Plate5" type="MeshInstance3D" parent="Plates"]
+[node name="Plate5" type="MeshInstance3D" parent="Inside/Plates"]
 transform = Transform3D(0.659621, 0, 0.751598, 0, 1, 0, -0.751598, 0, 0.659621, -6.0376, 0.74388, -0.483181)
 material_override = SubResource("StandardMaterial3D_fcx7m")
 mesh = ExtResource("38_mdqgw")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Plate6" type="MeshInstance3D" parent="Plates"]
+[node name="Plate6" type="MeshInstance3D" parent="Inside/Plates"]
 transform = Transform3D(0.284367, 0, 0.958715, 0, 1, 0, -0.958715, 0, 0.284367, -6.0376, 0.786469, -0.483181)
 material_override = SubResource("StandardMaterial3D_fcx7m")
 mesh = ExtResource("38_mdqgw")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Plate7" type="MeshInstance3D" parent="Plates"]
+[node name="Plate7" type="MeshInstance3D" parent="Inside/Plates"]
 transform = Transform3D(0.701158, 0, 0.713006, -0.21165, 0.954927, 0.208133, -0.680868, -0.296842, 0.669555, -6.0376, 0.790053, -0.728988)
 material_override = SubResource("StandardMaterial3D_fcx7m")
 mesh = ExtResource("38_mdqgw")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Plate8" type="MeshInstance3D" parent="Plates"]
+[node name="Plate8" type="MeshInstance3D" parent="Inside/Plates"]
 transform = Transform3D(0.351041, 0, 0.93636, -0.277951, 0.954927, 0.104204, -0.894155, -0.296842, 0.335218, -6.0376, 0.825536, -0.740018)
 material_override = SubResource("StandardMaterial3D_fcx7m")
 mesh = ExtResource("38_mdqgw")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Plate9" type="MeshInstance3D" parent="Plates"]
+[node name="Plate9" type="MeshInstance3D" parent="Inside/Plates"]
 transform = Transform3D(0.128155, 0, 0.991754, -0.294394, 0.954927, 0.0380418, -0.947053, -0.296842, 0.122379, -6.0376, 0.864746, -0.752206)
 material_override = SubResource("StandardMaterial3D_fcx7m")
 mesh = ExtResource("38_mdqgw")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Bottles" type="Node3D" parent="."]
+[node name="Bottles" type="Node3D" parent="Inside"]
 
-[node name="Bottle" type="MeshInstance3D" parent="Bottles"]
+[node name="Bottle" type="MeshInstance3D" parent="Inside/Bottles"]
 transform = Transform3D(-0.582165, 0, 1.49033, 0, 1.6, 0, -1.49033, 0, -0.582165, -5.98547, 0.837102, -1.17951)
 material_override = SubResource("StandardMaterial3D_k0sbs")
 mesh = ExtResource("43_jjyqg")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Bottle10" type="MeshInstance3D" parent="Bottles"]
+[node name="Bottle10" type="MeshInstance3D" parent="Inside/Bottles"]
 transform = Transform3D(-1.0062, 0, -1.24401, 0, 1.6, 0, 1.24401, 0, -1.0062, 2.05376, 0.818287, -0.525274)
 material_override = SubResource("StandardMaterial3D_k0sbs")
 mesh = ExtResource("43_jjyqg")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Bottle11" type="MeshInstance3D" parent="Bottles"]
+[node name="Bottle11" type="MeshInstance3D" parent="Inside/Bottles"]
 transform = Transform3D(0.643464, 0, -1.04096, 0, 1.22378, 0, 1.04096, 0, 0.643464, 2.14495, 0.736894, -0.290733)
 material_override = SubResource("StandardMaterial3D_k0sbs")
 mesh = ExtResource("43_jjyqg")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Bottle2" type="MeshInstance3D" parent="Bottles"]
+[node name="Bottle2" type="MeshInstance3D" parent="Inside/Bottles"]
 transform = Transform3D(0.548465, 0, 1.50306, 0, 1.35502, 0, -1.50306, 0, 0.548465, -6.13592, 0.794323, -1.39129)
 material_override = SubResource("StandardMaterial3D_qbc4e")
 mesh = ExtResource("43_jjyqg")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Bottle3" type="MeshInstance3D" parent="Bottles"]
+[node name="Bottle3" type="MeshInstance3D" parent="Inside/Bottles"]
 transform = Transform3D(0.176491, 0, 1.59024, 0, 1.6, 0, -1.59024, 0, 0.176491, -5.96287, 0.837102, -1.54704)
 material_override = SubResource("StandardMaterial3D_dpp02")
 mesh = ExtResource("43_jjyqg")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Bottle4" type="MeshInstance3D" parent="Bottles"]
+[node name="Bottle4" type="MeshInstance3D" parent="Inside/Bottles"]
 transform = Transform3D(0.176491, 0, 1.59024, 0, 1.6, 0, -1.59024, 0, 0.176491, -6.10487, 0.79006, -1.76333)
 material_override = SubResource("StandardMaterial3D_mo08d")
 mesh = ExtResource("43_jjyqg")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Bottle5" type="MeshInstance3D" parent="Bottles"]
+[node name="Bottle5" type="MeshInstance3D" parent="Inside/Bottles"]
 transform = Transform3D(-0.252308, 0, 1.57998, 0, 1.6, 0, -1.57998, 0, -0.252308, -5.95395, 0.837102, -1.92837)
 material_override = SubResource("StandardMaterial3D_ybw2s")
 mesh = ExtResource("43_jjyqg")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Bottle6" type="MeshInstance3D" parent="Bottles"]
+[node name="Bottle6" type="MeshInstance3D" parent="Inside/Bottles"]
 transform = Transform3D(-0.252308, 0, 1.57998, 0, 1.6, 0, -1.57998, 0, -0.252308, -6.05728, 0.837102, -2.19993)
 material_override = SubResource("StandardMaterial3D_k0sbs")
 mesh = ExtResource("43_jjyqg")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Bottle7" type="MeshInstance3D" parent="Bottles"]
+[node name="Bottle7" type="MeshInstance3D" parent="Inside/Bottles"]
 transform = Transform3D(-0.252308, 0, 1.57998, 0, 1.6, 0, -1.57998, 0, -0.252308, -6.16484, 0.837102, -1.99951)
 material_override = SubResource("StandardMaterial3D_k0sbs")
 mesh = ExtResource("43_jjyqg")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Bottle8" type="MeshInstance3D" parent="Bottles"]
+[node name="Bottle8" type="MeshInstance3D" parent="Inside/Bottles"]
 transform = Transform3D(-0.252308, 0, 1.57998, 0, 1.6, 0, -1.57998, 0, -0.252308, -6.0677, 0.837102, -2.48876)
 material_override = SubResource("StandardMaterial3D_3ws7s")
 mesh = ExtResource("43_jjyqg")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Bottle9" type="MeshInstance3D" parent="Bottles"]
+[node name="Bottle9" type="MeshInstance3D" parent="Inside/Bottles"]
 transform = Transform3D(-0.252308, 0, 1.57998, -1.57957, -0.0365789, -0.252242, 0.0361212, -1.59958, 0.00576822, -5.98171, 0.699029, -2.53368)
 material_override = SubResource("StandardMaterial3D_hhuvu")
 mesh = ExtResource("43_jjyqg")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="TeaCups" type="Node3D" parent="."]
+[node name="TeaCups" type="Node3D" parent="Inside"]
 
-[node name="TeaCup" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(0.98585, 0.00651936, 0.167505, 0.00731313, -0.999965, -0.00412241, 0.167472, 0.00528909, -0.985863, -6.0423, -0.311353, -2.04883)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup2" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup2" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(0.19543, 0.00547228, -0.980702, 0.00731313, -0.999965, -0.00412241, -0.98069, -0.00636637, -0.195463, -6.0423, -0.187043, -2.04883)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup3" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup3" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(-0.603784, 0.446772, -0.660182, -0.297347, -0.894633, -0.33349, -0.739615, -0.00505269, 0.673011, -6.0423, -0.0717837, -2.04883)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup4" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup4" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(-0.816487, -0.00359112, -0.577352, 0.00731313, -0.999965, -0.00412241, -0.577317, -0.00758818, 0.816485, -6.14232, -0.311353, -2.28434)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup5" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup5" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(-0.977394, -0.00801907, 0.211274, 0.00731313, -0.999965, -0.00412241, 0.2113, -0.00248417, 0.977418, -6.14232, -0.187043, -2.28434)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup6" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup6" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(0.560612, 0.00751366, -0.828045, 0.00731313, -0.999965, -0.00412241, -0.828047, -0.00374453, -0.560647, -6.11523, -0.0717837, -2.28434)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup15" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup15" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(0.480854, 0.509466, -0.713599, 0.288303, -0.860482, -0.420061, -0.828047, -0.00374452, -0.560647, -6.12308, -0.207197, -2.78062)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup14" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup14" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(-0.608633, -0.00118011, -0.793451, -0.00731306, 0.999965, 0.00412236, 0.793419, 0.00831158, -0.60862, -3.39508, -0.733581, 0.0476371)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup20" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup20" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(0.918857, 0.00834625, -0.394502, -0.00731306, 0.999965, 0.00412236, 0.394523, -0.000902856, 0.918886, -3.19308, -0.970434, -0.419554)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup21" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup21" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(-0.707037, -0.00225545, -0.707173, -0.00731306, 0.999965, 0.00412236, 0.707139, 0.00808629, -0.707028, -2.86381, -0.929263, -0.201816)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup23" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup23" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(-0.707037, -0.00225545, -0.707173, -0.00731306, 0.999965, 0.00412236, 0.707139, 0.00808629, -0.707028, 1.64822, -0.969011, -3.98241)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup7" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup7" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(-0.889792, -0.0083885, 0.456289, 0.00731313, -0.999965, -0.00412241, 0.456307, -0.000331205, 0.889822, -5.9847, -0.311353, -2.50295)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup12" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup12" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(-0.931887, -0.00531997, -0.362709, 0.00731313, -0.999965, -0.00412241, -0.362675, -0.00649419, 0.931893, -6.17626, -0.311353, -2.6318)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup13" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup13" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(-0.813527, -0.0083468, 0.581467, 0.00731313, -0.999965, -0.00412241, 0.581481, 0.00089864, 0.81356, -6.01909, -0.311353, -2.71727)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup16" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup16" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(-1.27548, -0.0114901, 0.524432, 0.0100858, -1.37908, -0.00568535, 0.524461, -0.00142283, 1.27552, -6.07192, -0.296478, -3.30044)
 material_override = SubResource("StandardMaterial3D_4dd38")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup17" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup17" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(0.452376, -0.0020626, 1.30283, 0.0100858, -1.37908, -0.00568535, 1.30279, 0.0113926, -0.452344, -6.03237, -0.296478, -3.61973)
 material_override = SubResource("StandardMaterial3D_4dd38")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup18" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup18" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(-1.334, -0.011198, 0.349756, 0.0100858, -1.37908, -0.00568535, 0.34979, -0.0029415, 1.33403, -6.03554, -0.296478, -3.94305)
 material_override = SubResource("StandardMaterial3D_4dd38")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup19" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup19" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(-1.334, -0.011198, 0.349756, 0.0890505, -1.34391, 0.296618, 0.338415, 0.309495, 1.30065, -6.03554, -0.108341, -3.62658)
 material_override = SubResource("StandardMaterial3D_4dd38")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup22" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup22" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(1.34036, 0, -0.324713, 0, 1.37913, 0, 0.324713, 0, 1.34036, -2.9252, -0.942076, -0.578631)
 material_override = SubResource("StandardMaterial3D_4dd38")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup8" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup8" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(-0.265349, -0.00591533, 0.964134, 0.00731313, -0.999965, -0.00412241, 0.964124, 0.00595696, 0.265383, -5.9847, -0.187043, -2.50295)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup10" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup10" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(-0.793331, -0.00329219, -0.608782, 0.00731313, -0.999965, -0.00412241, -0.608747, -0.00772257, 0.793327, -5.9847, -0.311353, -2.24101)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup11" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup11" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(0.703328, 0.00807413, -0.71082, 0.00731313, -0.999965, -0.00412241, -0.710828, -0.0022989, -0.703362, -5.9847, -0.21135, -2.24101)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="TeaCup9" type="MeshInstance3D" parent="TeaCups"]
+[node name="TeaCup9" type="MeshInstance3D" parent="Inside/TeaCups"]
 transform = Transform3D(-0.861278, 0.484939, 0.151769, -0.495076, -0.868117, -0.035675, 0.114453, -0.105863, 0.987772, -6.04279, -0.0702992, -2.50295)
 material_override = SubResource("StandardMaterial3D_781mh")
 mesh = ExtResource("36_fcsei")
 skeleton = NodePath("../../FloorMat")
 
-[node name="Candle" type="Node3D" parent="."]
+[node name="Candle" type="Node3D" parent="Inside"]
 
-[node name="Candle" type="MeshInstance3D" parent="Candle"]
+[node name="Candle" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(0.440008, 0, 0, 0, 0.440008, 0, 0, 0, 0.440008, 2.01622, 0.666784, -0.226434)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle2" type="MeshInstance3D" parent="Candle"]
+[node name="Candle2" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(0.360271, 0, 0.252611, 0, 0.440008, 0, -0.252611, 0, 0.360271, 2.1332, 0.645297, -0.128511)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle3" type="MeshInstance3D" parent="Candle"]
+[node name="Candle3" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(0.360271, 0, 0.252611, 0, 0.440008, 0, -0.252611, 0, 0.360271, 2.11623, 0.652508, 0.892749)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle4" type="MeshInstance3D" parent="Candle"]
+[node name="Candle4" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(0.468394, 0, 0.328424, 0, 0.572062, 0, -0.328424, 0, 0.468394, 1.98189, 0.678609, 1.05269)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle6" type="MeshInstance3D" parent="Candle"]
+[node name="Candle6" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(0.468394, 0, 0.328424, 0, 0.572062, 0, -0.328424, 0, 0.468394, 2.40286, 1.38004, 3.47215)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle7" type="MeshInstance3D" parent="Candle"]
+[node name="Candle7" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(0.365037, 0, 0.255953, 0, 0.445829, 0, -0.255953, 0, 0.365037, 2.29358, 1.32012, 3.63034)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle8" type="MeshInstance3D" parent="Candle"]
+[node name="Candle8" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(0.104046, 0, 0.433518, 0, 0.445829, 0, -0.433518, 0, 0.104046, 2.29358, 1.33493, 1.8739)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle9" type="MeshInstance3D" parent="Candle"]
+[node name="Candle9" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(0.12247, 0, 0.510281, 0, 0.524772, 0, -0.510281, 0, 0.12247, 2.45767, 1.3574, 2.02512)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle10" type="MeshInstance3D" parent="Candle"]
+[node name="Candle10" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(0.141918, 0, 0.591312, 0, 0.810187, 0, -0.591312, 0, 0.141918, 2.45767, 0.493973, 4.43309)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle13" type="MeshInstance3D" parent="Candle"]
+[node name="Candle13" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(0.461467, 0, 0.396028, 0, 0.810187, 0, -0.396028, 0, 0.461467, 2.39845, 0.493973, -2.3087)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle19" type="MeshInstance3D" parent="Candle"]
+[node name="Candle19" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(0.0830339, 0, 0.602408, 0, 0.810187, 0, -0.602408, 0, 0.0830339, -6.14147, 0.728471, -3.9097)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle20" type="MeshInstance3D" parent="Candle"]
+[node name="Candle20" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(0.0830339, 0, 0.602408, 0, 0.810187, 0, -0.602408, 0, 0.0830339, -6.00598, 0.685874, -4.08172)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle16" type="MeshInstance3D" parent="Candle"]
+[node name="Candle16" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(0.295436, 0, 0.531515, 0, 0.810187, 0, -0.531515, 0, 0.295436, 2.44559, 1.38294, -3.18754)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle17" type="MeshInstance3D" parent="Candle"]
+[node name="Candle17" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(-0.189993, 0, 0.577662, 0, 0.810187, 0, -0.577662, 0, -0.189993, 2.33717, 1.32961, -2.98945)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle18" type="MeshInstance3D" parent="Candle"]
+[node name="Candle18" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(-0.527338, 0, 0.302829, 0, 0.810187, 0, -0.302829, 0, -0.527338, 2.4314, 1.36389, -1.49693)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle14" type="MeshInstance3D" parent="Candle"]
+[node name="Candle14" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(0.366029, 0, 0.314124, 0, 0.64263, 0, -0.314124, 0, 0.366029, 2.39845, 0.462723, -3.82727)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle15" type="MeshInstance3D" parent="Candle"]
+[node name="Candle15" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(-0.290494, 0, 0.245556, 0, 0.506778, 0, -0.245556, 0, -0.290494, 2.29312, 0.431352, -3.98268)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle12" type="MeshInstance3D" parent="Candle"]
+[node name="Candle12" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(-0.391076, 0, 0.182819, 0, 0.463184, 0, -0.182819, 0, -0.391076, 2.30497, 0.441113, 4.30011)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle11" type="MeshInstance3D" parent="Candle"]
+[node name="Candle11" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(0.0827848, 0, 0.341346, 0, 0.630877, 0, -0.344929, 0, 0.0819248, 2.45767, 0.468296, 4.22224)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Candle5" type="MeshInstance3D" parent="Candle"]
+[node name="Candle5" type="MeshInstance3D" parent="Inside/Candle"]
 transform = Transform3D(0.333289, 0, 0.233692, 0, 0.407055, 0, -0.233692, 0, 0.333289, 0.967944, -1.02118, 3.47931)
 material_override = SubResource("StandardMaterial3D_kuhkt")
 mesh = ExtResource("48_4bn1d")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Gobot" type="MeshInstance3D" parent="."]
+[node name="Gobot" type="MeshInstance3D" parent="Inside"]
 transform = Transform3D(0.0293201, 0, -0.100157, 0, 0.10436, 0, 0.100157, 0, 0.0293201, 2.1052, 0.738107, 0.173272)
 mesh = ExtResource("49_44131")
+skeleton = NodePath("../..")
 surface_material_override/0 = SubResource("StandardMaterial3D_64apq")
 surface_material_override/1 = SubResource("StandardMaterial3D_7yncd")
 
-[node name="Photos" type="Node3D" parent="."]
+[node name="Photos" type="Node3D" parent="Inside"]
 
-[node name="Mirror" type="MeshInstance3D" parent="Photos"]
+[node name="Mirror" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(-1, 0, -8.74228e-08, 8.74228e-08, -4.37114e-08, -1, -3.82137e-15, -1, 4.37114e-08, -6.24257, 1.24118, -0.959568)
 material_override = SubResource("StandardMaterial3D_m4gpu")
 mesh = ExtResource("53_n1bbx")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Mirror4" type="MeshInstance3D" parent="Photos"]
+[node name="Mirror4" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(1.63985e-07, -1.09324e-07, -1.25052, -9.55737e-15, -1.25052, 1.09324e-07, -1.25052, -4.77868e-15, -1.63985e-07, -7.54878, -0.353906, -1.96305)
 material_override = SubResource("StandardMaterial3D_m4gpu")
 mesh = ExtResource("53_n1bbx")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Mirror2" type="MeshInstance3D" parent="Photos"]
+[node name="Mirror2" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(-1, 0, -8.74228e-08, 8.74228e-08, -4.37114e-08, -1, -3.82137e-15, -1, 4.37114e-08, -6.24257, 1.24118, -2.25957)
 material_override = SubResource("StandardMaterial3D_m4gpu")
 mesh = ExtResource("53_n1bbx")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Mirror3" type="MeshInstance3D" parent="Photos"]
+[node name="Mirror3" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(-1, 0, -8.74228e-08, 8.74228e-08, -4.37114e-08, -1, -3.82137e-15, -1, 4.37114e-08, -6.24257, 1.24118, -3.55957)
 material_override = SubResource("StandardMaterial3D_m4gpu")
 mesh = ExtResource("53_n1bbx")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo" type="MeshInstance3D" parent="Photos"]
+[node name="Photo" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -5.4553, 0.309138, 1.578)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo2" type="MeshInstance3D" parent="Photos"]
+[node name="Photo2" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -5.4553, 1.09659, 1.40321)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo3" type="MeshInstance3D" parent="Photos"]
+[node name="Photo3" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(-1, 0, 8.74228e-08, -8.74228e-08, -4.37114e-08, -1, 3.82137e-15, -1, 4.37114e-08, -5.4553, 0.477154, 0.870906)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo4" type="MeshInstance3D" parent="Photos"]
+[node name="Photo4" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(4.37114e-08, 1, -4.37114e-08, -8.74228e-08, -4.37114e-08, -1, -1, 4.37114e-08, 8.74228e-08, -2.92039, -0.0663179, -4.97448)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo17" type="MeshInstance3D" parent="Photos"]
+[node name="Photo17" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(4.37114e-08, 1, -4.37114e-08, -8.74228e-08, -4.37114e-08, -1, -1, 4.37114e-08, 8.74228e-08, -2.92039, 0.427686, -4.97448)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo18" type="MeshInstance3D" parent="Photos"]
+[node name="Photo18" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(4.37114e-08, 1, -4.37114e-08, -8.74228e-08, -4.37114e-08, -1, -1, 4.37114e-08, 8.74228e-08, -2.92039, 0.934414, -4.97448)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo21" type="MeshInstance3D" parent="Photos"]
+[node name="Photo21" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(4.37114e-08, 1, -4.37114e-08, -8.74228e-08, -4.37114e-08, -1, -1, 4.37114e-08, 8.74228e-08, -4.00605, 0.170655, -6.99609)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo22" type="MeshInstance3D" parent="Photos"]
+[node name="Photo22" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(4.37114e-08, 1, -4.37114e-08, -8.74228e-08, -4.37114e-08, -1, -1, 4.37114e-08, 8.74228e-08, -4.00605, 0.664659, -6.99609)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo23" type="MeshInstance3D" parent="Photos"]
+[node name="Photo23" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(4.37114e-08, 1, -4.37114e-08, -8.74228e-08, -4.37114e-08, -1, -1, 4.37114e-08, 8.74228e-08, -4.00605, 1.17139, -6.99609)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo24" type="MeshInstance3D" parent="Photos"]
+[node name="Photo24" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(-8.74228e-08, -8.74228e-08, -1, -4.37114e-08, -1, 8.74228e-08, -1, 4.37114e-08, 8.74228e-08, -6.65936, -0.00427957, -6.99609)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo25" type="MeshInstance3D" parent="Photos"]
+[node name="Photo25" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(-8.74228e-08, -8.74228e-08, -1, -4.37114e-08, -1, 8.74228e-08, -1, 4.37114e-08, 8.74228e-08, -6.65936, 0.808988, -6.99609)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo26" type="MeshInstance3D" parent="Photos"]
+[node name="Photo26" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(-5.9317e-08, -1.35701, 1.77951e-07, 1.18634e-07, 1.77951e-07, 1.35701, -1.35701, 5.9317e-08, 1.18634e-07, -5.96999, 1.417, -6.99609)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo27" type="MeshInstance3D" parent="Photos"]
+[node name="Photo27" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(1.18634e-07, 2.37268e-07, 1.35701, 5.93169e-08, 1.35701, -2.37268e-07, -1.35701, 5.9317e-08, 1.18634e-07, -5.04753, 1.5317, -6.99609)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo28" type="MeshInstance3D" parent="Photos"]
+[node name="Photo28" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(1.18634e-07, 2.37268e-07, 1.35701, 5.93169e-08, 1.35701, -2.37268e-07, -1.35701, 5.9317e-08, 1.18634e-07, -8.08936, 1.5317, -6.99609)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo29" type="MeshInstance3D" parent="Photos"]
+[node name="Photo29" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(5.93169e-08, 1.35701, -2.96585e-07, -1.18634e-07, -2.96585e-07, -1.35701, -1.35701, 5.9317e-08, 1.18634e-07, -7.15066, 1.5317, -6.99609)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo30" type="MeshInstance3D" parent="Photos"]
+[node name="Photo30" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(-1.9991, 5.2337e-15, 1.74767e-07, -1.74766e-07, -4.36916e-07, -1.9991, 5.75708e-14, -1.9991, 4.36916e-07, -8.97776, 1.24625, -6.03949)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo19" type="MeshInstance3D" parent="Photos"]
+[node name="Photo19" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(7.42841e-08, 1.69942, -7.42841e-08, -1.48568e-07, -7.42841e-08, -1.69942, -1.69942, 7.42841e-08, 1.48568e-07, -1.86301, 1.12243, -4.97448)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo20" type="MeshInstance3D" parent="Photos"]
+[node name="Photo20" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(-1.10854e-07, -1.10854e-07, -1.26802, -5.5427e-08, -1.26802, 1.10854e-07, -1.26802, 5.5427e-08, 1.10854e-07, -0.85687, 1.05173, -4.97448)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo5" type="MeshInstance3D" parent="Photos"]
+[node name="Photo5" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(-1.29178, 0, 1.12931e-07, -1.12931e-07, -5.64656e-08, -1.29178, 4.93638e-15, -1.29178, 5.64656e-08, -5.4553, 1.31411, 2.86644)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo8" type="MeshInstance3D" parent="Photos"]
+[node name="Photo8" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(5.64656e-08, -1.29178, 5.64656e-08, -1.12931e-07, -5.64656e-08, -1.29178, 1.29178, 5.64656e-08, -1.12931e-07, -3.01588, 0.207317, 5.03249)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo9" type="MeshInstance3D" parent="Photos"]
+[node name="Photo9" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(1.12931e-07, 1.12931e-07, 1.29178, 5.64656e-08, -1.29178, 1.12931e-07, 1.29178, 5.64656e-08, -1.12931e-07, -2.8931, 1.09031, 5.03249)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo10" type="MeshInstance3D" parent="Photos"]
+[node name="Photo10" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(-5.64656e-08, 1.29178, -1.69397e-07, 1.12931e-07, 1.69397e-07, 1.29178, 1.29178, 5.64656e-08, -1.12931e-07, -0.577062, 1.09031, 5.03249)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo12" type="MeshInstance3D" parent="Photos"]
+[node name="Photo12" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(1.1996, 6.28426e-08, 0.479224, -0.479224, 1.57309e-07, 1.1996, -1.42109e-14, -1.29178, 1.69397e-07, 2.44362, 0.59933, 3.01043)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo14" type="MeshInstance3D" parent="Photos"]
+[node name="Photo14" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(1.1996, 6.28426e-08, 0.479224, -0.479224, 1.57309e-07, 1.1996, -1.42109e-14, -1.29178, 1.69397e-07, 2.44811, 1.51054, 2.87857)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo15" type="MeshInstance3D" parent="Photos"]
+[node name="Photo15" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(1.18418, -0.206487, 0.473062, -0.479224, 1.66671e-07, 1.1996, -0.191752, -1.27517, -0.0766021, 2.40587, 1.51054, -2.51681)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo16" type="MeshInstance3D" parent="Photos"]
+[node name="Photo16" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(0.600807, 0.206028, 0.240014, -0.25189, 8.76055e-08, 0.630536, 0.191326, -0.646975, 0.0764321, 2.40587, 1.41115, -1.85003)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo13" type="MeshInstance3D" parent="Photos"]
+[node name="Photo13" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(0.818287, 0.205132, -0.216934, -0.198282, 0.846555, 0.052566, 0.223212, 1.40968e-07, 0.841968, 2.44362, 0.651867, 3.69028)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo11" type="MeshInstance3D" parent="Photos"]
+[node name="Photo11" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(-7.22547e-08, 1.65299, -2.16764e-07, 1.44509e-07, 2.16764e-07, 1.65299, 1.65299, 7.22547e-08, -1.44509e-07, -1.88238, 1.0246, 5.03249)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo6" type="MeshInstance3D" parent="Photos"]
+[node name="Photo6" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(1.12931e-07, 1.12931e-07, 1.29178, 5.64656e-08, -1.29178, 1.12931e-07, 1.29178, 5.64656e-08, -1.12931e-07, -4.13138, 0.469249, 4.00476)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Photo7" type="MeshInstance3D" parent="Photos"]
+[node name="Photo7" type="MeshInstance3D" parent="Inside/Photos"]
 transform = Transform3D(1.12931e-07, 1.12931e-07, 1.29178, 5.64656e-08, -1.29178, 1.12931e-07, 1.29178, 5.64656e-08, -1.12931e-07, -4.83053, 1.07514, 4.00476)
 material_override = SubResource("StandardMaterial3D_5m1ob")
 mesh = ExtResource("57_juobv")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="Fire" parent="." instance=ExtResource("58_kh3gv")]
+[node name="Fire" parent="Inside" instance=ExtResource("58_kh3gv")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 3.18942, -1.71539, 0.257376)
 
-[node name="Sign" parent="." instance=ExtResource("67_vorsm")]
+[node name="Outside" type="Node3D" parent="."]
+
+[node name="Sign" parent="Outside" instance=ExtResource("67_vorsm")]
 transform = Transform3D(1.6634, 0, 0.469944, 0, 1.72851, 0, -0.469944, 0, 1.6634, -3.87382, -0.902914, 6.07404)
 
-[node name="Trees" type="Node3D" parent="."]
+[node name="Trees" type="Node3D" parent="Outside"]
 
-[node name="Fir" parent="Trees" instance=ExtResource("64_sxotu")]
+[node name="Fir" parent="Outside/Trees" instance=ExtResource("64_sxotu")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.18735, -2.02249, -7.13226)
 
-[node name="Fir2" parent="Trees" instance=ExtResource("64_sxotu")]
+[node name="Fir2" parent="Outside/Trees" instance=ExtResource("64_sxotu")]
 transform = Transform3D(0.0383181, 0, 0.999266, 0, 1, 0, -0.999266, 0, 0.0383181, 0.411586, -2.452, -7.13226)
 
-[node name="Fir3" parent="Trees" instance=ExtResource("64_sxotu")]
+[node name="Fir3" parent="Outside/Trees" instance=ExtResource("64_sxotu")]
 transform = Transform3D(0.0450332, 0, 1.17438, 0, 1.17525, 0, -1.17438, 0, 0.0450332, 1.37075, -1.55779, -7.89362)
 
-[node name="Fir4" parent="Trees" instance=ExtResource("64_sxotu")]
+[node name="Fir4" parent="Outside/Trees" instance=ExtResource("64_sxotu")]
 transform = Transform3D(0.0450332, 0, 1.17438, 0, 1.17525, 0, -1.17438, 0, 0.0450332, 4.2621, -3.81022, -7.33322)
 
-[node name="Fir5" parent="Trees" instance=ExtResource("64_sxotu")]
+[node name="Fir5" parent="Outside/Trees" instance=ExtResource("64_sxotu")]
 transform = Transform3D(0.066038, 0, 1.72214, 0, 1.72342, 0, -1.72214, 0, 0.066038, -1.98675, -1.43924, -9.45463)
 
-[node name="Fir6" parent="Trees" instance=ExtResource("64_sxotu")]
+[node name="Fir6" parent="Outside/Trees" instance=ExtResource("64_sxotu")]
 transform = Transform3D(-1.16979, 0, 1.2656, 0, 1.72342, 0, -1.2656, 0, -1.16979, -7.25509, -1.43924, -10.4647)
 
-[node name="Fir7" parent="Trees" instance=ExtResource("64_sxotu")]
+[node name="Fir7" parent="Outside/Trees" instance=ExtResource("64_sxotu")]
 transform = Transform3D(0.0186563, 0, 1.35813, 0, 1.35827, 0, -1.35813, 0, 0.0186563, -6.67215, -1.43924, 7.9411)
 
-[node name="Fir8" parent="Trees" instance=ExtResource("64_sxotu")]
+[node name="Fir8" parent="Outside/Trees" instance=ExtResource("64_sxotu")]
 transform = Transform3D(-0.931125, 0, -0.608708, 0, 1.11244, 0, 0.608708, 0, -0.931125, 0.998059, -1.43924, 7.79387)
 
-[node name="Fir11" parent="Trees" instance=ExtResource("64_sxotu")]
+[node name="Fir11" parent="Outside/Trees" instance=ExtResource("64_sxotu")]
 transform = Transform3D(-1.11169, 0, -0.0409188, 0, 1.11244, 0, 0.0409188, 0, -1.11169, -12.2221, -1.61059, 8.50552)
 
-[node name="Fir16" parent="Trees" instance=ExtResource("64_sxotu")]
+[node name="Fir16" parent="Outside/Trees" instance=ExtResource("64_sxotu")]
 transform = Transform3D(-0.924138, 0, 0.619264, 0, 1.11244, 0, -0.619264, 0, -0.924138, -9.45389, -1.61059, 7.57834)
 
-[node name="Fir12" parent="Trees" instance=ExtResource("64_sxotu")]
+[node name="Fir12" parent="Outside/Trees" instance=ExtResource("64_sxotu")]
 transform = Transform3D(-1.11169, 0, -0.0409188, 0, 1.11244, 0, 0.0409188, 0, -1.11169, -12.1072, -1.43924, 0.442829)
 
-[node name="Fir13" parent="Trees" instance=ExtResource("64_sxotu")]
+[node name="Fir13" parent="Outside/Trees" instance=ExtResource("64_sxotu")]
 transform = Transform3D(-1.0777, 0, 0.275844, 0, 1.11244, 0, -0.275844, 0, -1.0777, 5.51593, -1.43924, 4.83524)
 
-[node name="Fir14" parent="Trees" instance=ExtResource("64_sxotu")]
+[node name="Fir14" parent="Outside/Trees" instance=ExtResource("64_sxotu")]
 transform = Transform3D(-0.59335, 0, 0.940986, 0, 1.11244, 0, -0.940986, 0, -0.59335, 5.88815, -1.43924, 0.527748)
 
-[node name="Fir15" parent="Trees" instance=ExtResource("64_sxotu")]
+[node name="Fir15" parent="Outside/Trees" instance=ExtResource("64_sxotu")]
 transform = Transform3D(0.0912099, 0, 1.10869, 0, 1.11244, 0, -1.10869, 0, 0.0912099, 5.55424, -1.63634, 7.0058)
 
-[node name="Fir10" parent="Trees" instance=ExtResource("64_sxotu")]
+[node name="Fir10" parent="Outside/Trees" instance=ExtResource("64_sxotu")]
 transform = Transform3D(-0.572515, 0, -0.953806, 0, 1.11244, 0, 0.953806, 0, -0.572515, -11.2913, -1.43924, 5.25535)
 
-[node name="Fir9" parent="Trees" instance=ExtResource("64_sxotu")]
+[node name="Fir9" parent="Outside/Trees" instance=ExtResource("64_sxotu")]
 transform = Transform3D(-1.09489, 0, -0.715763, 0, 1.30809, 0, 0.715763, 0, -1.09489, 4.07064, -1.43924, 8.481)
 
-[node name="Abdul2" parent="." instance=ExtResource("71_6tyt3")]
+[node name="Abdul2" parent="Outside" instance=ExtResource("71_6tyt3")]
 transform = Transform3D(-0.0660127, 0, 0.997818, 0, 1, 0, -0.997818, 0, -0.0660127, -6.45591, -1.5312, 13.5637)
 
-[node name="Houses" type="Node3D" parent="."]
+[node name="Houses" type="Node3D" parent="Outside"]
 
-[node name="House1" parent="Houses" instance=ExtResource("72_2jixe")]
+[node name="House1" parent="Outside/Houses" instance=ExtResource("72_2jixe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.889, -2.046, -2.803)
 
-[node name="House2" parent="Houses" instance=ExtResource("73_5d4t8")]
+[node name="House2" parent="Outside/Houses" instance=ExtResource("73_5d4t8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.089, -2.046, -2.803)
 
-[node name="House3" parent="Houses" instance=ExtResource("74_mov3v")]
+[node name="House3" parent="Outside/Houses" instance=ExtResource("74_mov3v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.289, -2.046, -2.803)
 
-[node name="House4" parent="Houses" instance=ExtResource("72_2jixe")]
+[node name="House4" parent="Outside/Houses" instance=ExtResource("72_2jixe")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.8886, -2.046, -2.803)
 
-[node name="House5" parent="Houses" instance=ExtResource("73_5d4t8")]
+[node name="House5" parent="Outside/Houses" instance=ExtResource("73_5d4t8")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.6886, -2.046, -2.803)
 
-[node name="House6" parent="Houses" instance=ExtResource("74_mov3v")]
+[node name="House6" parent="Outside/Houses" instance=ExtResource("74_mov3v")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.4886, -2.046, -2.803)
 
-[node name="House7" parent="Houses" instance=ExtResource("72_2jixe")]
+[node name="House7" parent="Outside/Houses" instance=ExtResource("72_2jixe")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -25.491, -2.046, 47.16)
 
-[node name="House8" parent="Houses" instance=ExtResource("73_5d4t8")]
+[node name="House8" parent="Outside/Houses" instance=ExtResource("73_5d4t8")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -47.691, -2.046, 47.16)
 
-[node name="House9" parent="Houses" instance=ExtResource("74_mov3v")]
+[node name="House9" parent="Outside/Houses" instance=ExtResource("74_mov3v")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -69.891, -2.046, 47.16)
 
-[node name="House10" parent="Houses" instance=ExtResource("72_2jixe")]
+[node name="House10" parent="Outside/Houses" instance=ExtResource("72_2jixe")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 63.2866, -2.046, 47.16)
 
-[node name="House11" parent="Houses" instance=ExtResource("73_5d4t8")]
+[node name="House11" parent="Outside/Houses" instance=ExtResource("73_5d4t8")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 41.0866, -2.046, 47.16)
 
-[node name="House13" parent="Houses" instance=ExtResource("73_5d4t8")]
+[node name="House13" parent="Outside/Houses" instance=ExtResource("73_5d4t8")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -3.313, -2.046, 47.16)
 
-[node name="House12" parent="Houses" instance=ExtResource("74_mov3v")]
+[node name="House12" parent="Outside/Houses" instance=ExtResource("74_mov3v")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 18.8866, -2.046, 47.16)
 
-[node name="Lampposts" type="Node3D" parent="."]
+[node name="Lampposts" type="Node3D" parent="Outside"]
 
-[node name="Lamppost" parent="Lampposts" instance=ExtResource("63_f3uq4")]
+[node name="Lamppost" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-0.999713, 0, 0.0239436, 0, 1, 0, -0.0239436, 0, -0.999713, -4.2286, -2.56122, 7.81127)
 
-[node name="Lamppost2" parent="Lampposts" instance=ExtResource("63_f3uq4")]
+[node name="Lamppost2" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -6.07318, -2.56122, 10.192)
 
-[node name="Lamppost5" parent="Lampposts" instance=ExtResource("63_f3uq4")]
+[node name="Lamppost5" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.51405, -2.56122, 10.192)
 
-[node name="Lamppost3" parent="Lampposts" instance=ExtResource("63_f3uq4")]
+[node name="Lamppost3" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 18.889, -2.561, 10.192)
 
-[node name="Lamppost4" parent="Lampposts" instance=ExtResource("63_f3uq4")]
+[node name="Lamppost4" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 41.083, -2.561, 10.192)
 
-[node name="Lamppost6" parent="Lampposts" instance=ExtResource("63_f3uq4")]
+[node name="Lamppost6" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 63.277, -2.561, 10.192)
 
-[node name="Lamppost7" parent="Lampposts" instance=ExtResource("63_f3uq4")]
+[node name="Lamppost7" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -69.8886, -2.561, 10.192)
 
-[node name="Lamppost8" parent="Lampposts" instance=ExtResource("63_f3uq4")]
+[node name="Lamppost8" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -47.6946, -2.561, 10.192)
 
-[node name="Lamppost9" parent="Lampposts" instance=ExtResource("63_f3uq4")]
+[node name="Lamppost9" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -25.5006, -2.561, 10.192)
 
-[node name="Lamppost10" parent="Lampposts" instance=ExtResource("63_f3uq4")]
+[node name="Lamppost10" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -25.5006, -2.561, 33.8116)
 
-[node name="Lamppost11" parent="Lampposts" instance=ExtResource("63_f3uq4")]
+[node name="Lamppost11" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -47.6946, -2.561, 33.8116)
 
-[node name="Lamppost12" parent="Lampposts" instance=ExtResource("63_f3uq4")]
+[node name="Lamppost12" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -69.8886, -2.561, 33.8116)
 
-[node name="Lamppost13" parent="Lampposts" instance=ExtResource("63_f3uq4")]
+[node name="Lamppost13" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 63.277, -2.561, 33.8116)
 
-[node name="Lamppost14" parent="Lampposts" instance=ExtResource("63_f3uq4")]
+[node name="Lamppost14" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 41.083, -2.561, 33.8116)
 
-[node name="Lamppost15" parent="Lampposts" instance=ExtResource("63_f3uq4")]
+[node name="Lamppost15" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 18.889, -2.561, 33.8116)
 
-[node name="Lamppost16" parent="Lampposts" instance=ExtResource("63_f3uq4")]
+[node name="Lamppost16" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, -3.305, -2.561, 33.812)
 
-[node name="Road" type="Node3D" parent="."]
+[node name="Road" type="Node3D" parent="Outside"]
 
-[node name="Road" type="MeshInstance3D" parent="Road"]
+[node name="Road" type="MeshInstance3D" parent="Outside/Road"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.306, -2.108, 22.193)
 material_override = SubResource("StandardMaterial3D_4sxvs")
 mesh = ExtResource("70_5gplf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Road/Road"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Outside/Road/Road"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Road/Road/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Outside/Road/Road/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_r1bop")
 
-[node name="Road2" type="MeshInstance3D" parent="Road"]
+[node name="Road2" type="MeshInstance3D" parent="Outside/Road"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.889, -2.108, 22.193)
 material_override = SubResource("StandardMaterial3D_4sxvs")
 mesh = ExtResource("70_5gplf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Road/Road2"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Outside/Road/Road2"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Road/Road2/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Outside/Road/Road2/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_r1bop")
 
-[node name="Road3" type="MeshInstance3D" parent="Road"]
+[node name="Road3" type="MeshInstance3D" parent="Outside/Road"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.083, -2.108, 22.193)
 material_override = SubResource("StandardMaterial3D_4sxvs")
 mesh = ExtResource("70_5gplf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Road/Road3"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Outside/Road/Road3"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Road/Road3/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Outside/Road/Road3/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_r1bop")
 
-[node name="Road4" type="MeshInstance3D" parent="Road"]
+[node name="Road4" type="MeshInstance3D" parent="Outside/Road"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.277, -2.108, 22.193)
 material_override = SubResource("StandardMaterial3D_4sxvs")
 mesh = ExtResource("70_5gplf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Road/Road4"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Outside/Road/Road4"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Road/Road4/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Outside/Road/Road4/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_r1bop")
 
-[node name="Road5" type="MeshInstance3D" parent="Road"]
+[node name="Road5" type="MeshInstance3D" parent="Outside/Road"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.8886, -2.108, 22.193)
 material_override = SubResource("StandardMaterial3D_4sxvs")
 mesh = ExtResource("70_5gplf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Road/Road5"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Outside/Road/Road5"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Road/Road5/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Outside/Road/Road5/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_r1bop")
 
-[node name="Road6" type="MeshInstance3D" parent="Road"]
+[node name="Road6" type="MeshInstance3D" parent="Outside/Road"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.6946, -2.108, 22.193)
 material_override = SubResource("StandardMaterial3D_4sxvs")
 mesh = ExtResource("70_5gplf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Road/Road6"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Outside/Road/Road6"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Road/Road6/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Outside/Road/Road6/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_r1bop")
 
-[node name="Road7" type="MeshInstance3D" parent="Road"]
+[node name="Road7" type="MeshInstance3D" parent="Outside/Road"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.5006, -2.108, 22.193)
 material_override = SubResource("StandardMaterial3D_4sxvs")
 mesh = ExtResource("70_5gplf")
-skeleton = NodePath("../..")
+skeleton = NodePath("../../..")
 
-[node name="StaticBody3D" type="StaticBody3D" parent="Road/Road7"]
+[node name="StaticBody3D" type="StaticBody3D" parent="Outside/Road/Road7"]
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Road/Road7/StaticBody3D"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Outside/Road/Road7/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_r1bop")
+
+[node name="Roof" type="MeshInstance3D" parent="Outside"]
+material_override = SubResource("StandardMaterial3D_skjmi")
+mesh = ExtResource("13_bv8rn")
+skeleton = NodePath("../../Inside/Cafe/StaticBody3D")
+
+[node name="StonePath" type="MeshInstance3D" parent="Outside"]
+material_override = SubResource("StandardMaterial3D_6sdug")
+mesh = ExtResource("15_0re3n")
+skeleton = NodePath("../../Inside/Cafe/StaticBody3D")
+
+[node name="Fence" type="MeshInstance3D" parent="Outside"]
+material_override = SubResource("StandardMaterial3D_tde0q")
+mesh = ExtResource("17_kh8wf")
+skeleton = NodePath("../../Inside/Cafe/StaticBody3D")
+
+[node name="Grass" type="MeshInstance3D" parent="Outside"]
+material_override = SubResource("StandardMaterial3D_l5y4v")
+mesh = ExtResource("16_83osd")
+skeleton = NodePath("../../Inside/Cafe/StaticBody3D")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Outside/Grass"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Outside/Grass/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_7245v")
+
+[node name="Buildings" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -1.60953, -1.68764, 7.93201)
+
+[node name="CSGBox3D" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -111.689, 0, -334.97)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D2" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 42.5482, 0, -230.727)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D3" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 284.19, 0, -426.448)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D26" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -293.162, 0, -426.448)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D27" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -62.2348, -108.346, -672.267)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D4" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -297.921, 0, -201.795)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D5" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -282.724, 70.5191, 132.549)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D17" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -282.724, 357.181, 298.026)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 1000, 100)
+
+[node name="CSGBox3D18" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -82.0143, 332.228, 434.92)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 1000, 100)
+
+[node name="CSGBox3D19" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 796.935, 332.228, 579.812)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 1000, 100)
+
+[node name="CSGBox3D20" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1691.82, 65.6599, 579.812)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 1000, 100)
+
+[node name="CSGBox3D21" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1006.19, 65.6599, -6.67102)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 1000, 100)
+
+[node name="CSGBox3D22" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1006.19, 269.919, 70.7316)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 1000, 100)
+
+[node name="CSGBox3D6" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -220.171, 0, 365.576)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D7" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -46.3192, 0, 223.733)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D8" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 46.2374, 87.5381, 360.51)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D14" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 245.724, 230.853, 360.51)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D9" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 325.174, -31.7202, 206.847)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D10" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 536.25, 0, -86.97)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D23" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 536.25, -35.0364, -582.769)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D24" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 536.25, -43.3333, -203.865)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D25" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 536.25, -43.3333, -1096.72)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D11" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -613.69, 0, -135.249)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D15" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -613.69, -55.6986, -77.6566)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D16" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -432.322, 90.7179, 9.19129)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D12" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -498.865, 0, 215.29)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="CSGBox3D13" type="CSGBox3D" parent="Buildings"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 261.007, 225.453, -155.444)
+material_override = SubResource("StandardMaterial3D_j5f88")
+size = Vector3(100, 500, 100)
+
+[node name="LaunchPad" parent="." instance=ExtResource("75_xd3xl")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.6534, -2.2223, 13.1353)
+visible = false
+to_scene = "res://Scenes/DataCenter/DataCenter.tscn"
