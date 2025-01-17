@@ -1,0 +1,154 @@
+extends Node
+
+signal task_completed(task_instance_id, correct)
+
+var task_templates : Dictionary =  {
+	"wake_up": {
+		"name": "Wake Up",
+		"description": "Get out of bed.",
+		"scene": "apartment",
+		"dependencies": [],
+		"required_for_travel": false
+	},
+	"go_to_lobby": {
+		"name": "Go to the Lobby",
+		"description": "Find the elevator at the end of the hallway, and go to the first floor.",
+		"scene": "apartment",
+		"dependencies": [],
+		"required_for_travel": false
+	},
+	"go_to_cafe": {
+		"name": "Go to the Cafe",
+		"description": "Get in your car and set the destination to Cafe Sairas.",
+		"scene": "apartment",
+		"dependencies": [],
+		"required_for_travel": false
+	},
+	"buy_coffee": {
+		"name": "Buy a Coffee",
+		"description": "Order a coffee from the barista at Cafe Sairas.",
+		"scene": "cafe",
+		"dependencies": [],
+		"required_for_travel": true
+	},
+	"buy_drink": {
+		"name": "Buy a Drink",
+		"description": "Something to take the edge off. Order a drink from the bartender at Cafe Sairas.",
+		"scene": "cafe",
+		"dependencies": [],
+		"required_for_travel": false
+	},
+	"drink_coffee": {
+		"name": "Drink your Coffee",
+		"description": "Slam that hot cup of joe real quick before you head to work.",
+		"scene": "cafe",
+		"dependencies": [],
+		"required_for_travel": true
+	},
+	"go_to_work": {
+		"name": "Go to the Data Center",
+		"description": "It's time for work. Get in your car and set the destination to the Utopi Data Center.",
+		"scene": "cafe",
+		"dependencies": [],
+		"required_for_travel": false
+	},
+	"go_to_bed": {
+		"name": "Go to Bed",
+		"description": "It's time for bed. Take the elevator up to floor 33, south wing, room 07.",
+		"scene": "apartment",
+		"dependencies": [],
+		"required_for_travel": false
+	},
+	"clock_in": {
+		"name": "Clock In",
+		"description": "Find your desk, log into your computer, and clock in to work.",
+		"scene": "data_center",
+		"dependencies": [],
+		"required_for_travel": false
+	}
+}
+
+var active_task_instances = {}
+var next_instance_id = 0
+
+func generate_unique_id():
+	next_instance_id += 1
+	return next_instance_id
+
+func clear_tasks():
+	active_task_instances = {}
+	next_instance_id = 0
+
+func create_task_instance(template_id, custom_data = {}):
+	if task_templates.has(template_id):
+		var template = task_templates[template_id].duplicate()
+		var instance_id = generate_unique_id()
+		template.instance_id = instance_id
+		template.completed = false
+		template.correctly_completed = false
+		for key in custom_data:
+			template[key] = custom_data[key]
+		active_task_instances[instance_id] = template
+		print("Task instance created:", template_id, " ID: ", instance_id, " Data:", custom_data)
+		return instance_id
+	else:
+		printerr("Error: Task template not found: ", template_id)
+		return null
+		
+func get_task_instance(instance_id):
+	return active_task_instances.get(instance_id)
+
+func get_active_tasks_by_template(template_id, limit_to_incomplete = false):
+	var tasks = []
+	for instance in active_task_instances.values():
+		if instance.name == task_templates[template_id].name and (!limit_to_incomplete or (limit_to_incomplete and !instance.completed)):
+			tasks.append(instance)
+	return tasks
+
+func mark_task_instance_completed(instance_id, correct = true):
+	if active_task_instances.has(instance_id) and not active_task_instances[instance_id].completed:
+		active_task_instances[instance_id].completed = true
+		active_task_instances[instance_id].correctly_completed = correct
+		emit_signal("task_completed", instance_id, correct)
+		print("Task instance completed:", instance_id, " Correctly?:", correct)
+
+func complete_task(template_id, all_instances = false, correct = true):
+	var tasks = get_active_tasks_by_template(template_id, true)
+	if len(tasks) > 0:
+		if all_instances:
+			for task in tasks:
+				mark_task_instance_completed(task.instance_id, correct)
+		else:
+			mark_task_instance_completed(tasks[0].instance_id, correct)
+
+func can_travel():
+	for instance in active_task_instances.values():
+		if instance["required_for_travel"] and !instance["completed"]:
+			return false
+	return true
+
+func get_task_status(template_id):
+	var num_tasks : int = 0
+	var num_complete : int = 0
+	if task_templates.has(template_id):
+		var task_name = task_templates[template_id].name
+		for instance in active_task_instances.values():
+			if instance.name == task_name:
+				print("Yeah!")
+				num_tasks += 1
+				if instance.completed:
+					num_complete += 1
+		if num_tasks > 0 and num_complete > 0:
+			return float(num_complete) / float(num_tasks)
+	return 0.0
+
+func get_task_list_as_string():
+	var new_string : String = ""
+	for instance in active_task_instances.values():
+		new_string += instance.name + " (" + str(instance.instance_id) + ") is complete?: " + str(instance.completed) + "\n"
+	return new_string
+
+func get_first_incomplete_task():
+	for instance in active_task_instances:
+		if !active_task_instances[instance].completed:
+			return active_task_instances[instance]

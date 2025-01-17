@@ -1,0 +1,81 @@
+[gd_scene load_steps=12 format=3 uid="uid://cewkcgqtovfc8"]
+
+[ext_resource type="PackedScene" uid="uid://kbaw1dmqa7m" path="res://Models/Human/Female.blend" id="1_c5rjn"]
+[ext_resource type="Texture2D" uid="uid://c1hwag6f13paq" path="res://Models/Human/Albedo - Copy.png" id="2_bmgrn"]
+[ext_resource type="Texture2D" uid="uid://bovtvx4csysam" path="res://Models/Human/Jeans.png" id="3_pu15q"]
+[ext_resource type="Texture2D" uid="uid://bshyyyp0xpij1" path="res://Models/Human/Shirt.png" id="4_671bl"]
+[ext_resource type="Texture2D" uid="uid://c0xwb7cfnrkdc" path="res://Models/Human/Hair.png" id="5_p1n8h"]
+[ext_resource type="Texture2D" uid="uid://dsn77ekteasg5" path="res://Models/Human/Jane.png" id="6_44rum"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bnc75"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("2_bmgrn")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_com5v"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("3_pu15q")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_g1b5q"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("4_671bl")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3sjh7"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+cull_mode = 2
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("5_p1n8h")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4hlwy"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("6_44rum")
+texture_filter = 0
+
+[node name="Barista" instance=ExtResource("1_c5rjn")]
+
+[node name="Skeleton3D" parent="metarig" index="0"]
+bones/2/rotation = Quaternion(-0.072505, -6.64183e-20, -1.45159e-18, 0.997368)
+bones/3/rotation = Quaternion(-0.00184401, -2.94707e-20, 9.7585e-19, 0.999998)
+bones/5/rotation = Quaternion(-0.0880401, -5.54941e-19, -1.91043e-18, 0.996117)
+bones/7/rotation = Quaternion(-0.610791, -0.335819, -0.365759, 0.61675)
+bones/11/rotation = Quaternion(-0.610791, 0.335819, 0.365759, 0.61675)
+bones/12/rotation = Quaternion(0.341223, 0.696343, -0.512108, -0.369349)
+bones/13/rotation = Quaternion(0.177136, -0.00148526, 0.0101278, 0.984133)
+bones/19/position = Vector3(0.098, 0.0708184, 0.0259423)
+bones/19/rotation = Quaternion(0.986512, -0.00600928, 0.000997038, 0.163577)
+bones/20/rotation = Quaternion(0.087582, -0.00121711, 0.00173606, 0.996155)
+bones/21/rotation = Quaternion(-0.527469, 0.00412971, -0.00665714, 0.849539)
+bones/22/rotation = Quaternion(4.3074e-08, 0.961249, -0.275683, 3.01752e-07)
+bones/24/position = Vector3(-0.098, 0.0708184, 0.0259423)
+bones/24/rotation = Quaternion(0.986512, 0.00600928, -0.000997038, 0.163577)
+bones/25/rotation = Quaternion(0.087582, 0.00121711, -0.00173606, 0.996155)
+bones/26/rotation = Quaternion(-0.527469, -0.00412971, 0.00665714, 0.849539)
+bones/27/rotation = Quaternion(-4.3074e-08, 0.961249, -0.275683, -3.01752e-07)
+
+[node name="Cube_Cube_001" parent="metarig/Skeleton3D" index="1"]
+material_override = SubResource("StandardMaterial3D_bnc75")
+
+[node name="Cube_Cube_002" parent="metarig/Skeleton3D" index="2"]
+material_override = SubResource("StandardMaterial3D_com5v")
+
+[node name="Cube_Cube_003" parent="metarig/Skeleton3D" index="3"]
+material_override = SubResource("StandardMaterial3D_g1b5q")
+
+[node name="Cube_Cube_005" parent="metarig/Skeleton3D" index="5"]
+material_override = SubResource("StandardMaterial3D_3sjh7")
+
+[node name="Cube_Cube_006" parent="metarig/Skeleton3D" index="6"]
+material_override = SubResource("StandardMaterial3D_4hlwy")

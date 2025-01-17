@@ -1,0 +1,81 @@
+[gd_scene load_steps=9 format=3 uid="uid://bj3h51w1usams"]
+
+[ext_resource type="Script" path="res://Scenes/DataCenter/DesktopOS/application_button.gd" id="1_36lvx"]
+[ext_resource type="Texture2D" uid="uid://cqfe0jxwi0au6" path="res://Scenes/DataCenter/DesktopOS/Trash.png" id="1_mh53e"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7qg34"]
+bg_color = Color(1, 1, 1, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_4f6eh"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_giyx1"]
+bg_color = Color(1, 1, 1, 0.215686)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jkhkt"]
+bg_color = Color(1, 1, 1, 0.121569)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_67q40"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_7qw45"]
+font_size = 10
+shadow_color = Color(0, 0, 0, 0.192157)
+
+[node name="ApplicationButton" type="Button"]
+custom_minimum_size = Vector2(48, 66)
+theme_override_styles/focus = SubResource("StyleBoxFlat_7qg34")
+theme_override_styles/disabled = SubResource("StyleBoxEmpty_4f6eh")
+theme_override_styles/hover_pressed = SubResource("StyleBoxFlat_giyx1")
+theme_override_styles/hover = SubResource("StyleBoxFlat_jkhkt")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_jkhkt")
+theme_override_styles/normal = SubResource("StyleBoxEmpty_67q40")
+script = ExtResource("1_36lvx")
+application_path = "res://Scenes/DataCenter/DesktopOS/Applications/Clock.tscn"
+
+[node name="Icon" type="TextureRect" parent="."]
+custom_minimum_size = Vector2(48, 48)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -24.0
+offset_right = 24.0
+offset_bottom = 48.0
+grow_horizontal = 2
+texture = ExtResource("1_mh53e")
+stretch_mode = 3
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -20.0
+offset_top = -16.25
+offset_right = 20.0
+offset_bottom = 6.75
+grow_horizontal = 2
+grow_vertical = 0
+text = "Trash"
+label_settings = SubResource("LabelSettings_7qw45")
+horizontal_alignment = 1
+
+[connection signal="pressed" from="." to="." method="_on_pressed"]

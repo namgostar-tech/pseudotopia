@@ -63,7 +63,11 @@ func _input(event):
 			elif selection and selection.slot:
 				drop(selection, false, true)
 				selection.put_slot(null)
-				get_tree().current_scene.player.STATE_MACHINE.on_child_transition("IdlePlayerState", {"menu" : self})
+				var operable = get_tree().current_scene.player.STATE_MACHINE.CURRENT_STATE.operable
+				if operable:
+					get_tree().current_scene.player.STATE_MACHINE.on_child_transition("OperatingPlayerState", {"operable" : operable, "enter_duration" : 0.0})
+				else:
+					get_tree().current_scene.player.STATE_MACHINE.on_child_transition("IdlePlayerState", {"menu" : self})
 		elif event.is_action_pressed("ui_drop"):
 			if !PREV_SELECTOR.selection and selection and selection.slot:
 				drop(selection)
@@ -129,6 +133,9 @@ func drop(container : ItemContainer, drop_one : bool = false, holding : bool = f
 			var new_screen_material = new_drop.screen_mesh.material_override.duplicate()
 			new_screen_material.set_flag(0, false)
 			new_drop.screen_mesh.material_override = new_screen_material
+		new_drop.rotation_degrees.x = randf_range(-10, 10)
+		new_drop.rotation_degrees.y = randf_range(-10, 10)
+		new_drop.rotation_degrees.z = randf_range(-10, 10)
 		get_tree().get_root().add_child(new_drop)
 		new_drop.global_position = (get_tree().current_scene.player.CAMERA_CONTROLLER.global_transform.basis * (Vector3.FORWARD * 0.75)) + get_tree().current_scene.player.CAMERA_CONTROLLER.global_position
 

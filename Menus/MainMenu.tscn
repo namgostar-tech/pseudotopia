@@ -102,14 +102,21 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_x8xc2")
 [node name="EnterHome" type="Button" parent="Main"]
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
-text = "Enter Game"
+text = "Continue"
+
+[node name="NewGame" type="Button" parent="Main"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+text = "New Game"
 
 [node name="EnterModelViewer" type="Button" parent="Main"]
+visible = false
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 text = "Enter Model Viewer"
 
 [node name="Settings" type="Button" parent="Main"]
+visible = false
 custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 text = "Pause Menu"
@@ -128,5 +135,6 @@ mouse_filter = 2
 color = Color(0, 0, 0, 1)
 
 [connection signal="pressed" from="Main/EnterHome" to="." method="_on_enter_home_pressed"]
+[connection signal="pressed" from="Main/NewGame" to="." method="_on_new_game_pressed"]
 [connection signal="pressed" from="Main/EnterModelViewer" to="." method="_on_enter_model_viewer_pressed"]
 [connection signal="pressed" from="Main/Settings" to="." method="_on_settings_pressed"]

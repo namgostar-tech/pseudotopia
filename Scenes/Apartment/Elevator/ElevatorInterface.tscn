@@ -1,0 +1,161 @@
+[gd_scene load_steps=16 format=3 uid="uid://cb5gltwe14x23"]
+
+[ext_resource type="Script" path="res://Scenes/Apartment/Elevator/elevator_interface.gd" id="1_qdqj0"]
+[ext_resource type="Script" path="res://Scenes/Apartment/Elevator/ElevatorButton.gd" id="2_f8gsx"]
+
+[sub_resource type="SystemFont" id="SystemFont_ycu1q"]
+font_names = PackedStringArray("Monospace")
+subpixel_positioning = 0
+
+[sub_resource type="FontVariation" id="FontVariation_1yt3v"]
+base_font = SubResource("SystemFont_ycu1q")
+variation_embolden = 1.0
+baseline_offset = 0.1
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4vbvg"]
+bg_color = Color(0.147672, 0.147672, 0.147672, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.164706)
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_882nw"]
+bg_color = Color(0.0383972, 0.0383972, 0.0383971, 1)
+border_color = Color(1, 1, 1, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(1, 1, 1, 0.835294)
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ovg5k"]
+bg_color = Color(0.158472, 0.158472, 0.158472, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.164706)
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6uq0t"]
+bg_color = Color(0.0383972, 0.0383972, 0.0383971, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.164706)
+shadow_size = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_konin"]
+bg_color = Color(0, 0, 0, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+shadow_color = Color(0, 0, 0, 0.164706)
+shadow_size = 2
+
+[sub_resource type="Theme" id="Theme_131o5"]
+default_font_size = 8
+Button/fonts/font = SubResource("FontVariation_1yt3v")
+Button/styles/disabled = SubResource("StyleBoxFlat_4vbvg")
+Button/styles/focus = SubResource("StyleBoxFlat_882nw")
+Button/styles/hover = SubResource("StyleBoxFlat_ovg5k")
+Button/styles/normal = SubResource("StyleBoxFlat_6uq0t")
+Button/styles/pressed = SubResource("StyleBoxFlat_konin")
+
+[sub_resource type="Gradient" id="Gradient_tcloa"]
+colors = PackedColorArray(0.18359, 0.18359, 0.18359, 1, 0.241156, 0.241156, 0.241156, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_78x6s"]
+frequency = 0.0225
+fractal_gain = 1.045
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_m0y1f"]
+width = 16
+height = 46
+generate_mipmaps = false
+normalize = false
+color_ramp = SubResource("Gradient_tcloa")
+noise = SubResource("FastNoiseLite_78x6s")
+
+[sub_resource type="Gradient" id="Gradient_44633"]
+colors = PackedColorArray(0, 0, 0, 0.309804, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_homct"]
+gradient = SubResource("Gradient_44633")
+fill_from = Vector2(1, 1)
+
+[node name="ElevatorInterface" type="Control"]
+custom_minimum_size = Vector2(66, 186)
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+theme = SubResource("Theme_131o5")
+script = ExtResource("1_qdqj0")
+
+[node name="ColorRect" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("NoiseTexture2D_m0y1f")
+expand_mode = 1
+
+[node name="TextureRect" type="TextureRect" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_homct")
+expand_mode = 1
+
+[node name="GridContainer" type="GridContainer" parent="ColorRect"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 5.0
+offset_top = 5.0
+offset_right = -5.0
+offset_bottom = -25.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/h_separation = 5
+theme_override_constants/v_separation = 5
+columns = 3
+
+[node name="1" type="Button" parent="ColorRect/GridContainer"]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 2
+text = "1"
+script = ExtResource("2_f8gsx")
+
+[node name="Down" type="Button" parent="ColorRect"]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 0
+offset_left = 5.0
+offset_top = 165.0
+offset_right = 30.0
+offset_bottom = 180.0
+text = "▼"
+
+[node name="Up" type="Button" parent="ColorRect"]
+custom_minimum_size = Vector2(15, 15)
+layout_mode = 0
+offset_left = 35.0
+offset_top = 165.0
+offset_right = 60.0
+offset_bottom = 180.0
+text = "▲"
+
+[connection signal="pressed" from="ColorRect/Down" to="." method="_on_down_pressed"]
+[connection signal="pressed" from="ColorRect/Up" to="." method="_on_up_pressed"]

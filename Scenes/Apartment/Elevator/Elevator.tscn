@@ -1,11 +1,17 @@
-[gd_scene load_steps=10 format=3 uid="uid://babrkif2k4r5i"]
+[gd_scene load_steps=27 format=3 uid="uid://babrkif2k4r5i"]
 
 [ext_resource type="Texture2D" uid="uid://4vnoe13xjj4j" path="res://Scenes/Apartment/Elevator/Elevator.png" id="1_6kiv0"]
+[ext_resource type="Script" path="res://Scenes/Apartment/Elevator/Elevator.gd" id="1_noas4"]
 [ext_resource type="ArrayMesh" uid="uid://cmbq75ln154ee" path="res://Scenes/Apartment/Elevator/Elevator.obj" id="2_0dxwu"]
 [ext_resource type="ArrayMesh" uid="uid://dodbfg0o87yc5" path="res://Scenes/Apartment/Elevator/ElevatorDoorLeft.obj" id="3_8ijux"]
 [ext_resource type="ArrayMesh" uid="uid://bf18pfve7afge" path="res://Scenes/Apartment/Elevator/ElevatorDoorRight.obj" id="4_fmywb"]
 [ext_resource type="ArrayMesh" uid="uid://bfwnxpbhl3ju6" path="res://Scenes/Apartment/Elevator/ElevatorCollision.obj" id="5_seesd"]
-[ext_resource type="PackedScene" uid="uid://l0mxe77xulmr" path="res://Scenes/Apartment/FlourescentLight/FlourescentLight.tscn" id="6_y7oa1"]
+[ext_resource type="Script" path="res://Scenes/Apartment/Elevator/Buttons.gd" id="6_aqljy"]
+[ext_resource type="Texture2D" uid="uid://cudg7840lsvws" path="res://Scenes/Apartment/FlourescentLight/FlourescentLight.png" id="8_3jcb0"]
+[ext_resource type="Script" path="res://Scripts/Interactable.gd" id="8_wqgj7"]
+[ext_resource type="Texture2D" uid="uid://b33uv50o6pxyu" path="res://Scenes/Apartment/FlourescentLight/Emission.png" id="9_dmueq"]
+[ext_resource type="ArrayMesh" uid="uid://cmkk3xdp4ihj1" path="res://Scenes/Apartment/FlourescentLight/FlourescentLight.obj" id="10_7g4ti"]
+[ext_resource type="PackedScene" uid="uid://cb5gltwe14x23" path="res://Scenes/Apartment/Elevator/ElevatorInterface.tscn" id="10_8ywcn"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_obl4h"]
 diffuse_mode = 2
@@ -20,24 +26,146 @@ specular_mode = 2
 albedo_texture = ExtResource("1_6kiv0")
 texture_filter = 0
 
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_60utr"]
+points = PackedVector3Array(-0.538295, -1.25, -0.082942, -0.538295, -1.25, 0.0829258, -0.538295, 1.25, -0.082942, 0.461705, -1.25, -0.082942, 0.461705, -1.25, 0.0829258, -0.538295, 1.25, 0.0829258, 0.461705, 1.25, -0.082942, 0.461705, 1.25, 0.0829258)
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rioju"]
+points = PackedVector3Array(-0.461705, -1.25, -0.082942, -0.461705, -1.25, 0.0829258, -0.461705, 1.25, -0.082942, 0.538295, -1.25, -0.082942, 0.538295, -1.25, 0.0829258, -0.461705, 1.25, 0.0829258, 0.538295, 1.25, -0.082942, 0.538295, 1.25, 0.0829258)
+
+[sub_resource type="SystemFont" id="SystemFont_6ddji"]
+font_names = PackedStringArray("Monospace")
+subpixel_positioning = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_etxtb"]
+size = Vector3(0.431702, 1.01855, 0.151367)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_ckcwa"]
+viewport_path = NodePath("Elevator/Buttons/SubViewportContainer/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_euya7"]
+resource_local_to_scene = true
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = SubResource("ViewportTexture_ckcwa")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_6y04p"]
+size = Vector2(0.333, 0.933)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_do0pc"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("8_3jcb0")
+backlight_enabled = true
+backlight_texture = ExtResource("9_dmueq")
+texture_filter = 0
+
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_uoioo"]
 data = PackedVector3Array(1.4, 1.08, -1.25, 1.28, 1.08, -1.25, 1.4, 1.4, -1.25, 1.4, 1.4, -1.25, 1.28, 1.08, -1.25, 1.28, 1.4, -1.25, 1.28, 1.4, 0.0544, 1.28, 1.4, 1.25, 1.4, 1.4, 0.0544, 1.4, 1.4, 0.0544, 1.28, 1.4, 1.25, 1.4, 1.4, 1.25, -0.68, 1.4, 0.0544, -0.68, 1.4, 1.25, 1.28, 1.4, 0.0544, 1.28, 1.4, 0.0544, -0.68, 1.4, 1.25, 1.28, 1.4, 1.25, -1.4, 1.08, 1.25, -1.4, -1.4, 1.25, -0.68, 1.08, 1.25, -0.68, 1.08, 1.25, -1.4, -1.4, 1.25, -0.68, -1.4, 1.25, -0.68, 1.08, -1.25, -1.4, 1.08, -1.25, -0.68, 1.4, -1.25, -0.68, 1.4, -1.25, -1.4, 1.08, -1.25, -1.4, 1.4, -1.25, -1.4, 1.4, 0.0544, -1.4, 1.4, 1.25, -0.68, 1.4, 0.0544, -0.68, 1.4, 0.0544, -1.4, 1.4, 1.25, -0.68, 1.4, 1.25, 1.4, -1.4, -1.25, 1.28, -1.4, -1.25, 1.4, 1.08, -1.25, 1.4, 1.08, -1.25, 1.28, -1.4, -1.25, 1.28, 1.08, -1.25, -1.4, 1.08, 1.25, -0.68, 1.08, 1.25, -1.4, 1.4, 1.25, -1.4, 1.4, 1.25, -0.68, 1.08, 1.25, -0.68, 1.4, 1.25, 1.28, -1.4, -1.25, -0.68, -1.4, -1.25, 1.28, 1.08, -1.25, 1.28, 1.08, -1.25, -0.68, -1.4, -1.25, -0.68, 1.08, -1.25, 1.28, 1.08, -1.25, -0.68, 1.08, -1.25, 1.28, 1.4, -1.25, 1.28, 1.4, -1.25, -0.68, 1.08, -1.25, -0.68, 1.4, -1.25, 1.28, 1.4, -1.25, 1.28, 1.4, -0.0544, 1.4, 1.4, -1.25, 1.4, 1.4, -1.25, 1.28, 1.4, -0.0544, 1.4, 1.4, -0.0544, -1.4, -1.4, 0.0544, -1.4, -1.4, 1.25, -1.4, 1.08, 0.0544, -1.4, 1.08, 0.0544, -1.4, -1.4, 1.25, -1.4, 1.08, 1.25, 1.4, 1.08, 0.0544, 1.4, 1.08, 1.25, 1.4, -1.4, 0.0544, 1.4, -1.4, 0.0544, 1.4, 1.08, 1.25, 1.4, -1.4, 1.25, 1.28, -1.4, 1.25, 1.4, -1.4, 1.25, 1.28, 1.08, 1.25, 1.28, 1.08, 1.25, 1.4, -1.4, 1.25, 1.4, 1.08, 1.25, 1.28, 1.08, 1.25, 1.4, 1.08, 1.25, 1.28, 1.4, 1.25, 1.28, 1.4, 1.25, 1.4, 1.08, 1.25, 1.4, 1.4, 1.25, -0.68, 1.4, 1.25, -0.68, 1.08, 1.25, 1.28, 1.4, 1.25, 1.28, 1.4, 1.25, -0.68, 1.08, 1.25, 1.28, 1.08, 1.25, 1.28, 1.08, 1.25, -0.68, 1.08, 1.25, 1.28, 1.08, 1.6159, 1.28, 1.08, 1.6159, -0.68, 1.08, 1.25, -0.68, 1.08, 1.6159, -0.68, -1.4, -1.25, -1.4, -1.4, -1.25, -0.68, 1.08, -1.25, -0.68, 1.08, -1.25, -1.4, -1.4, -1.25, -1.4, 1.08, -1.25, 1.28, -1.4, 1.25, 1.28, 1.08, 1.25, 1.28, -1.4, 1.6159, 1.28, -1.4, 1.6159, 1.28, 1.08, 1.25, 1.28, 1.08, 1.6159, 1.28, 1.08, 1.6159, -0.68, 1.08, 1.6159, 1.28, 1.11, 1.6159, 1.28, 1.11, 1.6159, -0.68, 1.08, 1.6159, -0.68, 1.11, 1.6159, -0.68, 1.08, 1.25, -0.68, -1.4, 1.25, -0.68, 1.08, 1.6159, -0.68, 1.08, 1.6159, -0.68, -1.4, 1.25, -0.68, -1.4, 1.6159, -0.68, 1.08, 1.6159, -0.68, -1.4, 1.6159, -0.71, 1.08, 1.6159, -0.71, 1.08, 1.6159, -0.68, -1.4, 1.6159, -0.71, -1.4, 1.6159, -0.71, 1.08, 1.6159, -0.71, 1.11, 1.6159, -0.68, 1.08, 1.6159, -0.68, 1.08, 1.6159, -0.71, 1.11, 1.6159, -0.68, 1.11, 1.6159, 1.28, 1.08, 1.6159, 1.28, 1.11, 1.6159, 1.31, 1.08, 1.6159, 1.31, 1.08, 1.6159, 1.28, 1.11, 1.6159, 1.31, 1.11, 1.6159, -0.68, -1.4, 0, -0.68, -1.4, -0.0544, 1.28, -1.4, 0, 1.28, -1.4, 0, -0.68, -1.4, -0.0544, 1.28, -1.4, -0.0544, 1.4, -1.4, -1.25, 1.4, -1.4, -0.0544, 1.28, -1.4, -1.25, 1.28, -1.4, -1.25, 1.4, -1.4, -0.0544, 1.28, -1.4, -0.0544, -0.68, -1.4, -0.0544, -1.4, -1.4, -0.0544, -0.68, -1.4, -1.25, -0.68, -1.4, -1.25, -1.4, -1.4, -0.0544, -1.4, -1.4, -1.25, -0.68, -1.4, 1.25, 1.28, -1.4, 1.25, -0.68, -1.4, 1.3518, -0.68, -1.4, 1.3518, 1.28, -1.4, 1.25, 1.28, -1.4, 1.3518, 1.4, 1.4, -1.25, 1.4, 1.4, -0.0544, 1.4, 1.08, -1.25, 1.4, 1.08, -1.25, 1.4, 1.4, -0.0544, 1.4, 1.08, -0.0544, 1.28, -1.4, 1.6159, 1.28, 1.08, 1.6159, 1.31, -1.4, 1.6159, 1.31, -1.4, 1.6159, 1.28, 1.08, 1.6159, 1.31, 1.08, 1.6159, -1.4, -1.4, -1.25, -1.4, -1.4, -0.0544, -1.4, 1.08, -1.25, -1.4, 1.08, -1.25, -1.4, -1.4, -0.0544, -1.4, 1.08, -0.0544, -0.68, 1.4, -1.25, -0.68, 1.4, -0.0544, 1.28, 1.4, -1.25, 1.28, 1.4, -1.25, -0.68, 1.4, -0.0544, 1.28, 1.4, -0.0544, -1.4, 1.08, -1.25, -1.4, 1.08, -0.0544, -1.4, 1.4, -1.25, -1.4, 1.4, -1.25, -1.4, 1.08, -0.0544, -1.4, 1.4, -0.0544, -1.4, 1.4, -1.25, -1.4, 1.4, -0.0544, -0.68, 1.4, -1.25, -0.68, 1.4, -1.25, -1.4, 1.4, -0.0544, -0.68, 1.4, -0.0544, -1.4, 1.08, 0.0544, -1.4, 1.08, 1.25, -1.4, 1.4, 0.0544, -1.4, 1.4, 0.0544, -1.4, 1.08, 1.25, -1.4, 1.4, 1.25, 1.4, 1.08, -1.25, 1.4, 1.08, -0.0544, 1.4, -1.4, -1.25, 1.4, -1.4, -1.25, 1.4, 1.08, -0.0544, 1.4, -1.4, -0.0544, 1.4, -1.4, -0.0544, 1.4, 1.08, -0.0544, 1.4366, -1.4, 0, 1.4366, -1.4, 0, 1.4, 1.08, -0.0544, 1.4366, 1.08, 0, 1.4366, -1.4, 0, 1.4366, 1.08, 0, 1.4, -1.4, 0.0544, 1.4, -1.4, 0.0544, 1.4366, 1.08, 0, 1.4, 1.08, 0.0544, -1.4, 1.08, -0.0544, -1.4, -1.4, -0.0544, -1.4366, 1.08, 0, -1.4366, 1.08, 0, -1.4, -1.4, -0.0544, -1.4366, -1.4, 0, 1.4, 1.08, -0.0544, 1.4, 1.4, -0.0544, 1.4366, 1.08, 0, 1.4366, 1.08, 0, 1.4, 1.4, -0.0544, 1.4366, 1.4, 0, 1.4366, 1.08, 0, 1.4366, 1.4, 0, 1.4, 1.08, 0.0544, 1.4, 1.08, 0.0544, 1.4366, 1.4, 0, 1.4, 1.4, 0.0544, 1.28, 1.4, -0.0544, -0.68, 1.4, -0.0544, 1.28, 1.4, 0, 1.28, 1.4, 0, -0.68, 1.4, -0.0544, -0.68, 1.4, 0, 1.28, 1.4, 0, -0.68, 1.4, 0, 1.28, 1.4, 0.0544, 1.28, 1.4, 0.0544, -0.68, 1.4, 0, -0.68, 1.4, 0.0544, -0.68, 1.4, -0.0544, -1.4, 1.4, -0.0544, -0.68, 1.4, 0, -0.68, 1.4, 0, -1.4, 1.4, -0.0544, -1.4366, 1.4, 0, -0.68, 1.4, 0, -1.4366, 1.4, 0, -0.68, 1.4, 0.0544, -0.68, 1.4, 0.0544, -1.4366, 1.4, 0, -1.4, 1.4, 0.0544, -1.4, 1.4, -0.0544, -1.4, 1.08, -0.0544, -1.4366, 1.4, 0, -1.4366, 1.4, 0, -1.4, 1.08, -0.0544, -1.4366, 1.08, 0, -1.4366, 1.4, 0, -1.4366, 1.08, 0, -1.4, 1.4, 0.0544, -1.4, 1.4, 0.0544, -1.4366, 1.08, 0, -1.4, 1.08, 0.0544, 1.4, 1.4, -0.0544, 1.28, 1.4, -0.0544, 1.4366, 1.4, 0, 1.4366, 1.4, 0, 1.28, 1.4, -0.0544, 1.28, 1.4, 0, 1.4366, 1.4, 0, 1.28, 1.4, 0, 1.4, 1.4, 0.0544, 1.4, 1.4, 0.0544, 1.28, 1.4, 0, 1.28, 1.4, 0.0544, 1.4, 1.4, 0.0544, 1.4, 1.4, 1.25, 1.4, 1.08, 0.0544, 1.4, 1.08, 0.0544, 1.4, 1.4, 1.25, 1.4, 1.08, 1.25, -0.68, -1.4, 0.0544, -0.68, -1.4, 0, 1.28, -1.4, 0.0544, 1.28, -1.4, 0.0544, -0.68, -1.4, 0, 1.28, -1.4, 0, 1.4366, -1.4, 0, 1.4, -1.4, 0.0544, 1.28, -1.4, 0, 1.28, -1.4, 0, 1.4, -1.4, 0.0544, 1.28, -1.4, 0.0544, -0.68, -1.4, 0.0544, -1.4, -1.4, 0.0544, -0.68, -1.4, 0, -0.68, -1.4, 0, -1.4, -1.4, 0.0544, -1.4366, -1.4, 0, -0.68, -1.4, 1.25, -0.68, -1.4, 0.0544, 1.28, -1.4, 1.25, 1.28, -1.4, 1.25, -0.68, -1.4, 0.0544, 1.28, -1.4, 0.0544, -0.68, -1.4, 1.25, -1.4, -1.4, 1.25, -0.68, -1.4, 0.0544, -0.68, -1.4, 0.0544, -1.4, -1.4, 1.25, -1.4, -1.4, 0.0544, 1.4, -1.4, 0.0544, 1.4, -1.4, 1.25, 1.28, -1.4, 0.0544, 1.28, -1.4, 0.0544, 1.4, -1.4, 1.25, 1.28, -1.4, 1.25, -0.68, -1.4, 0, -1.4366, -1.4, 0, -0.68, -1.4, -0.0544, -0.68, -1.4, -0.0544, -1.4366, -1.4, 0, -1.4, -1.4, -0.0544, 1.4, -1.4, -0.0544, 1.4366, -1.4, 0, 1.28, -1.4, -0.0544, 1.28, -1.4, -0.0544, 1.4366, -1.4, 0, 1.28, -1.4, 0, -0.68, -1.4, -0.0544, -0.68, -1.4, -1.25, 1.28, -1.4, -0.0544, 1.28, -1.4, -0.0544, -0.68, -1.4, -1.25, 1.28, -1.4, -1.25, -1.4366, 1.08, 0, -1.4366, -1.4, 0, -1.4, 1.08, 0.0544, -1.4, 1.08, 0.0544, -1.4366, -1.4, 0, -1.4, -1.4, 0.0544)
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_j60bi"]
+size = Vector3(2.04639, 2.55084, 0.327209)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_arfqp"]
+size = Vector3(0.413696, 0.838715, 0.126709)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_f3apg"]
+size = Vector3(2.88342, 2.9317, 2.62292)
+
 [node name="Elevator" type="Node3D"]
+script = ExtResource("1_noas4")
 
 [node name="Elevator" type="MeshInstance3D" parent="."]
 material_override = SubResource("StandardMaterial3D_obl4h")
 mesh = ExtResource("2_0dxwu")
 
-[node name="ElevatorDoorLeft" type="MeshInstance3D" parent="."]
+[node name="ElevatorDoorLeft" type="MeshInstance3D" parent="Elevator"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.17216, -0.16794, 1.44319)
 material_override = SubResource("StandardMaterial3D_56vdk")
 mesh = ExtResource("3_8ijux")
+skeleton = NodePath("../..")
 
-[node name="ElevatorDoorRight" type="MeshInstance3D" parent="."]
+[node name="StaticBody3D" type="StaticBody3D" parent="Elevator/ElevatorDoorLeft"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Elevator/ElevatorDoorLeft/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_60utr")
+
+[node name="ElevatorDoorRight" type="MeshInstance3D" parent="Elevator"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.751165, -0.168, 1.443)
 material_override = SubResource("StandardMaterial3D_56vdk")
 mesh = ExtResource("4_fmywb")
+skeleton = NodePath("../..")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Elevator/ElevatorDoorRight"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Elevator/ElevatorDoorRight/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_rioju")
+
+[node name="LabelInside" type="Label3D" parent="Elevator"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0.297321, 1.22481, 1.2298)
+pixel_size = 0.004
+alpha_cut = 1
+alpha_scissor_threshold = 0.014
+texture_filter = 0
+modulate = Color(0.94, 0.1598, 0.1598, 1)
+outline_modulate = Color(0.15, 0.0435, 0.0435, 1)
+text = "▲  50"
+font = SubResource("SystemFont_6ddji")
+outline_size = 10
+
+[node name="Buttons" type="RigidBody3D" parent="Elevator"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0458, -0.0117865, 1.29618)
+freeze = true
+script = ExtResource("6_aqljy")
+interface_scale = Vector2(2.86, 2.86)
+custom_fov = 93.0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Elevator/Buttons"]
+shape = SubResource("BoxShape3D_etxtb")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Elevator/Buttons"]
+transform = Transform3D(-1, 3.82137e-15, -8.74228e-08, 8.74228e-08, 4.37114e-08, -1, 0, -1, -4.37114e-08, 0, 0, -0.0734469)
+material_override = SubResource("StandardMaterial3D_euya7")
+mesh = SubResource("PlaneMesh_6y04p")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="Elevator/Buttons"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -95.0
+offset_top = -266.0
+offset_right = -29.0
+offset_bottom = -80.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(2.86, 2.86)
+stretch = true
+
+[node name="SubViewport" type="SubViewport" parent="Elevator/Buttons/SubViewportContainer"]
+handle_input_locally = false
+canvas_item_default_texture_filter = 0
+size = Vector2i(66, 186)
+render_target_update_mode = 4
+
+[node name="ElevatorInterface" parent="Elevator/Buttons/SubViewportContainer/SubViewport" instance=ExtResource("10_8ywcn")]
+
+[node name="LookFrom" type="Node3D" parent="Elevator/Buttons"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, -0.613317)
+
+[node name="FlourescentLight" type="MeshInstance3D" parent="Elevator"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.31208, 0)
+material_override = SubResource("StandardMaterial3D_do0pc")
+mesh = ExtResource("10_7g4ti")
+
+[node name="OmniLight3D" type="OmniLight3D" parent="Elevator/FlourescentLight"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00278664, -0.278469, 0.000346899)
+light_color = Color(0.95, 0.99, 1, 1)
+light_energy = 2.0
+light_specular = 0.0
+omni_range = 3.5
+omni_attenuation = 1.278
 
 [node name="StaticBody3D" type="StaticBody3D" parent="."]
 
@@ -48,5 +176,31 @@ mesh = ExtResource("5_seesd")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_uoioo")
 
-[node name="FlourescentLight" parent="StaticBody3D" instance=ExtResource("6_y7oa1")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0116713, 1.4, -0.0120554)
+[node name="KeepIn" type="CollisionShape3D" parent="StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.293643, -0.161041, 1.50275)
+shape = SubResource("BoxShape3D_j60bi")
+
+[node name="CallElevatorButton" type="RigidBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.40078, 0.0928719, 1.68629)
+freeze = true
+script = ExtResource("8_wqgj7")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CallElevatorButton"]
+shape = SubResource("BoxShape3D_arfqp")
+
+[node name="LabelOutside" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.303945, 1.35045, 1.71109)
+pixel_size = 0.004
+alpha_cut = 1
+alpha_scissor_threshold = 0.014
+texture_filter = 0
+modulate = Color(0.94, 0.1598, 0.1598, 1)
+outline_modulate = Color(0.15, 0.0435, 0.0435, 1)
+text = "▲  50"
+font = SubResource("SystemFont_6ddji")
+outline_size = 10
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+shape = SubResource("BoxShape3D_f3apg")

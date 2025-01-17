@@ -1,0 +1,57 @@
+class_name OperableInterface
+extends Operable
+
+@onready var interface_container: SubViewportContainer = $SubViewportContainer
+@onready var sub_viewport: SubViewport = $SubViewportContainer/SubViewport
+
+@export var interface_scale : Vector2 = Vector2.ONE
+@export var expanded_interface_scale : Vector2 = Vector2.ONE
+@export var offset_ratio : Vector2 = Vector2.ZERO
+
+var modulate = 1.0
+var expanded : bool = false
+
+func _ready():
+	super._ready()
+
+func _process(delta: float) -> void:
+	if PLAYER.STATE_MACHINE.CURRENT_STATE is OperatingPlayerState and \
+	PLAYER.STATE_MACHINE.CURRENT_STATE.is_in_position() and \
+	PLAYER.STATE_MACHINE.CURRENT_STATE.operable == self:
+		interface_container.mouse_filter = Control.MOUSE_FILTER_PASS
+	else:
+		interface_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sub_viewport.gui_release_focus()
+	
+	if expanded:
+		center_interface()
+	else:
+		position_interface()
+		
+
+func center_interface():
+	var window_size = compute_window_size()
+	interface_container.scale = Vector2.ONE * (window_size.y / 648.0) * expanded_interface_scale
+	interface_container.position = (Vector2(window_size) / 2.0) - ((interface_container.size / 2.0) * interface_container.scale)
+	interface_container.modulate = Color(1.0, 1.0, 1.0, 1.0)
+
+func position_interface():
+	var window_size = compute_window_size()
+	interface_container.scale = Vector2.ONE * (window_size.y / 648.0) * interface_scale
+	interface_container.position = (Vector2(window_size) / 2.0) - ((interface_container.size / 2.0) * interface_container.scale) + (offset_ratio * Vector2(window_size).y)
+	interface_container.modulate = Color(1.0, 1.0, 1.0, 0.0)
+
+func compute_window_size():
+	var window_size = Vector2i.ZERO
+	if (DisplayServer.window_get_size() != window_size and get_tree().root.content_scale_mode == Window.CONTENT_SCALE_MODE_DISABLED)\
+	or (get_viewport().content_scale_size != window_size and get_tree().root.content_scale_mode == Window.CONTENT_SCALE_MODE_VIEWPORT):
+		if get_tree().root.content_scale_mode == Window.CONTENT_SCALE_MODE_DISABLED:
+			window_size = DisplayServer.window_get_size()
+		else:
+			window_size = get_viewport().content_scale_size
+	else:
+		print("Error computing window size")
+	return window_size
+
+func _on_expand_button_pressed() -> void:
+	expanded = !expanded

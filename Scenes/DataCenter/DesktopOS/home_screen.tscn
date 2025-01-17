@@ -1,0 +1,164 @@
+[gd_scene load_steps=10 format=3 uid="uid://otb3ttyr1nfl"]
+
+[ext_resource type="Script" path="res://Scenes/DataCenter/DesktopOS/home_screen.gd" id="1_dnis6"]
+[ext_resource type="Texture2D" uid="uid://d3ue213b7r0m2" path="res://tinyutopi.png" id="2_ifakr"]
+[ext_resource type="PackedScene" uid="uid://bj3h51w1usams" path="res://Scenes/DataCenter/DesktopOS/application_button.tscn" id="3_xep44"]
+[ext_resource type="PackedScene" uid="uid://dvv2a12aan56f" path="res://Scenes/DataCenter/DesktopOS/Applications/Clock.tscn" id="4_84pca"]
+
+[sub_resource type="Gradient" id="Gradient_chbru"]
+colors = PackedColorArray(0.360547, 0.464534, 0.5849, 1, 0.594937, 0.652043, 0.729275, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_g7qqn"]
+gradient = SubResource("Gradient_chbru")
+width = 800
+height = 450
+use_hdr = true
+fill_from = Vector2(1, 1)
+
+[sub_resource type="StyleBoxLine" id="StyleBoxLine_wgnuv"]
+color = Color(0, 0, 0, 0.141176)
+grow_begin = -3.0
+grow_end = -3.0
+vertical = true
+
+[sub_resource type="LabelSettings" id="LabelSettings_ymbmj"]
+font_size = 12
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.0823529)
+
+[sub_resource type="LabelSettings" id="LabelSettings_aodtm"]
+font_size = 10
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.0823529)
+
+[node name="HomeScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -352.0
+offset_bottom = -198.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_dnis6")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_g7qqn")
+
+[node name="TaskBar" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = -45.0
+offset_right = -9.0
+offset_bottom = -9.0
+grow_horizontal = 2
+grow_vertical = 0
+
+[node name="HBoxContainer" type="HBoxContainer" parent="TaskBar"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 3.0
+offset_top = 2.0
+offset_right = -97.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Home" type="Button" parent="TaskBar/HBoxContainer"]
+custom_minimum_size = Vector2(24, 24)
+layout_mode = 2
+icon = ExtResource("2_ifakr")
+flat = true
+
+[node name="VSeparator" type="VSeparator" parent="TaskBar/HBoxContainer"]
+layout_mode = 2
+theme_override_constants/separation = 0
+theme_override_styles/separator = SubResource("StyleBoxLine_wgnuv")
+
+[node name="Time" type="Label" parent="TaskBar"]
+layout_mode = 0
+offset_left = 721.0
+offset_top = 4.0
+offset_right = 775.0
+offset_bottom = 21.0
+text = "12:47 PM"
+label_settings = SubResource("LabelSettings_ymbmj")
+horizontal_alignment = 2
+
+[node name="Date" type="Label" parent="TaskBar"]
+layout_mode = 0
+offset_left = 665.0
+offset_top = 18.0
+offset_right = 775.0
+offset_bottom = 35.0
+text = "Wednesday 1/16"
+label_settings = SubResource("LabelSettings_aodtm")
+horizontal_alignment = 2
+
+[node name="MainMenu" type="Panel" parent="."]
+visible = false
+layout_mode = 0
+offset_left = 9.0
+offset_top = 284.0
+offset_right = 166.0
+offset_bottom = 397.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MainMenu"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 6.0
+offset_top = 6.0
+offset_right = -6.0
+offset_bottom = -6.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ClearWindows" type="Button" parent="MainMenu/VBoxContainer"]
+layout_mode = 2
+text = " Clear Windows"
+alignment = 0
+
+[node name="Settings" type="Button" parent="MainMenu/VBoxContainer"]
+layout_mode = 2
+text = " Settings"
+alignment = 0
+
+[node name="SignOut" type="Button" parent="MainMenu/VBoxContainer"]
+layout_mode = 2
+text = " Sign Out"
+alignment = 0
+
+[node name="ApplicationButtonContainer" type="GridContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 9.0
+offset_top = 9.0
+offset_right = -9.0
+offset_bottom = -58.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ApplicationButton" parent="ApplicationButtonContainer" instance=ExtResource("3_xep44")]
+layout_mode = 2
+application = ExtResource("4_84pca")
+
+[node name="ApplicationButton2" parent="ApplicationButtonContainer" instance=ExtResource("3_xep44")]
+layout_mode = 2
+
+[connection signal="pressed" from="TaskBar/HBoxContainer/Home" to="." method="_on_home_pressed"]

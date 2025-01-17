@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b1a3empq7ypg2"
+path="res://.godot/imported/TogoCup.obj-17dfeea8cdd007d871235253868a9940.mesh"
+
+[deps]
+
+files=["res://.godot/imported/TogoCup.obj-17dfeea8cdd007d871235253868a9940.mesh"]
+
+source_file="res://Scenes/Cafe/TogoCup/TogoCup.obj"
+dest_files=["res://.godot/imported/TogoCup.obj-17dfeea8cdd007d871235253868a9940.mesh", "res://.godot/imported/TogoCup.obj-17dfeea8cdd007d871235253868a9940.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false

@@ -1,0 +1,7 @@
+barista: Good morning...
+barista: How can I help you?
+- Buy a coffee: $15
+	barista: Give me a minute to get that ready for you.
+	[signal arg="bought_coffee"]
+- Exit
+	barista: Have a good day.

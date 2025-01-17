@@ -1,0 +1,25 @@
+class_name IsInRange
+extends ConditionLeaf
+
+enum Targets {PLAYER, WORK_STATION, IDLE_STATION}
+
+@export var detection_range : float = 2.0
+@export var target : Targets
+
+var player : Player
+var walk_to
+
+func before_run(actor, blackboard):
+	player = get_tree().current_scene.player
+	match target:
+		Targets.PLAYER:
+			walk_to = player
+		Targets.WORK_STATION:
+			walk_to = actor.work_station
+		Targets.IDLE_STATION:
+			walk_to = actor.idle_station
+
+func tick(actor, blackboard):
+	if actor.global_position.distance_to(walk_to.global_position) < detection_range:
+		return SUCCESS
+	return FAILURE

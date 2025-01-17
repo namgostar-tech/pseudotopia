@@ -1,0 +1,253 @@
+class_name Player
+
+extends CharacterBody3D
+
+@export var MOUSE_SENSITIVITY : float = 1.0
+@export var JOYSTICK_SENSITIVITY : float =  5.0
+@export var camera_height : float = 1.5
+@export var TILT_LOWER_LIMIT := deg_to_rad(-90.0)
+@export var TILT_UPPER_LIMIT := deg_to_rad(90.0)
+@export var CAMERA_CONTROLLER : Node3D
+@export var CAMERA : Camera3D
+@export var ANIMATION_PLAYER : AnimationPlayer
+@export var CROUCH_SHAPECAST : Node3D
+@export var PAUSE_MENU : Control
+@export var RETICLE : Control
+@export var INTERACTION_RAY : InteractionRay
+@export var STATE_MACHINE : StateMachine
+@export var INVENTORY_INTERFACE : InventoryInterface
+@export var HAND : Node3D
+@export var HAND_REFERENCE : Node3D
+@export var PHONE_REFERENCE : Node3D
+@export var FOOD_REFERENCE : Node3D
+@export var PHONE_VIEWPORT : SubViewport
+@export var EYES_CLOSED : ColorRect
+@export var VIGNETTE: TextureRect
+@export var NOTIFICATION: Notification
+
+enum {IDLE, WALKING, SPRINTING, CROUCHING, JUMPING, CLIMBING, OPERATING, IN_MENU}
+
+var operable : Operable = null
+var total_calories : float = 0.0
+var current_state : int = IDLE
+var current_animation : int = WALKING
+var looking_at_phone : bool = false
+var eating : bool = false
+var can_interact : bool = false
+var can_eat : bool = false
+var hand_pos_index : int = 0
+var hand_new_pos_index : int = 0
+var food_ref_at_start : Vector3
+var input_dir : Vector2
+var _mouse_input : bool = false
+var _controller_input : bool = false
+var _rotation_input : float
+var _tilt_input : float
+var _mouse_rotation : Vector3
+var _player_rotation : Vector3
+var _camera_rotation : Vector3
+var head_bobbing_vector : Vector2
+var hand_bobbing_vector : Vector2
+var head_bobbing_index : float = 0.0
+var curr_event : InputEvent
+var food_tween : Tween
+
+var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
+
+signal player_ready
+
+func _unhandled_input(event: InputEvent) -> void:
+	curr_event = event
+	_mouse_input = curr_event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED
+	_controller_input = curr_event is InputEventJoypadMotion
+	if _mouse_input:
+		var screen_size = Vector2.ONE
+		if get_tree().root.content_scale_mode == Window.CONTENT_SCALE_MODE_VIEWPORT:
+			screen_size = Vector2(DisplayServer.window_get_size()) / Vector2(get_viewport().content_scale_size)
+		_rotation_input = (-curr_event.relative.x * MOUSE_SENSITIVITY) * screen_size.x / 10
+		_tilt_input = (-curr_event.relative.y * MOUSE_SENSITIVITY) * screen_size.y / 10
+
+func _input(event):
+	if event.is_action_pressed("exit"):
+		PAUSE_MENU.pause()
+
+func update_camera(delta) -> void:
+	CAMERA_CONTROLLER.rotation.z = 0.0
+	CAMERA_CONTROLLER.position.x = lerpf(CAMERA_CONTROLLER.position.x, head_bobbing_vector.x, delta * 5)
+	CAMERA_CONTROLLER.position.y = lerpf(CAMERA_CONTROLLER.position.y, head_bobbing_vector.y + camera_height, delta * 5)
+	
+	# FIX SWAY IMPLEMENTATION! :D
+	
+	head_bobbing_index += delta * clampf(velocity.length(), 0, 4) * 3
+	head_bobbing_vector.x = sin(head_bobbing_index) * 0.01 * clampf(Vector2(velocity.x, velocity.z).length(), 0, 3) * int(is_on_floor())
+	head_bobbing_vector.y = ((sin(head_bobbing_index * 2) * 0.05 * clampf(Vector2(velocity.x, velocity.z).length(), 0, 3)) * int(is_on_floor()))
+	hand_bobbing_vector.x = cos(head_bobbing_index) * -0.002 * clampf(Vector2(velocity.x, velocity.z).length(), 0, 3) * int(is_on_floor())
+	hand_bobbing_vector.y = ((cos(head_bobbing_index * 2) * -0.0075 * clampf(Vector2(velocity.x, velocity.z).length(), 0, 3)) * int(is_on_floor()))
+	
+	if HAND.get_child_count() > 0:
+		var item = HAND.get_child(0)
+		if looking_at_phone:
+			item.position.x = lerpf(item.position.x, 0, delta * 20)
+			item.position.y = lerpf(item.position.y, 0, delta * 20)
+			item.rotation.y = lerpf(item.rotation.y, 0, delta * 20)
+			item.rotation.z = lerpf(item.rotation.z, 0, delta * 20)
+			item.rotation.x = lerpf(item.rotation.x, 0, delta * 20)
+		else:
+			item.position.x = lerpf(item.position.x, hand_bobbing_vector.x, delta * 5)
+			item.position.y = lerpf(item.position.y, hand_bobbing_vector.y, delta * 5)
+			item.rotation.y = lerpf(item.rotation.y, _rotation_input * -0.007, delta * 20)
+			item.rotation.z = lerpf(item.rotation.z, _rotation_input * -0.002, delta * 20)
+			item.rotation.x = lerpf(item.rotation.x, _tilt_input * -0.14, delta * 1)
+
+	
+func _ready():
+	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	CROUCH_SHAPECAST.add_exception($".")
+	INTERACTION_RAY.interaction.connect(on_player_interaction)
+	food_ref_at_start = FOOD_REFERENCE.position
+	CAMERA_CONTROLLER.position.y = camera_height
+	_player_rotation = rotation
+	EYES_CLOSED.show()
+	VIGNETTE.show()
+	player_ready.emit()
+	await get_tree().create_timer(0.01).timeout
+	open_eyes(1)
+	
+func on_player_interaction(interactable):
+	pass
+	
+func _physics_process(delta):
+	Global.debug.add_property("Velocity","%.2f" % velocity.length(), 2)
+	Global.debug.add_property("Calories", total_calories, 5)
+	total_calories -= STATE_MACHINE.CURRENT_STATE.CALORIES_COST * delta
+	if looking_at_phone:
+		#move_hand(PHONE_REFERENCE, 5, delta)
+		tween_hand(PHONE_REFERENCE, 0.21, 2)
+	elif eating:
+		tween_hand(FOOD_REFERENCE, 0.21, 1)
+	else:
+		#move_hand(HAND_REFERENCE, 10, delta)
+		tween_hand(HAND_REFERENCE, 0.21, 0)
+		
+	eating = Input.is_action_pressed("eat") and can_eat == true and HAND.get_child_count() > 0 and HAND.get_child(0) is Consumable
+
+func player_eat():
+	FOOD_REFERENCE.position.y = food_ref_at_start.y
+	var eating_time = 1.0
+	if HAND.get_child_count() > 0 and HAND.get_child(0) is Consumable:
+		eating_time = HAND.get_child(0).EATING_TIME
+	if food_tween:
+		food_tween.kill()
+		food_tween = null
+	food_tween = get_tree().create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).set_parallel(false).set_loops(4)
+	if eating:
+		food_tween.tween_property(FOOD_REFERENCE, "position:y", food_ref_at_start.y + 0.03, eating_time / 8.0)
+		food_tween.tween_property(FOOD_REFERENCE, "position:y", food_ref_at_start.y, eating_time / 8.0)
+		await food_tween.finished
+	food_tween.kill()
+	food_tween = null
+	if HAND.get_child_count() > 0 and HAND.get_child(0) is Consumable and !food_tween and eating:
+		HAND.get_child(0).eat()
+		eating = false
+
+func tween_hand(new_reference : Node3D, duration, hpi):
+	if hand_pos_index != hpi and hand_new_pos_index != hpi:
+		hand_new_pos_index = hpi
+		var tween = get_tree().create_tween().set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT).set_parallel(true)
+		tween.tween_property(CAMERA, "rotation", Vector3.ZERO, duration)
+		tween.tween_property(HAND, "transform", new_reference.transform, duration)
+		await get_tree().create_timer(duration).timeout
+		if eating:
+			player_eat()
+		hand_pos_index = hpi
+	elif hand_pos_index == hpi and hand_new_pos_index == hpi:
+		CAMERA.rotation = Vector3.ZERO
+		HAND.transform = new_reference.transform
+	
+
+func move_hand(new_reference : Node3D, time_mult, delta):
+	CAMERA.rotation.z = lerpf(CAMERA.rotation.z, 0.0, delta * 5)
+	CAMERA.rotation.x = lerpf(CAMERA.rotation.x, 0.0, delta * 5)
+	HAND.global_position = lerp(HAND.global_position, new_reference.global_position, delta * 4 * time_mult)
+	HAND.global_rotation.x = lerp_angle(HAND.global_rotation.x, new_reference.global_rotation.x, delta * time_mult)
+	HAND.global_rotation.y = lerp_angle(HAND.global_rotation.y, new_reference.global_rotation.y, delta * time_mult)
+	HAND.global_rotation.z = lerp_angle(HAND.global_rotation.z, new_reference.global_rotation.z, delta * time_mult)
+
+func open_eyes(duration : float):
+	await get_tree().create_timer(0.3).timeout
+	var tween = get_tree().create_tween().set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
+	tween.tween_property(EYES_CLOSED, "modulate", Color(1.0, 1.0, 1.0, 0.0), duration)
+	await tween.finished
+	EYES_CLOSED.hide()
+
+func close_eyes():
+	EYES_CLOSED.show()
+	var tween = get_tree().create_tween().set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
+	tween.tween_property(EYES_CLOSED, "modulate", Color(1.0, 1.0, 1.0, 1.0), 1)
+	await tween.finished
+
+func update_gravity(delta) -> void:
+	velocity.y -= gravity * delta
+	
+func update_input() -> void:
+	input_dir = Input.get_vector("move_left", "move_right", "move_forward", "move_backward")
+	if _controller_input:
+		var _joystick_input = Input.get_vector("look_left", "look_right", "look_up", "look_down")
+		_rotation_input = -_joystick_input.x * JOYSTICK_SENSITIVITY
+		_tilt_input = -_joystick_input.y * JOYSTICK_SENSITIVITY
+	
+	Global.debug.add_property("RotationInput", _rotation_input, 6)
+	
+	_mouse_rotation.x += _tilt_input * 0.01
+	_mouse_rotation.y += _rotation_input * 0.01
+	
+	_player_rotation += Vector3(0.0,_mouse_rotation.y,0.0)
+	_camera_rotation += Vector3(_mouse_rotation.x,0.0,0.0)
+	
+	_camera_rotation.x = clamp(_camera_rotation.x, TILT_LOWER_LIMIT, TILT_UPPER_LIMIT)
+
+	CAMERA_CONTROLLER.transform.basis = Basis.from_euler(_camera_rotation)
+	global_transform.basis = Basis.from_euler(_player_rotation)
+	
+	_mouse_rotation = Vector3.ZERO
+	_rotation_input = 0.0	
+	_tilt_input = 0.0
+	
+func update_velocity(speed: float, acceleration: float, deceleration: float, delta) -> void:
+	var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	if direction:
+		velocity.x = lerp(velocity.x,direction.x * speed, acceleration)
+		velocity.z = lerp(velocity.z,direction.z * speed, acceleration)
+	else:
+		velocity.x = move_toward(velocity.x, 0, deceleration)
+		velocity.z = move_toward(velocity.z, 0, deceleration)
+	move_and_slide()
+	for col_idx in get_slide_collision_count():
+		var col := get_slide_collision(col_idx)
+		if col.get_collider() is RigidBody3D:
+			col.get_collider().apply_impulse(-col.get_normal() * 10 * delta, col.get_position() - col.get_collider().global_position)
+
+func update_animations(delta) -> void:
+	pass
+	#var goto : int
+	#match current_state:
+		#IDLE or CROUCHING or JUMPING or CLIMBING or OPERATING or IN_MENU:
+			#goto = -1
+		#WALKING:
+			#goto = 0
+		#SPRINTING:
+			#goto = 1
+	#if current_state == CROUCHING or \
+	#current_state == JUMPING or \
+	#current_state == CLIMBING or \
+	#current_state == OPERATING or \
+	#current_state == IN_MENU:
+		#ANIMATION_TREE["active"] = false
+		#ANIMATION_TREE["parameters/Blend3/blend_amount"] = -1
+	#elif current_state != IDLE:
+		#ANIMATION_TREE["active"] = true
+		#ANIMATION_TREE["parameters/Blend3/blend_amount"] = move_toward(
+			#ANIMATION_TREE["parameters/Blend3/blend_amount"],
+			#goto,
+			#delta * 5
+		#)

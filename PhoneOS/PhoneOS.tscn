@@ -1,0 +1,112 @@
+[gd_scene load_steps=11 format=3 uid="uid://buujr6ku4xd66"]
+
+[ext_resource type="Script" path="res://PhoneOS/OperatingSystem.gd" id="1_vtxgq"]
+[ext_resource type="PackedScene" uid="uid://b2rmi3uwo172o" path="res://PhoneOS/LockScreen/LockScreen.tscn" id="2_aud40"]
+[ext_resource type="PackedScene" uid="uid://b64ih2dp5iqp0" path="res://PhoneOS/HomeScreen/HomeScreen.tscn" id="3_jdvp5"]
+[ext_resource type="Texture2D" uid="uid://cfugjkncl3nka" path="res://PhoneOS/PhoneOverlay.png" id="3_k2ogv"]
+[ext_resource type="Texture2D" uid="uid://ddo1ac10iwrxf" path="res://PhoneOS/HomeButton/HomeButtonNormal.png" id="4_6lf3y"]
+[ext_resource type="Texture2D" uid="uid://bk1sbuep0o7u3" path="res://PhoneOS/HomeButton/HomeButtonPressed.png" id="5_a6eth"]
+[ext_resource type="Texture2D" uid="uid://dmsbc46hk8i1a" path="res://PhoneOS/LockScreen/Lock.png" id="5_odxx7"]
+[ext_resource type="Texture2D" uid="uid://bek7syyavd18i" path="res://PhoneOS/HomeButton/HomeButtonHover.png" id="6_8e70s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ursiv"]
+bg_color = Color(0, 0, 0, 0.431373)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="LabelSettings" id="LabelSettings_ghkum"]
+font_size = 13
+
+[node name="PhoneOS" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 408.0
+script = ExtResource("1_vtxgq")
+
+[node name="OSContainer" type="Control" parent="."]
+custom_minimum_size = Vector2(192, 336)
+anchors_preset = 0
+offset_left = 4.0
+offset_top = 20.0
+offset_right = 196.0
+offset_bottom = 356.0
+
+[node name="HomeScreen" parent="OSContainer" instance=ExtResource("3_jdvp5")]
+
+[node name="AppContainer" type="Control" parent="OSContainer"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="LockScreen" parent="OSContainer" instance=ExtResource("2_aud40")]
+layout_mode = 1
+
+[node name="PhoneOverlay" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = ExtResource("3_k2ogv")
+expand_mode = 1
+
+[node name="TopBar" type="Panel" parent="."]
+layout_mode = 0
+offset_left = 11.0
+offset_top = 27.0
+offset_right = 189.0
+offset_bottom = 47.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_ursiv")
+
+[node name="TimeLabel" type="Label" parent="TopBar"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -13.0
+offset_top = -9.0
+offset_right = 13.0
+offset_bottom = 9.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "9:17 PM"
+label_settings = SubResource("LabelSettings_ghkum")
+
+[node name="LockButton" type="TextureButton" parent="TopBar"]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -8.0
+offset_right = -4.0
+offset_bottom = 8.0
+grow_horizontal = 0
+grow_vertical = 2
+texture_normal = ExtResource("5_odxx7")
+
+[node name="HomeButton" type="TextureButton" parent="."]
+layout_mode = 0
+offset_left = 80.0
+offset_top = 367.0
+offset_right = 120.0
+offset_bottom = 407.0
+texture_normal = ExtResource("4_6lf3y")
+texture_pressed = ExtResource("5_a6eth")
+texture_hover = ExtResource("6_8e70s")
+
+[connection signal="pressed" from="TopBar/LockButton" to="." method="_on_lock_button_pressed"]
+[connection signal="pressed" from="HomeButton" to="." method="_on_home_button_pressed"]

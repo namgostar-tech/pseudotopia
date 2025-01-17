@@ -20,6 +20,7 @@ func _ready() -> void:
 	bullet_collision.shape = bullet_shape
 	add_child(bullet_collision)
 	add_child(bullet_view)
+	hide()
 
 func increment_step(nav_path_array : PackedVector3Array, delta : float):
 	last_step = nav_path_array.size() - 1

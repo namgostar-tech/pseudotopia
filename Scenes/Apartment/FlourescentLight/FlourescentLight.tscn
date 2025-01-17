@@ -13,8 +13,9 @@ backlight_enabled = true
 backlight_texture = ExtResource("2_0vqoy")
 texture_filter = 0
 
-[node name="FlourescentLight" type="Node3D"]
+[node name="FlourescentLight" type="Node3D" groups=["light"]]
 script = ExtResource("1_owgvt")
+range = 15.0
 
 [node name="FlourescentLight" type="MeshInstance3D" parent="."]
 material_override = SubResource("StandardMaterial3D_xorux")

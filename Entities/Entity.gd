@@ -10,7 +10,7 @@ extends CharacterBody3D
 @export var COLLISION_SHAPE_3D : CollisionShape3D
 
 @onready var navigation: NavigationAgent3D = $NavigationAgent3D
-@onready var skeleton: Skeleton3D = $Human/metarig/Skeleton3D
+@onready var skeleton: Skeleton3D = $Barista/metarig/Skeleton3D
 @onready var label: Label = $Label
 
 var head
@@ -18,9 +18,11 @@ var PLAYER : Player
 var current_head_rotation: Quaternion
 
 var can_interact : bool = true
+var holding_out_hand : bool = false
 
 
 func _ready():
+	Dialogic.signal_event.connect(_on_dialogue)
 	PLAYER = get_tree().current_scene.player
 	head = skeleton.find_bone("spine.005")
 	var initial_head_pose = skeleton.global_transform * skeleton.get_bone_global_pose_no_override(head)
@@ -31,12 +33,20 @@ func idle(delta):
 	# Default state where the entity is stationary
 	play_animation("idle", 0.2)
 
+func work(delta):
+	play_animation("working", 0.2)
+	skeleton.clear_bones_global_pose_override()
+
+func face_target(target):
+	var target_position = (target.global_position * Vector3(1, 0, 1)) + global_position * Vector3.UP
+	look_at(target_position, Vector3.UP, true)
+
 func look_at_target(target, delta):
 	# Rotate head to look at target
 	var head_pose: Transform3D = skeleton.global_transform * skeleton.get_bone_global_pose_no_override(head)
 	var target_transform = head_pose.looking_at(PLAYER.global_position + Vector3.UP * 1.2, Vector3.UP, true)
 	
-	var target_head_rotation = lerp(head_pose.basis.get_rotation_quaternion(), target_transform.basis.get_rotation_quaternion(), 0.5)
+	var target_head_rotation = lerp(head_pose.basis.get_rotation_quaternion(), target_transform.basis.get_rotation_quaternion(), 0.8)
 	
 	current_head_rotation = current_head_rotation.slerp(target_head_rotation, delta * 5)
 	
@@ -46,6 +56,7 @@ func look_at_target(target, delta):
 
 func walk_to(target, delta):
 	# Controlled movement at a standard speed
+	skeleton.clear_bones_global_pose_override()
 	if target:
 		var direction = Vector3()
 		
@@ -74,10 +85,13 @@ func get_nav_path_colliders(delta : float):
 
 func _process(delta: float) -> void:
 	get_nav_path_colliders(delta)
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		play_animation("interact")
-		print("YIPPEE!!")
-		
+
+func _physics_process(delta: float) -> void:
+	animation_tree["parameters/hold_out_hand/add_amount"] = lerpf(animation_tree["parameters/hold_out_hand/add_amount"], int(holding_out_hand), delta * 5)
+
+func _on_dialogue(arg : String):
+	pass
+
 func run():
 	# Sprinting, increased movement speeds
 	pass
@@ -94,96 +108,7 @@ func die():
 	# Handling death, including animation, death effects, and potential loot drops
 	pass
 
-func dialogue():
-	# Triggering and engaging in conversations with other entities (NPCs, players)
-	pass
-
-# Advanced Movement
-
-func swim():
-	# Movement through water, potentially with different swimming styles
-	pass
-
-func climb():
-	# Ascending vertical surfaces or ladders
-	pass
-
-func fly():
-	# For airborne entities, with different flight styles and maneuverability
-	pass
-
-func vault():
-	# Jumping over obstacles, potentially with a variety of techniques
-	pass
-
-func roll():
-	# Dodging attacks or navigating tight spaces
-	pass
-
-# Interactions
-
-func pick_up():
-	# Collecting objects (items, weapons, etc.)
-	pass
-
-func drop():
-	# Dropping objects (items, weapons, etc.)
-	pass
-
 func interact():
-	# Activating objects, triggering events, or using interactive elements in the environment
-	pass
-
-func push():
-	# Moving objects, either for puzzles or combat
-	pass
-
-func pull():
-	# Moving objects, either for puzzles or combat
-	pass
-
-func use_item():
-	# Consuming items, equipping weapons, or activating consumable abilities
-	pass
-
-# Perception & Awareness
-
-func sight():
-	# Detecting nearby entities or objects within a field of view
-	pass
-
-func hearing():
-	# Detecting sounds from the environment (e.g., footsteps, enemy attacks)
-	pass
-
-# State & Health
-
-func get_health():
-	# Returns current health points
-	pass
-
-func take_damage(damage):
-	# Applies damage to the entity's health
-	pass
-
-func get_stamina():
-	# Returns current stamina points
-	pass
-
-func use_stamina(cost):
-	# Consumes stamina for actions like running or jumping
-	pass
-
-func apply_status_effect(effect):
-	# Applies a status effect to the entity
-	pass
-
-func remove_status_effect(effect):
-	# Removes a status effect from the entity
-	pass
-
-func get_inventory():
-	# Returns the entity's inventory
 	pass
 
 # Animation & Visuals
@@ -198,11 +123,16 @@ func play_animation(animation_name, duration : float = 0.0):
 		"walk":
 			parameter_path = "parameters/idletowalk/blend_amount"
 			new_param_value = 1
+		"working":
+			parameter_path = "parameters/idletoworking/blend_amount"
+			new_param_value = 1
 		"interact":
 			animation_tree["parameters/interact_oneshot/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 	if duration != 0.0:
-		var tween = get_tree().create_tween()
+		var tween = get_tree().create_tween().set_parallel(true)
 		tween.tween_property(animation_tree, parameter_path, new_param_value, duration)
+		if animation_name != "working":
+			tween.tween_property(animation_tree, "parameters/idletoworking/blend_amount", 0, duration)
 		
 func play_sound(sound_name):
 	# Plays a sound effect based on the given name

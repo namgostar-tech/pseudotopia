@@ -1,0 +1,73 @@
+[gd_scene load_steps=8 format=3 uid="uid://rtgq7mndt6ge"]
+
+[ext_resource type="Script" path="res://Menus/DateTimeMenu.gd" id="1_yc7jg"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e7nmd"]
+bg_color = Color(0.0562916, 0.0562916, 0.0562916, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mp6ft"]
+
+[sub_resource type="SystemFont" id="SystemFont_kskoe"]
+font_names = PackedStringArray("Sans-Serif")
+font_stretch = 75
+oversampling = 10.0
+
+[sub_resource type="Theme" id="Theme_fsme0"]
+default_font = SubResource("SystemFont_kskoe")
+Button/styles/hover = SubResource("StyleBoxFlat_e7nmd")
+Button/styles/normal = SubResource("StyleBoxEmpty_mp6ft")
+
+[sub_resource type="LabelSettings" id="LabelSettings_4ybyb"]
+font_size = 72
+
+[sub_resource type="LabelSettings" id="LabelSettings_ewxkj"]
+font_size = 47
+
+[node name="DateTime" type="Control"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_fsme0")
+script = ExtResource("1_yc7jg")
+
+[node name="Day" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -105.5
+offset_top = -70.0
+offset_right = 105.5
+offset_bottom = 13.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Monday"
+label_settings = SubResource("LabelSettings_4ybyb")
+horizontal_alignment = 1
+
+[node name="Time" type="Label" parent="Day"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -105.5
+offset_top = 30.5
+offset_right = 105.5
+offset_bottom = 113.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "7:30am"
+label_settings = SubResource("LabelSettings_ewxkj")
+horizontal_alignment = 1

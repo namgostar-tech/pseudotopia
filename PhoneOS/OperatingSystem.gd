@@ -1,0 +1,72 @@
+class_name OperatingSystem
+extends Control
+
+@onready var home_button: TextureButton = $HomeButton
+@onready var os_container: Control = $OSContainer
+@onready var home_screen: HomeScreen = $OSContainer/HomeScreen
+@onready var lock_screen: Control = $OSContainer/LockScreen
+@onready var app_container: Control = $OSContainer/AppContainer
+@onready var time_label: Label = $TopBar/TimeLabel
+
+signal home_button_pressed
+
+var locked : bool = true
+var brightness : float = 0.8
+var charging : bool = false
+var app_in_use : App = null
+var os_time : Vector2
+var time_string : String
+var am_pm : String = "AM"
+
+func _process(delta: float) -> void:
+	update_time_string()
+
+func update_time_string():
+	os_time = get_tree().current_scene.game_time
+	if os_time.x < 10:
+		time_string = str(int(os_time.y) % 12) + ":0" + str(int(os_time.x))
+	else:
+		time_string = str(int(os_time.y) % 12) + ":" + str(int(os_time.x))
+	
+	if os_time.y > 11:
+		am_pm = "PM"
+	else:
+		am_pm = "AM"
+		
+	time_label.text = time_string + " " + am_pm
+
+func _on_home_button_pressed() -> void:
+	home_button_pressed.emit()
+	if locked:
+		lock_screen.unlock()
+	if app_in_use:
+		app_in_use.close()
+		app_in_use = null
+
+func open_app(app : PackedScene, app_name : StringName):
+	var existing_app_instance = null
+	for child in app_container.get_children():
+		if child is App:
+			if app_name == child.name:
+				existing_app_instance = child
+			else:
+				child.hide()
+	if !existing_app_instance:
+		var new_app_instance = app.instantiate()
+		app_container.add_child(new_app_instance)
+		app_in_use = new_app_instance
+		new_app_instance.open()
+		print("I had to make a new instance.")
+	else:
+		app_in_use = existing_app_instance
+		existing_app_instance.open()
+
+func unlock():
+	locked = false
+
+func lock():
+	locked = true
+
+func _on_lock_button_pressed() -> void:
+	if !locked:
+		lock_screen.lock()

@@ -13,9 +13,39 @@ extends GameScene
 @onready var building_inside: MeshInstance3D = $Outside/Building/BuildingInside
 @onready var apartment_area: Area3D = $YourFloor/Apartment/Area3D
 @onready var buildings: Node3D = $Buildings
+@onready var foldout: Operable = $YourFloor/Apartment/Foldout
+@onready var elevator: Elevator = $Elevator
+@onready var morning_start: Node3D = $MorningStart
+@onready var night_start: Node3D = $NightStart
 
+func _ready():
+	super._ready()
+	if !Global.night:
+		match Global.day:
+			Global.DAYS.MONDAY:
+				game_time = Vector2(30, 7)
+				player.global_position = morning_start.global_position
+				player.STATE_MACHINE.on_child_transition("OperatingPlayerState", {"operable" : foldout, "enter_duration" : 0.01, "exit_duration" : 5})
+				TaskManager.create_task_instance("wake_up")
+				TaskManager.create_task_instance("go_to_lobby")
+				TaskManager.create_task_instance("go_to_cafe")
+	else:
+		match Global.day:
+			Global.DAYS.MONDAY:
+				game_time = Vector2(0, 21)
+				player.global_position = night_start.global_position
+				player.rotation = night_start.rotation
+				player._player_rotation = night_start.rotation
+				TaskManager.create_task_instance("go_to_bed")
+	await get_tree().create_timer(0.4).timeout
+	player.NOTIFICATION.task_notify()
+	if player in your_floor_area.get_overlapping_bodies():
+		elevator.initialize(33)
+	else:
+		elevator.initialize(1)
+	
 func _process(delta: float) -> void:
-	#super._process(delta)
+	super._process(delta)
 	var building_fade_min_distance : float = 200
 	var building_fade_max_distance : float = 75
 	buildings.global_position = player.global_position
@@ -43,6 +73,7 @@ func _process(delta: float) -> void:
 		ground_floor_right_hallway.show()
 		buildings.show()
 		world_environment.environment.fog_height_density = -0.03
+		TaskManager.complete_task("go_to_lobby")
 	else:
 		building.global_position.z = -25.576
 		ground_floor.show()

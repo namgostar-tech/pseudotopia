@@ -1,4 +1,4 @@
-[gd_scene load_steps=162 format=3 uid="uid://bpu5f3ir3c2n7"]
+[gd_scene load_steps=160 format=3 uid="uid://bpu5f3ir3c2n7"]
 
 [ext_resource type="Script" path="res://Scenes/Apartment/Apartment.gd" id="1_ctcc6"]
 [ext_resource type="Texture2D" uid="uid://dbcekuovda1n" path="res://Scenes/Apartment/ApartmentTexture.png" id="2_hxpil"]
@@ -16,10 +16,9 @@
 [ext_resource type="Texture2D" uid="uid://b4v7f3qsew3o1" path="res://Scenes/Apartment/Desk/Desk.png" id="14_4s6of"]
 [ext_resource type="ArrayMesh" uid="uid://c41hp72la8xnn" path="res://Scenes/Apartment/Desk/Desk.obj" id="15_bnfk1"]
 [ext_resource type="Texture2D" uid="uid://b6dq3tla7resx" path="res://Scenes/Apartment/DiningTable/DiningTable.png" id="16_o4lwe"]
-[ext_resource type="Texture2D" uid="uid://cm6ni1l61orap" path="res://Scenes/Apartment/Foldout/Foldout.png" id="17_di5t8"]
 [ext_resource type="ArrayMesh" uid="uid://h6di7wr25tp4" path="res://Scenes/Apartment/DiningTable/DiningTable.obj" id="17_yt0lw"]
-[ext_resource type="ArrayMesh" uid="uid://b1wjxpdm2ja61" path="res://Scenes/Apartment/Foldout/Foldout.obj" id="18_0wxmt"]
 [ext_resource type="PackedScene" uid="uid://l0mxe77xulmr" path="res://Scenes/Apartment/FlourescentLight/FlourescentLight.tscn" id="18_dcfpn"]
+[ext_resource type="PackedScene" uid="uid://dd1qjehnhc8v2" path="res://Scenes/Apartment/Foldout/Foldout.tscn" id="19_0gvja"]
 [ext_resource type="PackedScene" uid="uid://qmqwre3ppgkx" path="res://Scenes/Apartment/Desk/Desktop/Desktop.tscn" id="21_pbj6c"]
 [ext_resource type="Texture2D" uid="uid://dbfw4dvfsrbx6" path="res://Scenes/Apartment/Toilet/Toilet.png" id="23_gocs0"]
 [ext_resource type="ArrayMesh" uid="uid://naxd4wv3oi2u" path="res://Scenes/Apartment/Toilet/Toilet.obj" id="24_gyde5"]
@@ -44,6 +43,7 @@
 [ext_resource type="ArrayMesh" uid="uid://c6gx0jm2dfoyd" path="res://Scenes/Apartment/HallwayElevatorEndcap.obj" id="41_mtf3x"]
 [ext_resource type="PackedScene" uid="uid://cycrpfufhivsw" path="res://Scenes/Apartment/MetalDoor/MetalDoor.tscn" id="42_5ywr5"]
 [ext_resource type="PackedScene" uid="uid://dh6ja65qqh1ha" path="res://Scenes/Apartment/MetalPushDoor/MetalPushDoor.tscn" id="45_6wflr"]
+[ext_resource type="Script" path="res://Scenes/Apartment/floor_labels.gd" id="45_g3vqa"]
 [ext_resource type="PackedScene" uid="uid://be3th6kp62a4e" path="res://Scenes/Apartment/WoodenDoor/WoodenDoor.tscn" id="46_4idfp"]
 [ext_resource type="Texture2D" uid="uid://clcp6heoomywx" path="res://Scenes/Apartment/Reception/Reception.png" id="46_51040"]
 [ext_resource type="ArrayMesh" uid="uid://dfl0gynpx1747" path="res://Scenes/Apartment/Reception/Reception.obj" id="47_rytfo"]
@@ -55,7 +55,6 @@
 [ext_resource type="Texture2D" uid="uid://t2gyeq1210hp" path="res://Scenes/Apartment/Reception/Bench/Bench.png" id="52_y3biy"]
 [ext_resource type="ArrayMesh" uid="uid://dhfnrdvt0apjl" path="res://Scenes/Apartment/Reception/Bench/Bench.obj" id="53_iri4k"]
 [ext_resource type="PackedScene" uid="uid://djwc1rd2rewwe" path="res://Scenes/Apartment/Advertisement/Advertisement.tscn" id="54_pwdbb"]
-[ext_resource type="PackedScene" uid="uid://crecbbfqnr8xf" path="res://Interactions/ElevatorDebugger.tscn" id="56_utyxp"]
 [ext_resource type="Texture2D" uid="uid://bu6clf8jrpi5y" path="res://Scenes/Apartment/Outdoors/Building.png" id="57_0qrhy"]
 [ext_resource type="Texture2D" uid="uid://d36blg2ikmsc2" path="res://Scenes/Apartment/Outdoors/Entrance/Patio/Patio.png" id="57_gstxq"]
 [ext_resource type="Texture2D" uid="uid://clh3hok4haybx" path="res://Scenes/Apartment/Outdoors/Entrance/Entrance.png" id="57_iinwf"]
@@ -75,7 +74,7 @@
 [ext_resource type="Texture2D" uid="uid://v66ba2as4uf0" path="res://Scenes/Apartment/Fence/Fence.png" id="73_aj1dg"]
 [ext_resource type="PackedScene" uid="uid://0ohvfsvq8veu" path="res://Scenes/Cafe/Lamppost/LamppostPlus.tscn" id="73_loucw"]
 [ext_resource type="Texture2D" uid="uid://prvqsvakowwl" path="res://Scenes/Apartment/Fence/BarbedWire.png" id="74_6fsk3"]
-[ext_resource type="PackedScene" uid="uid://pa82dqw55lro" path="res://Models/Launchpad/LaunchPad.tscn" id="75_3fv7w"]
+[ext_resource type="PackedScene" uid="uid://wwng0jbmob26" path="res://Models/Charger/Charger.tscn" id="76_eygrb"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oydo7"]
 sky_top_color = Color(0.298089, 0.32032, 0.352071, 1)
@@ -173,15 +172,6 @@ texture_filter = 0
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_0sbgy"]
 points = PackedVector3Array(0.625359, 0.402107, 0.461226, 0.625359, 0.344581, 0.461226, 0.625359, 0.402107, -0.464506, -0.625358, 0.402107, 0.461226, 0.61581, 0.287056, 0.461226, 0.625359, 0.344581, -0.464506, -0.625358, 0.402107, -0.464506, -0.625358, 0.344581, 0.461226, 0.167603, -0.590597, 0.096497, 0.61581, 0.287056, -0.457529, -0.615931, 0.287056, 0.461226, -0.000122011, -0.590597, 0.193275, -0.625358, 0.344581, -0.464506, 0.167603, -0.590597, -0.0970585, -0.000122011, -0.590597, -0.193836, -0.615931, 0.287056, -0.457529, -0.167725, -0.590597, 0.096497, -0.167725, -0.590597, -0.0970585)
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_f5ckn"]
-diffuse_mode = 2
-specular_mode = 2
-albedo_texture = ExtResource("17_di5t8")
-texture_filter = 0
-
-[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_ijf0o"]
-points = PackedVector3Array(-1.3206, -1.07759, -0.368044, 1.42152, 0.00721502, 0.499082, 1.3256, 0.103444, 0.499082, -0.934321, -0.70183, 2.54211, 0.904251, -1.20989, 2.411, -1.02595, 0.29545, 0.0188407, 1.1335, -1.2406, -0.365172, 0.989627, -0.376798, 2.56229, 1.28353, -0.00807847, -0.412439, -0.892613, -1.20989, 2.411, -0.978266, -0.376798, 2.56229, -1.36363, -0.00846, -0.318132, 1.42152, -1.04859, 0.499082, -1.26601, -1.2406, 0.450667, 0.989627, 0.29545, 0.0666543, -1.40988, 0.00721502, 0.499082, -1.40988, -1.09656, 0.499082, -1.27214, -0.00798875, -0.412726, 1.27512, -1.07269, -0.402647, 1.27765, -1.2406, 0.450667, 1.36708, -0.0112331, -0.30981, -1.17779, -1.18733, -0.2208, 0.939155, 0.256048, -0.109292, -1.26371, -1.0728, -0.402916, 1.35852, -1.06879, -0.3011, -0.978266, 0.29545, 0.0666543, -1.31396, 0.103444, 0.499082, 0.944021, -0.701421, 2.53949, -0.927927, 0.256163, -0.109478, -0.969567, -0.699433, 2.481, -1.35452, -1.07216, -0.308873, 0.971717, -0.697226, 2.46732)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gjnja"]
 diffuse_mode = 2
@@ -282,6 +272,9 @@ texture_filter = 0
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_n2tbv"]
 data = PackedVector3Array(-1.625, -1.375, 1.4374, -1.625, -1.375, 0.4374, -1.5, -1.375, 1.4374, -1.5, -1.375, 1.4374, -1.625, -1.375, 0.4374, -1.5, -1.375, 0.4374, -1.625, 1.125, 1.4374, -1.625, -0.375, 1.4374, -1.5, 1.125, 1.4374, -1.5, 1.125, 1.4374, -1.625, -0.375, 1.4374, -1.5, -0.375, 1.4374, -1.625, 1.125, 0.4374, -1.625, 1.125, 1.4374, -1.5, 1.125, 0.4374, -1.5, 1.125, 0.4374, -1.625, 1.125, 1.4374, -1.5, 1.125, 1.4374, -1.625, -1.375, 0.4374, -1.625, -0.375, 0.4374, -1.5, -1.375, 0.4374, -1.5, -1.375, 0.4374, -1.625, -0.375, 0.4374, -1.5, -0.375, 0.4374, -1.5, 1.125, 1.4374, -1.5, -0.375, 1.4374, -1.5, 1.125, 2.6874, -1.5, 1.125, 2.6874, -1.5, -0.375, 1.4374, -1.5, -0.375, 2.6874, -1.5, -1.375, 0.4374, -1.5, -0.375, 0.4374, -1.5, -1.375, -5.8125, -1.5, -1.375, -5.8125, -1.5, -0.375, 0.4374, -1.5, -0.375, -5.8125, -1.5, 1.125, -5.8125, -1.5, 1.125, 0.4374, -1.5, 1.625, -5.8125, -1.5, 1.625, -5.8125, -1.5, 1.125, 0.4374, -1.5, 1.625, 0.4374, -1.5, 1.125, 1.4374, -1.5, 1.125, 2.6874, -1.5, 1.625, 1.4374, -1.5, 1.625, 1.4374, -1.5, 1.125, 2.6874, -1.5, 1.625, 2.6874, -1.5, 1.125, 0.4374, -1.5, 1.125, 1.4374, -1.5, 1.625, 0.4374, -1.5, 1.625, 0.4374, -1.5, 1.125, 1.4374, -1.5, 1.625, 1.4374, -1.5, -0.375, 0.4374, -1.5, 1.125, 0.4374, -1.5, -0.375, -5.8125, -1.5, -0.375, -5.8125, -1.5, 1.125, 0.4374, -1.5, 1.125, -5.8125, -1.5, -0.375, 1.4374, -1.5, -1.375, 1.4374, -1.5, -0.375, 2.6874, -1.5, -0.375, 2.6874, -1.5, -1.375, 1.4374, -1.5, -1.375, 2.6874, -1.625, -0.375, 0.4374, -1.625, 1.125, 0.4374, -1.5, -0.375, 0.4374, -1.5, -0.375, 0.4374, -1.625, 1.125, 0.4374, -1.5, 1.125, 0.4374, -1.625, -0.375, 1.4374, -1.625, -1.375, 1.4374, -1.5, -0.375, 1.4374, -1.5, -0.375, 1.4374, -1.625, -1.375, 1.4374, -1.5, -1.375, 1.4374, 1.5, -1.375, 0.4374, 1.625, -1.375, 0.4374, 1.5, -1.375, 1.4374, 1.5, -1.375, 1.4374, 1.625, -1.375, 0.4374, 1.625, -1.375, 1.4374, 1.5, -0.375, 1.4374, 1.625, -0.375, 1.4374, 1.5, 1.125, 1.4374, 1.5, 1.125, 1.4374, 1.625, -0.375, 1.4374, 1.625, 1.125, 1.4374, 1.5, 1.125, 1.4374, 1.625, 1.125, 1.4374, 1.5, 1.125, 0.4374, 1.5, 1.125, 0.4374, 1.625, 1.125, 1.4374, 1.625, 1.125, 0.4374, 1.5, -0.375, 2.6874, 1, -0.375, 2.6874, 1.5, -1.375, 2.6874, 1.5, -1.375, 2.6874, 1, -0.375, 2.6874, 1, -1.375, 2.6874, -1.5, -1.375, -5.8125, -1, -1.375, -5.8125, -1.5, -1.375, 0.4374, -1.5, -1.375, 0.4374, -1, -1.375, -5.8125, -1, -1.375, 0.4374, -1.5, -1.375, 0.4374, -1, -1.375, 0.4374, -1.5, -1.375, 1.4374, -1.5, -1.375, 1.4374, -1, -1.375, 0.4374, -1, -1.375, 1.4374, 1.5, -0.375, 0.4374, 1.625, -0.375, 0.4374, 1.5, -1.375, 0.4374, 1.5, -1.375, 0.4374, 1.625, -0.375, 0.4374, 1.625, -1.375, 0.4374, 1.5, -0.375, 2.6874, 1.5, -0.375, 1.4374, 1.5, 1.125, 2.6874, 1.5, 1.125, 2.6874, 1.5, -0.375, 1.4374, 1.5, 1.125, 1.4374, 1.5, -0.375, -5.8125, 1.5, -0.375, 0.4374, 1.5, -1.375, -5.8125, 1.5, -1.375, -5.8125, 1.5, -0.375, 0.4374, 1.5, -1.375, 0.4374, 1.5, 1.625, 0.4374, 1.5, 1.125, 0.4374, 1.5, 1.625, -5.8125, 1.5, 1.625, -5.8125, 1.5, 1.125, 0.4374, 1.5, 1.125, -5.8125, 1.5, 1.625, 2.6874, 1.5, 1.125, 2.6874, 1.5, 1.625, 1.4374, 1.5, 1.625, 1.4374, 1.5, 1.125, 2.6874, 1.5, 1.125, 1.4374, 1.5, 1.625, 1.4374, 1.5, 1.125, 1.4374, 1.5, 1.625, 0.4374, 1.5, 1.625, 0.4374, 1.5, 1.125, 1.4374, 1.5, 1.125, 0.4374, 1.5, 1.125, -5.8125, 1.5, 1.125, 0.4374, 1.5, -0.375, -5.8125, 1.5, -0.375, -5.8125, 1.5, 1.125, 0.4374, 1.5, -0.375, 0.4374, 1.5, -1.375, 2.6874, 1.5, -1.375, 1.4374, 1.5, -0.375, 2.6874, 1.5, -0.375, 2.6874, 1.5, -1.375, 1.4374, 1.5, -0.375, 1.4374, 1.5, 1.125, 0.4374, 1.625, 1.125, 0.4374, 1.5, -0.375, 0.4374, 1.5, -0.375, 0.4374, 1.625, 1.125, 0.4374, 1.625, -0.375, 0.4374, 1.5, -1.375, 1.4374, 1.625, -1.375, 1.4374, 1.5, -0.375, 1.4374, 1.5, -0.375, 1.4374, 1.625, -1.375, 1.4374, 1.625, -0.375, 1.4374, 1.5, 1.625, -5.8125, 1, 1.625, -5.8125, 1.5, 1.625, 0.4374, 1.5, 1.625, 0.4374, 1, 1.625, -5.8125, 1, 1.625, 0.4374, 1.5, 1.625, 0.4374, 1, 1.625, 0.4374, 1.5, 1.625, 1.4374, 1.5, 1.625, 1.4374, 1, 1.625, 0.4374, 1, 1.625, 1.4374, 1.5, 1.625, 1.4374, 1, 1.625, 1.4374, 1.5, 1.625, 2.6874, 1.5, 1.625, 2.6874, 1, 1.625, 1.4374, 1, 1.625, 2.6874, 1.5, 1.625, 2.6874, 1, 1.625, 2.6874, 1.5, 1.125, 2.6874, 1.5, 1.125, 2.6874, 1, 1.625, 2.6874, 1, 1.125, 2.6874, 1.5, 1.125, 2.6874, 1, 1.125, 2.6874, 1.5, -0.375, 2.6874, 1.5, -0.375, 2.6874, 1, 1.125, 2.6874, 1, -0.375, 2.6874, -1.5, -1.375, 1.4374, -1, -1.375, 1.4374, -1.5, -1.375, 2.6874, -1.5, -1.375, 2.6874, -1, -1.375, 1.4374, -1, -1.375, 2.6874, 1, 1.625, 2.6874, -1, 1.625, 2.6874, 1, 1.125, 2.6874, 1, 1.125, 2.6874, -1, 1.625, 2.6874, -1, 1.125, 2.6874, 1, 1.625, 1.4374, -1, 1.625, 1.4374, 1, 1.625, 2.6874, 1, 1.625, 2.6874, -1, 1.625, 1.4374, -1, 1.625, 2.6874, 1, 1.625, 0.4374, -1, 1.625, 0.4374, 1, 1.625, 1.4374, 1, 1.625, 1.4374, -1, 1.625, 0.4374, -1, 1.625, 1.4374, 1, 1.625, -5.8125, -1, 1.625, -5.8125, 1, 1.625, 0.4374, 1, 1.625, 0.4374, -1, 1.625, -5.8125, -1, 1.625, 0.4374, -1, -1.375, 0.4374, 1, -1.375, 0.4374, -1, -1.375, 1.4374, -1, -1.375, 1.4374, 1, -1.375, 0.4374, 1, -1.375, 1.4374, -1, -0.375, 2.6874, -1.5, -0.375, 2.6874, -1, -1.375, 2.6874, -1, -1.375, 2.6874, -1.5, -0.375, 2.6874, -1.5, -1.375, 2.6874, -1, 1.625, -5.8125, -1.5, 1.625, -5.8125, -1, 1.625, 0.4374, -1, 1.625, 0.4374, -1.5, 1.625, -5.8125, -1.5, 1.625, 0.4374, -1, 1.625, 0.4374, -1.5, 1.625, 0.4374, -1, 1.625, 1.4374, -1, 1.625, 1.4374, -1.5, 1.625, 0.4374, -1.5, 1.625, 1.4374, -1, 1.625, 1.4374, -1.5, 1.625, 1.4374, -1, 1.625, 2.6874, -1, 1.625, 2.6874, -1.5, 1.625, 1.4374, -1.5, 1.625, 2.6874, -1, 1.625, 2.6874, -1.5, 1.625, 2.6874, -1, 1.125, 2.6874, -1, 1.125, 2.6874, -1.5, 1.625, 2.6874, -1.5, 1.125, 2.6874, -1, 1.125, 2.6874, -1.5, 1.125, 2.6874, -1, -0.375, 2.6874, -1, -0.375, 2.6874, -1.5, 1.125, 2.6874, -1.5, -0.375, 2.6874, -1, -0.375, 2.6874, 1, -0.375, 2.6874, -1, -0.375, 2.9375, -1, -0.375, 2.9375, 1, -0.375, 2.6874, 1, -0.375, 2.9375, -1, -1.375, -5.8125, 1, -1.375, -5.8125, -1, -1.375, 0.4374, -1, -1.375, 0.4374, 1, -1.375, -5.8125, 1, -1.375, 0.4374, 1, -0.375, 2.6874, -1, -0.375, 2.6874, 1, -1.375, 2.6874, 1, -1.375, 2.6874, -1, -0.375, 2.6874, -1, -1.375, 2.6874, 1, -1.375, -5.8125, 1.5, -1.375, -5.8125, 1, -1.375, 0.4374, 1, -1.375, 0.4374, 1.5, -1.375, -5.8125, 1.5, -1.375, 0.4374, 1, -1.375, 0.4374, 1.5, -1.375, 0.4374, 1, -1.375, 1.4374, 1, -1.375, 1.4374, 1.5, -1.375, 0.4374, 1.5, -1.375, 1.4374, 1, -1.375, 1.4374, 1.5, -1.375, 1.4374, 1, -1.375, 2.6874, 1, -1.375, 2.6874, 1.5, -1.375, 1.4374, 1.5, -1.375, 2.6874, -1, -1.375, 1.4374, 1, -1.375, 1.4374, -1, -1.375, 2.6874, -1, -1.375, 2.6874, 1, -1.375, 1.4374, 1, -1.375, 2.6874, -1, 1.125, 2.6874, -1, -0.375, 2.6874, -1, 1.125, 2.9375, -1, 1.125, 2.9375, -1, -0.375, 2.6874, -1, -0.375, 2.9375, 1, -0.375, 2.6874, 1, 1.125, 2.6874, 1, -0.375, 2.9375, 1, -0.375, 2.9375, 1, 1.125, 2.6874, 1, 1.125, 2.9375, 1, 1.125, 2.6874, -1, 1.125, 2.6874, 1, 1.125, 2.9375, 1, 1.125, 2.9375, -1, 1.125, 2.6874, -1, 1.125, 2.9375)
 
+[sub_resource type="FontVariation" id="FontVariation_e02cj"]
+variation_embolden = 1.03
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_wtmhq"]
 size = Vector3(10.5293, 6.05827, 25.5728)
 
@@ -366,7 +359,7 @@ distance_fade_min_distance = 200.0
 distance_fade_max_distance = 75.0
 
 [sub_resource type="Gradient" id="Gradient_ho1w2"]
-offsets = PackedFloat32Array(0.829457, 0.868217)
+offsets = PackedFloat32Array(0, 0.868217)
 colors = PackedColorArray(0, 0, 0, 1, 1, 0.913333, 0.74, 1)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_lihiv"]
@@ -560,14 +553,30 @@ save_path = "user://apartment_save.tres"
 player = NodePath("Player")
 world_environment = NodePath("WorldEnvironment")
 
+[node name="MorningStart" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -1.66842, 145.002, -4.27444)
+
+[node name="NightStart" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 1.74846e-07, 0, 1, 0, -1.74846e-07, 0, 1, 4.798, 145.002, 14.438)
+
 [node name="Player" parent="." instance=ExtResource("4_6ped5")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.07814, -26.2014, 14.5158)
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -1.66842, 145.002, -4.27444)
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("Environment_ifrwd")
 
 [node name="FreeCam" parent="." instance=ExtResource("5_n4mq6")]
 visible = false
+
+[node name="Elevator" parent="." node_paths=PackedStringArray("door_to_lock", "floor_labels") instance=ExtResource("40_ntj6d")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.952, 146.4, -36.682)
+floors = {
+1: Vector3(7.95227, -24.41, -36.6823),
+33: Vector3(7.952, 146.4, -36.682),
+"other": Vector3(7.952, 146.4, -36.682)
+}
+door_to_lock = NodePath("../YourFloor/Door/MetalPushDoor")
+floor_labels = NodePath("../YourFloor/FloorLabels")
 
 [node name="YourFloor" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 145, 0)
@@ -668,16 +677,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00816554, 2.96735, -1.2713
 [node name="FlourescentLight" parent="YourFloor/Apartment" instance=ExtResource("18_dcfpn")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.60551, 2.96735, -1.96147)
 
-[node name="Foldout" type="MeshInstance3D" parent="YourFloor/Apartment"]
+[node name="Foldout" parent="YourFloor/Apartment" instance=ExtResource("19_0gvja")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.57328, 1.1985, -4.51635)
-material_override = SubResource("StandardMaterial3D_f5ckn")
-mesh = ExtResource("18_0wxmt")
-skeleton = NodePath("../../..")
-
-[node name="StaticBody3D" type="StaticBody3D" parent="YourFloor/Apartment/Foldout"]
-
-[node name="CollisionShape3D" type="CollisionShape3D" parent="YourFloor/Apartment/Foldout/StaticBody3D"]
-shape = SubResource("ConvexPolygonShape3D_ijf0o")
+freeze = true
 
 [node name="Toilet" type="MeshInstance3D" parent="YourFloor/Apartment"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.64181, 0.903915, -4.7725)
@@ -779,9 +781,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.592, -0.0267334)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="YourFloor/HallwayElevatorEndcap/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_5437i")
-
-[node name="Elevator" parent="YourFloor" instance=ExtResource("40_ntj6d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.952, 1.4, -36.682)
 
 [node name="MainHallway" type="Node3D" parent="YourFloor"]
 
@@ -1096,6 +1095,72 @@ transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 7.2551
 [node name="WoodenDoor" parent="YourFloor/Door" instance=ExtResource("46_4idfp")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 3.36832, 1.25191, -0.134186)
 
+[node name="FloorLabels" type="Node3D" parent="YourFloor"]
+script = ExtResource("45_g3vqa")
+
+[node name="Floor" type="Label3D" parent="YourFloor/FloorLabels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.53871, 2.63173, -34.9952)
+pixel_size = 0.015
+shaded = true
+texture_filter = 0
+modulate = Color(0.156639, 0.143774, 0.1052, 1)
+outline_modulate = Color(0.08, 0.06968, 0.0456, 0.329412)
+text = "FLOOR"
+font = SubResource("FontVariation_e02cj")
+font_size = 11
+outline_size = 3
+
+[node name="FloorNumber" type="Label3D" parent="YourFloor/FloorLabels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.53871, 2.27231, -34.9952)
+pixel_size = 0.02
+shaded = true
+texture_filter = 0
+modulate = Color(0.156639, 0.143774, 0.1052, 1)
+outline_modulate = Color(0.08, 0.06968, 0.0456, 0.329412)
+text = "33"
+font = SubResource("FontVariation_e02cj")
+font_size = 24
+outline_size = 3
+
+[node name="West" type="Label3D" parent="YourFloor/FloorLabels"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 5.75145, 2.75491, -33.496)
+pixel_size = 0.015
+shaded = true
+texture_filter = 0
+modulate = Color(0.156639, 0.143774, 0.1052, 1)
+outline_modulate = Color(0.08, 0.06968, 0.0456, 0.329412)
+text = "33 WEST"
+font = SubResource("FontVariation_e02cj")
+font_size = 12
+outline_size = 3
+
+[node name="East" type="Label3D" parent="YourFloor/FloorLabels"]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 9.74861, 2.75491, -33.496)
+pixel_size = 0.015
+shaded = true
+texture_filter = 0
+modulate = Color(0.156639, 0.143774, 0.1052, 1)
+outline_modulate = Color(0.08, 0.06968, 0.0456, 0.329412)
+text = "33 EAST"
+font = SubResource("FontVariation_e02cj")
+font_size = 12
+outline_size = 3
+
+[node name="South" type="Label3D" parent="YourFloor/FloorLabels"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 7.71132, 2.75491, -31.5142)
+pixel_size = 0.015
+shaded = true
+texture_filter = 0
+modulate = Color(0.156639, 0.143774, 0.1052, 1)
+outline_modulate = Color(0.08, 0.06968, 0.0456, 0.329412)
+text = "33 SOUTH"
+font = SubResource("FontVariation_e02cj")
+font_size = 12
+outline_size = 3
+
+[node name="Floor1ElevatorSpot" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.95227, -24.41, -36.6823)
+
 [node name="GroundFloor" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.749, -25.81, -23.438)
 
@@ -1313,9 +1378,6 @@ mesh = ExtResource("38_tumyc")
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 8.2449, 1.25085, -31.347)
 locked = true
 
-[node name="Elevator" parent="GroundFloor" instance=ExtResource("40_ntj6d")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.203265, 1.4, -13.2443)
-
 [node name="Reception" type="MeshInstance3D" parent="GroundFloor"]
 material_override = SubResource("StandardMaterial3D_actxr")
 mesh = ExtResource("47_rytfo")
@@ -1429,13 +1491,68 @@ material_override = SubResource("StandardMaterial3D_324ug")
 mesh = ExtResource("6_2fpkd")
 skeleton = NodePath("../..")
 
-[node name="ElevatorDebugger" parent="." instance=ExtResource("56_utyxp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.89898, 146.797, -35.432)
-vertical_change = -170.811
+[node name="FloorLabels" type="Node3D" parent="GroundFloor"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.92769, 0, 18.9689)
 
-[node name="ElevatorDebugger2" parent="." instance=ExtResource("56_utyxp")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.89898, -24.0143, -35.432)
-vertical_change = 170.811
+[node name="Floor" type="Label3D" parent="GroundFloor/FloorLabels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.71553, 2.63173, -30.5141)
+pixel_size = 0.015
+shaded = true
+texture_filter = 0
+modulate = Color(0.156639, 0.143774, 0.1052, 1)
+outline_modulate = Color(0.08, 0.06968, 0.0456, 0.329412)
+text = "FLOOR"
+font = SubResource("FontVariation_e02cj")
+font_size = 11
+outline_size = 3
+
+[node name="FloorNumber" type="Label3D" parent="GroundFloor/FloorLabels"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.71553, 2.27231, -30.5141)
+pixel_size = 0.02
+shaded = true
+texture_filter = 0
+modulate = Color(0.156639, 0.143774, 0.1052, 1)
+outline_modulate = Color(0.08, 0.06968, 0.0456, 0.329412)
+text = "1"
+font = SubResource("FontVariation_e02cj")
+font_size = 24
+outline_size = 3
+
+[node name="West" type="Label3D" parent="GroundFloor/FloorLabels"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6.92828, 2.75491, -29.0149)
+pixel_size = 0.015
+shaded = true
+texture_filter = 0
+modulate = Color(0.156639, 0.143774, 0.1052, 1)
+outline_modulate = Color(0.08, 0.06968, 0.0456, 0.329412)
+text = "1 WEST"
+font = SubResource("FontVariation_e02cj")
+font_size = 12
+outline_size = 3
+
+[node name="East" type="Label3D" parent="GroundFloor/FloorLabels"]
+transform = Transform3D(1.31134e-07, 0, -1, 0, 1, 0, 1, 0, 1.31134e-07, 10.9254, 2.75491, -29.0149)
+pixel_size = 0.015
+shaded = true
+texture_filter = 0
+modulate = Color(0.156639, 0.143774, 0.1052, 1)
+outline_modulate = Color(0.08, 0.06968, 0.0456, 0.329412)
+text = "1 EAST"
+font = SubResource("FontVariation_e02cj")
+font_size = 12
+outline_size = 3
+
+[node name="South" type="Label3D" parent="GroundFloor/FloorLabels"]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 8.88814, 2.75491, -27.0331)
+pixel_size = 0.015
+shaded = true
+texture_filter = 0
+modulate = Color(0.156639, 0.143774, 0.1052, 1)
+outline_modulate = Color(0.08, 0.06968, 0.0456, 0.329412)
+text = "LOBBY"
+font = SubResource("FontVariation_e02cj")
+font_size = 12
+outline_size = 3
 
 [node name="Outside" type="Node3D" parent="."]
 
@@ -1591,9 +1708,6 @@ material = SubResource("StandardMaterial3D_uli7x")
 
 [node name="ParkingLot" type="Node3D" parent="Outside"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.749, -26.147, 17.2611)
-
-[node name="Abdul2" parent="Outside/ParkingLot" instance=ExtResource("66_ylkt3")]
-transform = Transform3D(0.00212918, 0, 0.999997, 0, 1, 0, -0.999997, 0, 0.00212918, -3.14991, 0.576796, -1.28476)
 
 [node name="Row" type="Node3D" parent="Outside/ParkingLot"]
 
@@ -2190,11 +2304,6 @@ transform = Transform3D(1.20537e-07, -0.65276, -0.757565, 2.8533e-08, 0.757565, 
 material_override = SubResource("StandardMaterial3D_12dua")
 mesh = SubResource("QuadMesh_dmm4m")
 
-[node name="LaunchPad" parent="." instance=ExtResource("75_3fv7w")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.30367, -26.1691, 15.884)
-visible = false
-to_scene = "res://Scenes/Cafe/Cafe.tscn"
-
 [node name="Buildings" type="Node3D" parent="."]
 transform = Transform3D(-3.39642, 0, 2.96924e-07, 0, 3.39642, 0, -2.96924e-07, 0, -3.39642, -1.60953, -1.68764, 7.93201)
 
@@ -2292,3 +2401,9 @@ size = Vector3(100, 500, 100)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 261.007, 225.453, -155.444)
 material_override = SubResource("StandardMaterial3D_b1kr1")
 size = Vector3(100, 500, 100)
+
+[node name="Abdul" parent="." instance=ExtResource("66_ylkt3")]
+transform = Transform3D(0.00212918, 0, 0.999997, 0, 1, 0, -0.999997, 0, 0.00212918, 4.59909, -25.5702, 15.9763)
+
+[node name="Charger" parent="." instance=ExtResource("76_eygrb")]
+transform = Transform3D(0.217036, 0, 0.976164, 0, 1, 0, -0.976164, 0, 0.217036, -4.66593, 145.878, 0.891969)

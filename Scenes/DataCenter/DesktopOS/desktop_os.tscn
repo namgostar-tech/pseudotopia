@@ -1,0 +1,47 @@
+[gd_scene load_steps=5 format=3 uid="uid://c31jn2osf83fb"]
+
+[ext_resource type="Script" path="res://Scenes/DataCenter/DesktopOS/desktop_os.gd" id="1_3q2tl"]
+[ext_resource type="PackedScene" uid="uid://otb3ttyr1nfl" path="res://Scenes/DataCenter/DesktopOS/home_screen.tscn" id="1_34hmo"]
+[ext_resource type="PackedScene" uid="uid://by054yjq8pdue" path="res://Scenes/DataCenter/DesktopOS/lock_screen.tscn" id="1_tuurg"]
+[ext_resource type="PackedScene" uid="uid://bwtctbh02edg" path="res://Scenes/DataCenter/DesktopOS/Applications/application_container.tscn" id="2_gy162"]
+
+[node name="DesktopOS" type="Control"]
+custom_minimum_size = Vector2(800, 450)
+layout_mode = 3
+anchors_preset = 0
+offset_right = 800.0
+offset_bottom = 450.0
+script = ExtResource("1_3q2tl")
+application_container = ExtResource("2_gy162")
+
+[node name="HomeScreen" parent="." instance=ExtResource("1_34hmo")]
+layout_mode = 1
+offset_right = 0.0
+offset_bottom = 0.0
+
+[node name="LockScreen" parent="." instance=ExtResource("1_tuurg")]
+visible = false
+layout_mode = 1
+
+[node name="Applications" type="Control" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ExpandButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -48.0
+offset_top = 32.0
+offset_right = -13.0
+offset_bottom = 67.0
+grow_horizontal = 0
+text = "+"
+
+[editable path="HomeScreen"]

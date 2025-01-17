@@ -2,14 +2,11 @@ extends LineEdit
 
 @export var items : Array[Item]
 
-@onready var player: Player = $".."
-@onready var primary_inventory: Inventory = $"../UserInterface/InventoryInterface/PrimaryInventory"
+@onready var player: Player = $"../.."
+@onready var primary_inventory: Inventory = $"../InventoryInterface/PrimaryInventory"
 
 var executed_commands : Array[String]
 var ex_cmd_index : int = 0
-
-func _ready() -> void:
-	pass # Replace with function body.
 
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("cmd"):
@@ -57,9 +54,66 @@ func execute_cmd():
 			"reset":
 				get_tree().reload_current_scene()
 				executed = true
-			"clear":
+			"empty":
 				primary_inventory.clear_inv()
 				executed = true
+			"create_task":
+				if len(cmd_array) == 2:
+					TaskManager.create_task_instance(cmd_array[1])
+					executed = true
+			"get_active_tasks_by_template":
+				if len(cmd_array) == 2:
+					print(TaskManager.get_active_tasks_by_template(cmd_array[1]))
+					executed = true
+			"complete_task_id":
+				if len(cmd_array) == 2:
+					TaskManager.mark_task_instance_completed(int(cmd_array[1]))
+					executed = true
+				elif len(cmd_array) == 3:
+					TaskManager.mark_task_instance_completed(int(cmd_array[1]), bool(cmd_array[2]))
+					executed = true
+			"complete_task":
+				if len(cmd_array) == 2:
+					TaskManager.complete_task(cmd_array[1])
+					executed = true
+				elif len(cmd_array) == 3:
+					TaskManager.complete_task(cmd_array[1], cmd_array[2] == "true")
+					executed = true
+			"get_task_status":
+				if len(cmd_array) == 2:
+					print(TaskManager.get_task_status(cmd_array[1]))
+					executed = true
+			"get_first_incomplete_task":
+				print(TaskManager.get_first_incomplete_task())
+				executed = true
+			"set_night":
+				if len(cmd_array) == 2:
+					Global.night = cmd_array[1] == "true"
+					executed = true
+			"set_day":
+				if len(cmd_array) == 2:
+					match cmd_array[1]:
+						"monday":
+							Global.day = Global.DAYS.MONDAY
+							executed = true
+						"tuesday":
+							Global.day = Global.DAYS.TUESDAY
+							executed = true
+						"wednesday":
+							Global.day = Global.DAYS.WEDNESDAY
+							executed = true
+						"thursday":
+							Global.day = Global.DAYS.THURSDAY
+							executed = true
+						"friday":
+							Global.day = Global.DAYS.FRIDAY
+							executed = true
+						"saturday":
+							Global.day = Global.DAYS.SATURDAY
+							executed = true
+						"sunday":
+							Global.day = Global.DAYS.SUNDAY
+							executed = true
 	if executed and ((len(executed_commands) > 0 and executed_commands[0] != cmd_text) or len(executed_commands) == 0):
 		executed_commands.push_front(cmd_text)
 

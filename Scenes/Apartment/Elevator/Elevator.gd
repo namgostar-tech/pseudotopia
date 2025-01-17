@@ -1,0 +1,150 @@
+class_name Elevator
+extends Node3D
+
+@onready var call_elevator_button: Interactable = $CallElevatorButton
+@onready var elevator_door_left: MeshInstance3D = $Elevator/ElevatorDoorLeft
+@onready var elevator_door_right: MeshInstance3D = $Elevator/ElevatorDoorRight
+@onready var buttons: OperableInterface = $Elevator/Buttons
+@onready var elevator_interface: Control = $Elevator/Buttons/SubViewportContainer/SubViewport/ElevatorInterface
+@onready var label_outside: Label3D = $LabelOutside
+@onready var label_inside: Label3D = $Elevator/LabelInside
+@onready var elevator_mesh: MeshInstance3D = $Elevator
+@onready var area_3d: Area3D = $Area3D
+@onready var omni_light_3d: OmniLight3D = $Elevator/FlourescentLight/OmniLight3D
+@onready var keep_in: CollisionShape3D = $StaticBody3D/KeepIn
+
+@export var floors : Dictionary
+@export var station_floor : int
+@export var curr_floor : int
+@export var target_floor : int
+@export var door_to_lock : Door
+@export var floor_labels : FloorLabels
+
+var in_transit : bool
+var shaking : bool = false
+var player : Player
+var left_door_start_pos : Vector3
+var right_door_start_pos : Vector3
+
+func _ready() -> void:
+	player = get_tree().current_scene.player
+	player.INTERACTION_RAY.interaction.connect(on_interaction)
+	left_door_start_pos = elevator_door_left.position
+	right_door_start_pos = elevator_door_right.position
+	elevator_interface.new_job.connect(call_elevator_to_floor)
+
+func initialize(sf):
+	station_floor = sf
+	target_floor = sf
+	var rand_floor = randi_range(2, 60)
+	if rand_floor == sf:
+		curr_floor = rand_floor + 8
+	else:
+		curr_floor = rand_floor
+	transform_elevator_position()
+
+func on_interaction(interactable):
+	if interactable == call_elevator_button:
+		call_elevator_to_floor(station_floor)
+
+func call_elevator_to_floor(targ_floor):
+	if player.STATE_MACHINE.CURRENT_STATE is OperatingPlayerState:
+		player.STATE_MACHINE.CURRENT_STATE.begin_exit()
+	if !in_transit:
+		in_transit = true
+		close_doors()
+		await get_tree().create_timer(3, false).timeout
+		if area_3d.get_overlapping_bodies().has(player):
+			shaking = true
+		while curr_floor > targ_floor:
+			in_transit = true
+			await get_tree().create_timer(0.2, false).timeout
+			curr_floor -= 1
+		while curr_floor < targ_floor:
+			in_transit = true
+			await get_tree().create_timer(0.3, false).timeout
+			curr_floor += 1
+		if curr_floor == targ_floor:
+			station_floor = targ_floor
+			transform_elevator_position()
+			shaking = false
+			omni_light_3d.light_energy = 0.2
+			await get_tree().create_timer(0.5, false).timeout
+			open_doors()
+
+func transform_elevator_position():
+	if floors.has(station_floor):
+		var new_pos_vector = floors[station_floor] - global_position
+		global_position = floors[station_floor]
+		player.global_position += new_pos_vector
+		door_to_lock.locked = false
+	else:
+		var new_pos_vector = floors["other"] - global_position
+		global_position = floors["other"]
+		player.global_position += new_pos_vector
+		door_to_lock.locked = true
+		if door_to_lock.open:
+			door_to_lock.toggle_door()
+	floor_labels.update_labels(station_floor)
+
+func open_doors():
+	keep_in.disabled = true
+	if area_3d.get_overlapping_bodies().has(player):
+		for light in get_tree().get_nodes_in_group("light"):
+			light.un_dim(2)
+	var tween = create_tween().set_trans(Tween.TRANS_LINEAR).set_parallel(true)
+	tween.tween_property(elevator_door_left, "position:x", left_door_start_pos.x - 0.9, 2)
+	tween.tween_property(elevator_door_right, "position:x", right_door_start_pos.x + 0.9, 2)
+	in_transit = false
+
+func close_doors():
+	keep_in.disabled = false
+	if area_3d.get_overlapping_bodies().has(player):
+		for light in get_tree().get_nodes_in_group("light"):
+			light.dim(2)
+	var tween = create_tween().set_trans(Tween.TRANS_LINEAR).set_parallel(true)
+	tween.tween_property(elevator_door_left, "position:x", left_door_start_pos.x, 2)
+	tween.tween_property(elevator_door_right, "position:x", right_door_start_pos.x, 2)
+	
+func _process(delta: float) -> void:
+	set_label_string()
+	if area_3d.get_overlapping_bodies().has(player):
+		omni_light_3d.show()
+	else:
+		omni_light_3d.hide()
+
+func _physics_process(delta: float) -> void:
+	if shaking:
+		var random_pos_offset : Vector3
+		random_pos_offset.x = randf_range(-0.05, 0.05)
+		random_pos_offset.y = randf_range(-0.05, 0.05)
+		random_pos_offset.z = randf_range(-0.05, 0.05)
+		elevator_mesh.position = lerp(elevator_mesh.position, random_pos_offset, delta * 10)
+		omni_light_3d.light_energy = randf_range(1.5, 2.1)
+	else:
+		omni_light_3d.light_energy = lerpf(omni_light_3d.light_energy, 2, delta)
+		elevator_mesh.position = lerp(elevator_mesh.position, Vector3.ZERO, delta * 8)
+
+func set_label_string():
+	var direction : String = ""
+	var spacing : String = ""
+	
+	if in_transit:
+		if curr_floor < target_floor:
+			direction = "▲"
+		elif curr_floor > target_floor:
+			direction = "▼"
+		else:
+			direction = "■"
+	else:
+		direction = "■"
+		
+	if curr_floor < 10:
+		spacing = "   "
+	elif curr_floor < 100:
+		spacing = "  "
+	else:
+		spacing = " "
+	
+	label_inside.text = direction + spacing + str(curr_floor)
+	label_outside.text = label_inside.text

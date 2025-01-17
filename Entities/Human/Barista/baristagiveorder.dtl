@@ -1,0 +1,3 @@
+barista: Here you are.
+[signal arg="take_coffee"]
+barista: Have a good one.
