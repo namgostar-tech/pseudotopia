@@ -24,6 +24,7 @@ extends CharacterBody3D
 @export var EYES_CLOSED : ColorRect
 @export var VIGNETTE: TextureRect
 @export var NOTIFICATION: Notification
+@export var FOOTSTEP_PLAYER : AudioStreamPlayer3D
 
 enum {IDLE, WALKING, SPRINTING, CROUCHING, JUMPING, CLIMBING, OPERATING, IN_MENU}
 
@@ -54,7 +55,10 @@ var food_tween : Tween
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
+var last_sin_value := 0.0
+
 signal player_ready
+signal footstep
 
 func _unhandled_input(event: InputEvent) -> void:
 	curr_event = event
@@ -78,11 +82,18 @@ func update_camera(delta) -> void:
 	
 	# FIX SWAY IMPLEMENTATION! :D
 	
+	var current_sin_value = sin(head_bobbing_index)
+	
 	head_bobbing_index += delta * clampf(velocity.length(), 0, 4) * 3
 	head_bobbing_vector.x = sin(head_bobbing_index) * 0.01 * clampf(Vector2(velocity.x, velocity.z).length(), 0, 3) * int(is_on_floor())
 	head_bobbing_vector.y = ((sin(head_bobbing_index * 2) * 0.05 * clampf(Vector2(velocity.x, velocity.z).length(), 0, 3)) * int(is_on_floor()))
 	hand_bobbing_vector.x = cos(head_bobbing_index) * -0.002 * clampf(Vector2(velocity.x, velocity.z).length(), 0, 3) * int(is_on_floor())
 	hand_bobbing_vector.y = ((cos(head_bobbing_index * 2) * -0.0075 * clampf(Vector2(velocity.x, velocity.z).length(), 0, 3)) * int(is_on_floor()))
+	
+	if ((last_sin_value > 0 and current_sin_value <= 0) or (last_sin_value < 0 and current_sin_value >= 0)) and is_on_floor() and velocity.length() > 0:
+		footstep.emit()
+	
+	last_sin_value = current_sin_value
 	
 	if HAND.get_child_count() > 0:
 		var item = HAND.get_child(0)
@@ -104,6 +115,7 @@ func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	CROUCH_SHAPECAST.add_exception($".")
 	INTERACTION_RAY.interaction.connect(on_player_interaction)
+	footstep.connect(play_footstep_noise)
 	food_ref_at_start = FOOD_REFERENCE.position
 	CAMERA_CONTROLLER.position.y = camera_height
 	_player_rotation = rotation
@@ -115,7 +127,11 @@ func _ready():
 	
 func on_player_interaction(interactable):
 	pass
+
+func play_footstep_noise():
+	FOOTSTEP_PLAYER.play()
 	
+
 func _physics_process(delta):
 	Global.debug.add_property("Velocity","%.2f" % velocity.length(), 2)
 	Global.debug.add_property("Calories", total_calories, 5)

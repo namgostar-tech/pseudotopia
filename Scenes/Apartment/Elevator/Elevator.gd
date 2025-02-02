@@ -19,6 +19,7 @@ extends Node3D
 @export var target_floor : int
 @export var door_to_lock : Door
 @export var floor_labels : FloorLabels
+@export var server_room : ServerRoom
 
 var in_transit : bool
 var shaking : bool = false
@@ -77,15 +78,18 @@ func transform_elevator_position():
 		var new_pos_vector = floors[station_floor] - global_position
 		global_position = floors[station_floor]
 		player.global_position += new_pos_vector
-		door_to_lock.locked = false
+		if door_to_lock:
+			door_to_lock.locked = false
 	else:
 		var new_pos_vector = floors["other"] - global_position
 		global_position = floors["other"]
 		player.global_position += new_pos_vector
-		door_to_lock.locked = true
-		if door_to_lock.open:
+		if door_to_lock:
+			door_to_lock.locked = true
+		if door_to_lock and door_to_lock.open:
 			door_to_lock.toggle_door()
-	floor_labels.update_labels(station_floor)
+	if floor_labels:
+		floor_labels.update_labels(station_floor)
 
 func open_doors():
 	keep_in.disabled = true

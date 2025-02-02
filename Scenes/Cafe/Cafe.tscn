@@ -1594,6 +1594,25 @@ transform = Transform3D(0.437963, 0, 0.898993, 0, 1, 0, -0.898993, 0, 0.437963, 
 work_station = NodePath("../BaristaWorkStation")
 idle_station = NodePath("../BaristaIdleStation")
 
+[node name="Skeleton3D" parent="NavigationRegion3D/Barista/Barista/metarig" index="0"]
+bones/2/rotation = Quaternion(-0.0714579, 0, 0, 0.997444)
+bones/3/rotation = Quaternion(-0.00273177, -1.86964e-21, 6.19085e-20, 0.999996)
+bones/5/rotation = Quaternion(-0.0869855, -6.31278e-20, -2.17323e-19, 0.99621)
+bones/7/rotation = Quaternion(-0.612066, -0.333496, -0.367999, 0.615413)
+bones/11/rotation = Quaternion(-0.612066, 0.333496, 0.367999, 0.615413)
+
+[node name="BoneAttachment3D" parent="NavigationRegion3D/Barista/Barista/metarig/Skeleton3D" index="7"]
+transform = Transform3D(-0.998514, -0.0544564, 0.0019076, 0.0543862, -0.993843, 0.0965297, -0.00336068, 0.0964901, 0.995328, -0.254125, 1.03134, -0.0485695)
+
+[node name="BeehaveTree" parent="NavigationRegion3D/Barista" index="4" node_paths=PackedStringArray("blackboard")]
+blackboard = NodePath("@Node@72742")
+
+[node name="Walk" parent="NavigationRegion3D/Barista/BeehaveTree/SelectorReactiveComposite/WorkOnOrder/SelectorReactiveComposite/WalkToWorkStation" index="1" node_paths=PackedStringArray("target")]
+target = NodePath("../../../../../../../BaristaWorkStation")
+
+[node name="Walk" parent="NavigationRegion3D/Barista/BeehaveTree/SelectorReactiveComposite/ServeUpOrder/SelectorReactiveComposite/WalkToIdleStation" index="1" node_paths=PackedStringArray("target")]
+target = NodePath("../../../../../../../BaristaIdleStation")
+
 [node name="Outside" type="Node3D" parent="."]
 
 [node name="Sign" parent="Outside" instance=ExtResource("67_vorsm")]
@@ -1989,3 +2008,6 @@ size = Vector3(100, 500, 100)
 
 [connection signal="interacted" from="NavigationRegion3D/Inside/Doors/WoodenDoor" to="." method="_on_wooden_door_interacted"]
 [connection signal="interacted" from="NavigationRegion3D/Inside/Doors/WoodenDoor2" to="." method="_on_wooden_door_interacted"]
+
+[editable path="NavigationRegion3D/Barista"]
+[editable path="NavigationRegion3D/Barista/Barista"]

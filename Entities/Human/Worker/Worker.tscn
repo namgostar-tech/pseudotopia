@@ -1,0 +1,207 @@
+[gd_scene load_steps=27 format=3 uid="uid://cw8xooc5adsdm"]
+
+[ext_resource type="Script" path="res://Entities/Human/Worker/Worker.gd" id="1_v127i"]
+[ext_resource type="PackedScene" uid="uid://crqy2lakl7gt7" path="res://Models/Human/JakeMiller/JakeMiller.tscn" id="3_4magm"]
+[ext_resource type="PackedScene" uid="uid://4knudugs2gg1" path="res://Models/Phone/DummyPhone.tscn" id="3_mso0w"]
+[ext_resource type="Script" path="res://Entities/Human/Worker/open_door.gd" id="6_f8wns"]
+[ext_resource type="Script" path="res://Entities/Human/Barista/check_state_condition.gd" id="6_rb105"]
+[ext_resource type="Script" path="res://Entities/Human/Barista/set_state.gd" id="9_rhell"]
+[ext_resource type="Script" path="res://Entities/idle.gd" id="10_wrfwb"]
+[ext_resource type="Script" path="res://Entities/look_at_player.gd" id="11_ili60"]
+[ext_resource type="Script" path="res://addons/beehave/nodes/beehave_tree.gd" id="12_62nvv"]
+[ext_resource type="Script" path="res://addons/beehave/nodes/composites/selector_reactive.gd" id="13_nm7kb"]
+[ext_resource type="Script" path="res://addons/beehave/nodes/composites/sequence.gd" id="14_a2fcq"]
+[ext_resource type="Script" path="res://Entities/walk.gd" id="20_wg230"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lxngb"]
+radius = 0.25
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_e3luo"]
+animation = &"scrolling"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u3c4u"]
+animation = &"hold_out_hand"
+
+[sub_resource type="AnimationNodeTimeScale" id="AnimationNodeTimeScale_ehc16"]
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_gn7c3"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lg7we"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_n63w7"]
+
+[sub_resource type="AnimationNodeBlend2" id="AnimationNodeBlend2_hrpsq"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4alcx"]
+animation = &"interact"
+
+[sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_s3c8l"]
+mix_mode = 1
+
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_fdtr2"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0g5fg"]
+animation = &"walk"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_fke68"]
+animation = &"working"
+
+[sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2vjow"]
+graph_offset = Vector2(-333.999, 58.9579)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_u3c4u")
+nodes/Animation/position = Vector2(200, 280)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_e3luo")
+"nodes/Animation 2/position" = Vector2(420, 340)
+nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_ehc16")
+nodes/TimeScale/position = Vector2(-60, 240)
+nodes/hold_out_hand/node = SubResource("AnimationNodeAdd2_gn7c3")
+nodes/hold_out_hand/position = Vector2(420, 100)
+nodes/idle/node = SubResource("AnimationNodeAnimation_lg7we")
+nodes/idle/position = Vector2(-580, -20)
+nodes/idletowalk/node = SubResource("AnimationNodeBlend2_n63w7")
+nodes/idletowalk/position = Vector2(-40, 0)
+nodes/idletoworking/node = SubResource("AnimationNodeBlend2_hrpsq")
+nodes/idletoworking/position = Vector2(160, 20)
+nodes/interact/node = SubResource("AnimationNodeAnimation_4alcx")
+nodes/interact/position = Vector2(780, 360)
+nodes/interact_oneshot/node = SubResource("AnimationNodeOneShot_s3c8l")
+nodes/interact_oneshot/position = Vector2(980, 160)
+nodes/output/position = Vector2(1180, 180)
+nodes/scrolling/node = SubResource("AnimationNodeAdd2_fdtr2")
+nodes/scrolling/position = Vector2(640, 140)
+nodes/walk/node = SubResource("AnimationNodeAnimation_0g5fg")
+nodes/walk/position = Vector2(-620, 140)
+nodes/working/node = SubResource("AnimationNodeAnimation_fke68")
+nodes/working/position = Vector2(-280, 300)
+node_connections = [&"TimeScale", 0, &"working", &"hold_out_hand", 0, &"idletoworking", &"hold_out_hand", 1, &"Animation", &"idletowalk", 0, &"idle", &"idletowalk", 1, &"walk", &"idletoworking", 0, &"idletowalk", &"idletoworking", 1, &"TimeScale", &"interact_oneshot", 0, &"scrolling", &"interact_oneshot", 1, &"interact", &"output", 0, &"interact_oneshot", &"scrolling", 0, &"hold_out_hand", &"scrolling", 1, &"Animation 2"]
+
+[node name="Worker" type="CharacterBody3D" node_paths=PackedStringArray("skeleton", "animation_tree", "animation_player", "COLLISION_SHAPE_3D")]
+motion_mode = 1
+script = ExtResource("1_v127i")
+health = null
+speed = null
+acceleration = null
+skeleton = NodePath("JakeMiller/metarig/Skeleton3D")
+animation_tree = NodePath("AnimationTree")
+animation_player = NodePath("JakeMiller/AnimationPlayer")
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
+
+[node name="JakeMiller" parent="." instance=ExtResource("3_4magm")]
+
+[node name="Skeleton3D" parent="JakeMiller/metarig" index="0"]
+bones/0/position = Vector3(0, 1.0099, -0.0552)
+bones/2/rotation = Quaternion(-0.0712764, -1.99754e-20, -4.36567e-19, 0.997457)
+bones/3/rotation = Quaternion(-0.00236171, -1.33752e-20, 4.42887e-19, 0.999997)
+bones/4/rotation = Quaternion(0.201738, 0, 0, 0.97944)
+bones/5/rotation = Quaternion(-0.0873906, -2.71871e-19, -9.35938e-19, 0.996174)
+bones/6/rotation = Quaternion(-0.093712, 0, 0, 0.995599)
+bones/8/rotation = Quaternion(-0.611954, -0.333701, -0.367801, 0.615531)
+bones/9/rotation = Quaternion(-0.331426, 0.703774, -0.503358, 0.376151)
+bones/10/rotation = Quaternion(0.181814, 0.00134158, -0.0405032, 0.982498)
+bones/11/rotation = Quaternion(-0.0250467, -0.00355399, -0.0281866, 0.999283)
+bones/12/rotation = Quaternion(-0.611954, 0.333701, 0.367801, 0.615531)
+bones/13/rotation = Quaternion(0.331426, 0.703774, -0.503358, -0.376151)
+bones/14/rotation = Quaternion(0.181814, -0.0013416, 0.0405032, 0.982498)
+bones/15/rotation = Quaternion(-0.0250467, 0.00355388, 0.0281864, 0.999283)
+bones/20/position = Vector3(0.098, 0.0708184, 0.0259423)
+bones/20/rotation = Quaternion(0.986515, 0, 0, 0.163672)
+bones/21/rotation = Quaternion(0.0875415, 0, 0, 0.996161)
+bones/23/rotation = Quaternion(-2.08134e-08, 0.961249, -0.275682, 7.25723e-08)
+bones/25/position = Vector3(-0.098, 0.0708184, 0.0259423)
+bones/25/rotation = Quaternion(0.986515, 0, 0, 0.163672)
+bones/26/rotation = Quaternion(0.0875415, 0, 0, 0.996161)
+bones/28/rotation = Quaternion(-2.08134e-08, 0.961249, -0.275682, 7.25723e-08)
+bones/29/rotation = Quaternion(-0.679706, 0.679706, -0.194936, -0.194936)
+
+[node name="Cube_Cube_006" parent="JakeMiller/metarig/Skeleton3D" index="0"]
+transform = Transform3D(0.491926, 9.31322e-09, 1.86265e-09, 2.04322e-09, -0.00955675, -0.491833, -9.27528e-09, 0.491833, -0.00955676, -1.11759e-08, 0.962204, -0.0114504)
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="JakeMiller/metarig/Skeleton3D" index="5"]
+transform = Transform3D(-0.999804, -0.0197164, 0.00196599, 0.0198139, -0.995245, 0.0953673, 7.61896e-05, 0.0953875, 0.99544, -0.258528, 1.04056, -0.0489471)
+bone_name = "hand.R"
+bone_idx = 15
+
+[node name="Phone" parent="JakeMiller/metarig/Skeleton3D/BoneAttachment3D" instance=ExtResource("3_mso0w")]
+transform = Transform3D(-0.0365398, 0.0372778, -0.593649, -0.57189, 0.16134, 0.0453317, 0.163556, 0.572471, 0.025881, -0.0224119, 0.11407, 0.0342251)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_lxngb")
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.8
+path_height_offset = 0.8
+debug_path_custom_point_size = 8.0
+
+[node name="AnimationTree" type="AnimationTree" parent="."]
+root_node = NodePath("../JakeMiller")
+tree_root = SubResource("AnimationNodeBlendTree_2vjow")
+anim_player = NodePath("../JakeMiller/AnimationPlayer")
+parameters/TimeScale/scale = 2.19
+parameters/hold_out_hand/add_amount = 0.0
+parameters/idletowalk/blend_amount = 0.0
+parameters/idletoworking/blend_amount = 0.0
+parameters/interact_oneshot/active = false
+parameters/interact_oneshot/internal_active = false
+parameters/interact_oneshot/request = 0
+parameters/scrolling/add_amount = 0.0
+
+[node name="BeehaveTree" type="Node" parent="." node_paths=PackedStringArray("blackboard", "actor")]
+script = ExtResource("12_62nvv")
+blackboard = NodePath("@Node@33133")
+actor = NodePath("..")
+
+[node name="SelectorReactiveComposite" type="Node" parent="BeehaveTree"]
+script = ExtResource("13_nm7kb")
+
+[node name="WalkToCheckIn" type="Node" parent="BeehaveTree/SelectorReactiveComposite"]
+script = ExtResource("14_a2fcq")
+
+[node name="IsEntityWalkingToCheckIn" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WalkToCheckIn"]
+script = ExtResource("6_rb105")
+
+[node name="WalkToOpenDoorFromOutside" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WalkToCheckIn"]
+script = ExtResource("20_wg230")
+
+[node name="OpenDoor" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WalkToCheckIn"]
+script = ExtResource("6_f8wns")
+
+[node name="WalkToOpenDoorFromInside" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WalkToCheckIn"]
+script = ExtResource("20_wg230")
+
+[node name="WalkToCheckInStation" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WalkToCheckIn"]
+script = ExtResource("20_wg230")
+face_player_after = true
+
+[node name="SetStateWaitingToCheckIn" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WalkToCheckIn"]
+script = ExtResource("9_rhell")
+state = 1
+
+[node name="WaitToCheckIn" type="Node" parent="BeehaveTree/SelectorReactiveComposite"]
+script = ExtResource("14_a2fcq")
+
+[node name="IsEntityWaitingToCheckIn" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WaitToCheckIn"]
+script = ExtResource("6_rb105")
+state = 1
+
+[node name="Idle" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WaitToCheckIn"]
+script = ExtResource("10_wrfwb")
+
+[node name="LookAtPlayer" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WaitToCheckIn"]
+script = ExtResource("11_ili60")
+
+[node name="Label" type="Label" parent="."]
+visible = false
+offset_left = 32.0
+offset_top = 265.0
+offset_right = 126.0
+offset_bottom = 288.0
+text = "COLLIDERS: "
+
+[node name="Camera3D" type="Camera3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.81946, 1.06122)
+visible = false
+fov = 34.2
+
+[editable path="JakeMiller"]

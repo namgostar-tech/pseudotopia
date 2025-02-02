@@ -1,0 +1,33 @@
+[gd_scene load_steps=5 format=3 uid="uid://8vjcygxkf2bq"]
+
+[ext_resource type="Texture2D" uid="uid://cfhelmw83wmcp" path="res://Scenes/Apartment/Reception/ComeBackSoonSign/ComeBackSoonSign.png" id="1_5jxda"]
+[ext_resource type="ArrayMesh" uid="uid://ue64cio3us4l" path="res://Scenes/Apartment/Reception/ReceptionSign/ReceptionSign.obj" id="2_rpgia"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hgpm2"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_color = Color(0.248071, 0.296308, 0.331216, 1)
+albedo_texture = ExtResource("1_5jxda")
+texture_filter = 0
+
+[sub_resource type="FontVariation" id="FontVariation_cq83r"]
+variation_embolden = 0.5
+
+[node name="ServerFloorSign" type="Node3D"]
+
+[node name="ServerFloorSign" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_hgpm2")
+mesh = ExtResource("2_rpgia")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, -0.0174868, -0.136498)
+pixel_size = 0.0195
+shaded = true
+texture_filter = 0
+modulate = Color(0.86543, 0.869749, 0.839528, 1)
+outline_modulate = Color(0.52, 0.5083, 0.442, 1)
+text = "FLOOR 130"
+font = SubResource("FontVariation_cq83r")
+font_size = 22
+outline_size = 5

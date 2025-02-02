@@ -1,4 +1,4 @@
-[gd_scene load_steps=61 format=3 uid="uid://yyj8cyp2e5ay"]
+[gd_scene load_steps=70 format=3 uid="uid://yyj8cyp2e5ay"]
 
 [ext_resource type="Script" path="res://Player/player.gd" id="1_wdnj8"]
 [ext_resource type="Script" path="res://Player/InteractionRay.gd" id="2_q05cu"]
@@ -31,6 +31,13 @@
 [ext_resource type="Resource" uid="uid://dc04wkrp1fe51" path="res://Inventory/Items/Apple.tres" id="29_qoa65"]
 [ext_resource type="Resource" uid="uid://bciep8v2pkmxa" path="res://Inventory/Items/Phone.tres" id="30_dsrbk"]
 [ext_resource type="Script" path="res://Player/task_list.gd" id="31_wnxka"]
+[ext_resource type="AudioStream" uid="uid://d2nxsw6838x1g" path="res://Sounds/footsteps/concrete1.wav" id="32_8evgs"]
+[ext_resource type="Shader" path="res://Player/sharpen.gdshader" id="32_v472t"]
+[ext_resource type="AudioStream" uid="uid://he7he6450b1t" path="res://Sounds/footsteps/concrete2.wav" id="33_14omd"]
+[ext_resource type="AudioStream" uid="uid://b4rbich2ys1tp" path="res://Sounds/footsteps/concrete3.wav" id="34_4psrj"]
+[ext_resource type="AudioStream" uid="uid://cvntqpybpkcu3" path="res://Sounds/footsteps/concrete4.wav" id="35_4w5ii"]
+[ext_resource type="AudioStream" uid="uid://dciae16b1vktv" path="res://Sounds/footsteps/concrete5.wav" id="36_vkyns"]
+[ext_resource type="AudioStream" uid="uid://dqplfk701p45a" path="res://Sounds/footsteps/concrete6.wav" id="37_2fm0b"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_drjis"]
 radius = 0.25
@@ -409,7 +416,25 @@ height = 2048
 fill = 1
 fill_from = Vector2(0.5, 0.5)
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("CAMERA_CONTROLLER", "CAMERA", "ANIMATION_PLAYER", "CROUCH_SHAPECAST", "PAUSE_MENU", "RETICLE", "INTERACTION_RAY", "STATE_MACHINE", "INVENTORY_INTERFACE", "HAND", "HAND_REFERENCE", "PHONE_REFERENCE", "FOOD_REFERENCE", "PHONE_VIEWPORT", "EYES_CLOSED", "VIGNETTE", "NOTIFICATION")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x4fy4"]
+shader = ExtResource("32_v472t")
+shader_parameter/blur_sharp = -1.0
+shader_parameter/pixel = 1.0
+shader_parameter/noise = 0.0
+shader_parameter/saturation = 1.0
+shader_parameter/temperature = 1.0
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_u7773"]
+random_pitch = 1.5
+streams_count = 6
+stream_0/stream = ExtResource("32_8evgs")
+stream_1/stream = ExtResource("33_14omd")
+stream_2/stream = ExtResource("34_4psrj")
+stream_3/stream = ExtResource("35_4w5ii")
+stream_4/stream = ExtResource("36_vkyns")
+stream_5/stream = ExtResource("37_2fm0b")
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("CAMERA_CONTROLLER", "CAMERA", "ANIMATION_PLAYER", "CROUCH_SHAPECAST", "PAUSE_MENU", "RETICLE", "INTERACTION_RAY", "STATE_MACHINE", "INVENTORY_INTERFACE", "HAND", "HAND_REFERENCE", "PHONE_REFERENCE", "FOOD_REFERENCE", "PHONE_VIEWPORT", "EYES_CLOSED", "VIGNETTE", "NOTIFICATION", "FOOTSTEP_PLAYER")]
 collision_layer = 3
 collision_mask = 3
 floor_snap_length = 0.02
@@ -432,6 +457,7 @@ PHONE_VIEWPORT = NodePath("UserInterface/PhoneContainer/PhoneViewport")
 EYES_CLOSED = NodePath("EyesClosed")
 VIGNETTE = NodePath("Vignette")
 NOTIFICATION = NodePath("UserInterface/Notification")
+FOOTSTEP_PLAYER = NodePath("AudioStreamPlayer3D")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -445,7 +471,6 @@ mesh = SubResource("CapsuleMesh_1tohl")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 
 [node name="Camera3D" type="Camera3D" parent="CameraController"]
-cull_mask = 1048573
 near = 0.02
 
 [node name="Hand" type="Node3D" parent="CameraController/Camera3D"]
@@ -832,5 +857,20 @@ grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("GradientTexture2D_fnrbv")
 expand_mode = 1
+
+[node name="Sharpen" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_x4fy4")
+use_parent_material = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = SubResource("AudioStreamRandomizer_u7773")
+pitch_scale = 1.37
+bus = &"Footsteps"
 
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]

@@ -4,13 +4,14 @@ extends CharacterBody3D
 @export var health : float = 10.0
 @export var speed : float = 1.3
 @export var acceleration : float = 10
-
+@export var skeleton : Skeleton3D
 @export var animation_tree : AnimationTree
 @export var animation_player : AnimationPlayer
 @export var COLLISION_SHAPE_3D : CollisionShape3D
 
+@export var path : Path3D
+
 @onready var navigation: NavigationAgent3D = $NavigationAgent3D
-@onready var skeleton: Skeleton3D = $Barista/metarig/Skeleton3D
 @onready var label: Label = $Label
 
 var head
@@ -19,7 +20,7 @@ var current_head_rotation: Quaternion
 
 var can_interact : bool = true
 var holding_out_hand : bool = false
-
+var current_path_offset : float = 0.0
 
 func _ready():
 	Dialogic.signal_event.connect(_on_dialogue)
@@ -109,7 +110,7 @@ func die():
 	pass
 
 func interact():
-	pass
+	play_animation("interact")
 
 # Animation & Visuals
 

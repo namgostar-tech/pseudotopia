@@ -1,7 +1,7 @@
 extends Control
 
 @onready var desktop_os: DesktopOS = $".."
-@onready var home: Button = $TaskBar/HBoxContainer/Home
+@onready var home: Button = $TaskBar/TaskBarContainer/Home
 @onready var main_menu: Panel = $MainMenu
 @onready var time_label: Label = $TaskBar/Time
 @onready var date_label: Label = $TaskBar/Date

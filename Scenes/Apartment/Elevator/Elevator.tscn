@@ -113,11 +113,12 @@ text = "▲  50"
 font = SubResource("SystemFont_6ddji")
 outline_size = 10
 
-[node name="Buttons" type="RigidBody3D" parent="Elevator"]
+[node name="Buttons" type="RigidBody3D" parent="Elevator" node_paths=PackedStringArray("LOOK_FROM")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.0458, -0.0117865, 1.29618)
 freeze = true
 script = ExtResource("6_aqljy")
 interface_scale = Vector2(2.86, 2.86)
+LOOK_FROM = NodePath("LookFrom")
 custom_fov = 93.0
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Elevator/Buttons"]

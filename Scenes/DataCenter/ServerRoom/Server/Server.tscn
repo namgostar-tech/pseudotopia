@@ -1,0 +1,37 @@
+[gd_scene load_steps=7 format=3 uid="uid://dlwn08fuy0l3o"]
+
+[ext_resource type="Texture2D" uid="uid://bwqeqtvswa70h" path="res://Scenes/DataCenter/ServerRoom/Server/Server.png" id="1_csjuq"]
+[ext_resource type="ArrayMesh" uid="uid://bbovcwyrt6j8j" path="res://Scenes/DataCenter/ServerRoom/Server/Server.obj" id="2_tl7sh"]
+[ext_resource type="ArrayMesh" uid="uid://du0pqsymr2bsw" path="res://Scenes/DataCenter/ServerRoom/Server/Glass.obj" id="3_6wcwi"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7nslw"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_csjuq")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_whwg3"]
+transparency = 1
+depth_draw_mode = 1
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_csjuq")
+texture_filter = 0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_rc1vx"]
+points = PackedVector3Array(1.34201, 1.41774, 1.02368, 1.34201, -1.58226, 1.02368, 1.34201, 1.41774, -0.476318, -1.65799, 1.41774, 1.02368, 1.34201, -1.58226, -0.476318, -1.65799, -1.58226, 1.02368, -1.65799, 1.41774, -0.476318, -1.65799, -1.58226, -0.476318)
+
+[node name="Server" type="StaticBody3D"]
+
+[node name="Server" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00505114, -1.19209e-07, 0.00691557)
+material_override = SubResource("StandardMaterial3D_7nslw")
+mesh = ExtResource("2_tl7sh")
+
+[node name="Glass" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_whwg3")
+mesh = ExtResource("3_6wcwi")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00505114, -1.19209e-07, 0.00691557)
+shape = SubResource("ConvexPolygonShape3D_rc1vx")

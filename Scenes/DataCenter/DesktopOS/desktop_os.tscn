@@ -1,9 +1,10 @@
-[gd_scene load_steps=5 format=3 uid="uid://c31jn2osf83fb"]
+[gd_scene load_steps=6 format=3 uid="uid://c31jn2osf83fb"]
 
 [ext_resource type="Script" path="res://Scenes/DataCenter/DesktopOS/desktop_os.gd" id="1_3q2tl"]
 [ext_resource type="PackedScene" uid="uid://otb3ttyr1nfl" path="res://Scenes/DataCenter/DesktopOS/home_screen.tscn" id="1_34hmo"]
 [ext_resource type="PackedScene" uid="uid://by054yjq8pdue" path="res://Scenes/DataCenter/DesktopOS/lock_screen.tscn" id="1_tuurg"]
 [ext_resource type="PackedScene" uid="uid://bwtctbh02edg" path="res://Scenes/DataCenter/DesktopOS/Applications/application_container.tscn" id="2_gy162"]
+[ext_resource type="PackedScene" uid="uid://dvv2a12aan56f" path="res://Scenes/DataCenter/DesktopOS/Applications/Clock/Clock.tscn" id="3_viixl"]
 
 [node name="DesktopOS" type="Control"]
 custom_minimum_size = Vector2(800, 450)
@@ -13,15 +14,30 @@ offset_right = 800.0
 offset_bottom = 450.0
 script = ExtResource("1_3q2tl")
 application_container = ExtResource("2_gy162")
+clock_application = ExtResource("3_viixl")
 
 [node name="HomeScreen" parent="." instance=ExtResource("1_34hmo")]
 layout_mode = 1
 offset_right = 0.0
 offset_bottom = 0.0
 
-[node name="LockScreen" parent="." instance=ExtResource("1_tuurg")]
-visible = false
-layout_mode = 1
+[node name="ClockButton" parent="HomeScreen/TaskBar/TaskBarContainer" index="2" node_paths=PackedStringArray("desktop_os")]
+desktop_os = NodePath("../../../..")
+
+[node name="ManagerButton" parent="HomeScreen/TaskBar/TaskBarContainer" index="3" node_paths=PackedStringArray("desktop_os")]
+desktop_os = NodePath("../../../..")
+
+[node name="SecurityButton" parent="HomeScreen/TaskBar/TaskBarContainer" index="4" node_paths=PackedStringArray("desktop_os")]
+desktop_os = NodePath("../../../..")
+
+[node name="ClockButton" parent="HomeScreen/ApplicationButtonContainer" index="0" node_paths=PackedStringArray("desktop_os")]
+desktop_os = NodePath("../../..")
+
+[node name="ManagerButton" parent="HomeScreen/ApplicationButtonContainer" index="1" node_paths=PackedStringArray("desktop_os")]
+desktop_os = NodePath("../../..")
+
+[node name="SecurityButton" parent="HomeScreen/ApplicationButtonContainer" index="2" node_paths=PackedStringArray("desktop_os")]
+desktop_os = NodePath("../../..")
 
 [node name="Applications" type="Control" parent="."]
 layout_mode = 1
@@ -31,6 +47,9 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="LockScreen" parent="." instance=ExtResource("1_tuurg")]
+layout_mode = 1
 
 [node name="ExpandButton" type="Button" parent="."]
 layout_mode = 1

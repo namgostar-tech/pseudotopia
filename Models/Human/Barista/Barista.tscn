@@ -1,11 +1,12 @@
-[gd_scene load_steps=12 format=3 uid="uid://cewkcgqtovfc8"]
+[gd_scene load_steps=14 format=3 uid="uid://cewkcgqtovfc8"]
 
-[ext_resource type="PackedScene" uid="uid://kbaw1dmqa7m" path="res://Models/Human/Female.blend" id="1_c5rjn"]
+[ext_resource type="PackedScene" uid="uid://kbaw1dmqa7m" path="res://Models/Human/Barista/Barista.blend" id="1_c5rjn"]
 [ext_resource type="Texture2D" uid="uid://c1hwag6f13paq" path="res://Models/Human/Albedo - Copy.png" id="2_bmgrn"]
-[ext_resource type="Texture2D" uid="uid://bovtvx4csysam" path="res://Models/Human/Jeans.png" id="3_pu15q"]
-[ext_resource type="Texture2D" uid="uid://bshyyyp0xpij1" path="res://Models/Human/Shirt.png" id="4_671bl"]
-[ext_resource type="Texture2D" uid="uid://c0xwb7cfnrkdc" path="res://Models/Human/Hair.png" id="5_p1n8h"]
-[ext_resource type="Texture2D" uid="uid://dsn77ekteasg5" path="res://Models/Human/Jane.png" id="6_44rum"]
+[ext_resource type="Texture2D" uid="uid://bovtvx4csysam" path="res://Models/Human/Barista/Jeans.png" id="3_pu15q"]
+[ext_resource type="Texture2D" uid="uid://bshyyyp0xpij1" path="res://Models/Human/Barista/Shirt.png" id="4_671bl"]
+[ext_resource type="Texture2D" uid="uid://wiffiyy2iy8u" path="res://Models/Human/Barista/Boots.png" id="5_60bv8"]
+[ext_resource type="Texture2D" uid="uid://c0xwb7cfnrkdc" path="res://Models/Human/Barista/Hair.png" id="5_p1n8h"]
+[ext_resource type="Texture2D" uid="uid://dsn77ekteasg5" path="res://Models/Human/Barista/Jane.png" id="6_44rum"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bnc75"]
 diffuse_mode = 2
@@ -23,6 +24,12 @@ texture_filter = 0
 diffuse_mode = 2
 specular_mode = 2
 albedo_texture = ExtResource("4_671bl")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tx6mx"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("5_60bv8")
 texture_filter = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_3sjh7"]
@@ -73,6 +80,9 @@ material_override = SubResource("StandardMaterial3D_com5v")
 
 [node name="Cube_Cube_003" parent="metarig/Skeleton3D" index="3"]
 material_override = SubResource("StandardMaterial3D_g1b5q")
+
+[node name="Cube_Cube_004" parent="metarig/Skeleton3D" index="4"]
+surface_material_override/0 = SubResource("StandardMaterial3D_tx6mx")
 
 [node name="Cube_Cube_005" parent="metarig/Skeleton3D" index="5"]
 material_override = SubResource("StandardMaterial3D_3sjh7")

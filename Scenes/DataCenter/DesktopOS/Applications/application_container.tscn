@@ -142,6 +142,7 @@ grow_horizontal = 2
 mouse_default_cursor_shape = 13
 flat = true
 
+[connection signal="pressed" from="HBoxContainer/Minimize" to="." method="minimize"]
 [connection signal="pressed" from="HBoxContainer/Maximize" to="." method="maximize"]
 [connection signal="pressed" from="HBoxContainer/Close" to="." method="close"]
 [connection signal="button_down" from="RightGrab" to="." method="_on_right_grab_button_down"]

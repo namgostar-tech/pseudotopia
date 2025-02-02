@@ -5,22 +5,45 @@ extends Control
 @onready var lock_screen: Control = $LockScreen
 @onready var application_button_container: GridContainer = $HomeScreen/ApplicationButtonContainer
 @onready var applications: Control = $Applications
+@onready var task_bar_container: HBoxContainer = $HomeScreen/TaskBar/TaskBarContainer
 
 @export var application_container : PackedScene
+@export var clock_application : PackedScene
 
 var os_time : Vector2
 var time_string : String
 var am_pm : String = "AM"
 
+var server_room_floor_selected : int = 2
+
 func _ready():
 	for child in application_button_container.get_children():
 		if child is ApplicationButton:
 			child.application_pressed.connect(open_application)
+	for child in task_bar_container.get_children():
+		if child is ApplicationButton:
+			child.application_pressed.connect(open_application)
+	open_application_from_packed_scene(clock_application)
+
+func open_application_from_packed_scene(packed_scene):
+	var new_application_container : ApplicationContainer = application_container.instantiate()
+	new_application_container.application = packed_scene
+	applications.add_child(new_application_container)
+	new_application_container.move_to_front()
 
 func open_application(application_button):
-	var new_application_container : ApplicationContainer = application_container.instantiate()
-	new_application_container.application = application_button.application
-	applications.add_child(new_application_container)
+	var current_application_container : ApplicationContainer
+	for child in applications.get_children():
+		if child is ApplicationContainer and child.application == application_button.application:
+			current_application_container = child
+	if current_application_container:
+		current_application_container.show()
+		current_application_container.move_to_front()
+	else:
+		var new_application_container : ApplicationContainer = application_container.instantiate()
+		new_application_container.application = application_button.application
+		applications.add_child(new_application_container)
+		new_application_container.move_to_front()
 
 func _process(delta: float) -> void:
 	update_time_string()

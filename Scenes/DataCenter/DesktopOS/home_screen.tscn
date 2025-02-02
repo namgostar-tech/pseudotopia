@@ -1,9 +1,15 @@
-[gd_scene load_steps=10 format=3 uid="uid://otb3ttyr1nfl"]
+[gd_scene load_steps=16 format=3 uid="uid://otb3ttyr1nfl"]
 
 [ext_resource type="Script" path="res://Scenes/DataCenter/DesktopOS/home_screen.gd" id="1_dnis6"]
 [ext_resource type="Texture2D" uid="uid://d3ue213b7r0m2" path="res://tinyutopi.png" id="2_ifakr"]
+[ext_resource type="Texture2D" uid="uid://b7emug4wb5n24" path="res://Scenes/DataCenter/DesktopOS/Applications/Clock/Clock.png" id="3_chrfa"]
 [ext_resource type="PackedScene" uid="uid://bj3h51w1usams" path="res://Scenes/DataCenter/DesktopOS/application_button.tscn" id="3_xep44"]
-[ext_resource type="PackedScene" uid="uid://dvv2a12aan56f" path="res://Scenes/DataCenter/DesktopOS/Applications/Clock.tscn" id="4_84pca"]
+[ext_resource type="PackedScene" uid="uid://dvv2a12aan56f" path="res://Scenes/DataCenter/DesktopOS/Applications/Clock/Clock.tscn" id="4_84pca"]
+[ext_resource type="Script" path="res://Scenes/DataCenter/DesktopOS/application_button.gd" id="4_nkajv"]
+[ext_resource type="Texture2D" uid="uid://d1l8eu0s8jtq7" path="res://Scenes/DataCenter/DesktopOS/Applications/Manager/manager.png" id="6_idcnc"]
+[ext_resource type="Texture2D" uid="uid://psp88t64i0rk" path="res://Scenes/DataCenter/DesktopOS/Applications/Security/Security.png" id="8_5ttui"]
+[ext_resource type="PackedScene" uid="uid://b830usu02dys1" path="res://Scenes/DataCenter/DesktopOS/Applications/Manager/Manager.tscn" id="8_ouggo"]
+[ext_resource type="PackedScene" uid="uid://coflrtrqmur0o" path="res://Scenes/DataCenter/DesktopOS/Applications/Security/Security.tscn" id="9_moisn"]
 
 [sub_resource type="Gradient" id="Gradient_chbru"]
 colors = PackedColorArray(0.360547, 0.464534, 0.5849, 1, 0.594937, 0.652043, 0.729275, 1)
@@ -64,7 +70,7 @@ offset_bottom = -9.0
 grow_horizontal = 2
 grow_vertical = 0
 
-[node name="HBoxContainer" type="HBoxContainer" parent="TaskBar"]
+[node name="TaskBarContainer" type="HBoxContainer" parent="TaskBar"]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -76,16 +82,55 @@ offset_bottom = -2.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Home" type="Button" parent="TaskBar/HBoxContainer"]
+[node name="Home" type="Button" parent="TaskBar/TaskBarContainer"]
 custom_minimum_size = Vector2(24, 24)
 layout_mode = 2
 icon = ExtResource("2_ifakr")
 flat = true
 
-[node name="VSeparator" type="VSeparator" parent="TaskBar/HBoxContainer"]
+[node name="VSeparator" type="VSeparator" parent="TaskBar/TaskBarContainer"]
 layout_mode = 2
 theme_override_constants/separation = 0
 theme_override_styles/separator = SubResource("StyleBoxLine_wgnuv")
+
+[node name="ClockButton" type="Button" parent="TaskBar/TaskBarContainer"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+icon = ExtResource("3_chrfa")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("4_nkajv")
+always_visible = false
+application_name = "Clock"
+application = ExtResource("4_84pca")
+icon_texture = ExtResource("3_chrfa")
+
+[node name="ManagerButton" type="Button" parent="TaskBar/TaskBarContainer"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+icon = ExtResource("6_idcnc")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("4_nkajv")
+always_visible = false
+application_name = "Manager"
+application = ExtResource("8_ouggo")
+icon_texture = ExtResource("6_idcnc")
+
+[node name="SecurityButton" type="Button" parent="TaskBar/TaskBarContainer"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+icon = ExtResource("8_5ttui")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("4_nkajv")
+always_visible = false
+application_name = "Security"
+application = ExtResource("9_moisn")
+icon_texture = ExtResource("8_5ttui")
 
 [node name="Time" type="Label" parent="TaskBar"]
 layout_mode = 0
@@ -154,11 +199,25 @@ offset_bottom = -58.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="ApplicationButton" parent="ApplicationButtonContainer" instance=ExtResource("3_xep44")]
+[node name="ClockButton" parent="ApplicationButtonContainer" instance=ExtResource("3_xep44")]
 layout_mode = 2
+application_name = "Clock"
 application = ExtResource("4_84pca")
+icon_texture = ExtResource("3_chrfa")
 
-[node name="ApplicationButton2" parent="ApplicationButtonContainer" instance=ExtResource("3_xep44")]
+[node name="ManagerButton" parent="ApplicationButtonContainer" instance=ExtResource("3_xep44")]
 layout_mode = 2
+application_name = "Manager"
+application = ExtResource("8_ouggo")
+icon_texture = ExtResource("6_idcnc")
 
-[connection signal="pressed" from="TaskBar/HBoxContainer/Home" to="." method="_on_home_pressed"]
+[node name="SecurityButton" parent="ApplicationButtonContainer" instance=ExtResource("3_xep44")]
+layout_mode = 2
+application_name = "Security"
+application = ExtResource("9_moisn")
+icon_texture = ExtResource("8_5ttui")
+
+[connection signal="pressed" from="TaskBar/TaskBarContainer/Home" to="." method="_on_home_pressed"]
+[connection signal="pressed" from="TaskBar/TaskBarContainer/ClockButton" to="TaskBar/TaskBarContainer/ClockButton" method="_on_pressed"]
+[connection signal="pressed" from="TaskBar/TaskBarContainer/ManagerButton" to="TaskBar/TaskBarContainer/ManagerButton" method="_on_pressed"]
+[connection signal="pressed" from="TaskBar/TaskBarContainer/SecurityButton" to="TaskBar/TaskBarContainer/SecurityButton" method="_on_pressed"]

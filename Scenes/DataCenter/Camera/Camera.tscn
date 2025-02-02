@@ -1,0 +1,39 @@
+[gd_scene load_steps=7 format=3 uid="uid://d2wo58w5jb2f3"]
+
+[ext_resource type="Texture2D" uid="uid://dablk5ix3qwhd" path="res://Scenes/DataCenter/Camera/Camera.png" id="1_8ei11"]
+[ext_resource type="Script" path="res://Scenes/DataCenter/Camera/camera.gd" id="1_h3sd8"]
+[ext_resource type="ArrayMesh" uid="uid://c6v0vxs2aheyl" path="res://Scenes/DataCenter/Camera/CameraBase.obj" id="2_ogav4"]
+[ext_resource type="ArrayMesh" uid="uid://dfjgqe71dcjvx" path="res://Scenes/DataCenter/Camera/Camera.obj" id="3_4ilsl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iv5rl"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_8ei11")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_46w7q"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_8ei11")
+texture_filter = 0
+
+[node name="Camera" type="Node3D"]
+script = ExtResource("1_h3sd8")
+
+[node name="CameraBase" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
+layers = 2
+material_override = SubResource("StandardMaterial3D_iv5rl")
+mesh = ExtResource("2_ogav4")
+
+[node name="Camera" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.4, 0, 0, 0, 0.4, 0, 0, 0, 0.4, 0, 0, 0)
+layers = 2
+material_override = SubResource("StandardMaterial3D_46w7q")
+mesh = ExtResource("3_4ilsl")
+
+[node name="Camera3D" type="Camera3D" parent="Camera"]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 0)
+cull_mask = 1048573
+
+[node name="SubViewport" type="SubViewport" parent="."]

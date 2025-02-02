@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="WorkerIdentity" load_steps=4 format=3 uid="uid://6vdv8wkbhmc8"]
+
+[ext_resource type="Script" path="res://Entities/Human/Worker/Identities/WorkerIdentity.gd" id="1_ilv37"]
+[ext_resource type="PackedScene" uid="uid://crqy2lakl7gt7" path="res://Models/Human/JakeMiller/JakeMiller.tscn" id="1_kktlc"]
+[ext_resource type="Texture2D" uid="uid://c6vrbqiy5i700" path="res://Entities/Human/Worker/Profiles/JakeMiller.png" id="2_xcgco"]
+
+[resource]
+script = ExtResource("1_ilv37")
+worker_id = 12345
+f_name = "John"
+l_name = "Doe"
+gender = 0
+age = 35
+nationality = "American"
+profile = ExtResource("2_xcgco")
+model_scene = ExtResource("1_kktlc")

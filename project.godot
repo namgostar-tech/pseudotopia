@@ -52,7 +52,8 @@ directories/dch_directory={
 }
 directories/dtl_directory={
 "baristagiveorder": "res://Entities/Human/Barista/baristagiveorder.dtl",
-"baristatakeorder": "res://Entities/Human/Barista/baristatakeorder.dtl"
+"baristatakeorder": "res://Entities/Human/Barista/baristatakeorder.dtl",
+"check_in": "res://Entities/Human/Worker/check_in.dtl"
 }
 extensions_folder="res://addons/dialogic_additions"
 text/letter_speed=0.01

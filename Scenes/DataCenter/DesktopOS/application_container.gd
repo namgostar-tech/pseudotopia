@@ -40,6 +40,8 @@ func _process(delta: float) -> void:
 			size.y = clamp(get_local_mouse_position().y, min_size.y, max_size.y)
 		RESIZING.CORNER:
 			size = get_local_mouse_position().clamp(min_size, max_size)
+	if get_viewport().gui_get_focus_owner() and is_ancestor_of(get_viewport().gui_get_focus_owner()):
+		move_to_front()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -65,7 +67,10 @@ func maximize():
 		position = Vector2(0, 0)
 
 func close():
-	queue_free()
+	if container.get_child(0).persistant:
+		minimize()
+	else:
+		queue_free()
 
 func _on_right_grab_button_down() -> void:
 	resizing = RESIZING.RIGHT

@@ -65,6 +65,13 @@ var task_templates : Dictionary =  {
 		"scene": "data_center",
 		"dependencies": [],
 		"required_for_travel": false
+	},
+	"check_in_employees": {
+		"name": "Check in Employees",
+		"description": "Check in your fellow co-workers using the 'Manager' application on your desktop.",
+		"scene": "data_center",
+		"dependencies": [],
+		"required_for_travel": false
 	}
 }
 

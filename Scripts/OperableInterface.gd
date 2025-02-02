@@ -8,6 +8,8 @@ extends Operable
 @export var expanded_interface_scale : Vector2 = Vector2.ONE
 @export var offset_ratio : Vector2 = Vector2.ZERO
 
+@export var desktop_os : DesktopOS
+
 var modulate = 1.0
 var expanded : bool = false
 
@@ -21,6 +23,9 @@ func _process(delta: float) -> void:
 		interface_container.mouse_filter = Control.MOUSE_FILTER_PASS
 	else:
 		interface_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sub_viewport.gui_release_focus()
+	
+	if Input.is_action_just_pressed("ui_text_submit"):
 		sub_viewport.gui_release_focus()
 	
 	if expanded:

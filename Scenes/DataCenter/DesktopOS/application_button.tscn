@@ -37,7 +37,7 @@ corner_radius_bottom_left = 4
 font_size = 10
 shadow_color = Color(0, 0, 0, 0.192157)
 
-[node name="ApplicationButton" type="Button"]
+[node name="ApplicationButton" type="Button" node_paths=PackedStringArray("label", "icon_texture_rect")]
 custom_minimum_size = Vector2(48, 66)
 theme_override_styles/focus = SubResource("StyleBoxFlat_7qg34")
 theme_override_styles/disabled = SubResource("StyleBoxEmpty_4f6eh")
@@ -46,7 +46,8 @@ theme_override_styles/hover = SubResource("StyleBoxFlat_jkhkt")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_jkhkt")
 theme_override_styles/normal = SubResource("StyleBoxEmpty_67q40")
 script = ExtResource("1_36lvx")
-application_path = "res://Scenes/DataCenter/DesktopOS/Applications/Clock.tscn"
+label = NodePath("Label")
+icon_texture_rect = NodePath("Icon")
 
 [node name="Icon" type="TextureRect" parent="."]
 custom_minimum_size = Vector2(48, 48)

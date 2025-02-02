@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://djwc1rd2rewwe"]
+[gd_scene load_steps=7 format=3 uid="uid://djwc1rd2rewwe"]
 
 [ext_resource type="Texture2D" uid="uid://ry26cnrn5sdk" path="res://Scenes/Apartment/Advertisement/Advertisement.png" id="1_wvo6o"]
 [ext_resource type="ArrayMesh" uid="uid://bmy4bgm66vvwi" path="res://Scenes/Apartment/Advertisement/Advertisement.obj" id="2_abdt1"]
+[ext_resource type="Texture2D" uid="uid://o1jcbqohem1k" path="res://Advertisements/comingsoon1.png" id="3_hb08y"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bs8f5"]
 diffuse_mode = 2
@@ -9,9 +10,21 @@ specular_mode = 2
 albedo_texture = ExtResource("1_wvo6o")
 texture_filter = 0
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qa4lx"]
+albedo_texture = ExtResource("3_hb08y")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_lqu6t"]
+size = Vector2(4.4, 6.2)
+
 [node name="Advertisement" type="Node3D"]
 
 [node name="Advertisement" type="MeshInstance3D" parent="."]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_bs8f5")
 mesh = ExtResource("2_abdt1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.272208, 0, 0, 0, -1.18986e-08, -0.272208, 0, 0.272208, -1.18986e-08, 0, 0.0104997, 0.0814664)
+material_override = SubResource("StandardMaterial3D_qa4lx")
+mesh = SubResource("PlaneMesh_lqu6t")

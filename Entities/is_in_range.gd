@@ -3,7 +3,7 @@ extends ConditionLeaf
 
 enum Targets {PLAYER, WORK_STATION, IDLE_STATION}
 
-@export var detection_range : float = 2.0
+@export var detection_range : float = 0.1
 @export var target : Targets
 
 var player : Player

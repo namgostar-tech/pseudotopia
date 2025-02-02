@@ -1,0 +1,22 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://du0pqsymr2bsw"
+path="res://.godot/imported/Glass.obj-8c7e45a0ae5500ad0186de4537ebd618.mesh"
+
+[deps]
+
+files=["res://.godot/imported/Glass.obj-8c7e45a0ae5500ad0186de4537ebd618.mesh"]
+
+source_file="res://Scenes/DataCenter/ServerRoom/Server/Glass.obj"
+dest_files=["res://.godot/imported/Glass.obj-8c7e45a0ae5500ad0186de4537ebd618.mesh", "res://.godot/imported/Glass.obj-8c7e45a0ae5500ad0186de4537ebd618.mesh"]
+
+[params]
+
+generate_tangents=true
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+optimize_mesh=true
+force_disable_mesh_compression=false
