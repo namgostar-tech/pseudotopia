@@ -1,6 +1,9 @@
-[gd_scene load_steps=4 format=3 uid="uid://b830usu02dys1"]
+[gd_scene load_steps=11 format=3 uid="uid://b830usu02dys1"]
 
 [ext_resource type="Script" path="res://Scenes/DataCenter/DesktopOS/Applications/Manager/manager.gd" id="1_bg3vy"]
+[ext_resource type="Script" path="res://Entities/Human/Worker/Identities/WorkerIdentity.gd" id="2_32430"]
+[ext_resource type="Texture2D" uid="uid://df3kykuuysjv3" path="res://Entities/Human/Worker/Profiles/Empty.png" id="2_f0us6"]
+[ext_resource type="Resource" uid="uid://6vdv8wkbhmc8" path="res://Entities/Human/Worker/Identities/JakeMiller.tres" id="3_o2im1"]
 
 [sub_resource type="Gradient" id="Gradient_k78cw"]
 colors = PackedColorArray(0.733005, 0.733005, 0.733005, 1, 1, 1, 1, 1)
@@ -10,6 +13,19 @@ gradient = SubResource("Gradient_k78cw")
 use_hdr = true
 fill_from = Vector2(1, 1)
 
+[sub_resource type="LabelSettings" id="LabelSettings_kf8c4"]
+font_size = 20
+
+[sub_resource type="LabelSettings" id="LabelSettings_d1e0b"]
+font_size = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_cjsd3"]
+font_size = 18
+font_color = Color(0.52, 1, 0.536, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_td68q"]
+font_size = 18
+
 [node name="Manager" type="Control"]
 layout_mode = 3
 anchors_preset = 15
@@ -18,6 +34,11 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bg3vy")
+identities = Array[ExtResource("2_32430")]([ExtResource("3_o2im1")])
+empty_profile = ExtResource("2_f0us6")
+default_size = Vector2(380, 275)
+default_pos = Vector2(205, 70)
+min_size = Vector2(380, 275)
 
 [node name="Background" type="TextureRect" parent="."]
 layout_mode = 1
@@ -28,3 +49,145 @@ grow_horizontal = 2
 grow_vertical = 2
 texture = SubResource("GradientTexture2D_dxdd0")
 expand_mode = 1
+
+[node name="Container" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -178.0
+offset_top = -71.0
+offset_right = 178.0
+offset_bottom = 73.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Profile" type="Panel" parent="Container"]
+layout_mode = 1
+offset_left = 8.0
+offset_top = 8.0
+offset_right = 136.0
+offset_bottom = 136.0
+
+[node name="TextureRect" type="TextureRect" parent="Container/Profile"]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+texture = ExtResource("2_f0us6")
+
+[node name="Name" type="Label" parent="Container"]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 7.0
+offset_right = 226.0
+offset_bottom = 30.0
+text = "Name"
+label_settings = SubResource("LabelSettings_kf8c4")
+
+[node name="Gender" type="Label" parent="Container"]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 34.0
+offset_right = 247.0
+offset_bottom = 51.0
+text = "Gender:"
+label_settings = SubResource("LabelSettings_d1e0b")
+
+[node name="Nationality" type="Label" parent="Container"]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 50.0
+offset_right = 247.0
+offset_bottom = 67.0
+text = "Nationality:"
+label_settings = SubResource("LabelSettings_d1e0b")
+
+[node name="DOB" type="Label" parent="Container"]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 66.0
+offset_right = 247.0
+offset_bottom = 83.0
+text = "DOB:"
+label_settings = SubResource("LabelSettings_d1e0b")
+
+[node name="Started" type="Label" parent="Container"]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 82.0
+offset_right = 247.0
+offset_bottom = 99.0
+text = "Started:"
+label_settings = SubResource("LabelSettings_d1e0b")
+
+[node name="Status" type="Label" parent="Container"]
+layout_mode = 0
+offset_left = 145.0
+offset_top = 102.0
+offset_right = 259.0
+offset_bottom = 119.0
+text = "Status:"
+label_settings = SubResource("LabelSettings_d1e0b")
+
+[node name="EmployedOrTerminated" type="Label" parent="Container/Status"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 11.0
+offset_right = 73.0
+offset_bottom = 42.0
+label_settings = SubResource("LabelSettings_cjsd3")
+
+[node name="Station" type="Label" parent="Container"]
+visible = false
+layout_mode = 0
+offset_left = 252.0
+offset_top = 102.0
+offset_right = 366.0
+offset_bottom = 119.0
+text = "Station:"
+label_settings = SubResource("LabelSettings_d1e0b")
+
+[node name="FloorNum" type="Label" parent="Container/Station"]
+layout_mode = 0
+offset_left = -1.0
+offset_top = 11.0
+offset_right = 73.0
+offset_bottom = 42.0
+text = "FLOOR 130"
+label_settings = SubResource("LabelSettings_td68q")
+
+[node name="ClockIn" type="Button" parent="Container"]
+layout_mode = 0
+offset_top = 154.0
+offset_right = 356.0
+offset_bottom = 185.0
+text = "Clock In"
+
+[node name="ClockOut" type="Button" parent="Container"]
+visible = false
+layout_mode = 0
+offset_top = 154.0
+offset_right = 356.0
+offset_bottom = 185.0
+text = "Clock Out"
+
+[node name="EmployeeID" type="LineEdit" parent="Container"]
+layout_mode = 0
+offset_top = -41.0
+offset_right = 172.0
+offset_bottom = -10.0
+placeholder_text = "Enter Employee ID"
+alignment = 1
+
+[node name="Go" type="Button" parent="Container"]
+layout_mode = 0
+offset_left = 184.0
+offset_top = -41.0
+offset_right = 223.0
+offset_bottom = -10.0
+text = "Go"
+
+[connection signal="pressed" from="Container/ClockIn" to="." method="_on_clock_in_pressed"]
+[connection signal="pressed" from="Container/Go" to="." method="_on_go_pressed"]

@@ -16,6 +16,7 @@ extends Panel
 @onready var bottom_grab: Button = $BottomGrab
 @onready var corner_grab: Button = $CornerGrab
 @onready var top_grab: Button = $TopGrab
+@onready var size_label: Label = $Size
 
 var maximized : bool = false
 var resizing = RESIZING.NONE
@@ -31,21 +32,36 @@ func _process(delta: float) -> void:
 		resizing = RESIZING.NONE
 		moving = false
 		moving_from = Vector2.ZERO
+		size_label.hide()
 	if moving:
 		position = Vector2(get_parent().get_local_mouse_position() - moving_from).clamp(Vector2.ZERO, Vector2(750, 360))
+		size_label.text = str(Vector2i(position))
+		size_label.show()
 	match resizing:
 		RESIZING.RIGHT:
 			size.x = clamp(get_local_mouse_position().x, min_size.x, max_size.x)
+			size_label.text = str(Vector2i(size))
+			size_label.show()
 		RESIZING.BOTTOM:
 			size.y = clamp(get_local_mouse_position().y, min_size.y, max_size.y)
+			size_label.text = str(Vector2i(size))
+			size_label.show()
 		RESIZING.CORNER:
 			size = get_local_mouse_position().clamp(min_size, max_size)
+			size_label.text = str(Vector2i(size))
+			size_label.show()
 	if get_viewport().gui_get_focus_owner() and is_ancestor_of(get_viewport().gui_get_focus_owner()):
 		move_to_front()
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	var new_application = application.instantiate()
+	if new_application.default_size:
+		default_size = new_application.default_size
+	if new_application.default_pos:
+		default_pos = new_application.default_pos
+	if new_application.min_size:
+		min_size = new_application.min_size
 	size = default_size
 	position = default_pos
 	container.add_child(new_application)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=27 format=3 uid="uid://cw8xooc5adsdm"]
+[gd_scene load_steps=34 format=3 uid="uid://cw8xooc5adsdm"]
 
 [ext_resource type="Script" path="res://Entities/Human/Worker/Worker.gd" id="1_v127i"]
 [ext_resource type="PackedScene" uid="uid://crqy2lakl7gt7" path="res://Models/Human/JakeMiller/JakeMiller.tscn" id="3_4magm"]
@@ -7,10 +7,17 @@
 [ext_resource type="Script" path="res://Entities/Human/Barista/check_state_condition.gd" id="6_rb105"]
 [ext_resource type="Script" path="res://Entities/Human/Barista/set_state.gd" id="9_rhell"]
 [ext_resource type="Script" path="res://Entities/idle.gd" id="10_wrfwb"]
+[ext_resource type="Script" path="res://addons/beehave/nodes/composites/sequence_reactive.gd" id="11_ctn4l"]
 [ext_resource type="Script" path="res://Entities/look_at_player.gd" id="11_ili60"]
 [ext_resource type="Script" path="res://addons/beehave/nodes/beehave_tree.gd" id="12_62nvv"]
+[ext_resource type="Script" path="res://Entities/Human/Worker/activate_dialogue.gd" id="13_1ujcl"]
 [ext_resource type="Script" path="res://addons/beehave/nodes/composites/selector_reactive.gd" id="13_nm7kb"]
+[ext_resource type="Script" path="res://addons/beehave/nodes/composites/selector.gd" id="14_58o7o"]
 [ext_resource type="Script" path="res://addons/beehave/nodes/composites/sequence.gd" id="14_a2fcq"]
+[ext_resource type="Script" path="res://addons/beehave/nodes/decorators/inverter.gd" id="15_pcg00"]
+[ext_resource type="Script" path="res://Entities/Human/Worker/is_worker_checked_in.gd" id="16_5ewcm"]
+[ext_resource type="Script" path="res://Entities/Human/Worker/set_position.gd" id="18_h0my3"]
+[ext_resource type="Script" path="res://Entities/Human/Barista/work.gd" id="19_m0vig"]
 [ext_resource type="Script" path="res://Entities/walk.gd" id="20_wg230"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lxngb"]
@@ -76,12 +83,9 @@ nodes/working/node = SubResource("AnimationNodeAnimation_fke68")
 nodes/working/position = Vector2(-280, 300)
 node_connections = [&"TimeScale", 0, &"working", &"hold_out_hand", 0, &"idletoworking", &"hold_out_hand", 1, &"Animation", &"idletowalk", 0, &"idle", &"idletowalk", 1, &"walk", &"idletoworking", 0, &"idletowalk", &"idletoworking", 1, &"TimeScale", &"interact_oneshot", 0, &"scrolling", &"interact_oneshot", 1, &"interact", &"output", 0, &"interact_oneshot", &"scrolling", 0, &"hold_out_hand", &"scrolling", 1, &"Animation 2"]
 
-[node name="Worker" type="CharacterBody3D" node_paths=PackedStringArray("skeleton", "animation_tree", "animation_player", "COLLISION_SHAPE_3D")]
+[node name="Worker" type="CharacterBody3D" node_paths=PackedStringArray("skeleton", "animation_tree", "animation_player", "COLLISION_SHAPE_3D") groups=["worker"]]
 motion_mode = 1
 script = ExtResource("1_v127i")
-health = null
-speed = null
-acceleration = null
 skeleton = NodePath("JakeMiller/metarig/Skeleton3D")
 animation_tree = NodePath("AnimationTree")
 animation_player = NodePath("JakeMiller/AnimationPlayer")
@@ -91,16 +95,16 @@ COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
 
 [node name="Skeleton3D" parent="JakeMiller/metarig" index="0"]
 bones/0/position = Vector3(0, 1.0099, -0.0552)
-bones/2/rotation = Quaternion(-0.0712764, -1.99754e-20, -4.36567e-19, 0.997457)
-bones/3/rotation = Quaternion(-0.00236171, -1.33752e-20, 4.42887e-19, 0.999997)
+bones/2/rotation = Quaternion(-0.0717884, 0, 0, 0.99742)
+bones/3/rotation = Quaternion(-0.00257782, 0, 0, 0.999997)
 bones/4/rotation = Quaternion(0.201738, 0, 0, 0.97944)
-bones/5/rotation = Quaternion(-0.0873906, -2.71871e-19, -9.35938e-19, 0.996174)
+bones/5/rotation = Quaternion(-0.0869834, 0, 0, 0.99621)
 bones/6/rotation = Quaternion(-0.093712, 0, 0, 0.995599)
-bones/8/rotation = Quaternion(-0.611954, -0.333701, -0.367801, 0.615531)
+bones/8/rotation = Quaternion(-0.611647, -0.334261, -0.36726, 0.615855)
 bones/9/rotation = Quaternion(-0.331426, 0.703774, -0.503358, 0.376151)
 bones/10/rotation = Quaternion(0.181814, 0.00134158, -0.0405032, 0.982498)
 bones/11/rotation = Quaternion(-0.0250467, -0.00355399, -0.0281866, 0.999283)
-bones/12/rotation = Quaternion(-0.611954, 0.333701, 0.367801, 0.615531)
+bones/12/rotation = Quaternion(-0.611647, 0.334261, 0.36726, 0.615855)
 bones/13/rotation = Quaternion(0.331426, 0.703774, -0.503358, -0.376151)
 bones/14/rotation = Quaternion(0.181814, -0.0013416, 0.0405032, 0.982498)
 bones/15/rotation = Quaternion(-0.0250467, 0.00355388, 0.0281864, 0.999283)
@@ -115,10 +119,10 @@ bones/28/rotation = Quaternion(-2.08134e-08, 0.961249, -0.275682, 7.25723e-08)
 bones/29/rotation = Quaternion(-0.679706, 0.679706, -0.194936, -0.194936)
 
 [node name="Cube_Cube_006" parent="JakeMiller/metarig/Skeleton3D" index="0"]
-transform = Transform3D(0.491926, 9.31322e-09, 1.86265e-09, 2.04322e-09, -0.00955675, -0.491833, -9.27528e-09, 0.491833, -0.00955676, -1.11759e-08, 0.962204, -0.0114504)
+transform = Transform3D(0.491926, 9.31322e-09, 1.86265e-09, 2.03728e-09, -0.00924142, -0.491839, -9.27659e-09, 0.491839, -0.0092414, -1.11759e-08, 0.962212, -0.0115125)
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="JakeMiller/metarig/Skeleton3D" index="5"]
-transform = Transform3D(-0.999804, -0.0197164, 0.00196599, 0.0198139, -0.995245, 0.0953673, 7.61896e-05, 0.0953875, 0.99544, -0.258528, 1.04056, -0.0489471)
+transform = Transform3D(-0.999766, -0.0215025, 0.00213148, 0.0216076, -0.995068, 0.0968149, 3.90997e-05, 0.0968384, 0.9953, -0.259539, 1.04093, -0.0485066)
 bone_name = "hand.R"
 bone_idx = 15
 
@@ -149,7 +153,7 @@ parameters/scrolling/add_amount = 0.0
 
 [node name="BeehaveTree" type="Node" parent="." node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("12_62nvv")
-blackboard = NodePath("@Node@33133")
+blackboard = NodePath("@Node@64293")
 actor = NodePath("..")
 
 [node name="SelectorReactiveComposite" type="Node" parent="BeehaveTree"]
@@ -179,7 +183,7 @@ script = ExtResource("9_rhell")
 state = 1
 
 [node name="WaitToCheckIn" type="Node" parent="BeehaveTree/SelectorReactiveComposite"]
-script = ExtResource("14_a2fcq")
+script = ExtResource("11_ctn4l")
 
 [node name="IsEntityWaitingToCheckIn" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WaitToCheckIn"]
 script = ExtResource("6_rb105")
@@ -190,6 +194,48 @@ script = ExtResource("10_wrfwb")
 
 [node name="LookAtPlayer" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WaitToCheckIn"]
 script = ExtResource("11_ili60")
+
+[node name="SelectorComposite" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WaitToCheckIn"]
+script = ExtResource("14_58o7o")
+
+[node name="ActivateDialogueAndWaitForCheckin" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WaitToCheckIn/SelectorComposite"]
+script = ExtResource("11_ctn4l")
+
+[node name="IsWorkerNotCheckedIn" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WaitToCheckIn/SelectorComposite/ActivateDialogueAndWaitForCheckin"]
+script = ExtResource("15_pcg00")
+
+[node name="IsWorkerCheckedIn" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WaitToCheckIn/SelectorComposite/ActivateDialogueAndWaitForCheckin/IsWorkerNotCheckedIn"]
+script = ExtResource("16_5ewcm")
+
+[node name="ActivateDialogue" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WaitToCheckIn/SelectorComposite/ActivateDialogueAndWaitForCheckin"]
+script = ExtResource("13_1ujcl")
+dialogue_string = "check_in"
+
+[node name="SayThanksAndHeadToWork" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WaitToCheckIn/SelectorComposite"]
+script = ExtResource("11_ctn4l")
+
+[node name="IsWorkerCheckedIn" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WaitToCheckIn/SelectorComposite/SayThanksAndHeadToWork"]
+script = ExtResource("16_5ewcm")
+
+[node name="InverterDecorator" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WaitToCheckIn/SelectorComposite/SayThanksAndHeadToWork"]
+script = ExtResource("15_pcg00")
+
+[node name="WalkToElevatorStation" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WaitToCheckIn/SelectorComposite/SayThanksAndHeadToWork/InverterDecorator"]
+script = ExtResource("20_wg230")
+wait_time = 3.0
+
+[node name="Work" type="Node" parent="BeehaveTree/SelectorReactiveComposite"]
+script = ExtResource("11_ctn4l")
+
+[node name="SetPosition" type="Node" parent="BeehaveTree/SelectorReactiveComposite/Work"]
+script = ExtResource("18_h0my3")
+
+[node name="WalkToServerWorkStation" type="Node" parent="BeehaveTree/SelectorReactiveComposite/Work"]
+script = ExtResource("20_wg230")
+wait_time = 1.0
+
+[node name="Work" type="Node" parent="BeehaveTree/SelectorReactiveComposite/Work"]
+script = ExtResource("19_m0vig")
 
 [node name="Label" type="Label" parent="."]
 visible = false

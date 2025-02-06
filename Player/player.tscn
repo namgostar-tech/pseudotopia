@@ -299,6 +299,14 @@ _data = {
 "Walking": SubResource("Animation_1bue1")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x4fy4"]
+shader = ExtResource("32_v472t")
+shader_parameter/blur_sharp = -1.0
+shader_parameter/pixel = 1.0
+shader_parameter/noise = 0.0
+shader_parameter/saturation = 1.0
+shader_parameter/temperature = 1.0
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o700a"]
 texture = ExtResource("5_q3t4r")
 
@@ -415,14 +423,6 @@ width = 2048
 height = 2048
 fill = 1
 fill_from = Vector2(0.5, 0.5)
-
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_x4fy4"]
-shader = ExtResource("32_v472t")
-shader_parameter/blur_sharp = -1.0
-shader_parameter/pixel = 1.0
-shader_parameter/noise = 0.0
-shader_parameter/saturation = 1.0
-shader_parameter/temperature = 1.0
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_u7773"]
 random_pitch = 1.5
@@ -557,6 +557,17 @@ CALORIES_COST = 0.2
 [node name="InMenuPlayerState" type="Node" parent="PlayerStateMachine"]
 script = ExtResource("19_qd0hp")
 CALORIES_COST = 0.2
+
+[node name="Sharpen" type="ColorRect" parent="."]
+visible = false
+material = SubResource("ShaderMaterial_x4fy4")
+use_parent_material = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [node name="UserInterface" type="Control" parent="."]
 process_mode = 3
@@ -857,16 +868,6 @@ grow_vertical = 2
 mouse_filter = 2
 texture = SubResource("GradientTexture2D_fnrbv")
 expand_mode = 1
-
-[node name="Sharpen" type="ColorRect" parent="."]
-material = SubResource("ShaderMaterial_x4fy4")
-use_parent_material = true
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
 stream = SubResource("AudioStreamRandomizer_u7773")

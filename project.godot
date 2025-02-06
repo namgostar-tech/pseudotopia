@@ -53,7 +53,9 @@ directories/dch_directory={
 directories/dtl_directory={
 "baristagiveorder": "res://Entities/Human/Barista/baristagiveorder.dtl",
 "baristatakeorder": "res://Entities/Human/Barista/baristatakeorder.dtl",
-"check_in": "res://Entities/Human/Worker/check_in.dtl"
+"check_in": "res://Entities/Human/Worker/check_in.dtl",
+"share_id": "res://Entities/Human/Worker/share_id.dtl",
+"thanks": "res://Entities/Human/Worker/thanks.dtl"
 }
 extensions_folder="res://addons/dialogic_additions"
 text/letter_speed=0.01
@@ -76,7 +78,8 @@ save/autosave_delay=60.0
 save/encryption_on_exports_only=true
 text/autopauses={}
 variables={
-"name": ""
+"name": "",
+"worker_id": ""
 }
 layout/style_list=[]
 layout/default_style=""
@@ -100,6 +103,7 @@ enabled=PackedStringArray("res://addons/anthonyec.camera_preview/plugin.cfg", "r
 [global_group]
 
 light=""
+worker=""
 
 [importer_defaults]
 

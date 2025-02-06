@@ -36,6 +36,7 @@ func idle(delta):
 
 func work(delta):
 	play_animation("working", 0.2)
+	print("WOrking")
 	skeleton.clear_bones_global_pose_override()
 
 func face_target(target):
@@ -110,7 +111,7 @@ func die():
 	pass
 
 func interact():
-	play_animation("interact")
+	pass
 
 # Animation & Visuals
 

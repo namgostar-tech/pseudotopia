@@ -1,4 +1,4 @@
-[gd_scene load_steps=8 format=3 uid="uid://bwtctbh02edg"]
+[gd_scene load_steps=9 format=3 uid="uid://bwtctbh02edg"]
 
 [ext_resource type="Script" path="res://Scenes/DataCenter/DesktopOS/application_container.gd" id="1_vnp8t"]
 [ext_resource type="Texture2D" uid="uid://dhxslcsyvak30" path="res://Scenes/DataCenter/DesktopOS/min.png" id="2_rr2s5"]
@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bhwyin7yatw4j" path="res://Scenes/DataCenter/DesktopOS/x.png" id="4_mv24v"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n7mcq"]
-bg_color = Color(0, 0, 0, 0.490196)
+bg_color = Color(0.1005, 0.12195, 0.15, 0.843137)
 corner_radius_top_left = 4
 corner_radius_top_right = 4
 corner_radius_bottom_right = 4
@@ -24,6 +24,9 @@ corner_radius_bottom_left = 2
 
 [sub_resource type="LabelSettings" id="LabelSettings_l5eem"]
 font_size = 12
+
+[sub_resource type="LabelSettings" id="LabelSettings_frqh1"]
+font_size = 8
 
 [node name="ApplicationContainer" type="Panel"]
 offset_right = 320.0
@@ -141,6 +144,21 @@ offset_bottom = 24.0
 grow_horizontal = 2
 mouse_default_cursor_shape = 13
 flat = true
+
+[node name="Size" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -40.0
+offset_top = 2.0
+offset_bottom = 15.0
+grow_horizontal = 0
+grow_vertical = 0
+label_settings = SubResource("LabelSettings_frqh1")
+horizontal_alignment = 2
 
 [connection signal="pressed" from="HBoxContainer/Minimize" to="." method="minimize"]
 [connection signal="pressed" from="HBoxContainer/Maximize" to="." method="maximize"]

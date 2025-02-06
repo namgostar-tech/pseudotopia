@@ -6,11 +6,15 @@
 
 [resource]
 script = ExtResource("1_ilv37")
-worker_id = 12345
-f_name = "John"
-l_name = "Doe"
+worker_id = 74910
+f_name = "Jake"
+l_name = "Miller"
 gender = 0
-age = 35
 nationality = "American"
+dob = "01/01/2000"
+started = "01/01/2030"
+status = 0
 profile = ExtResource("2_xcgco")
 model_scene = ExtResource("1_kktlc")
+stationed = 0
+clocked_in = false

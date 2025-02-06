@@ -8,10 +8,11 @@ enum STATE {WALKING_TO_CHECK_IN,
 
 var state = STATE.WALKING_TO_CHECK_IN
 
-var stationed_on_floor : int
-
 @export var worker_identity : WorkerIdentity
 
 func _ready() -> void:
 	super._ready()
-	stationed_on_floor = randi_range(2, 130)
+
+func interact():
+	Dialogic.VAR.worker_id = worker_identity.worker_id
+	Dialogic.start("share_id")

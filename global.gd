@@ -18,6 +18,8 @@ func _ready() -> void:
 	if global_save_dict:
 		day = global_save_dict["day"]
 		night = global_save_dict["night"]
+	else:
+		save_global()
 
 func save_video_settings(video_settings_dict):
 	var file = FileAccess.open(video_settings_path, FileAccess.WRITE)
