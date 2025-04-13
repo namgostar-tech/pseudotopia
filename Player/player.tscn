@@ -1,38 +1,38 @@
 [gd_scene load_steps=70 format=3 uid="uid://yyj8cyp2e5ay"]
 
-[ext_resource type="Script" path="res://Player/player.gd" id="1_wdnj8"]
-[ext_resource type="Script" path="res://Player/InteractionRay.gd" id="2_q05cu"]
+[ext_resource type="Script" uid="uid://c114y7m4vlt70" path="res://Player/player.gd" id="1_wdnj8"]
+[ext_resource type="Script" uid="uid://ixrme4whr12c" path="res://Player/InteractionRay.gd" id="2_q05cu"]
 [ext_resource type="Texture2D" uid="uid://d2n8v6kl00pjk" path="res://Player/flashlight_test.jpg" id="3_vx5ft"]
-[ext_resource type="Script" path="res://Player/state_machine.gd" id="4_ag5iy"]
-[ext_resource type="Script" path="res://Inventory/InventoryInterface.gd" id="5_btgku"]
-[ext_resource type="Script" path="res://Player/IdlePlayerState.gd" id="5_krajs"]
+[ext_resource type="Script" uid="uid://c8waoap1j20cp" path="res://Player/state_machine.gd" id="4_ag5iy"]
+[ext_resource type="Script" uid="uid://de67s6ws7efv2" path="res://Inventory/InventoryInterface.gd" id="5_btgku"]
+[ext_resource type="Script" uid="uid://ds3apw51r424w" path="res://Player/IdlePlayerState.gd" id="5_krajs"]
 [ext_resource type="Texture2D" uid="uid://bw262ekxt5h2t" path="res://Inventory/slot.png" id="5_q3t4r"]
 [ext_resource type="Texture2D" uid="uid://7m48x6rs55ou" path="res://Inventory/selection.png" id="6_3m3bh"]
-[ext_resource type="Script" path="res://Inventory/Inventory.gd" id="6_h056l"]
-[ext_resource type="Script" path="res://Player/WalkingPlayerState.gd" id="6_pbru5"]
-[ext_resource type="Script" path="res://Player/SprintingPlayerState.gd" id="7_5x470"]
-[ext_resource type="Script" path="res://Player/CrouchingPlayerState.gd" id="8_07r8x"]
-[ext_resource type="Script" path="res://Inventory/ItemContainer.gd" id="8_t66ul"]
-[ext_resource type="Script" path="res://Player/JumpingPlayerState.gd" id="9_vebri"]
-[ext_resource type="Script" path="res://Inventory/Selector.gd" id="10_aeaei"]
+[ext_resource type="Script" uid="uid://dp1l6yle88scx" path="res://Inventory/Inventory.gd" id="6_h056l"]
+[ext_resource type="Script" uid="uid://cegracbxcwti4" path="res://Player/WalkingPlayerState.gd" id="6_pbru5"]
+[ext_resource type="Script" uid="uid://dd35esjqpjldx" path="res://Player/SprintingPlayerState.gd" id="7_5x470"]
+[ext_resource type="Script" uid="uid://bfj3hi8ns5iod" path="res://Player/CrouchingPlayerState.gd" id="8_07r8x"]
+[ext_resource type="Script" uid="uid://bwos3e62hhsmx" path="res://Inventory/ItemContainer.gd" id="8_t66ul"]
+[ext_resource type="Script" uid="uid://w0s48iui8tu2" path="res://Player/JumpingPlayerState.gd" id="9_vebri"]
+[ext_resource type="Script" uid="uid://cildqt7ep3fds" path="res://Inventory/Selector.gd" id="10_aeaei"]
 [ext_resource type="PackedScene" uid="uid://dwm1nfkthahg8" path="res://Inventory/item_viewer.tscn" id="11_p8liy"]
-[ext_resource type="Script" path="res://Player/user_interface.gd" id="13_px8mj"]
-[ext_resource type="Script" path="res://Player/ClimbingPlayerState.gd" id="14_ca6xu"]
-[ext_resource type="Script" path="res://Player/Reticle.gd" id="14_osx73"]
-[ext_resource type="Script" path="res://Player/OperatingPlayerState.gd" id="15_8yb1g"]
+[ext_resource type="Script" uid="uid://5v0n2l06m4mv" path="res://Player/user_interface.gd" id="13_px8mj"]
+[ext_resource type="Script" uid="uid://qeabnqpnviwr" path="res://Player/ClimbingPlayerState.gd" id="14_ca6xu"]
+[ext_resource type="Script" uid="uid://b3uk225ktmxi5" path="res://Player/Reticle.gd" id="14_osx73"]
+[ext_resource type="Script" uid="uid://cjlr8xi7gjtmo" path="res://Player/OperatingPlayerState.gd" id="15_8yb1g"]
 [ext_resource type="Theme" uid="uid://be13d1sh3oqtp" path="res://Themes/debug.tres" id="15_yyynn"]
-[ext_resource type="Script" path="res://Player/debug.gd" id="16_s62yi"]
+[ext_resource type="Script" uid="uid://u5bfw1vlv37q" path="res://Player/debug.gd" id="16_s62yi"]
 [ext_resource type="PackedScene" uid="uid://djpirppul2m27" path="res://Menus/PauseMenu.tscn" id="17_h78f1"]
-[ext_resource type="Script" path="res://Player/InMenuPlayerState.gd" id="19_qd0hp"]
+[ext_resource type="Script" uid="uid://co0ude7cxxin3" path="res://Player/InMenuPlayerState.gd" id="19_qd0hp"]
 [ext_resource type="PackedScene" uid="uid://buujr6ku4xd66" path="res://PhoneOS/PhoneOS.tscn" id="19_vl52e"]
-[ext_resource type="Script" path="res://Player/PhoneContainer.gd" id="24_ld7lj"]
-[ext_resource type="Script" path="res://Player/cmd.gd" id="27_jeciu"]
-[ext_resource type="Script" path="res://Inventory/Item.gd" id="28_qgj1u"]
+[ext_resource type="Script" uid="uid://bcbcaoemm620h" path="res://Player/PhoneContainer.gd" id="24_ld7lj"]
+[ext_resource type="Script" uid="uid://5fbq2k5t4kko" path="res://Player/cmd.gd" id="27_jeciu"]
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="28_qgj1u"]
 [ext_resource type="Resource" uid="uid://dc04wkrp1fe51" path="res://Inventory/Items/Apple.tres" id="29_qoa65"]
 [ext_resource type="Resource" uid="uid://bciep8v2pkmxa" path="res://Inventory/Items/Phone.tres" id="30_dsrbk"]
-[ext_resource type="Script" path="res://Player/task_list.gd" id="31_wnxka"]
+[ext_resource type="Script" uid="uid://x48q1wm4h18f" path="res://Player/task_list.gd" id="31_wnxka"]
 [ext_resource type="AudioStream" uid="uid://d2nxsw6838x1g" path="res://Sounds/footsteps/concrete1.wav" id="32_8evgs"]
-[ext_resource type="Shader" path="res://Player/sharpen.gdshader" id="32_v472t"]
+[ext_resource type="Shader" uid="uid://ciqqpiy1085xw" path="res://Player/sharpen.gdshader" id="32_v472t"]
 [ext_resource type="AudioStream" uid="uid://he7he6450b1t" path="res://Sounds/footsteps/concrete2.wav" id="33_14omd"]
 [ext_resource type="AudioStream" uid="uid://b4rbich2ys1tp" path="res://Sounds/footsteps/concrete3.wav" id="34_4psrj"]
 [ext_resource type="AudioStream" uid="uid://cvntqpybpkcu3" path="res://Sounds/footsteps/concrete4.wav" id="35_4w5ii"]
@@ -292,11 +292,11 @@ tracks/2/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ofbgk"]
 _data = {
-"Crouch": SubResource("Animation_snq34"),
-"Idle": SubResource("Animation_ngcjr"),
-"RESET": SubResource("Animation_248bn"),
-"Sprinting": SubResource("Animation_d0mp8"),
-"Walking": SubResource("Animation_1bue1")
+&"Crouch": SubResource("Animation_snq34"),
+&"Idle": SubResource("Animation_ngcjr"),
+&"RESET": SubResource("Animation_248bn"),
+&"Sprinting": SubResource("Animation_d0mp8"),
+&"Walking": SubResource("Animation_1bue1")
 }
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_x4fy4"]
@@ -434,7 +434,7 @@ stream_3/stream = ExtResource("35_4w5ii")
 stream_4/stream = ExtResource("36_vkyns")
 stream_5/stream = ExtResource("37_2fm0b")
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("CAMERA_CONTROLLER", "CAMERA", "ANIMATION_PLAYER", "CROUCH_SHAPECAST", "PAUSE_MENU", "RETICLE", "INTERACTION_RAY", "STATE_MACHINE", "INVENTORY_INTERFACE", "HAND", "HAND_REFERENCE", "PHONE_REFERENCE", "FOOD_REFERENCE", "PHONE_VIEWPORT", "EYES_CLOSED", "VIGNETTE", "NOTIFICATION", "FOOTSTEP_PLAYER")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("CAMERA_CONTROLLER", "CAMERA", "ANIMATION_PLAYER", "CROUCH_SHAPECAST", "PAUSE_MENU", "RETICLE", "INTERACTION_RAY", "STATE_MACHINE", "INVENTORY_INTERFACE", "HAND", "HAND_REFERENCE", "PHONE_REFERENCE", "FOOD_REFERENCE", "PHONE_VIEWPORT", "EYES_CLOSED", "VIGNETTE", "NOTIFICATION", "FOOTSTEP_PLAYER", "SHARPEN")]
 collision_layer = 3
 collision_mask = 3
 floor_snap_length = 0.02
@@ -458,6 +458,7 @@ EYES_CLOSED = NodePath("EyesClosed")
 VIGNETTE = NodePath("Vignette")
 NOTIFICATION = NodePath("UserInterface/Notification")
 FOOTSTEP_PLAYER = NodePath("AudioStreamPlayer3D")
+SHARPEN = NodePath("Sharpen")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -511,7 +512,7 @@ target_position = Vector3(0, 0.5, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="."]
 libraries = {
-"": SubResource("AnimationLibrary_ofbgk")
+&"": SubResource("AnimationLibrary_ofbgk")
 }
 
 [node name="PlayerStateMachine" type="Node" parent="." node_paths=PackedStringArray("CURRENT_STATE")]
@@ -559,7 +560,7 @@ script = ExtResource("19_qd0hp")
 CALORIES_COST = 0.2
 
 [node name="Sharpen" type="ColorRect" parent="."]
-visible = false
+z_index = -2
 material = SubResource("ShaderMaterial_x4fy4")
 use_parent_material = true
 anchors_preset = 15
@@ -571,6 +572,8 @@ mouse_filter = 2
 
 [node name="UserInterface" type="Control" parent="."]
 process_mode = 3
+visibility_layer = 3
+z_index = 1
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -846,6 +849,12 @@ label_settings = SubResource("LabelSettings_l800i")
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
+
+[node name="ShowTimer" type="Timer" parent="UserInterface/Notification"]
+one_shot = true
+
+[node name="HideTimer" type="Timer" parent="UserInterface/Notification"]
+one_shot = true
 
 [node name="EyesClosed" type="ColorRect" parent="."]
 visible = false

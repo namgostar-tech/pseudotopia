@@ -13,3 +13,4 @@ extends Resource
 @export var model_scene : PackedScene
 @export var stationed : int = 0
 @export var clocked_in : bool = false
+@export var on_station_floor : bool = false

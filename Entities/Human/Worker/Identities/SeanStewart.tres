@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WorkerIdentity" load_steps=4 format=3 uid="uid://v5two1058idl"]
+
+[ext_resource type="PackedScene" uid="uid://5j0rq2b3acrb" path="res://Models/Human/SeanStewart/SeanStewart.tscn" id="1_r1h35"]
+[ext_resource type="Texture2D" uid="uid://d1qxwf04mpbg" path="res://Entities/Human/Worker/Profiles/SeanStewart.png" id="2_m4dxg"]
+[ext_resource type="Script" uid="uid://w4xov3e2ko5q" path="res://Entities/Human/Worker/Identities/WorkerIdentity.gd" id="3_pv1w7"]
+
+[resource]
+script = ExtResource("3_pv1w7")
+worker_id = 12018
+f_name = "Sean"
+l_name = "Stewart"
+gender = 0
+nationality = "American"
+dob = "06/09/2004"
+started = "02/10/2033"
+status = 0
+profile = ExtResource("2_m4dxg")
+model_scene = ExtResource("1_r1h35")
+stationed = 0
+clocked_in = false
+on_station_floor = false

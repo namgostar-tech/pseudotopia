@@ -25,6 +25,7 @@ extends CharacterBody3D
 @export var VIGNETTE: TextureRect
 @export var NOTIFICATION: Notification
 @export var FOOTSTEP_PLAYER : AudioStreamPlayer3D
+@export var SHARPEN: ColorRect
 
 enum {IDLE, WALKING, SPRINTING, CROUCHING, JUMPING, CLIMBING, OPERATING, IN_MENU}
 
@@ -124,6 +125,7 @@ func _ready():
 	player_ready.emit()
 	await get_tree().create_timer(0.01).timeout
 	open_eyes(1)
+	PAUSE_MENU.resume()
 	
 func on_player_interaction(interactable):
 	pass
@@ -195,6 +197,7 @@ func open_eyes(duration : float):
 	tween.tween_property(EYES_CLOSED, "modulate", Color(1.0, 1.0, 1.0, 0.0), duration)
 	await tween.finished
 	EYES_CLOSED.hide()
+	
 
 func close_eyes():
 	EYES_CLOSED.show()

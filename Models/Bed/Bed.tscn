@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://bnorlqvxrmjgx"]
 
 [ext_resource type="Texture2D" uid="uid://67dnnm11xqy6" path="res://Models/Bed/Diffuse.png" id="1_2q3gw"]
-[ext_resource type="Script" path="res://Scripts/Operable.gd" id="1_7i8om"]
+[ext_resource type="Script" uid="uid://hvp7fkl15v83" path="res://Scripts/Operable.gd" id="1_7i8om"]
 [ext_resource type="Texture2D" uid="uid://c8r1mmw5ryqwq" path="res://Models/Bed/Normal.png" id="2_t7uob"]
 [ext_resource type="Texture2D" uid="uid://mm0d32x22063" path="res://Models/Bed/Roughness.png" id="3_kx7dh"]
 [ext_resource type="ArrayMesh" uid="uid://dcpcurmv2il12" path="res://Models/Bed/Bed.obj" id="4_dx10y"]

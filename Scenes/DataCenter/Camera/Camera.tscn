@@ -1,7 +1,7 @@
 [gd_scene load_steps=7 format=3 uid="uid://d2wo58w5jb2f3"]
 
 [ext_resource type="Texture2D" uid="uid://dablk5ix3qwhd" path="res://Scenes/DataCenter/Camera/Camera.png" id="1_8ei11"]
-[ext_resource type="Script" path="res://Scenes/DataCenter/Camera/camera.gd" id="1_h3sd8"]
+[ext_resource type="Script" uid="uid://x44r8mi7ul34" path="res://Scenes/DataCenter/Camera/camera.gd" id="1_h3sd8"]
 [ext_resource type="ArrayMesh" uid="uid://c6v0vxs2aheyl" path="res://Scenes/DataCenter/Camera/CameraBase.obj" id="2_ogav4"]
 [ext_resource type="ArrayMesh" uid="uid://dfjgqe71dcjvx" path="res://Scenes/DataCenter/Camera/Camera.obj" id="3_4ilsl"]
 

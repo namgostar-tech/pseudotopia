@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://djpirppul2m27"]
 
-[ext_resource type="Script" path="res://Player/PauseMenu.gd" id="1_xrbtq"]
+[ext_resource type="Script" uid="uid://177nvdjvt8v0" path="res://Player/PauseMenu.gd" id="1_xrbtq"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kpux0"]
 content_margin_left = 4.0

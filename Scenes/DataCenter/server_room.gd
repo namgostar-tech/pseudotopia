@@ -17,6 +17,7 @@ func _ready() -> void:
 	player = data_center.player
 	elevator = data_center.elevator
 	workstation = data_center.workstation
+	await get_tree().create_timer(2).timeout
 	to_floor(workstation.desktop_os.server_room_floor_selected, true)
 
 func to_floor(floor_int : int, on_ready : bool = false):

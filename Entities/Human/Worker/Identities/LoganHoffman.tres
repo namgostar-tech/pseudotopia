@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="WorkerIdentity" load_steps=4 format=3 uid="uid://orjanhyuuouu"]
+
+[ext_resource type="PackedScene" uid="uid://b6138jh81ltgd" path="res://Models/Human/LoganHoffman/LoganHoffman.tscn" id="1_wthf7"]
+[ext_resource type="Texture2D" uid="uid://bfxqvay8rq7rl" path="res://Entities/Human/Worker/Profiles/LoganHoffman.png" id="2_7jqa1"]
+[ext_resource type="Script" uid="uid://w4xov3e2ko5q" path="res://Entities/Human/Worker/Identities/WorkerIdentity.gd" id="3_cvml3"]
+
+[resource]
+script = ExtResource("3_cvml3")
+worker_id = 51985
+f_name = "Logan"
+l_name = "Hoffman"
+gender = 0
+nationality = "American"
+dob = "08/19/2004"
+started = "06/02/2032"
+status = 0
+profile = ExtResource("2_7jqa1")
+model_scene = ExtResource("1_wthf7")
+stationed = 0
+clocked_in = false
+on_station_floor = false

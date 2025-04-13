@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://yyj8cyp2e5ay" path="res://Player/player.tscn" id="1_v48fk"]
 [ext_resource type="PackedScene" uid="uid://c576ttxtxi7l0" path="res://Scenes/Lundeen/gltf/House.tscn" id="2_4rgie"]
-[ext_resource type="Script" path="res://Scenes/Lundeen/gltf/Ladder.gd" id="4_7nm8m"]
+[ext_resource type="Script" uid="uid://s6hy8leukimy" path="res://Scenes/Lundeen/gltf/Ladder.gd" id="4_7nm8m"]
 [ext_resource type="PackedScene" uid="uid://p6gmxyvao33s" path="res://Scenes/Lundeen/Door1/Door1.tscn" id="4_mq4fs"]
 
 [sub_resource type="Environment" id="Environment_e8e5l"]

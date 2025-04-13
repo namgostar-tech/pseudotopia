@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://dd1qjehnhc8v2"]
 
-[ext_resource type="Script" path="res://Scenes/Apartment/Foldout/foldout.gd" id="1_gaanr"]
+[ext_resource type="Script" uid="uid://bwdcw1g8fpxtl" path="res://Scenes/Apartment/Foldout/foldout.gd" id="1_gaanr"]
 [ext_resource type="Texture2D" uid="uid://cm6ni1l61orap" path="res://Scenes/Apartment/Foldout/Foldout.png" id="1_gt6sj"]
 [ext_resource type="ArrayMesh" uid="uid://b1wjxpdm2ja61" path="res://Scenes/Apartment/Foldout/Foldout.obj" id="2_5ouy2"]
 

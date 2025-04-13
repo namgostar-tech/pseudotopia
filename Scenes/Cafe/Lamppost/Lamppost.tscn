@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://igfm2qn6phoa"]
 
-[ext_resource type="Script" path="res://Scenes/Cafe/Lamppost/lamppost.gd" id="1_1h48x"]
+[ext_resource type="Script" uid="uid://fwkfvqt1u2ew" path="res://Scenes/Cafe/Lamppost/lamppost.gd" id="1_1h48x"]
 [ext_resource type="Texture2D" uid="uid://br0tnnj0ru417" path="res://Scenes/Cafe/Lamppost/Lamppost.png" id="1_7710b"]
 [ext_resource type="ArrayMesh" uid="uid://02r5buk181dl" path="res://Scenes/Cafe/Lamppost/Lamppost.obj" id="2_d4pqt"]
 [ext_resource type="ArrayMesh" uid="uid://dsl5tk66ke55m" path="res://Scenes/Cafe/Lamppost/LightCone.obj" id="3_d62es"]

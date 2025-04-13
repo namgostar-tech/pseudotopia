@@ -1,6 +1,6 @@
 [gd_scene load_steps=9 format=3 uid="uid://54anjbqogjf1"]
 
-[ext_resource type="Script" path="res://Scenes/Cafe/TogoCup/Coffee.gd" id="1_l1xkf"]
+[ext_resource type="Script" uid="uid://nclfcg7txfgj" path="res://Scenes/Cafe/TogoCup/Coffee.gd" id="1_l1xkf"]
 [ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_c4cym"]
 [ext_resource type="Texture2D" uid="uid://cnu1a6lo3482r" path="res://Scenes/Cafe/TogoCup/TogoCup.png" id="3_knexp"]
 [ext_resource type="ArrayMesh" uid="uid://b1a3empq7ypg2" path="res://Scenes/Cafe/TogoCup/TogoCup.obj" id="4_2iuro"]
@@ -10,9 +10,10 @@
 render_priority = 0
 shader = ExtResource("2_c4cym")
 shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("3_knexp")
 shader_parameter/point_size = 1.0
 shader_parameter/roughness = 1.0
-shader_parameter/metallic_texture_channel = null
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
 shader_parameter/specular = 0.5
 shader_parameter/metallic = 0.0
 shader_parameter/normal_scale = 1.0
@@ -21,7 +22,6 @@ shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
 shader_parameter/in_hand = false
-shader_parameter/texture_albedo = ExtResource("3_knexp")
 
 [sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_jfjgc"]
 points = PackedVector3Array(-0.06206, 0.0587117, -0.0201661, -1.21519e-05, -0.06, -0.0461067, -0.0438478, -0.06, -0.01425, -0.0271057, -0.06, 0.0372844, -0.0383562, 0.0587117, 0.052791, -0.0603226, 0.075534, -0.0195999, -1.21519e-05, 0.0587117, -0.065253, 0.0438356, -0.06, -0.01425, 0.06206, 0.0587117, -0.0201661, 0.0270935, -0.06, 0.0372844, 0.038344, 0.0587117, 0.052791, -0.037287, 0.075534, 0.0513004, -1.21519e-05, 0.075534, -0.0634158, 0.0602983, 0.075534, -0.0195999, 0.0372627, 0.075534, 0.0513004)

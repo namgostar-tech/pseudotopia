@@ -90,6 +90,8 @@ func transform_elevator_position():
 			door_to_lock.toggle_door()
 	if floor_labels:
 		floor_labels.update_labels(station_floor)
+	if server_room:
+		server_room.to_floor(station_floor)
 
 func open_doors():
 	keep_in.disabled = true

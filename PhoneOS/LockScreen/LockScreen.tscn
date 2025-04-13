@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://b2rmi3uwo172o"]
 
-[ext_resource type="Script" path="res://PhoneOS/LockScreen/lock_screen.gd" id="1_v3jum"]
+[ext_resource type="Script" uid="uid://b65adfj6kd6hp" path="res://PhoneOS/LockScreen/lock_screen.gd" id="1_v3jum"]
 [ext_resource type="Texture2D" uid="uid://chcwxqqfghhoe" path="res://PhoneOSDeprecated/Wallpapers/desertnight.png" id="2_rlm2u"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0i6t2"]

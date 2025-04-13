@@ -21,6 +21,7 @@ var current_head_rotation: Quaternion
 var can_interact : bool = true
 var holding_out_hand : bool = false
 var current_path_offset : float = 0.0
+var slopping : bool = false
 
 func _ready():
 	Dialogic.signal_event.connect(_on_dialogue)
@@ -32,15 +33,18 @@ func _ready():
 	
 func idle(delta):
 	# Default state where the entity is stationary
-	play_animation("idle", 0.2)
+	play_animation("idle", delta)
+	print(name + " idling")
 
 func work(delta):
-	play_animation("working", 0.2)
-	print("WOrking")
+	play_animation("working", delta)
 	skeleton.clear_bones_global_pose_override()
 
-func face_target(target):
-	var target_position = (target.global_position * Vector3(1, 0, 1)) + global_position * Vector3.UP
+func slop(delta):
+	play_animation("slopping", delta)
+
+func face_target(targ_pos):
+	var target_position = (targ_pos * Vector3(1, 0, 1)) + global_position * Vector3.UP
 	look_at(target_position, Vector3.UP, true)
 
 func look_at_target(target, delta):
@@ -59,6 +63,7 @@ func look_at_target(target, delta):
 func walk_to(target, delta):
 	# Controlled movement at a standard speed
 	skeleton.clear_bones_global_pose_override()
+	play_animation("walk", delta)
 	if target:
 		var direction = Vector3()
 		
@@ -70,7 +75,6 @@ func walk_to(target, delta):
 		velocity = velocity.lerp(direction * speed, acceleration * delta)
 		move_and_slide()
 		rotation.y = lerp_angle(rotation.y, atan2(velocity.x,velocity.z), .1)
-		play_animation("walk", 0.2)
 		
 func get_nav_path_colliders(delta : float):
 	var nav_path_array : PackedVector3Array = navigation.get_current_navigation_path()
@@ -115,27 +119,27 @@ func interact():
 
 # Animation & Visuals
 
-func play_animation(animation_name, duration : float = 0.0):
-	var parameter_path : String
-	var new_param_value : float
+func play_animation(animation_name, delta = 0.0):
 	match animation_name:
 		"idle":
-			parameter_path = "parameters/idletowalk/blend_amount"
-			new_param_value = 0
+			animation_tree["parameters/idletowalk/blend_amount"] = lerpf(animation_tree["parameters/idletowalk/blend_amount"], 0.0, delta * 10)
+			animation_tree["parameters/idletoworking/blend_amount"] = lerpf(animation_tree["parameters/idletoworking/blend_amount"], 0.0, delta * 10)
+			animation_tree["parameters/slopping/add_amount"] = lerpf(animation_tree["parameters/slopping/add_amount"], 0.0, delta * 10)
 		"walk":
-			parameter_path = "parameters/idletowalk/blend_amount"
-			new_param_value = 1
+			animation_tree["parameters/idletowalk/blend_amount"] = lerpf(animation_tree["parameters/idletowalk/blend_amount"], 1.0, delta * 10)
+			animation_tree["parameters/idletoworking/blend_amount"] = lerpf(animation_tree["parameters/idletoworking/blend_amount"], 0.0, delta * 10)
+			animation_tree["parameters/slopping/add_amount"] = lerpf(animation_tree["parameters/slopping/add_amount"], 0.0, delta * 10)
 		"working":
-			parameter_path = "parameters/idletoworking/blend_amount"
-			new_param_value = 1
+			animation_tree["parameters/idletowalk/blend_amount"] = 0.0
+			animation_tree["parameters/idletoworking/blend_amount"] = 1.0
+			animation_tree["parameters/slopping/add_amount"] = 0.0
 		"interact":
 			animation_tree["parameters/interact_oneshot/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
-	if duration != 0.0:
-		var tween = get_tree().create_tween().set_parallel(true)
-		tween.tween_property(animation_tree, parameter_path, new_param_value, duration)
-		if animation_name != "working":
-			tween.tween_property(animation_tree, "parameters/idletoworking/blend_amount", 0, duration)
-		
+		"slopping":
+			animation_tree["parameters/idletowalk/blend_amount"] = lerpf(animation_tree["parameters/idletowalk/blend_amount"], 0.0, delta * 10)
+			animation_tree["parameters/idletoworking/blend_amount"] = lerpf(animation_tree["parameters/idletoworking/blend_amount"], 0.0, delta * 10)
+			animation_tree["parameters/slopping/add_amount"] = lerpf(animation_tree["parameters/slopping/add_amount"], 1.0, delta * 10)
+	
 func play_sound(sound_name):
 	# Plays a sound effect based on the given name
 	pass

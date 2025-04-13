@@ -1,6 +1,6 @@
 [gd_scene load_steps=160 format=3 uid="uid://bpu5f3ir3c2n7"]
 
-[ext_resource type="Script" path="res://Scenes/Apartment/Apartment.gd" id="1_ctcc6"]
+[ext_resource type="Script" uid="uid://bxmqlh5flf8j5" path="res://Scenes/Apartment/Apartment.gd" id="1_ctcc6"]
 [ext_resource type="Texture2D" uid="uid://dbcekuovda1n" path="res://Scenes/Apartment/ApartmentTexture.png" id="2_hxpil"]
 [ext_resource type="ArrayMesh" uid="uid://c50vaumdeen7d" path="res://Scenes/Apartment/Apartment.obj" id="3_yrfhx"]
 [ext_resource type="PackedScene" uid="uid://yyj8cyp2e5ay" path="res://Player/player.tscn" id="4_6ped5"]
@@ -43,7 +43,7 @@
 [ext_resource type="ArrayMesh" uid="uid://c6gx0jm2dfoyd" path="res://Scenes/Apartment/HallwayElevatorEndcap.obj" id="41_mtf3x"]
 [ext_resource type="PackedScene" uid="uid://cycrpfufhivsw" path="res://Scenes/Apartment/MetalDoor/MetalDoor.tscn" id="42_5ywr5"]
 [ext_resource type="PackedScene" uid="uid://dh6ja65qqh1ha" path="res://Scenes/Apartment/MetalPushDoor/MetalPushDoor.tscn" id="45_6wflr"]
-[ext_resource type="Script" path="res://Scenes/Apartment/floor_labels.gd" id="45_g3vqa"]
+[ext_resource type="Script" uid="uid://c7ihi5rawb360" path="res://Scenes/Apartment/floor_labels.gd" id="45_g3vqa"]
 [ext_resource type="PackedScene" uid="uid://be3th6kp62a4e" path="res://Scenes/Apartment/WoodenDoor/WoodenDoor.tscn" id="46_4idfp"]
 [ext_resource type="Texture2D" uid="uid://clcp6heoomywx" path="res://Scenes/Apartment/Reception/Reception.png" id="46_51040"]
 [ext_resource type="ArrayMesh" uid="uid://dfl0gynpx1747" path="res://Scenes/Apartment/Reception/Reception.obj" id="47_rytfo"]

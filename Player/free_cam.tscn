@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://b4x117enmrn48"]
 
-[ext_resource type="Script" path="res://Player/free_cam.gd" id="1_455je"]
+[ext_resource type="Script" uid="uid://cy2mg48b113pq" path="res://Player/free_cam.gd" id="1_455je"]
 
 [node name="FreeCam" type="Control"]
 layout_mode = 3

@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://dvv2a12aan56f"]
 
-[ext_resource type="Script" path="res://Scenes/DataCenter/DesktopOS/Applications/Clock/Clock.gd" id="1_bclus"]
+[ext_resource type="Script" uid="uid://l5apuhulif2y" path="res://Scenes/DataCenter/DesktopOS/Applications/Clock/Clock.gd" id="1_bclus"]
 
 [sub_resource type="Gradient" id="Gradient_k78cw"]
 colors = PackedColorArray(0.733005, 0.733005, 0.733005, 1, 1, 1, 1, 1)

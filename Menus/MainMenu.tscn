@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=3 uid="uid://bv23s47auwton"]
 
-[ext_resource type="Script" path="res://Menus/main_menu.gd" id="1_et3sl"]
+[ext_resource type="Script" uid="uid://7o4pl0qvtggc" path="res://Menus/main_menu.gd" id="1_et3sl"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="1_ftnd6"]
 [ext_resource type="Texture2D" uid="uid://bfowv3ys5wuy4" path="res://Menus/pseudotopia.png" id="2_23l3p"]
 

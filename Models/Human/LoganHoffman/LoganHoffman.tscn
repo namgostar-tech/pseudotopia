@@ -1,0 +1,87 @@
+[gd_scene load_steps=16 format=3 uid="uid://b6138jh81ltgd"]
+
+[ext_resource type="PackedScene" uid="uid://dwdwqtx3xcu48" path="res://Models/Human/LoganHoffman/LoganHoffman.blend" id="1_tx1b6"]
+[ext_resource type="Script" uid="uid://blyxaa6f746v5" path="res://Models/Human/worker_model_scene.gd" id="2_mr2yy"]
+[ext_resource type="Texture2D" uid="uid://wq0lewf5n812" path="res://Models/Human/LoganHoffman/Face.png" id="3_a4jvu"]
+[ext_resource type="Texture2D" uid="uid://c1hwag6f13paq" path="res://Models/Human/Albedo - Copy.png" id="4_pe8xv"]
+[ext_resource type="Texture2D" uid="uid://ddl3lgu7grkhb" path="res://Models/Human/LoganHoffman/Overalls.png" id="5_rkgip"]
+[ext_resource type="Texture2D" uid="uid://ckl5x215txhuq" path="res://Models/Human/LoganHoffman/Undershirt.png" id="6_11t5s"]
+[ext_resource type="Texture2D" uid="uid://ce3sn4wu1un43" path="res://Models/Human/LoganHoffman/Hair.png" id="7_nsuq6"]
+[ext_resource type="Texture2D" uid="uid://wiffiyy2iy8u" path="res://Models/Human/Barista/Boots.png" id="8_tkeby"]
+[ext_resource type="PackedScene" uid="uid://4knudugs2gg1" path="res://Models/Phone/DummyPhone.tscn" id="9_yts0k"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4wkit"]
+transparency = 4
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("3_a4jvu")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ffd36"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("4_pe8xv")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_j27tw"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("5_rkgip")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gsnuw"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("6_11t5s")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ewfbx"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("7_nsuq6")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_fxfab"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("8_tkeby")
+texture_filter = 0
+
+[node name="LoganHoffman" node_paths=PackedStringArray("skeleton", "phone", "animation_player") instance=ExtResource("1_tx1b6")]
+script = ExtResource("2_mr2yy")
+skeleton = NodePath("metarig/Skeleton3D")
+phone = NodePath("metarig/Skeleton3D/BoneAttachment3D/Phone")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="Cube_Cube_006" parent="metarig/Skeleton3D" index="0"]
+transform = Transform3D(0.491926, 0, 0, 0, -2.93211e-08, -0.491926, 0, 0.491925, -4.39816e-08, 0, 0.96184, -1.22935e-07)
+
+[node name="Cube_Cube_006" parent="metarig/Skeleton3D/Cube_Cube_006" index="0"]
+material_override = SubResource("StandardMaterial3D_4wkit")
+
+[node name="Cube_Cube_001" parent="metarig/Skeleton3D" index="1"]
+material_override = SubResource("StandardMaterial3D_ffd36")
+
+[node name="Cube_Cube_002" parent="metarig/Skeleton3D" index="2"]
+material_override = SubResource("StandardMaterial3D_j27tw")
+
+[node name="Cube_Cube_003" parent="metarig/Skeleton3D" index="3"]
+material_override = SubResource("StandardMaterial3D_gsnuw")
+
+[node name="Cube_Cube_004" parent="metarig/Skeleton3D" index="4"]
+material_override = SubResource("StandardMaterial3D_ewfbx")
+
+[node name="Cube_Cube_005" parent="metarig/Skeleton3D" index="5"]
+material_override = SubResource("StandardMaterial3D_fxfab")
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="metarig/Skeleton3D" index="6"]
+transform = Transform3D(-0.998281, -0.0583162, 0.00586346, 0.0586101, -0.993297, 0.0996268, 1.42464e-05, 0.0997991, 0.995007, -0.280274, 1.05006, -0.0492002)
+bone_name = "hand.R"
+bone_idx = 15
+
+[node name="Phone" parent="metarig/Skeleton3D/BoneAttachment3D" index="0" instance=ExtResource("9_yts0k")]
+transform = Transform3D(-0.0365398, 0.0372778, -0.593649, -0.57189, 0.16134, 0.0453317, 0.163556, 0.572471, 0.025881, -0.0224119, 0.11407, 0.0342251)
+visible = false

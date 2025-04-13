@@ -1,7 +1,7 @@
 [gd_scene load_steps=64 format=3 uid="uid://cbg21l2fjktug"]
 
 [ext_resource type="Texture2D" uid="uid://dxp4miunimdhr" path="res://Scenes/Cafe/Fire/fire.png" id="1_027jh"]
-[ext_resource type="Script" path="res://Scenes/Cafe/Fire/fire.gd" id="1_n35f4"]
+[ext_resource type="Script" uid="uid://clxf76trqpiie" path="res://Scenes/Cafe/Fire/fire.gd" id="1_n35f4"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_fn1vj"]
 atlas = ExtResource("1_027jh")

@@ -1,7 +1,7 @@
 [gd_scene load_steps=16 format=3 uid="uid://cb5gltwe14x23"]
 
-[ext_resource type="Script" path="res://Scenes/Apartment/Elevator/elevator_interface.gd" id="1_qdqj0"]
-[ext_resource type="Script" path="res://Scenes/Apartment/Elevator/ElevatorButton.gd" id="2_f8gsx"]
+[ext_resource type="Script" uid="uid://cfr8vavkno8r2" path="res://Scenes/Apartment/Elevator/elevator_interface.gd" id="1_qdqj0"]
+[ext_resource type="Script" uid="uid://t1ne4pg4matt" path="res://Scenes/Apartment/Elevator/ElevatorButton.gd" id="2_f8gsx"]
 
 [sub_resource type="SystemFont" id="SystemFont_ycu1q"]
 font_names = PackedStringArray("Monospace")

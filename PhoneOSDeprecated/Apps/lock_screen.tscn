@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://cm1rjlxcsssi1"]
 
-[ext_resource type="Script" path="res://PhoneOSDeprecated/Apps/lock_screen.gd" id="1_3hydt"]
+[ext_resource type="Script" uid="uid://ccepxwqpdnuk6" path="res://PhoneOSDeprecated/Apps/lock_screen.gd" id="1_3hydt"]
 [ext_resource type="Texture2D" uid="uid://chcwxqqfghhoe" path="res://PhoneOSDeprecated/Wallpapers/desertnight.png" id="2_33aal"]
 [ext_resource type="PackedScene" uid="uid://sn86e12v5mav" path="res://PhoneOSDeprecated/home_indicator.tscn" id="3_ch4q6"]
 

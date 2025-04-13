@@ -1,10 +1,12 @@
-[gd_scene load_steps=12 format=3 uid="uid://crqy2lakl7gt7"]
+[gd_scene load_steps=14 format=3 uid="uid://crqy2lakl7gt7"]
 
 [ext_resource type="PackedScene" uid="uid://bnrce8440hvvl" path="res://Models/Human/JakeMiller/JakeMiller.blend" id="1_87ac6"]
+[ext_resource type="Script" uid="uid://blyxaa6f746v5" path="res://Models/Human/worker_model_scene.gd" id="2_314ir"]
 [ext_resource type="Texture2D" uid="uid://cqradw3tscmha" path="res://Models/Human/JakeMiller/Face.png" id="2_btmng"]
 [ext_resource type="Texture2D" uid="uid://ftxiv8lnrea1" path="res://Models/Human/JakeMiller/Overalls.png" id="3_4n1wt"]
 [ext_resource type="Texture2D" uid="uid://c1hwag6f13paq" path="res://Models/Human/Albedo - Copy.png" id="3_pl6lr"]
 [ext_resource type="Texture2D" uid="uid://hmrvgjxga6bq" path="res://Models/Human/JakeMiller/Undershirt.png" id="4_xj7b1"]
+[ext_resource type="PackedScene" uid="uid://4knudugs2gg1" path="res://Models/Phone/DummyPhone.tscn" id="7_mt0tl"]
 [ext_resource type="Texture2D" uid="uid://cj6rin1jkbpy3" path="res://Models/Human/JakeMiller/BaldHair.png" id="7_v8wda"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uhpfc"]
@@ -42,7 +44,11 @@ specular_mode = 2
 albedo_texture = ExtResource("7_v8wda")
 texture_filter = 0
 
-[node name="JakeMiller" instance=ExtResource("1_87ac6")]
+[node name="JakeMiller" node_paths=PackedStringArray("skeleton", "phone", "animation_player") instance=ExtResource("1_87ac6")]
+script = ExtResource("2_314ir")
+skeleton = NodePath("metarig/Skeleton3D")
+phone = NodePath("metarig/Skeleton3D/BoneAttachment3D/Phone")
+animation_player = NodePath("AnimationPlayer")
 
 [node name="Skeleton3D" parent="metarig" index="0"]
 bones/3/rotation = Quaternion(0.00162716, 0, 0, 0.999999)
@@ -83,3 +89,12 @@ material_override = SubResource("StandardMaterial3D_l32v7")
 
 [node name="Cube_Cube_004" parent="metarig/Skeleton3D" index="4"]
 material_override = SubResource("StandardMaterial3D_k01gi")
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="metarig/Skeleton3D" index="5"]
+transform = Transform3D(-0.998281, -0.0583155, 0.00586187, 0.0586094, -0.993297, 0.0996274, 1.28644e-05, 0.0997998, 0.995007, -0.280274, 1.05006, -0.0492003)
+bone_name = "hand.R"
+bone_idx = 15
+
+[node name="Phone" parent="metarig/Skeleton3D/BoneAttachment3D" index="0" instance=ExtResource("7_mt0tl")]
+transform = Transform3D(-0.0365398, 0.0372778, -0.593649, -0.57189, 0.16134, 0.0453317, 0.163556, 0.572471, 0.025881, -0.0224119, 0.11407, 0.0342251)
+visible = false

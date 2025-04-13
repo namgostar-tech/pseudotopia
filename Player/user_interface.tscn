@@ -1,9 +1,9 @@
 [gd_scene load_steps=6 format=3 uid="uid://cdwyxt511xha1"]
 
-[ext_resource type="Script" path="res://Player/user_interface.gd" id="1_7wfbt"]
-[ext_resource type="Script" path="res://Player/Reticle.gd" id="1_s1rri"]
+[ext_resource type="Script" uid="uid://5v0n2l06m4mv" path="res://Player/user_interface.gd" id="1_7wfbt"]
+[ext_resource type="Script" uid="uid://b3uk225ktmxi5" path="res://Player/Reticle.gd" id="1_s1rri"]
 [ext_resource type="Theme" uid="uid://be13d1sh3oqtp" path="res://Themes/debug.tres" id="2_8jlgv"]
-[ext_resource type="Script" path="res://Player/debug.gd" id="3_yf0mv"]
+[ext_resource type="Script" uid="uid://u5bfw1vlv37q" path="res://Player/debug.gd" id="3_yf0mv"]
 [ext_resource type="PackedScene" uid="uid://djpirppul2m27" path="res://Menus/PauseMenu.tscn" id="5_k5s2s"]
 
 [node name="UserInterface" type="Control"]

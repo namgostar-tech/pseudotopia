@@ -1,10 +1,25 @@
-[gd_scene load_steps=6 format=3 uid="uid://c31jn2osf83fb"]
+[gd_scene load_steps=9 format=3 uid="uid://c31jn2osf83fb"]
 
-[ext_resource type="Script" path="res://Scenes/DataCenter/DesktopOS/desktop_os.gd" id="1_3q2tl"]
+[ext_resource type="Script" uid="uid://cmfmaqgagklwk" path="res://Scenes/DataCenter/DesktopOS/desktop_os.gd" id="1_3q2tl"]
 [ext_resource type="PackedScene" uid="uid://otb3ttyr1nfl" path="res://Scenes/DataCenter/DesktopOS/home_screen.tscn" id="1_34hmo"]
 [ext_resource type="PackedScene" uid="uid://by054yjq8pdue" path="res://Scenes/DataCenter/DesktopOS/lock_screen.tscn" id="1_tuurg"]
 [ext_resource type="PackedScene" uid="uid://bwtctbh02edg" path="res://Scenes/DataCenter/DesktopOS/Applications/application_container.tscn" id="2_gy162"]
 [ext_resource type="PackedScene" uid="uid://dvv2a12aan56f" path="res://Scenes/DataCenter/DesktopOS/Applications/Clock/Clock.tscn" id="3_viixl"]
+[ext_resource type="Texture2D" uid="uid://bhwyin7yatw4j" path="res://Scenes/DataCenter/DesktopOS/x.png" id="6_cfudf"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q1hid"]
+content_margin_left = 10.0
+content_margin_top = 6.0
+content_margin_right = 10.0
+content_margin_bottom = 10.0
+bg_color = Color(0, 0, 0, 0.403922)
+corner_radius_top_left = 8
+corner_radius_top_right = 4
+corner_radius_bottom_right = 2
+corner_radius_bottom_left = 4
+
+[sub_resource type="LabelSettings" id="LabelSettings_1rrxw"]
+font_size = 12
 
 [node name="DesktopOS" type="Control"]
 custom_minimum_size = Vector2(800, 450)
@@ -49,6 +64,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="LockScreen" parent="." instance=ExtResource("1_tuurg")]
+visible = false
 layout_mode = 1
 
 [node name="ExpandButton" type="Button" parent="."]
@@ -62,5 +78,67 @@ offset_right = -13.0
 offset_bottom = 67.0
 grow_horizontal = 0
 text = "+"
+
+[node name="Panel" type="PanelContainer" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -302.0
+offset_top = -153.0
+offset_right = -9.0
+offset_bottom = -63.0
+grow_horizontal = 0
+grow_vertical = 0
+pivot_offset = Vector2(293, 130)
+theme_override_styles/panel = SubResource("StyleBoxFlat_q1hid")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 2
+
+[node name="Title" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "This is the title."
+
+[node name="Button" type="Button" parent="Panel/VBoxContainer/Title"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -13.0
+offset_right = 4.0
+offset_bottom = 17.0
+grow_horizontal = 0
+icon = ExtResource("6_cfudf")
+expand_icon = true
+
+[node name="Body" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "This is the body text."
+label_settings = SubResource("LabelSettings_1rrxw")
+autowrap_mode = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Panel/VBoxContainer"]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="OnTask" type="Button" parent="Panel/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "On Task"
+
+[node name="OffTask" type="Button" parent="Panel/VBoxContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 26)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 12
+text = "Off Task"
 
 [editable path="HomeScreen"]

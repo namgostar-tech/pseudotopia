@@ -2,7 +2,7 @@
 
 [ext_resource type="PackedScene" uid="uid://ld20sjvnpql2" path="res://Models/Abdul/Abdul.gltf" id="1_3k4xl"]
 [ext_resource type="Texture2D" uid="uid://c3exleo7wsqtm" path="res://Models/Abdul/Windows.png" id="2_4gbqe"]
-[ext_resource type="Script" path="res://Models/Abdul/AbdulRoot.gd" id="2_2062c"]
+[ext_resource type="Script" uid="uid://dns2sncl7ya0m" path="res://Models/Abdul/AbdulRoot.gd" id="2_2062c"]
 [ext_resource type="Texture2D" uid="uid://cfwsi3div5ihj" path="res://Models/Abdul/license.png" id="4_xcvas"]
 [ext_resource type="Texture2D" uid="uid://cbxujsfdp3guq" path="res://Models/Abdul/BodyDiffuse.png" id="5_30oco"]
 [ext_resource type="Texture2D" uid="uid://df1gkgxp2f3tj" path="res://Models/Abdul/BodyRoughness.png" id="6_21loq"]
@@ -14,7 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://c2fdgg4t7sfqy" path="res://Models/Abdul/TireDiffuse.png" id="12_kym53"]
 [ext_resource type="Texture2D" uid="uid://2ke5rletjo0f" path="res://Models/Abdul/TireRoughness.png" id="13_l41m8"]
 [ext_resource type="Texture2D" uid="uid://bfgcoaf4fnr4t" path="res://Models/Abdul/TireNormal.png" id="14_24etc"]
-[ext_resource type="Script" path="res://Models/Abdul/abdul_operable.gd" id="15_d6703"]
+[ext_resource type="Script" uid="uid://8dl5618maojd" path="res://Models/Abdul/abdul_operable.gd" id="15_d6703"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_agn0h"]
 resource_name = "Windows"
@@ -360,9 +360,9 @@ tracks/0/keys = PackedFloat32Array(0, 1, -0.707107, 0, 0, 0.707107, 1, 1, -0.612
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_jdoyt"]
 _data = {
-"RESET": SubResource("Animation_x5eo5"),
-"close_door": SubResource("Animation_l5njl"),
-"open_door": SubResource("Animation_mipuj")
+&"RESET": SubResource("Animation_x5eo5"),
+&"close_door": SubResource("Animation_l5njl"),
+&"open_door": SubResource("Animation_mipuj")
 }
 
 [node name="Abdul" instance=ExtResource("1_3k4xl")]

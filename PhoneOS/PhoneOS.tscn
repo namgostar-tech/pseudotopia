@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=3 uid="uid://buujr6ku4xd66"]
 
-[ext_resource type="Script" path="res://PhoneOS/OperatingSystem.gd" id="1_vtxgq"]
+[ext_resource type="Script" uid="uid://byh0twaov4or2" path="res://PhoneOS/OperatingSystem.gd" id="1_vtxgq"]
 [ext_resource type="PackedScene" uid="uid://b2rmi3uwo172o" path="res://PhoneOS/LockScreen/LockScreen.tscn" id="2_aud40"]
 [ext_resource type="PackedScene" uid="uid://b64ih2dp5iqp0" path="res://PhoneOS/HomeScreen/HomeScreen.tscn" id="3_jdvp5"]
 [ext_resource type="Texture2D" uid="uid://cfugjkncl3nka" path="res://PhoneOS/PhoneOverlay.png" id="3_k2ogv"]

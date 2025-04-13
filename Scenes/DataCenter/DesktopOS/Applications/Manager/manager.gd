@@ -12,14 +12,12 @@ extends Application
 @onready var station: Label = $Container/Station
 @onready var clock_in: Button = $Container/ClockIn
 @onready var clock_out: Button = $Container/ClockOut
+@onready var active_employees: Panel = $Container/ActiveEmployees
 
 @export var identities : Array[WorkerIdentity]
 @export var empty_profile : Texture2D
 
 var currently_selected_index = -1
-
-func _on_go_pressed() -> void:
-	populate_identity()
 
 func populate_identity():
 	var index : int = -1
@@ -68,7 +66,7 @@ func populate_identity():
 		station.hide()
 		clock_in.hide()
 		clock_out.hide()
-		employed_or_terminated.text = "err"
+		employed_or_terminated.text = "ENTER VALID ID"
 		employed_or_terminated.label_settings.font_color = Color.LIGHT_CORAL
 		
 func update_workers_identity(index):
@@ -85,3 +83,17 @@ func _on_clock_in_pressed() -> void:
 		employee_id_lineedit.text = str(identities[currently_selected_index].worker_id)
 		populate_identity()
 		Dialogic.start("thanks")
+		get_tree().current_scene.employee_clocked_in()
+
+func _on_employee_id_text_changed(new_text: String) -> void:
+	populate_identity()
+
+func _on_active_employees_button_pressed() -> void:
+	active_employees.visible = !active_employees.visible
+
+func _on_employee_id_gui_input(event: InputEvent) -> void:
+	if event.is_action_pressed("ui_accept"):
+		active_employees.hide()
+
+func _on_employee_id_focus_entered() -> void:
+	employee_id_lineedit.text = ""

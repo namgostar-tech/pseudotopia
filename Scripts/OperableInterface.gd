@@ -23,6 +23,7 @@ func _process(delta: float) -> void:
 		interface_container.mouse_filter = Control.MOUSE_FILTER_PASS
 	else:
 		interface_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		expanded = false
 		sub_viewport.gui_release_focus()
 	
 	if Input.is_action_just_pressed("ui_text_submit"):

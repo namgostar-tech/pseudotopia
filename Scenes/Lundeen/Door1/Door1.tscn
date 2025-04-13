@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://p6gmxyvao33s"]
 
 [ext_resource type="ArrayMesh" uid="uid://c6opistr2dbw5" path="res://Scenes/Lundeen/Door1/Door1.obj" id="1_36nke"]
-[ext_resource type="Script" path="res://Scripts/Door.gd" id="1_x6onx"]
+[ext_resource type="Script" uid="uid://cydpwinxoig4x" path="res://Scripts/Door.gd" id="1_x6onx"]
 [ext_resource type="Texture2D" uid="uid://dxqye1nppwxuw" path="res://Scenes/Lundeen/Door1/Diffuse.png" id="2_4vyj0"]
 [ext_resource type="Texture2D" uid="uid://daphhl6d8m88x" path="res://Scenes/Lundeen/Door1/Metallic.png" id="3_p6gpp"]
 [ext_resource type="Texture2D" uid="uid://yap60iyk0rc3" path="res://Scenes/Lundeen/Door1/Normal.png" id="4_o2klc"]

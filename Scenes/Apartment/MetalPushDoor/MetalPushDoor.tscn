@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://dh6ja65qqh1ha"]
 
-[ext_resource type="Script" path="res://Scripts/Door.gd" id="1_8cab0"]
+[ext_resource type="Script" uid="uid://cydpwinxoig4x" path="res://Scripts/Door.gd" id="1_8cab0"]
 [ext_resource type="Texture2D" uid="uid://5vyhryr4f7pv" path="res://Scenes/Apartment/MetalPushDoor/MetalPushDoor.png" id="2_43qqt"]
 [ext_resource type="ArrayMesh" uid="uid://bqdiaoiv0x1xm" path="res://Scenes/Apartment/MetalPushDoor/MetalPushDoor.obj" id="3_ed1rl"]
 

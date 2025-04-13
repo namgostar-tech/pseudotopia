@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://sn86e12v5mav"]
 
-[ext_resource type="Script" path="res://PhoneOSDeprecated/Apps/HomeIndicator.gd" id="1_8r01p"]
-[ext_resource type="Shader" path="res://PhoneOSDeprecated/Apps/lock_screen.gdshader" id="2_ncl01"]
+[ext_resource type="Script" uid="uid://blyog24tlhoru" path="res://PhoneOSDeprecated/Apps/HomeIndicator.gd" id="1_8r01p"]
+[ext_resource type="Shader" uid="uid://dxowyv84tpgy4" path="res://PhoneOSDeprecated/Apps/lock_screen.gdshader" id="2_ncl01"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_e52iu"]
 shader = ExtResource("2_ncl01")

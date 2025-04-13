@@ -1,11 +1,11 @@
 [gd_scene load_steps=16 format=3 uid="uid://otb3ttyr1nfl"]
 
-[ext_resource type="Script" path="res://Scenes/DataCenter/DesktopOS/home_screen.gd" id="1_dnis6"]
+[ext_resource type="Script" uid="uid://w3q840vd1quj" path="res://Scenes/DataCenter/DesktopOS/home_screen.gd" id="1_dnis6"]
 [ext_resource type="Texture2D" uid="uid://d3ue213b7r0m2" path="res://tinyutopi.png" id="2_ifakr"]
 [ext_resource type="Texture2D" uid="uid://b7emug4wb5n24" path="res://Scenes/DataCenter/DesktopOS/Applications/Clock/Clock.png" id="3_chrfa"]
 [ext_resource type="PackedScene" uid="uid://bj3h51w1usams" path="res://Scenes/DataCenter/DesktopOS/application_button.tscn" id="3_xep44"]
 [ext_resource type="PackedScene" uid="uid://dvv2a12aan56f" path="res://Scenes/DataCenter/DesktopOS/Applications/Clock/Clock.tscn" id="4_84pca"]
-[ext_resource type="Script" path="res://Scenes/DataCenter/DesktopOS/application_button.gd" id="4_nkajv"]
+[ext_resource type="Script" uid="uid://yuyamb4aneqv" path="res://Scenes/DataCenter/DesktopOS/application_button.gd" id="4_nkajv"]
 [ext_resource type="Texture2D" uid="uid://d1l8eu0s8jtq7" path="res://Scenes/DataCenter/DesktopOS/Applications/Manager/manager.png" id="6_idcnc"]
 [ext_resource type="Texture2D" uid="uid://psp88t64i0rk" path="res://Scenes/DataCenter/DesktopOS/Applications/Security/Security.png" id="8_5ttui"]
 [ext_resource type="PackedScene" uid="uid://b830usu02dys1" path="res://Scenes/DataCenter/DesktopOS/Applications/Manager/Manager.tscn" id="8_ouggo"]

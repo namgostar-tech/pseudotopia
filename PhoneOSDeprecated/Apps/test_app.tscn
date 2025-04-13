@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://dk3g40a2gnsor"]
 
-[ext_resource type="Script" path="res://PhoneOSDeprecated/Apps/test_app.gd" id="1_c64f3"]
+[ext_resource type="Script" uid="uid://cqti8ellxkdwu" path="res://PhoneOSDeprecated/Apps/test_app.gd" id="1_c64f3"]
 [ext_resource type="Texture2D" uid="uid://krqweyw5bme8" path="res://PhoneOSDeprecated/Wallpapers/instagram.png" id="2_sv3wh"]
 [ext_resource type="PackedScene" uid="uid://sn86e12v5mav" path="res://PhoneOSDeprecated/home_indicator.tscn" id="3_3vywv"]
 

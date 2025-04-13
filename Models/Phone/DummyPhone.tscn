@@ -58,3 +58,9 @@ shaded = true
 double_sided = false
 texture_filter = 0
 texture = ExtResource("6_8sf32")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -1, -8.74228e-08, 0, 8.74228e-08, -1, 0, 0, 0)
+spot_range = 0.755
+spot_angle = 59.5891
+spot_angle_attenuation = 2.0

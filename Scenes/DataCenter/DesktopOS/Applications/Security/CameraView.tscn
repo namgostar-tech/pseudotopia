@@ -1,6 +1,6 @@
 [gd_scene load_steps=7 format=3 uid="uid://c7e53bvjbocs4"]
 
-[ext_resource type="Script" path="res://Scenes/DataCenter/DesktopOS/Applications/Security/camera_view.gd" id="1_1ypbm"]
+[ext_resource type="Script" uid="uid://b5308tq0oi1ko" path="res://Scenes/DataCenter/DesktopOS/Applications/Security/camera_view.gd" id="1_1ypbm"]
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_q4041"]
 

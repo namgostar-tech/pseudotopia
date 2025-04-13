@@ -1,6 +1,6 @@
-[gd_scene load_steps=46 format=4 uid="uid://yqoh047sqhr3"]
+[gd_scene load_steps=48 format=4 uid="uid://yqoh047sqhr3"]
 
-[ext_resource type="Script" path="res://Entities/Human/Barista/barista.gd" id="1_0ev00"]
+[ext_resource type="Script" uid="uid://cb3up3tt3ptg8" path="res://Entities/Human/Barista/barista.gd" id="1_0ev00"]
 [ext_resource type="Resource" uid="uid://cgtinw1u76orq" path="res://Inventory/Items/Coffee.tres" id="2_217p4"]
 [ext_resource type="PackedScene" uid="uid://cewkcgqtovfc8" path="res://Models/Human/Barista/Barista.tscn" id="2_rr4u6"]
 [ext_resource type="Texture2D" uid="uid://tfvymx8m1qwl" path="res://Models/Human/Barista/Apron.png" id="3_fapjp"]
@@ -10,19 +10,19 @@
 [ext_resource type="Texture2D" uid="uid://wiffiyy2iy8u" path="res://Models/Human/Barista/Boots.png" id="7_8aoq6"]
 [ext_resource type="Texture2D" uid="uid://c0xwb7cfnrkdc" path="res://Models/Human/Barista/Hair.png" id="8_4nblp"]
 [ext_resource type="Texture2D" uid="uid://cnu1a6lo3482r" path="res://Scenes/Cafe/TogoCup/TogoCup.png" id="9_dufbi"]
-[ext_resource type="Script" path="res://addons/beehave/nodes/beehave_tree.gd" id="9_qur3p"]
+[ext_resource type="Script" uid="uid://bbsgfd8i8ma1t" path="res://addons/beehave/nodes/beehave_tree.gd" id="9_qur3p"]
 [ext_resource type="ArrayMesh" uid="uid://b1a3empq7ypg2" path="res://Scenes/Cafe/TogoCup/TogoCup.obj" id="10_ev2f8"]
-[ext_resource type="Script" path="res://addons/beehave/nodes/composites/selector_reactive.gd" id="10_rpxjr"]
-[ext_resource type="Script" path="res://addons/beehave/nodes/composites/sequence.gd" id="11_s1d3d"]
-[ext_resource type="Script" path="res://Entities/idle.gd" id="14_dxvlo"]
-[ext_resource type="Script" path="res://Entities/Human/Barista/check_state_condition.gd" id="14_okne5"]
-[ext_resource type="Script" path="res://Entities/look_at_player.gd" id="15_d3v0k"]
-[ext_resource type="Script" path="res://Entities/walk.gd" id="17_agqw4"]
-[ext_resource type="Script" path="res://Entities/is_in_range.gd" id="17_ms40l"]
-[ext_resource type="Script" path="res://addons/beehave/nodes/decorators/inverter.gd" id="17_xqqoq"]
-[ext_resource type="Script" path="res://Entities/Human/Barista/work.gd" id="20_n1vsi"]
-[ext_resource type="Script" path="res://addons/beehave/nodes/decorators/delayer.gd" id="21_t2x08"]
-[ext_resource type="Script" path="res://Entities/Human/Barista/set_state.gd" id="22_cdj6a"]
+[ext_resource type="Script" uid="uid://37troq63bgal" path="res://addons/beehave/nodes/composites/selector_reactive.gd" id="10_rpxjr"]
+[ext_resource type="Script" uid="uid://dtenvuy5tyagd" path="res://addons/beehave/nodes/composites/sequence.gd" id="11_s1d3d"]
+[ext_resource type="Script" uid="uid://dhhqet15gh6ev" path="res://Entities/idle.gd" id="14_dxvlo"]
+[ext_resource type="Script" uid="uid://xy3hsgkgvvva" path="res://Entities/Human/Barista/check_state_condition.gd" id="14_okne5"]
+[ext_resource type="Script" uid="uid://dypnlwqbmxxb" path="res://Entities/look_at_player.gd" id="15_d3v0k"]
+[ext_resource type="Script" uid="uid://hbu08gu0ga1" path="res://Entities/walk.gd" id="17_agqw4"]
+[ext_resource type="Script" uid="uid://lnndcj5gydfw" path="res://Entities/is_in_range.gd" id="17_ms40l"]
+[ext_resource type="Script" uid="uid://bsvmxhb4gny7t" path="res://addons/beehave/nodes/decorators/inverter.gd" id="17_xqqoq"]
+[ext_resource type="Script" uid="uid://cuy6fdjml7d48" path="res://Entities/Human/Barista/work.gd" id="20_n1vsi"]
+[ext_resource type="Script" uid="uid://durewgdcsi8r6" path="res://addons/beehave/nodes/decorators/delayer.gd" id="21_t2x08"]
+[ext_resource type="Script" uid="uid://cp6c4r68fyqm5" path="res://Entities/Human/Barista/set_state.gd" id="22_cdj6a"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0mwdd"]
 transparency = 2
@@ -139,6 +139,9 @@ texture_filter = 0
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_lxngb"]
 radius = 0.25
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_y8603"]
+animation = &"idle"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_u3c4u"]
 animation = &"hold_out_hand"
 
@@ -159,6 +162,8 @@ animation = &"interact"
 [sub_resource type="AnimationNodeOneShot" id="AnimationNodeOneShot_s3c8l"]
 mix_mode = 1
 
+[sub_resource type="AnimationNodeAdd2" id="AnimationNodeAdd2_f5iyn"]
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_0g5fg"]
 animation = &"walk"
 
@@ -166,13 +171,15 @@ animation = &"walk"
 animation = &"working"
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_2vjow"]
-graph_offset = Vector2(-77.3254, 37.1332)
+graph_offset = Vector2(-96, -109)
 nodes/Animation/node = SubResource("AnimationNodeAnimation_u3c4u")
 nodes/Animation/position = Vector2(200, 280)
+"nodes/Animation 2/node" = SubResource("AnimationNodeAnimation_y8603")
+"nodes/Animation 2/position" = Vector2(460, 320)
 nodes/TimeScale/node = SubResource("AnimationNodeTimeScale_ehc16")
 nodes/TimeScale/position = Vector2(0, 220)
 nodes/hold_out_hand/node = SubResource("AnimationNodeAdd2_gn7c3")
-nodes/hold_out_hand/position = Vector2(480, 100)
+nodes/hold_out_hand/position = Vector2(420, 60)
 nodes/idle/node = SubResource("AnimationNodeAnimation_lg7we")
 nodes/idle/position = Vector2(-380, -40)
 nodes/idletowalk/node = SubResource("AnimationNodeBlend2_n63w7")
@@ -180,15 +187,17 @@ nodes/idletowalk/position = Vector2(-80, 20)
 nodes/idletoworking/node = SubResource("AnimationNodeBlend2_hrpsq")
 nodes/idletoworking/position = Vector2(160, 20)
 nodes/interact/node = SubResource("AnimationNodeAnimation_4alcx")
-nodes/interact/position = Vector2(520, 360)
+nodes/interact/position = Vector2(800, 360)
 nodes/interact_oneshot/node = SubResource("AnimationNodeOneShot_s3c8l")
-nodes/interact_oneshot/position = Vector2(760, 140)
-nodes/output/position = Vector2(960, 160)
+nodes/interact_oneshot/position = Vector2(1000, 140)
+nodes/output/position = Vector2(1220, 160)
+nodes/slopping/node = SubResource("AnimationNodeAdd2_f5iyn")
+nodes/slopping/position = Vector2(680, 140)
 nodes/walk/node = SubResource("AnimationNodeAnimation_0g5fg")
 nodes/walk/position = Vector2(-380, 100)
 nodes/working/node = SubResource("AnimationNodeAnimation_fke68")
 nodes/working/position = Vector2(-280, 300)
-node_connections = [&"TimeScale", 0, &"working", &"hold_out_hand", 0, &"idletoworking", &"hold_out_hand", 1, &"Animation", &"idletowalk", 0, &"idle", &"idletowalk", 1, &"walk", &"idletoworking", 0, &"idletowalk", &"idletoworking", 1, &"TimeScale", &"interact_oneshot", 0, &"hold_out_hand", &"interact_oneshot", 1, &"interact", &"output", 0, &"interact_oneshot"]
+node_connections = [&"TimeScale", 0, &"working", &"hold_out_hand", 0, &"idletoworking", &"hold_out_hand", 1, &"Animation", &"idletowalk", 0, &"idle", &"idletowalk", 1, &"walk", &"idletoworking", 0, &"idletowalk", &"idletoworking", 1, &"TimeScale", &"interact_oneshot", 0, &"slopping", &"interact_oneshot", 1, &"interact", &"output", 0, &"interact_oneshot", &"slopping", 0, &"hold_out_hand", &"slopping", 1, &"Animation 2"]
 
 [node name="Barista" type="CharacterBody3D" node_paths=PackedStringArray("coffee_cup_mesh", "skeleton", "animation_tree", "animation_player", "COLLISION_SHAPE_3D")]
 motion_mode = 1
@@ -204,19 +213,19 @@ COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
 
 [node name="Skeleton3D" parent="Barista/metarig" index="0"]
 bones/1/scale = Vector3(1, 1, 1)
-bones/2/rotation = Quaternion(-0.0742119, -6.64184e-20, -1.45159e-18, 0.997243)
-bones/3/rotation = Quaternion(-0.000763361, -3.21974e-20, 1.06614e-18, 1)
+bones/2/rotation = Quaternion(-0.0754127, -6.64184e-20, -1.45159e-18, 0.997153)
+bones/3/rotation = Quaternion(0.000111503, -3.21974e-20, 1.06614e-18, 1)
 bones/4/rotation = Quaternion(0.201738, 0, 0, 0.97944)
-bones/5/rotation = Quaternion(-0.0904103, -5.54943e-19, -1.91044e-18, 0.995905)
+bones/5/rotation = Quaternion(-0.0920749, -5.54942e-19, -1.91044e-18, 0.995752)
 bones/6/rotation = Quaternion(-0.0937119, 0, 0, 0.995599)
-bones/7/rotation = Quaternion(-0.608858, -0.339305, -0.362409, 0.618728)
+bones/7/rotation = Quaternion(-0.607485, -0.341753, -0.360061, 0.620099)
 bones/7/scale = Vector3(1, 1, 1)
 bones/8/rotation = Quaternion(-0.341223, 0.696343, -0.512108, 0.369349)
 bones/8/scale = Vector3(1, 1, 1)
 bones/9/rotation = Quaternion(0.177136, 0.00148526, -0.0101278, 0.984133)
 bones/9/scale = Vector3(1, 1, 1)
 bones/10/rotation = Quaternion(-0.0243256, -0.00269189, -0.0253131, 0.99938)
-bones/11/rotation = Quaternion(-0.608858, 0.339305, 0.362409, 0.618728)
+bones/11/rotation = Quaternion(-0.607485, 0.341753, 0.360061, 0.620099)
 bones/11/scale = Vector3(1, 1, 1)
 bones/12/scale = Vector3(1, 1, 1)
 bones/13/scale = Vector3(1, 1, 1)
@@ -251,7 +260,7 @@ material_override = SubResource("StandardMaterial3D_pu2eu")
 material_override = SubResource("StandardMaterial3D_m8rmn")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Barista/metarig/Skeleton3D" index="7"]
-transform = Transform3D(-0.997332, -0.0729088, 0.0036897, 0.072919, -0.992506, 0.0980522, -0.00348663, 0.0980598, 0.995174, -0.264738, 1.03572, -0.0488468)
+transform = Transform3D(-0.996732, -0.0806609, 0.0044808, 0.0807088, -0.991841, 0.098676, -0.00351488, 0.0987152, 0.995109, -0.269182, 1.03763, -0.0489748)
 bone_name = "hand.R"
 bone_idx = 14
 
@@ -281,10 +290,11 @@ parameters/idletoworking/blend_amount = 0.0
 parameters/interact_oneshot/active = false
 parameters/interact_oneshot/internal_active = false
 parameters/interact_oneshot/request = 0
+parameters/slopping/add_amount = 0
 
 [node name="BeehaveTree" type="Node" parent="." node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("9_qur3p")
-blackboard = NodePath("@Node@18107")
+blackboard = NodePath("@Node@18140")
 actor = NodePath("..")
 
 [node name="SelectorReactiveComposite" type="Node" parent="BeehaveTree"]
@@ -324,6 +334,7 @@ target = 1
 
 [node name="Walk" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WorkOnOrder/SelectorReactiveComposite/WalkToWorkStation"]
 script = ExtResource("17_agqw4")
+detection_range = 0.1
 
 [node name="WorkAtWorkStation" type="Node" parent="BeehaveTree/SelectorReactiveComposite/WorkOnOrder/SelectorReactiveComposite"]
 script = ExtResource("11_s1d3d")
@@ -365,6 +376,7 @@ target = 2
 
 [node name="Walk" type="Node" parent="BeehaveTree/SelectorReactiveComposite/ServeUpOrder/SelectorReactiveComposite/WalkToIdleStation"]
 script = ExtResource("17_agqw4")
+detection_range = 0.1
 face_player_after = true
 
 [node name="IdleAtIdleStation" type="Node" parent="BeehaveTree/SelectorReactiveComposite/ServeUpOrder/SelectorReactiveComposite"]

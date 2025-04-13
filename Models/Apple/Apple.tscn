@@ -1,6 +1,6 @@
 [gd_scene load_steps=11 format=3 uid="uid://b4udhochkvctk"]
 
-[ext_resource type="Script" path="res://Models/Consumable.gd" id="1_5cjmf"]
+[ext_resource type="Script" uid="uid://bh1xl7uh5rhgc" path="res://Models/Consumable.gd" id="1_5cjmf"]
 [ext_resource type="Texture2D" uid="uid://br4314mrtwwwc" path="res://Models/Apple/applealbedo.png" id="2_4w5d5"]
 [ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_deiup"]
 [ext_resource type="Texture2D" uid="uid://ckxjopu8bvkei" path="res://Models/Apple/applenormal.png" id="3_81soa"]
@@ -12,20 +12,20 @@
 render_priority = 0
 shader = ExtResource("2_deiup")
 shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("2_4w5d5")
 shader_parameter/point_size = 1.0
 shader_parameter/roughness = 1.0
-shader_parameter/metallic_texture_channel = null
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/texture_roughness = ExtResource("4_a68np")
 shader_parameter/specular = 0.5
 shader_parameter/metallic = 0.0
+shader_parameter/texture_normal = ExtResource("3_81soa")
 shader_parameter/normal_scale = 1.0
 shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(1, 1, 1)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
 shader_parameter/in_hand = false
-shader_parameter/texture_albedo = ExtResource("2_4w5d5")
-shader_parameter/texture_roughness = ExtResource("4_a68np")
-shader_parameter/texture_normal = ExtResource("3_81soa")
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_0ljna"]
 radius = 0.1

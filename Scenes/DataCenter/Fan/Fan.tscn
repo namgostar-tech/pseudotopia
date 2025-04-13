@@ -1,6 +1,6 @@
 [gd_scene load_steps=6 format=3 uid="uid://by78rciku2cxs"]
 
-[ext_resource type="Script" path="res://Scenes/DataCenter/Fan/fan.gd" id="1_b5gcf"]
+[ext_resource type="Script" uid="uid://gnocwtxbo8a" path="res://Scenes/DataCenter/Fan/fan.gd" id="1_b5gcf"]
 [ext_resource type="Texture2D" uid="uid://dbi8xinu5b81u" path="res://Scenes/DataCenter/Fan/Fan.png" id="1_h24h8"]
 [ext_resource type="ArrayMesh" uid="uid://dohh8dmprecld" path="res://Scenes/DataCenter/Fan/Fan.obj" id="2_722rv"]
 [ext_resource type="ArrayMesh" uid="uid://oj5v2qwomee7" path="res://Scenes/DataCenter/Fan/Blades.obj" id="3_emrve"]

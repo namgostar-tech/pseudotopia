@@ -5,13 +5,18 @@ extends ActionLeaf
 @export var target : Node3D
 @export var face_player_after : bool = false
 @export var wait_time : float = 0.0
+@export var work_station : bool = false
 var player : Player
 
 var wait_timer : Timer
 var ready_to_tick : bool = false
+var the_actor
 
 func before_run(actor, blackboard):
 	player = get_tree().current_scene.player
+	the_actor = actor
+	if work_station:
+		target = actor.work_station
 	if wait_time != 0:
 		wait_timer = Timer.new()
 		add_child(wait_timer)
@@ -21,11 +26,11 @@ func before_run(actor, blackboard):
 		ready_to_tick = true
 	
 func tick(actor, blackboard):
+	if actor.global_position.distance_to(target.global_position) < detection_range:
+			return SUCCESS
 	if ready_to_tick:
 		var delta = get_physics_process_delta_time()
 		actor.walk_to(target, delta)
-		if actor.global_position.distance_to(target.global_position) < detection_range:
-			return SUCCESS
 	return RUNNING
 
 func start_ticking():
@@ -33,4 +38,4 @@ func start_ticking():
 
 func after_run(actor, blackboard):
 	if face_player_after:
-		actor.face_target(player.CAMERA_CONTROLLER)
+		actor.face_target(player.CAMERA_CONTROLLER.global_position)

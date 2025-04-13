@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://c74wc1xqyjp2f"]
 
-[ext_resource type="Script" path="res://PhoneOSDeprecated/Apps/home_screen.gd" id="1_adps4"]
-[ext_resource type="Shader" path="res://PhoneOSDeprecated/Apps/home_screen.gdshader" id="2_8nfl5"]
+[ext_resource type="Script" uid="uid://cvfkkjk5d3y6t" path="res://PhoneOSDeprecated/Apps/home_screen.gd" id="1_adps4"]
+[ext_resource type="Shader" uid="uid://c6nxyvu5p6elr" path="res://PhoneOSDeprecated/Apps/home_screen.gdshader" id="2_8nfl5"]
 [ext_resource type="Texture2D" uid="uid://dn77t6i5t1pur" path="res://PhoneOSDeprecated/Wallpapers/grassday.png" id="2_egn88"]
 [ext_resource type="PackedScene" uid="uid://cm1rjlxcsssi1" path="res://PhoneOSDeprecated/Apps/lock_screen.tscn" id="2_og3r5"]
 [ext_resource type="PackedScene" uid="uid://dk3g40a2gnsor" path="res://PhoneOSDeprecated/Apps/test_app.tscn" id="4_rrul3"]

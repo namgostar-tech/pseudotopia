@@ -1,6 +1,6 @@
 [gd_scene load_steps=18 format=3 uid="uid://jgx0m150xdbr"]
 
-[ext_resource type="Script" path="res://Models/Phone/Phone.gd" id="1_ar57e"]
+[ext_resource type="Script" uid="uid://0qq27qw1ajct" path="res://Models/Phone/Phone.gd" id="1_ar57e"]
 [ext_resource type="Texture2D" uid="uid://bsj1iqppx8n7n" path="res://Models/Phone/Diffuse.png" id="2_5vv4h"]
 [ext_resource type="ArrayMesh" uid="uid://dbpwlngerflw2" path="res://Models/Phone/Phone.obj" id="2_8103q"]
 [ext_resource type="Texture2D" uid="uid://dg56aue334lbp" path="res://Models/Phone/Metallic.png" id="3_8pj4c"]
@@ -106,21 +106,21 @@ noise = SubResource("FastNoiseLite_3gqse")
 render_priority = 0
 shader = SubResource("Shader_gqry4")
 shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("2_5vv4h")
 shader_parameter/point_size = 1.0
 shader_parameter/roughness = 1.0
-shader_parameter/metallic_texture_channel = null
+shader_parameter/texture_metallic = ExtResource("3_8pj4c")
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/texture_roughness = ExtResource("4_mdwkj")
 shader_parameter/specular = 0.0
 shader_parameter/metallic = 1.0
+shader_parameter/texture_detail_albedo = SubResource("NoiseTexture2D_tmec7")
 shader_parameter/uv2_blend_sharpness = 1.0
 shader_parameter/uv1_scale = Vector3(1, 1, 1)
 shader_parameter/uv1_offset = Vector3(0, 0, 0)
 shader_parameter/uv2_scale = Vector3(2, 2, 2)
 shader_parameter/uv2_offset = Vector3(0, 0, 0)
 shader_parameter/in_hand = false
-shader_parameter/texture_albedo = ExtResource("2_5vv4h")
-shader_parameter/texture_metallic = ExtResource("3_8pj4c")
-shader_parameter/texture_roughness = ExtResource("4_mdwkj")
-shader_parameter/texture_detail_albedo = SubResource("NoiseTexture2D_tmec7")
 
 [sub_resource type="ViewportTexture" id="ViewportTexture_f4lri"]
 

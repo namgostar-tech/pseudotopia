@@ -1,8 +1,8 @@
 [gd_scene load_steps=33 format=3 uid="uid://dkwbhrjh10sr2"]
 
-[ext_resource type="Script" path="res://Scenes/Lundeen/Home.gd" id="1_ib1ws"]
+[ext_resource type="Script" uid="uid://i2ffhaqqusel" path="res://Scenes/Lundeen/Home.gd" id="1_ib1ws"]
 [ext_resource type="PackedScene" uid="uid://yyj8cyp2e5ay" path="res://Player/player.tscn" id="2_pxbsv"]
-[ext_resource type="Script" path="res://Scenes/Lundeen/Environment.gd" id="3_ed3ke"]
+[ext_resource type="Script" uid="uid://d0hjgvwebl7r0" path="res://Scenes/Lundeen/Environment.gd" id="3_ed3ke"]
 [ext_resource type="Texture2D" uid="uid://bekkjej06t2g" path="res://sun.png" id="4_al2gm"]
 [ext_resource type="Texture2D" uid="uid://o8ul15quofxy" path="res://placeholder_sun.png" id="5_l84yy"]
 [ext_resource type="Terrain3DStorage" uid="uid://cybaxna24mp5o" path="res://Scenes/TestScene/TerrainStorage.res" id="6_4qtvc"]

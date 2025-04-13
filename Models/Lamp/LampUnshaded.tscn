@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://erojb668yg5e"]
 
-[ext_resource type="Script" path="res://Models/Lamp/Lamp.gd" id="1_6kna7"]
+[ext_resource type="Script" uid="uid://y1rfax5kwyff" path="res://Models/Lamp/Lamp.gd" id="1_6kna7"]
 [ext_resource type="Texture2D" uid="uid://cuk8bcy3hgkmp" path="res://Models/Lamp/Diffuse.png" id="2_i6rgh"]
 [ext_resource type="Texture2D" uid="uid://qq4qgvbh012k" path="res://Models/Lamp/Emission.png" id="3_owa6f"]
 [ext_resource type="Texture2D" uid="uid://dxyqxnckru6fq" path="res://Models/Lamp/Normal.png" id="5_rk2p1"]

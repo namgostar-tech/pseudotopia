@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://bpspuqhjjmrpr"]
 
-[ext_resource type="Script" path="res://Scenes/Apartment/Reception/GlassDoor/glass_door.gd" id="1_mqmnf"]
+[ext_resource type="Script" uid="uid://dfpkvwhameoab" path="res://Scenes/Apartment/Reception/GlassDoor/glass_door.gd" id="1_mqmnf"]
 [ext_resource type="Texture2D" uid="uid://ddbvpwxnywbk8" path="res://Scenes/Apartment/Reception/GlassDoor/GlassDoor.png" id="2_fbgm4"]
 [ext_resource type="ArrayMesh" uid="uid://cm1qfn5ofafgn" path="res://Scenes/Apartment/Reception/GlassDoor/GlassDoor.obj" id="3_0yx3q"]
 [ext_resource type="ArrayMesh" uid="uid://b3mejnoywt0so" path="res://Scenes/Apartment/Reception/GlassDoor/GlassWindow.obj" id="4_jtl26"]

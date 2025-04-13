@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://byinvtik0r10"]
 
-[ext_resource type="Script" path="res://Entities/Eyes1/eyes_1.gd" id="1_l5bmf"]
+[ext_resource type="Script" uid="uid://ced2rwnepa42t" path="res://Entities/Eyes1/eyes_1.gd" id="1_l5bmf"]
 [ext_resource type="ArrayMesh" uid="uid://bg7s8v7y7lhwg" path="res://Entities/Eyes1/Eyes1.obj" id="2_hc0c7"]
 [ext_resource type="Texture2D" uid="uid://cf2wvixeb378u" path="res://Entities/Eyes1/eyes1.png" id="3_rk8uv"]
 
@@ -42,8 +42,8 @@ tracks/0/keys = {
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_f8nm3"]
 _data = {
-"RESET": SubResource("Animation_wljhy"),
-"blink": SubResource("Animation_ux6gu")
+&"RESET": SubResource("Animation_wljhy"),
+&"blink": SubResource("Animation_ux6gu")
 }
 
 [node name="Eyes1" type="Node3D"]

@@ -72,6 +72,20 @@ var task_templates : Dictionary =  {
 		"scene": "data_center",
 		"dependencies": [],
 		"required_for_travel": false
+	},
+	"wait_for_instruction": {
+		"name": "Wait for Further Instruction",
+		"description": "Take this time to slop on 'Sloppr', relax, or explore.",
+		"scene": "data_center",
+		"dependencies": [],
+		"required_for_travel": false
+	},
+	"check_on_employee": {
+		"name": "Check on Employee #",
+		"description": "Check the cameras to see if this employee is on task or wasting time on Sloppr. (You may need to go find them if they are not visible on camera.)",
+		"scene": "data_center",
+		"dependencies": [],
+		"required_for_travel": false
 	}
 }
 
@@ -87,6 +101,7 @@ func clear_tasks():
 	next_instance_id = 0
 
 func create_task_instance(template_id, custom_data = {}):
+	var first_incomplete = TaskManager.get_first_incomplete_task()
 	if task_templates.has(template_id):
 		var template = task_templates[template_id].duplicate()
 		var instance_id = generate_unique_id()
@@ -97,6 +112,8 @@ func create_task_instance(template_id, custom_data = {}):
 			template[key] = custom_data[key]
 		active_task_instances[instance_id] = template
 		print("Task instance created:", template_id, " ID: ", instance_id, " Data:", custom_data)
+		if !first_incomplete:
+			get_tree().current_scene.player.NOTIFICATION.task_notify()
 		return instance_id
 	else:
 		printerr("Error: Task template not found: ", template_id)
