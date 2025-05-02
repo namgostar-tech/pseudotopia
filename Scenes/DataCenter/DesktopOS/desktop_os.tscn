@@ -64,7 +64,6 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="LockScreen" parent="." instance=ExtResource("1_tuurg")]
-visible = false
 layout_mode = 1
 
 [node name="ExpandButton" type="Button" parent="."]
@@ -80,6 +79,7 @@ grow_horizontal = 0
 text = "+"
 
 [node name="Panel" type="PanelContainer" parent="."]
+visible = false
 layout_mode = 1
 anchors_preset = 3
 anchor_left = 1.0
