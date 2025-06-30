@@ -14,6 +14,8 @@ var clocked_in_at : Vector2
 
 var worker_array : Array[Worker]
 var workers_to_be_checked_on : Array[Worker]
+var worker_to_check : Worker
+var has_checked_floor : bool = false
 
 func _ready() -> void:
 	super._ready()
@@ -42,20 +44,32 @@ func employee_clocked_in():
 			break
 	if all_employees_clocked_in:
 		TaskManager.complete_task("check_in_employees")
-		TaskManager.complete_task("wait_for_instruction")
 		work_timer.start()
 		office_door.locked = false
 
 func new_work_task():
-	var worker_to_check = workers_to_be_checked_on.pick_random()
+	TaskManager.complete_task("wait_for_instruction")
+	worker_to_check = workers_to_be_checked_on.pick_random()
+	print("Called to check: " + str(worker_to_check))
 	workers_to_be_checked_on.erase(worker_to_check)
 	TaskManager.create_task_instance("check_on_employee", {
 		"worker_to_check" : worker_to_check
 	})
+	has_checked_floor = false
+	get_tree().current_scene.player.NOTIFICATION.task_notify()
+
+func worker_checked(on_task : bool):
+	worker_to_check = null
+	TaskManager.create_task_instance("wait_for_instruction")
+	TaskManager.complete_task("check_on_employee")
+	work_timer.start()
 
 func _process(delta: float) -> void:
 	super._process(delta)
 	buildings.global_position = player.global_position
+	if worker_to_check and server_room.current_floor == worker_to_check.worker_identity.stationed and worker_to_check.distance_to_work_station() < 4.0:
+		if worker_to_check.is_work_station_in_view() or server_room.player_on_floor:
+			has_checked_floor = true
 
 func task_completed(task_instance_id, correctly = true):
 	var task_instance = TaskManager.get_task_instance(task_instance_id)

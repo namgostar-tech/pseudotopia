@@ -51,6 +51,7 @@ grow_vertical = 2
 script = ExtResource("1_bg3vy")
 identities = Array[ExtResource("2_32430")]([ExtResource("3_o2im1"), ExtResource("4_pwqia"), ExtResource("5_4y357"), ExtResource("6_0ykbg")])
 empty_profile = ExtResource("2_f0us6")
+persistant = null
 default_size = Vector2(380, 275)
 default_pos = Vector2(205, 70)
 min_size = Vector2(380, 275)
@@ -174,11 +175,27 @@ text = "FLOOR 130"
 label_settings = SubResource("LabelSettings_td68q")
 
 [node name="ClockIn" type="Button" parent="Container"]
+visible = false
 layout_mode = 0
 offset_top = 154.0
 offset_right = 356.0
 offset_bottom = 185.0
 text = "Clock In"
+
+[node name="OnTask" type="Button" parent="Container"]
+layout_mode = 0
+offset_top = 154.0
+offset_right = 173.0
+offset_bottom = 185.0
+text = "On Task"
+
+[node name="OffTask" type="Button" parent="Container"]
+layout_mode = 0
+offset_left = 183.0
+offset_top = 154.0
+offset_right = 356.0
+offset_bottom = 185.0
+text = "Off Task"
 
 [node name="ClockOut" type="Button" parent="Container"]
 visible = false
@@ -205,6 +222,7 @@ offset_bottom = -10.0
 text = "Active Employees"
 
 [node name="ActiveEmployees" type="Panel" parent="Container"]
+visible = false
 layout_mode = 0
 offset_right = 356.0
 offset_bottom = 185.0
@@ -351,6 +369,12 @@ text = "#20449"
 horizontal_alignment = 2
 
 [connection signal="pressed" from="Container/ClockIn" to="." method="_on_clock_in_pressed"]
+[connection signal="mouse_entered" from="Container/OnTask" to="." method="_on_on_task_mouse_entered"]
+[connection signal="mouse_exited" from="Container/OnTask" to="." method="_on_on_task_mouse_exited"]
+[connection signal="pressed" from="Container/OnTask" to="." method="_on_on_task_pressed"]
+[connection signal="mouse_entered" from="Container/OffTask" to="." method="_on_off_task_mouse_entered"]
+[connection signal="mouse_exited" from="Container/OffTask" to="." method="_on_off_task_mouse_exited"]
+[connection signal="pressed" from="Container/OffTask" to="." method="_on_off_task_pressed"]
 [connection signal="focus_entered" from="Container/EmployeeID" to="." method="_on_employee_id_focus_entered"]
 [connection signal="gui_input" from="Container/EmployeeID" to="." method="_on_employee_id_gui_input"]
 [connection signal="text_changed" from="Container/EmployeeID" to="." method="_on_employee_id_text_changed"]

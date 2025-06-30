@@ -12,6 +12,7 @@ var current_floor : int
 var player : Player
 var elevator : Elevator
 var workstation : OperableInterface
+var player_on_floor : bool = false
 
 func _ready() -> void:
 	player = data_center.player
@@ -31,10 +32,12 @@ func to_floor(floor_int : int, on_ready : bool = false):
 func _on_area_3d_body_entered(body: Node3D) -> void:
 	if body == player:
 		to_floor(elevator.station_floor)
+		player_on_floor = true
 
 func _on_area_3d_body_exited(body: Node3D) -> void:
 	if body == player:
 		to_floor(workstation.desktop_os.server_room_floor_selected)
+		player_on_floor = false
 
 func get_quat_offset(int_seed: int) -> Quaternion:
 	if int_seed != 2:

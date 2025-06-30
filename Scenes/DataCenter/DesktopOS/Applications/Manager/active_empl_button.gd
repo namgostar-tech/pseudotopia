@@ -15,9 +15,13 @@ func _pressed() -> void:
 
 func _process(delta: float) -> void:
 	var clocked_in = false
-	for worker in get_tree().current_scene.worker_array:
+	for worker in get_tree().get_nodes_in_group("worker"):
 		if worker.worker_identity.worker_id == worker_identity.worker_id and worker.worker_identity.clocked_in:
 			clocked_in = true
+			if get_tree().current_scene.worker_to_check and get_tree().current_scene.worker_to_check.worker_identity.worker_id == worker_identity.worker_id:
+				name_label.text = worker_identity.l_name + ", " + worker_identity.f_name + " ⚠︎"
+			else:
+				name_label.text = worker_identity.l_name + ", " + worker_identity.f_name
 	visible = clocked_in
 	
 	

@@ -42,6 +42,12 @@ func pick_random_work_station():
 		var array_scope : int = work_stations.get_child(1).get_child_count() - 1
 		work_station = work_stations.get_child(1).get_child(randi_range(0, array_scope))
 
+func distance_to_work_station() -> float:
+	return global_position.distance_to(work_station.global_position)
+
+func is_work_station_in_view() -> bool:
+	return work_station and work_station.get_parent().name == "ServerWorkStationsInView"
+
 func _process(delta: float) -> void:
 	if !get_tree().current_scene.clocked_in or worker_identity and worker_identity.on_station_floor and server_room.current_floor != worker_identity.stationed:
 		hide()

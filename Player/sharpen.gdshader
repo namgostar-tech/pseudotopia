@@ -4,13 +4,13 @@ render_mode unshaded;
 uniform sampler2D screen_tex : hint_screen_texture, filter_nearest, repeat_disable;
 
 // Blur Sharp
-uniform float blur_sharp: hint_range(-10.0, 5.0, 0.1) = 0.0;
-uniform float pixel: hint_range(1.0, 5.0, 0.1) = 1.0;
+uniform float blur_sharp = 0.0;
+uniform float pixel = 1.0;
 
 // Noise, Saturation, and Temperature Controls
 uniform float noise: hint_range(0.0, 1.0, 0.01) = 0.0;
-uniform float saturation: hint_range(0.0, 2.0, 0.1) = 1.0;
-uniform float temperature: hint_range(0.0, 2.0, 0.1) = 1.0;
+uniform float saturation = 1.0;
+uniform float temperature = 1.0;
 
 // Revised pseudo-random function using a 3D vector (screen UV + TIME) for reduced tiling.
 float rand(vec3 co) {

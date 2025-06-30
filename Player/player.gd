@@ -53,6 +53,7 @@ var hand_bobbing_vector : Vector2
 var head_bobbing_index : float = 0.0
 var curr_event : InputEvent
 var food_tween : Tween
+var anxiety : float = 0.0
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -132,7 +133,26 @@ func on_player_interaction(interactable):
 
 func play_footstep_noise():
 	FOOTSTEP_PLAYER.play()
-	
+
+var time_accumulator := 0.0
+
+func get_sine_variation(base_value: float, factor: float, delta: float) -> float:
+	time_accumulator += delta
+	var variation := sin(time_accumulator) * factor
+	return base_value + variation
+
+func _process(delta):
+	var anxiety_sine_var = get_sine_variation(anxiety, anxiety * 0.3, delta * 5)
+	SHARPEN.material["shader_parameter/blur_sharp"] = remap(anxiety_sine_var, 0.0, 1.0, -1.0, -5.0)
+	SHARPEN.material["shader_parameter/pixel"] = remap(anxiety, 0.0, 1.0, 1.0, 3.0)
+	SHARPEN.material["shader_parameter/saturation"] = remap(anxiety_sine_var, 0.0, 1.0, 1.0, 0.3)
+	SHARPEN.material["shader_parameter/temperature"] = remap(anxiety_sine_var, 0.0, 1.0, 1.0, 0.8)
+
+func add_anxiety(add_level : float):
+	var new_level = anxiety + add_level
+	anxiety = new_level + add_level
+	var tween = get_tree().create_tween().set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
+	tween.tween_property(self, "anxiety", anxiety, new_level)
 
 func _physics_process(delta):
 	Global.debug.add_property("Velocity","%.2f" % velocity.length(), 2)

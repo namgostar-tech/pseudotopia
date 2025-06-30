@@ -12,12 +12,16 @@ extends Application
 @onready var station: Label = $Container/Station
 @onready var clock_in: Button = $Container/ClockIn
 @onready var clock_out: Button = $Container/ClockOut
+@onready var on_task: Button = $Container/OnTask
+@onready var off_task: Button = $Container/OffTask
 @onready var active_employees: Panel = $Container/ActiveEmployees
 
 @export var identities : Array[WorkerIdentity]
 @export var empty_profile : Texture2D
 
 var currently_selected_index = -1
+
+var attempts_left : int = 2
 
 func populate_identity():
 	var index : int = -1
@@ -48,12 +52,21 @@ func populate_identity():
 			employed_or_terminated.text = "TERMINATED"
 			employed_or_terminated.label_settings.font_color = Color.LIGHT_CORAL
 			station.hide()
-		if identities[index].clocked_in:
+		var worker_to_check = get_tree().current_scene.worker_to_check
+		if worker_to_check and worker_to_check.worker_identity == identities[index]:
 			clock_in.hide()
-			clock_out.show()
-		else:
-			clock_in.show()
 			clock_out.hide()
+			on_task.show()
+			off_task.show()
+		else:
+			on_task.hide()
+			off_task.hide()
+			if identities[index].clocked_in:
+				clock_in.hide()
+				clock_out.show()
+			else:
+				clock_in.show()
+				clock_out.hide()
 		return update_workers_identity(index)
 	else:
 		currently_selected_index = -1
@@ -76,7 +89,19 @@ func update_workers_identity(index):
 				print("Found match")
 				print(worker.worker_identity.stationed)
 				return worker
-				
+
+func _process(delta: float) -> void:
+	if get_tree().current_scene.has_checked_floor:
+		on_task.disabled = false
+		off_task.disabled = false
+	else:
+		on_task.disabled = true
+		off_task.disabled = true
+		if desktop_os.mouse_over and Input.is_action_just_pressed("ui_accept"):
+			desktop_os.warn("Please check before\nmaking your selection.")
+	if Input.is_action_just_pressed("ui_accept") and desktop_os.mouse_over == null:
+		desktop_os.unwarn()
+
 func _on_clock_in_pressed() -> void:
 	if currently_selected_index != -1:
 		identities[currently_selected_index].clocked_in = true
@@ -97,3 +122,47 @@ func _on_employee_id_gui_input(event: InputEvent) -> void:
 
 func _on_employee_id_focus_entered() -> void:
 	employee_id_lineedit.text = ""
+
+func _on_on_task_mouse_entered() -> void:
+	desktop_os.mouse_over = on_task
+
+func _on_off_task_mouse_entered() -> void:
+	desktop_os.mouse_over = off_task
+
+func _on_on_task_mouse_exited() -> void:
+	desktop_os.mouse_over = null
+
+func _on_off_task_mouse_exited() -> void:
+	desktop_os.mouse_over = null
+	
+func _on_on_task_pressed() -> void:
+	var worker_to_check = get_tree().current_scene.worker_to_check
+	if worker_to_check and worker_to_check.slopping:
+		incorrect_choice_made()
+	else:
+		correct_choice_made(true)
+
+func _on_off_task_pressed() -> void:
+	var worker_to_check = get_tree().current_scene.worker_to_check
+	if worker_to_check and !worker_to_check.slopping:
+		incorrect_choice_made()
+	else:
+		correct_choice_made(false)
+
+func incorrect_choice_made():
+	match attempts_left:
+		2:
+			desktop_os.warn("That's incorrect.\nTry again.")
+		1:
+			desktop_os.warn("That's still incorrect.\nTry one more time.")
+		0:
+			desktop_os.warn("Log out.")
+	attempts_left -= 1
+	get_tree().current_scene.player.add_anxiety(0.333)
+	populate_identity()
+
+func correct_choice_made(is_worker_on_task):
+	desktop_os.warn("That's correct.")
+	attempts_left = 2
+	get_tree().current_scene.worker_checked(is_worker_on_task)
+	populate_identity()

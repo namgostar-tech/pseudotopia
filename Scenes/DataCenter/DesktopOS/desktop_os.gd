@@ -6,6 +6,7 @@ extends Control
 @onready var application_button_container: GridContainer = $HomeScreen/ApplicationButtonContainer
 @onready var applications: Control = $Applications
 @onready var task_bar_container: HBoxContainer = $HomeScreen/TaskBar/TaskBarContainer
+@onready var warning: Label = $Warning
 
 @export var application_container : PackedScene
 @export var clock_application : PackedScene
@@ -13,6 +14,7 @@ extends Control
 var os_time : Vector2
 var time_string : String
 var am_pm : String = "AM"
+var mouse_over : Control
 
 var server_room_floor_selected : int = 2
 
@@ -24,6 +26,14 @@ func _ready():
 		if child is ApplicationButton:
 			child.application_pressed.connect(open_application)
 	open_application_from_packed_scene(clock_application)
+
+func warn(warning_text):
+	warning.show()
+	warning.global_position = get_global_mouse_position()
+	warning.text = warning_text
+
+func unwarn():
+	warning.hide()
 
 func open_application_from_packed_scene(packed_scene):
 	var new_application_container : ApplicationContainer = application_container.instantiate()

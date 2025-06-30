@@ -1,4 +1,4 @@
-[gd_scene load_steps=101 format=3 uid="uid://cobee80x8gcq"]
+[gd_scene load_steps=102 format=3 uid="uid://cobee80x8gcq"]
 
 [ext_resource type="Script" uid="uid://bp5vfxh3j4pae" path="res://Scenes/DataCenter/data_center.gd" id="1_ojx6b"]
 [ext_resource type="PackedScene" uid="uid://yyj8cyp2e5ay" path="res://Player/player.tscn" id="2_cvprb"]
@@ -59,6 +59,7 @@
 [ext_resource type="PackedScene" uid="uid://b6138jh81ltgd" path="res://Models/Human/LoganHoffman/LoganHoffman.tscn" id="56_8qtfi"]
 [ext_resource type="Resource" uid="uid://bnhpkq8w1vmq0" path="res://Entities/Human/Worker/Identities/WesleyShaw.tres" id="57_1xyq7"]
 [ext_resource type="PackedScene" uid="uid://dwi4w4du54bv5" path="res://Models/Human/WesleyShaw/WesleyShaw.tscn" id="58_04jy2"]
+[ext_resource type="PackedScene" uid="uid://b32u56wkcqspr" path="res://Entities/Sentinel/Sentinel.tscn" id="60_des7w"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_513t3"]
 sky_top_color = Color(0.298089, 0.32032, 0.352071, 1)
@@ -1306,16 +1307,16 @@ work_stations = NodePath("../ServerWorkStations")
 
 [node name="Skeleton3D" parent="JakeMiller/Placeholder/metarig" index="0"]
 bones/1/rotation = Quaternion(-0.0644764, 0, 0, 0.997919)
-bones/2/rotation = Quaternion(-0.0742195, 0, 0, 0.997242)
-bones/3/rotation = Quaternion(-0.000757841, 0, 0, 1)
+bones/2/rotation = Quaternion(-0.0733478, -6.64184e-20, -1.45159e-18, 0.997306)
+bones/3/rotation = Quaternion(-0.00139613, -3.21974e-20, 1.06614e-18, 0.999999)
 bones/4/rotation = Quaternion(0.201738, 0, 0, 0.97944)
-bones/5/rotation = Quaternion(-0.0904222, 0, 0, 0.995904)
+bones/5/rotation = Quaternion(-0.0892236, -5.54943e-19, -1.91044e-18, 0.996012)
 bones/6/rotation = Quaternion(-0.093712, 0, 0, 0.995599)
-bones/8/rotation = Quaternion(-0.608846, -0.339326, -0.362388, 0.61874)
+bones/8/rotation = Quaternion(-0.609828, -0.337561, -0.364083, 0.617742)
 bones/9/rotation = Quaternion(-0.331426, 0.703774, -0.503358, 0.376151)
 bones/10/rotation = Quaternion(0.181814, 0.00134158, -0.0405032, 0.982498)
 bones/11/rotation = Quaternion(-0.0250467, -0.00355399, -0.0281866, 0.999283)
-bones/12/rotation = Quaternion(-0.608846, 0.339326, 0.362388, 0.61874)
+bones/12/rotation = Quaternion(-0.609828, 0.337561, 0.364083, 0.617742)
 bones/13/rotation = Quaternion(0.331426, 0.703774, -0.503358, -0.376151)
 bones/14/rotation = Quaternion(0.181814, -0.0013416, 0.0405032, 0.982498)
 bones/15/rotation = Quaternion(-0.0250467, 0.00355388, 0.0281864, 0.999283)
@@ -1332,16 +1333,16 @@ bones/28/rotation = Quaternion(-2.08134e-08, 0.961249, -0.275682, 7.25723e-08)
 bones/29/rotation = Quaternion(-0.679706, 0.679706, -0.194936, -0.194936)
 
 [node name="Cube_Cube_006" parent="JakeMiller/Placeholder/metarig/Skeleton3D" index="0"]
-transform = Transform3D(0.491926, 9.31323e-09, 1.86264e-09, 1.9617e-09, -0.00523791, -0.491898, -9.29287e-09, 0.491898, -0.00523791, -1.11759e-08, 0.96202, -0.00650214)
+transform = Transform3D(0.491926, 9.31323e-09, 1.86264e-09, 1.98844e-09, -0.0066538, -0.491881, -9.28718e-09, 0.491881, -0.0066538, -1.11759e-08, 0.962082, -0.00826111)
 
 [node name="BoneAttachment3D" parent="JakeMiller/Placeholder/metarig/Skeleton3D" index="4"]
-transform = Transform3D(-0.999285, -0.0376125, 0.00369068, 0.0377931, -0.994469, 0.0979945, -1.56322e-05, 0.0980639, 0.99518, -0.268639, 1.04483, -0.0488328)
+transform = Transform3D(-0.999483, -0.0320057, 0.0031355, 0.0321587, -0.994711, 0.0975448, -3.16743e-06, 0.0975951, 0.995226, -0.265477, 1.04346, -0.0487303)
 
 [node name="AnimationTree" parent="JakeMiller" index="3"]
 parameters/slopping/add_amount = 0.0
 
 [node name="BeehaveTree" parent="JakeMiller" index="4" node_paths=PackedStringArray("blackboard")]
-blackboard = NodePath("@Node@84323")
+blackboard = NodePath("@Node@224371")
 
 [node name="WalkToOpenDoorFromOutside" parent="JakeMiller/BeehaveTree/SelectorReactiveComposite/WalkToCheckIn" index="1" node_paths=PackedStringArray("target")]
 target = NodePath("../../../../../OpenDoorFromOutsideStation")
@@ -1370,16 +1371,16 @@ work_stations = NodePath("../ServerWorkStations")
 
 [node name="Skeleton3D" parent="SeanStewart/Placeholder/metarig" index="0"]
 bones/1/rotation = Quaternion(-0.0644764, 0, 0, 0.997919)
-bones/2/rotation = Quaternion(-0.0742195, 0, 0, 0.997242)
-bones/3/rotation = Quaternion(-0.000757841, 0, 0, 1)
+bones/2/rotation = Quaternion(-0.0733478, -6.64184e-20, -1.45159e-18, 0.997306)
+bones/3/rotation = Quaternion(-0.00139613, -3.21974e-20, 1.06614e-18, 0.999999)
 bones/4/rotation = Quaternion(0.201738, 0, 0, 0.97944)
-bones/5/rotation = Quaternion(-0.0904222, 0, 0, 0.995904)
+bones/5/rotation = Quaternion(-0.0892236, -5.54943e-19, -1.91044e-18, 0.996012)
 bones/6/rotation = Quaternion(-0.093712, 0, 0, 0.995599)
-bones/8/rotation = Quaternion(-0.608846, -0.339326, -0.362388, 0.61874)
+bones/8/rotation = Quaternion(-0.609828, -0.337561, -0.364083, 0.617742)
 bones/9/rotation = Quaternion(-0.331426, 0.703774, -0.503358, 0.376151)
 bones/10/rotation = Quaternion(0.181814, 0.00134158, -0.0405032, 0.982498)
 bones/11/rotation = Quaternion(-0.0250467, -0.00355399, -0.0281866, 0.999283)
-bones/12/rotation = Quaternion(-0.608846, 0.339326, 0.362388, 0.61874)
+bones/12/rotation = Quaternion(-0.609828, 0.337561, 0.364083, 0.617742)
 bones/13/rotation = Quaternion(0.331426, 0.703774, -0.503358, -0.376151)
 bones/14/rotation = Quaternion(0.181814, -0.0013416, 0.0405032, 0.982498)
 bones/15/rotation = Quaternion(-0.0250467, 0.00355388, 0.0281864, 0.999283)
@@ -1396,16 +1397,16 @@ bones/28/rotation = Quaternion(-2.08134e-08, 0.961249, -0.275682, 7.25723e-08)
 bones/29/rotation = Quaternion(-0.679706, 0.679706, -0.194936, -0.194936)
 
 [node name="Cube_Cube_006" parent="SeanStewart/Placeholder/metarig/Skeleton3D" index="0"]
-transform = Transform3D(0.491926, 9.31323e-09, 1.86264e-09, 1.9617e-09, -0.00523791, -0.491898, -9.29287e-09, 0.491898, -0.00523791, -1.11759e-08, 0.96202, -0.00650214)
+transform = Transform3D(0.491926, 9.31323e-09, 1.86264e-09, 1.98844e-09, -0.0066538, -0.491881, -9.28718e-09, 0.491881, -0.0066538, -1.11759e-08, 0.962082, -0.00826111)
 
 [node name="BoneAttachment3D" parent="SeanStewart/Placeholder/metarig/Skeleton3D" index="4"]
-transform = Transform3D(-0.999285, -0.0376125, 0.00369068, 0.0377931, -0.994469, 0.0979945, -1.56322e-05, 0.0980639, 0.99518, -0.268639, 1.04483, -0.0488328)
+transform = Transform3D(-0.999483, -0.0320057, 0.0031355, 0.0321587, -0.994711, 0.0975448, -3.16743e-06, 0.0975951, 0.995226, -0.265477, 1.04346, -0.0487303)
 
 [node name="AnimationTree" parent="SeanStewart" index="3"]
 parameters/slopping/add_amount = 0.0
 
 [node name="BeehaveTree" parent="SeanStewart" index="4" node_paths=PackedStringArray("blackboard")]
-blackboard = NodePath("@Node@84324")
+blackboard = NodePath("@Node@224372")
 
 [node name="IsPlayerOrWorkerClockedIn" parent="SeanStewart/BeehaveTree/SelectorReactiveComposite" index="0" node_paths=PackedStringArray("worker")]
 worker = NodePath("../../../../JakeMiller")
@@ -1437,16 +1438,16 @@ work_stations = NodePath("../ServerWorkStations")
 
 [node name="Skeleton3D" parent="LoganHoffman/Placeholder/metarig" index="0"]
 bones/1/rotation = Quaternion(-0.0644764, 0, 0, 0.997919)
-bones/2/rotation = Quaternion(-0.0742195, 0, 0, 0.997242)
-bones/3/rotation = Quaternion(-0.000757841, 0, 0, 1)
+bones/2/rotation = Quaternion(-0.0733478, -6.64184e-20, -1.45159e-18, 0.997306)
+bones/3/rotation = Quaternion(-0.00139613, -3.21974e-20, 1.06614e-18, 0.999999)
 bones/4/rotation = Quaternion(0.201738, 0, 0, 0.97944)
-bones/5/rotation = Quaternion(-0.0904222, 0, 0, 0.995904)
+bones/5/rotation = Quaternion(-0.0892236, -5.54943e-19, -1.91044e-18, 0.996012)
 bones/6/rotation = Quaternion(-0.093712, 0, 0, 0.995599)
-bones/8/rotation = Quaternion(-0.608846, -0.339326, -0.362388, 0.61874)
+bones/8/rotation = Quaternion(-0.609828, -0.337561, -0.364083, 0.617742)
 bones/9/rotation = Quaternion(-0.331426, 0.703774, -0.503358, 0.376151)
 bones/10/rotation = Quaternion(0.181814, 0.00134158, -0.0405032, 0.982498)
 bones/11/rotation = Quaternion(-0.0250467, -0.00355399, -0.0281866, 0.999283)
-bones/12/rotation = Quaternion(-0.608846, 0.339326, 0.362388, 0.61874)
+bones/12/rotation = Quaternion(-0.609828, 0.337561, 0.364083, 0.617742)
 bones/13/rotation = Quaternion(0.331426, 0.703774, -0.503358, -0.376151)
 bones/14/rotation = Quaternion(0.181814, -0.0013416, 0.0405032, 0.982498)
 bones/15/rotation = Quaternion(-0.0250467, 0.00355388, 0.0281864, 0.999283)
@@ -1463,16 +1464,16 @@ bones/28/rotation = Quaternion(-2.08134e-08, 0.961249, -0.275682, 7.25723e-08)
 bones/29/rotation = Quaternion(-0.679706, 0.679706, -0.194936, -0.194936)
 
 [node name="Cube_Cube_006" parent="LoganHoffman/Placeholder/metarig/Skeleton3D" index="0"]
-transform = Transform3D(0.491926, 9.31323e-09, 1.86264e-09, 1.9617e-09, -0.00523791, -0.491898, -9.29287e-09, 0.491898, -0.00523791, -1.11759e-08, 0.96202, -0.00650214)
+transform = Transform3D(0.491926, 9.31323e-09, 1.86264e-09, 1.98844e-09, -0.0066538, -0.491881, -9.28718e-09, 0.491881, -0.0066538, -1.11759e-08, 0.962082, -0.00826111)
 
 [node name="BoneAttachment3D" parent="LoganHoffman/Placeholder/metarig/Skeleton3D" index="4"]
-transform = Transform3D(-0.999285, -0.0376125, 0.00369068, 0.0377931, -0.994469, 0.0979945, -1.56322e-05, 0.0980639, 0.99518, -0.268639, 1.04483, -0.0488328)
+transform = Transform3D(-0.999483, -0.0320057, 0.0031355, 0.0321587, -0.994711, 0.0975448, -3.16743e-06, 0.0975951, 0.995226, -0.265477, 1.04346, -0.0487303)
 
 [node name="AnimationTree" parent="LoganHoffman" index="3"]
 parameters/slopping/add_amount = 0.0
 
 [node name="BeehaveTree" parent="LoganHoffman" index="4" node_paths=PackedStringArray("blackboard")]
-blackboard = NodePath("@Node@84325")
+blackboard = NodePath("@Node@224373")
 
 [node name="IsPlayerOrWorkerClockedIn" parent="LoganHoffman/BeehaveTree/SelectorReactiveComposite" index="0" node_paths=PackedStringArray("worker")]
 worker = NodePath("../../../../SeanStewart")
@@ -1504,16 +1505,16 @@ work_stations = NodePath("../ServerWorkStations")
 
 [node name="Skeleton3D" parent="WesleyShaw/Placeholder/metarig" index="0"]
 bones/1/rotation = Quaternion(-0.0644764, 0, 0, 0.997919)
-bones/2/rotation = Quaternion(-0.0742195, 0, 0, 0.997242)
-bones/3/rotation = Quaternion(-0.000757841, 0, 0, 1)
+bones/2/rotation = Quaternion(-0.0733478, -6.64184e-20, -1.45159e-18, 0.997306)
+bones/3/rotation = Quaternion(-0.00139613, -3.21974e-20, 1.06614e-18, 0.999999)
 bones/4/rotation = Quaternion(0.201738, 0, 0, 0.97944)
-bones/5/rotation = Quaternion(-0.0904222, 0, 0, 0.995904)
+bones/5/rotation = Quaternion(-0.0892236, -5.54943e-19, -1.91044e-18, 0.996012)
 bones/6/rotation = Quaternion(-0.093712, 0, 0, 0.995599)
-bones/8/rotation = Quaternion(-0.608846, -0.339326, -0.362388, 0.61874)
+bones/8/rotation = Quaternion(-0.609828, -0.337561, -0.364083, 0.617742)
 bones/9/rotation = Quaternion(-0.331426, 0.703774, -0.503358, 0.376151)
 bones/10/rotation = Quaternion(0.181814, 0.00134158, -0.0405032, 0.982498)
 bones/11/rotation = Quaternion(-0.0250467, -0.00355399, -0.0281866, 0.999283)
-bones/12/rotation = Quaternion(-0.608846, 0.339326, 0.362388, 0.61874)
+bones/12/rotation = Quaternion(-0.609828, 0.337561, 0.364083, 0.617742)
 bones/13/rotation = Quaternion(0.331426, 0.703774, -0.503358, -0.376151)
 bones/14/rotation = Quaternion(0.181814, -0.0013416, 0.0405032, 0.982498)
 bones/15/rotation = Quaternion(-0.0250467, 0.00355388, 0.0281864, 0.999283)
@@ -1530,16 +1531,16 @@ bones/28/rotation = Quaternion(-2.08134e-08, 0.961249, -0.275682, 7.25723e-08)
 bones/29/rotation = Quaternion(-0.679706, 0.679706, -0.194936, -0.194936)
 
 [node name="Cube_Cube_006" parent="WesleyShaw/Placeholder/metarig/Skeleton3D" index="0"]
-transform = Transform3D(0.491926, 9.31323e-09, 1.86264e-09, 1.9617e-09, -0.00523791, -0.491898, -9.29287e-09, 0.491898, -0.00523791, -1.11759e-08, 0.96202, -0.00650214)
+transform = Transform3D(0.491926, 9.31323e-09, 1.86264e-09, 1.98844e-09, -0.0066538, -0.491881, -9.28718e-09, 0.491881, -0.0066538, -1.11759e-08, 0.962082, -0.00826111)
 
 [node name="BoneAttachment3D" parent="WesleyShaw/Placeholder/metarig/Skeleton3D" index="4"]
-transform = Transform3D(-0.999285, -0.0376125, 0.00369068, 0.0377931, -0.994469, 0.0979945, -1.56322e-05, 0.0980639, 0.99518, -0.268639, 1.04483, -0.0488328)
+transform = Transform3D(-0.999483, -0.0320057, 0.0031355, 0.0321587, -0.994711, 0.0975448, -3.16743e-06, 0.0975951, 0.995226, -0.265477, 1.04346, -0.0487303)
 
 [node name="AnimationTree" parent="WesleyShaw" index="3"]
 parameters/slopping/add_amount = 0.0
 
 [node name="BeehaveTree" parent="WesleyShaw" index="4" node_paths=PackedStringArray("blackboard")]
-blackboard = NodePath("@Node@84326")
+blackboard = NodePath("@Node@224374")
 
 [node name="IsPlayerOrWorkerClockedIn" parent="WesleyShaw/BeehaveTree/SelectorReactiveComposite" index="0" node_paths=PackedStringArray("worker")]
 worker = NodePath("../../../../LoganHoffman")
@@ -1678,6 +1679,15 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 29.7104, -13.544, -34.4513)
 
 [node name="WorkTimer" type="Timer" parent="."]
 wait_time = 5.0
+one_shot = true
+
+[node name="Sentinel" parent="." instance=ExtResource("60_des7w")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 36.5824, -0.219722, -17.4606)
+speed = null
+right_hand_spin_degrees = null
+left_hand_spin_degrees = null
+eye_texture_array = null
+aggression = null
 
 [connection signal="body_entered" from="NavigationRegion3D/ServerRoom/Area3D" to="NavigationRegion3D/ServerRoom" method="_on_area_3d_body_entered"]
 [connection signal="body_exited" from="NavigationRegion3D/ServerRoom/Area3D" to="NavigationRegion3D/ServerRoom" method="_on_area_3d_body_exited"]
