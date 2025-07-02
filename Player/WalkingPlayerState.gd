@@ -21,8 +21,6 @@ func physics_update(delta):
 	PLAYER.update_gravity(delta)
 	PLAYER.update_velocity(SPEED, ACCELERATION, DECELERATION, delta)
 	
-	PLAYER.update_animations(delta)
-	
 	set_animation_speed(SPEED, PLAYER.velocity.length(), TOP_ANIM_SPEED)
 	
 	if PLAYER.velocity.length() == 0.0:

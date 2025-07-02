@@ -1,9 +1,11 @@
-[gd_scene load_steps=7 format=3 uid="uid://b64ih2dp5iqp0"]
+[gd_scene load_steps=9 format=3 uid="uid://b64ih2dp5iqp0"]
 
 [ext_resource type="Script" uid="uid://cjku8dyv8ux7h" path="res://PhoneOS/HomeScreen/home_screen.gd" id="1_4n1my"]
 [ext_resource type="Texture2D" uid="uid://cv35begyamukd" path="res://PhoneOS/HomeScreen/Maps.png" id="1_8pamc"]
 [ext_resource type="Script" uid="uid://cayebslvcm8xf" path="res://PhoneOS/HomeScreen/app_button.gd" id="2_777p7"]
 [ext_resource type="PackedScene" uid="uid://dfe8kps2531v1" path="res://PhoneOS/Maps/Maps.tscn" id="4_5kor7"]
+[ext_resource type="PackedScene" uid="uid://d08khv2f1oo3j" path="res://PhoneOS/Sloppr/Sloppr.tscn" id="5_1aykq"]
+[ext_resource type="Texture2D" uid="uid://bb0tsbv3hy2mj" path="res://PhoneOS/HomeScreen/Sloppr.png" id="5_vhle6"]
 
 [sub_resource type="Gradient" id="Gradient_gkhwh"]
 colors = PackedColorArray(0.219425, 0.287104, 0.340959, 1, 0.517442, 0.649296, 0.712407, 1)
@@ -51,4 +53,12 @@ script = ExtResource("2_777p7")
 app_scene = ExtResource("4_5kor7")
 app_name = &"Maps"
 
+[node name="SlopprButton" type="TextureButton" parent="GridContainer"]
+layout_mode = 2
+texture_normal = ExtResource("5_vhle6")
+script = ExtResource("2_777p7")
+app_scene = ExtResource("5_1aykq")
+app_name = &"Sloppr"
+
 [connection signal="pressed" from="GridContainer/MapsButton" to="GridContainer/MapsButton" method="_on_pressed"]
+[connection signal="pressed" from="GridContainer/SlopprButton" to="GridContainer/SlopprButton" method="_on_pressed"]

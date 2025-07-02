@@ -20,7 +20,6 @@ func physics_update(delta):
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	PLAYER.update_gravity(delta)
 	PLAYER.update_velocity(SPEED, ACCELERATION, DECELERATION, delta)
-	PLAYER.update_animations(delta)
 	
 	set_animation_speed(SPEED, PLAYER.velocity.length(), TOP_ANIM_SPEED)
 	

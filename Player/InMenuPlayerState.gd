@@ -14,7 +14,6 @@ func enter(argument = null) -> void:
 	if argument.has("operable"):
 		operable = argument["operable"]
 	PLAYER.current_state = PLAYER.IN_MENU
-	#ANIMATION_TREE["parameters/Blend3/blend_amount"] = -1
 	PLAYER.can_interact = false
 	PLAYER.can_eat = false
 	match arg:
@@ -43,7 +42,6 @@ func physics_update(delta):
 	if !operable:
 		PLAYER.update_gravity(delta)
 		PLAYER.update_velocity(SPEED, ACCELERATION, DECELERATION, delta)
-		PLAYER.update_animations(delta)
 	PLAYER.velocity.x = 0
 	PLAYER.velocity.z = 0
 	

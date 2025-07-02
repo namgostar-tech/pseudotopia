@@ -1,4 +1,4 @@
-[gd_scene load_steps=160 format=3 uid="uid://bpu5f3ir3c2n7"]
+[gd_scene load_steps=161 format=3 uid="uid://bpu5f3ir3c2n7"]
 
 [ext_resource type="Script" uid="uid://bxmqlh5flf8j5" path="res://Scenes/Apartment/Apartment.gd" id="1_ctcc6"]
 [ext_resource type="Texture2D" uid="uid://dbcekuovda1n" path="res://Scenes/Apartment/ApartmentTexture.png" id="2_hxpil"]
@@ -74,6 +74,7 @@
 [ext_resource type="Texture2D" uid="uid://v66ba2as4uf0" path="res://Scenes/Apartment/Fence/Fence.png" id="73_aj1dg"]
 [ext_resource type="PackedScene" uid="uid://0ohvfsvq8veu" path="res://Scenes/Cafe/Lamppost/LamppostPlus.tscn" id="73_loucw"]
 [ext_resource type="Texture2D" uid="uid://prvqsvakowwl" path="res://Scenes/Apartment/Fence/BarbedWire.png" id="74_6fsk3"]
+[ext_resource type="PackedScene" uid="uid://b32u56wkcqspr" path="res://Entities/Sentinel/Sentinel.tscn" id="76_8vs7e"]
 [ext_resource type="PackedScene" uid="uid://wwng0jbmob26" path="res://Models/Charger/Charger.tscn" id="76_eygrb"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oydo7"]
@@ -2407,3 +2408,9 @@ transform = Transform3D(0.00212918, 0, 0.999997, 0, 1, 0, -0.999997, 0, 0.002129
 
 [node name="Charger" parent="." instance=ExtResource("76_eygrb")]
 transform = Transform3D(0.217036, 0, 0.976164, 0, 1, 0, -0.976164, 0, 0.217036, -4.66593, 145.878, 0.891969)
+
+[node name="Sentinel" parent="." instance=ExtResource("76_8vs7e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.42456, 145.001, 2.41842)
+
+[node name="Sentinel2" parent="." instance=ExtResource("76_8vs7e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.42456, 145.001, 0.279848)

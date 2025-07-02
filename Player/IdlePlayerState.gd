@@ -11,7 +11,6 @@ func enter(argument = null) -> void:
 	super.enter(argument)
 	PLAYER.current_state = PLAYER.IDLE
 	PLAYER.can_interact = true
-	#ANIMATION_TREE["parameters/TimeScale/scale"] = 0.0
 	hold_ready = false
 
 func update(delta):
@@ -24,8 +23,6 @@ func physics_update(delta):
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		PLAYER.update_gravity(delta)
 		PLAYER.update_velocity(SPEED, ACCELERATION, DECELERATION, delta)
-
-		PLAYER.update_animations(delta)
 		
 		if Input.is_action_just_pressed("crouch") and PLAYER.is_on_floor():
 			transition.emit("CrouchingPlayerState")

@@ -34,6 +34,6 @@ mesh = ExtResource("3_4ilsl")
 
 [node name="Camera3D" type="Camera3D" parent="Camera"]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 0)
-cull_mask = 1048573
+cull_mask = 1048557
 
 [node name="SubViewport" type="SubViewport" parent="."]

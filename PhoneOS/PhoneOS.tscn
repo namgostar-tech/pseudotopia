@@ -35,6 +35,7 @@ offset_right = 196.0
 offset_bottom = 356.0
 
 [node name="HomeScreen" parent="OSContainer" instance=ExtResource("3_jdvp5")]
+layout_mode = 0
 
 [node name="AppContainer" type="Control" parent="OSContainer"]
 layout_mode = 1
@@ -46,6 +47,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="LockScreen" parent="OSContainer" instance=ExtResource("2_aud40")]
+visible = false
 layout_mode = 1
 
 [node name="PhoneOverlay" type="TextureRect" parent="."]

@@ -26,14 +26,18 @@ extends CharacterBody3D
 @export var NOTIFICATION: Notification
 @export var FOOTSTEP_PLAYER : AudioStreamPlayer3D
 @export var SHARPEN: ColorRect
+@export var ANXIETY_METER: AnxietyMeter
+@export var JUMPSCARE_BLACKOUT: ColorRect
+@export var JUMPSCARE_TIMER: Timer
 
-enum {IDLE, WALKING, SPRINTING, CROUCHING, JUMPING, CLIMBING, OPERATING, IN_MENU}
+enum {IDLE, WALKING, SPRINTING, CROUCHING, JUMPING, CLIMBING, OPERATING, IN_MENU, JUMPSCARE}
 
 var operable : Operable = null
 var total_calories : float = 0.0
 var current_state : int = IDLE
 var current_animation : int = WALKING
 var looking_at_phone : bool = false
+var phone_in_hand : bool = false
 var eating : bool = false
 var can_interact : bool = false
 var can_eat : bool = false
@@ -147,12 +151,16 @@ func _process(delta):
 	SHARPEN.material["shader_parameter/pixel"] = remap(anxiety, 0.0, 1.0, 1.0, 3.0)
 	SHARPEN.material["shader_parameter/saturation"] = remap(anxiety_sine_var, 0.0, 1.0, 1.0, 0.3)
 	SHARPEN.material["shader_parameter/temperature"] = remap(anxiety_sine_var, 0.0, 1.0, 1.0, 0.8)
+	if HAND.get_child_count() > 0:
+		var item = HAND.get_child(0)
+		phone_in_hand = item is Phone
+	else:
+		phone_in_hand = false
 
 func add_anxiety(add_level : float):
-	var new_level = anxiety + add_level
-	anxiety = new_level + add_level
-	var tween = get_tree().create_tween().set_trans(Tween.TRANS_QUART).set_ease(Tween.EASE_OUT)
-	tween.tween_property(self, "anxiety", anxiety, new_level)
+	var new_level = clampf(anxiety + add_level, 0.0, 1.0)
+	anxiety = new_level
+	ANXIETY_METER.anxiety = anxiety
 
 func _physics_process(delta):
 	Global.debug.add_property("Velocity","%.2f" % velocity.length(), 2)
@@ -168,6 +176,11 @@ func _physics_process(delta):
 		tween_hand(HAND_REFERENCE, 0.21, 0)
 		
 	eating = Input.is_action_pressed("eat") and can_eat == true and HAND.get_child_count() > 0 and HAND.get_child(0) is Consumable
+	
+	var first_incomplete = TaskManager.get_first_incomplete_task()
+	if first_incomplete:
+		if first_incomplete["name"] != "Wait for Further Instruction":
+			add_anxiety(0.0001)
 
 func player_eat():
 	FOOD_REFERENCE.position.y = food_ref_at_start.y
@@ -202,7 +215,6 @@ func tween_hand(new_reference : Node3D, duration, hpi):
 		CAMERA.rotation = Vector3.ZERO
 		HAND.transform = new_reference.transform
 	
-
 func move_hand(new_reference : Node3D, time_mult, delta):
 	CAMERA.rotation.z = lerpf(CAMERA.rotation.z, 0.0, delta * 5)
 	CAMERA.rotation.x = lerpf(CAMERA.rotation.x, 0.0, delta * 5)
@@ -218,12 +230,12 @@ func open_eyes(duration : float):
 	await tween.finished
 	EYES_CLOSED.hide()
 	
-
-func close_eyes():
+func close_eyes(dying : bool = false):
 	EYES_CLOSED.show()
 	var tween = get_tree().create_tween().set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
 	tween.tween_property(EYES_CLOSED, "modulate", Color(1.0, 1.0, 1.0, 1.0), 1)
 	await tween.finished
+	get_tree().change_scene_to_file("res://Menus/DeathMenu.tscn")
 
 func update_gravity(delta) -> void:
 	velocity.y -= gravity * delta
@@ -266,27 +278,17 @@ func update_velocity(speed: float, acceleration: float, deceleration: float, del
 		if col.get_collider() is RigidBody3D:
 			col.get_collider().apply_impulse(-col.get_normal() * 10 * delta, col.get_position() - col.get_collider().global_position)
 
-func update_animations(delta) -> void:
-	pass
-	#var goto : int
-	#match current_state:
-		#IDLE or CROUCHING or JUMPING or CLIMBING or OPERATING or IN_MENU:
-			#goto = -1
-		#WALKING:
-			#goto = 0
-		#SPRINTING:
-			#goto = 1
-	#if current_state == CROUCHING or \
-	#current_state == JUMPING or \
-	#current_state == CLIMBING or \
-	#current_state == OPERATING or \
-	#current_state == IN_MENU:
-		#ANIMATION_TREE["active"] = false
-		#ANIMATION_TREE["parameters/Blend3/blend_amount"] = -1
-	#elif current_state != IDLE:
-		#ANIMATION_TREE["active"] = true
-		#ANIMATION_TREE["parameters/Blend3/blend_amount"] = move_toward(
-			#ANIMATION_TREE["parameters/Blend3/blend_amount"],
-			#goto,
-			#delta * 5
-		#)
+func jumpscare(target_position, target_rotation, delta):
+	if JUMPSCARE_TIMER.is_stopped():
+		JUMPSCARE_TIMER.start()
+		JUMPSCARE_TIMER.timeout.connect(end_jumpscare)
+	STATE_MACHINE.on_child_transition("JumpscarePlayerState")
+	CAMERA_CONTROLLER.global_position = lerp(CAMERA_CONTROLLER.global_position, target_position, delta * 10)
+	CAMERA_CONTROLLER.global_rotation_degrees = lerp(CAMERA_CONTROLLER.global_rotation_degrees, target_rotation, delta * 10)
+	CAMERA.rotation_degrees.z = lerpf(CAMERA.rotation_degrees.z, randf_range(-40.0, 40.0), delta * 20)
+
+func end_jumpscare():
+	JUMPSCARE_BLACKOUT.show()
+	ANXIETY_METER.flatline()
+	await get_tree().create_timer(3.0).timeout
+	close_eyes(true)

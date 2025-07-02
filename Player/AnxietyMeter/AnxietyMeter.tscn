@@ -1,0 +1,78 @@
+[gd_scene load_steps=11 format=3 uid="uid://okthmxanbmf"]
+
+[ext_resource type="Script" uid="uid://bcby63ngkoudl" path="res://Player/AnxietyMeter/anxiety_meter.gd" id="1_0oy35"]
+[ext_resource type="Texture2D" uid="uid://dwiqu5s58ytve" path="res://Player/AnxietyMeter/meter.png" id="2_t6aaj"]
+[ext_resource type="Texture2D" uid="uid://dmoi67fhjlhuj" path="res://Player/AnxietyMeter/exclamation.png" id="2_yubxy"]
+
+[sub_resource type="Gradient" id="Gradient_haklq"]
+interpolation_mode = 2
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0, 0.467662, 0.920398, 1)
+colors = PackedColorArray(0.583672, 1, 0.27, 1, 1, 0.84375, 0, 1, 1.03972, 0.425498, 0.000472259, 1, 1, 0.261719, 0.261719, 1)
+
+[sub_resource type="Gradient" id="Gradient_kxruq"]
+offsets = PackedFloat32Array(0.577114, 1)
+colors = PackedColorArray(1, 1, 1, 1, 1, 0.730469, 0.730469, 1)
+
+[sub_resource type="Gradient" id="Gradient_0oy35"]
+colors = PackedColorArray(0.47, 0.47, 0.47, 0, 1, 1, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_t6aaj"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.27451)
+
+[sub_resource type="Gradient" id="Gradient_yubxy"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.313726)
+
+[sub_resource type="Gradient" id="Gradient_ah2jd"]
+colors = PackedColorArray(0.47, 0.47, 0.47, 1, 1, 1, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_yrtex"]
+colors = PackedColorArray(0.47, 0.47, 0.47, 0.533333, 1, 1, 1, 0.0392157)
+
+[node name="AnxietyMeter" type="Control"]
+layout_mode = 3
+anchors_preset = 0
+scale = Vector2(3.855, 3.855)
+script = ExtResource("1_0oy35")
+beat_width = 0.705
+bump_height = 0.22
+line_color = SubResource("Gradient_haklq")
+overall_color = SubResource("Gradient_kxruq")
+
+[node name="Exclamation" type="Sprite2D" parent="."]
+position = Vector2(227.756, 68.2231)
+texture = ExtResource("2_yubxy")
+offset = Vector2(0.243851, 2.77691)
+
+[node name="TextureRect" type="TextureRect" parent="."]
+layout_mode = 1
+offset_right = 224.0
+offset_bottom = 128.0
+texture = ExtResource("2_t6aaj")
+
+[node name="Line2D" type="Line2D" parent="."]
+position = Vector2(87.1842, 65.2594)
+width = 2.0
+gradient = SubResource("Gradient_0oy35")
+
+[node name="Line2D2" type="Line2D" parent="Line2D"]
+width = 4.0
+gradient = SubResource("Gradient_t6aaj")
+
+[node name="Line2D3" type="Line2D" parent="Line2D"]
+width = 6.0
+gradient = SubResource("Gradient_yubxy")
+
+[node name="Pointer" type="Line2D" parent="."]
+position = Vector2(52.1401, 68.2231)
+rotation = 0.567232
+points = PackedVector2Array(0, 0, 21.815, 0)
+width = 3.0
+gradient = SubResource("Gradient_ah2jd")
+
+[node name="Pointer2" type="Line2D" parent="Pointer"]
+position = Vector2(1.82534, 0)
+scale = Vector2(0.934376, 1)
+points = PackedVector2Array(0, 0, 21.815, 0)
+width = 6.0
+gradient = SubResource("Gradient_yrtex")

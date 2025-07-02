@@ -7,6 +7,7 @@ extends Control
 @onready var lock_screen: Control = $OSContainer/LockScreen
 @onready var app_container: Control = $OSContainer/AppContainer
 @onready var time_label: Label = $TopBar/TimeLabel
+@onready var top_bar: Panel = $TopBar
 
 signal home_button_pressed
 
@@ -20,6 +21,10 @@ var am_pm : String = "AM"
 
 func _process(delta: float) -> void:
 	update_time_string()
+	if locked or (app_in_use and app_in_use.name == "Sloppr"):
+		top_bar.hide()
+	else:
+		top_bar.show()
 
 func update_time_string():
 	os_time = get_tree().current_scene.game_time

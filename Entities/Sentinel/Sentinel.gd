@@ -8,26 +8,46 @@ extends CharacterBody3D
 @onready var eye_sprite: AnimatedSprite3D = $Head/EyeSprite
 @onready var visible_on_screen_notifier_3d: VisibleOnScreenNotifier3D = $VisibleOnScreenNotifier3D
 @onready var ticking_sound: AudioStreamPlayer3D = $TickingSound
+@onready var right_wheel: MeshInstance3D = $Wheels/RightWheel
+@onready var left_wheel: MeshInstance3D = $Wheels/LeftWheel
+@onready var gpu_particles_3d: GPUParticles3D = $GPUParticles3D
+@onready var screen: Sprite3D = $Screen
+@onready var jumpscare_reference: Node3D = $JumpscareReference
 
-@export var pursuit_speed_2 : float = 3.0
-@export var pursuit_speed_3 : float = 3.0
-@export var retreat_speed : float = 1.5
+@export var pursuit_speed_2_min : float = 1.5
+@export var pursuit_speed_2_max : float = 1.5
+@export var pursuit_speed_3 : float = 2.5
+@export var retreat_speed : float = 1.2
 @export_range(-180.0, 180.0, 1.0) var right_hand_spin_degrees: float = 0.0
 @export_range(-180.0, 180.0, 1.0) var left_hand_spin_degrees: float = 0.0
+@export var aggression_0_screen_texture : Texture2D
+@export var aggression_1_screen_texture : Texture2D
+@export var aggression_2_screen_texture : Texture2D
+@export var aggression_3_screen_texture : Texture2D
+@export var aggression_0_glow_color : Color = Color.WHITE
+@export var aggression_1_glow_color : Color = Color.WHITE
+@export var aggression_2_glow_color : Color = Color.WHITE
+@export var aggression_3_glow_color : Color = Color.WHITE
 
-@export var eye_texture_array : Texture2DArray
+@onready var glow: Sprite3D = $Glow
 
 var camera: Camera3D
 var player: Player
 var initial_position: Vector3
+var initial_rotation: Vector3 = Vector3(0.0, 0.0, 0.0)
 
 # Timers and intervals for each hand
 var right_hand_timer: float = 0.0
 var right_hand_interval: float = 0.0
 var left_hand_timer: float = 0.0
 var left_hand_interval: float = 0.0
+var previous_y_rotation: float = 0.0
+var previous_position: Vector3
 
 @export var aggression : int = 0
+
+const WHEEL_RADIUS := 0.225
+const WHEEL_CIRCUMFERENCE := PI * WHEEL_RADIUS * 2  # ≈ 1.41372
 
 func _ready():
 	camera = get_viewport().get_camera_3d()
@@ -35,33 +55,101 @@ func _ready():
 	_init_hands()
 	eye_sprite.play()
 	initial_position = global_position
+	initial_rotation = global_rotation_degrees
+	previous_position = initial_position
+	previous_y_rotation = rotation.y
 
 func _process(delta: float) -> void:
+	if player.anxiety >= 0.85:
+		aggression = 3
+	elif player.anxiety >= 0.5:
+		aggression = 2
+	elif player.anxiety >= 0.2:
+		aggression = 1
+	else:
+		aggression = 0
+	
+	if player.current_state == player.JUMPSCARE:
+		player.jumpscare(jumpscare_reference.global_position, jumpscare_reference.global_rotation_degrees, delta)
+
 	if camera:
 		_update_hands(delta)
 		match aggression:
 			3:
 				if !visible_on_screen_notifier_3d.is_on_screen():
-					walk_to_position(player.global_position, false)
+					walk_to_position(player.global_position, false, pursuit_speed_3)
+					ticking_sound.stream_paused = false
+					if !ticking_sound.playing:
+						ticking_sound.play()
+					print(global_position.distance_to(player.global_position))
+					if global_position.distance_to(player.global_position) < 0.6:
+						player.jumpscare(jumpscare_reference.global_position, jumpscare_reference.global_rotation_degrees, delta)
+				else:
+					ticking_sound.stream_paused = true
+				hands.show()
+				eye_sprite.show()
+				gpu_particles_3d.show()
+				if aggression_3_screen_texture:
+					screen.texture = aggression_3_screen_texture
+				glow.material_override.albedo_color = aggression_3_glow_color
+				_face_camera_with_spin(head, 0)
+			2:
+				if !visible_on_screen_notifier_3d.is_on_screen():
+					walk_to_position(player.global_position, false, remap(player.anxiety, 0.5, 0.85, pursuit_speed_2_min, pursuit_speed_2_max))
 					ticking_sound.stream_paused = false
 					if !ticking_sound.playing:
 						ticking_sound.play()
 				else:
 					ticking_sound.stream_paused = true
-					walk_to_position(initial_position, true)
-				hands.show()
-				_face_camera_with_spin(head, 0)
-			2:
-				hands.show()
+					walk_to_position(initial_position, true, retreat_speed, true)
+				hands.hide()
+				eye_sprite.show()
+				gpu_particles_3d.show()
+				if aggression_2_screen_texture:
+					screen.texture = aggression_2_screen_texture
+				glow.material_override.albedo_color = aggression_2_glow_color
 				_face_camera_with_spin(head, 0)
 			1:
 				hands.hide()
+				eye_sprite.hide()
+				gpu_particles_3d.show()
+				if aggression_1_screen_texture:
+					screen.texture = aggression_1_screen_texture
+				glow.material_override.albedo_color = aggression_1_glow_color
 				_face_camera_with_spin(head, 0)
+				walk_to_position(initial_position, true, retreat_speed, true)
+				ticking_sound.stream_paused = true
 			0:
 				hands.hide()
+				eye_sprite.hide()
+				gpu_particles_3d.hide()
 				head.rotation_degrees = Vector3(0.0, -180.0, 0.0)
+				if aggression_0_screen_texture:
+					screen.texture = aggression_0_screen_texture
+				glow.material_override.albedo_color = aggression_0_glow_color
+				walk_to_position(initial_position, true, retreat_speed, true)
+				ticking_sound.stream_paused = true
 
-func walk_to_position(target_position : Vector3, snap_at_end : bool, min_distance : float = 0.06, target_rotation : Vector3 = Vector3(0.0, -90.0, 0.0)):
+func _physics_process(delta: float) -> void:
+	# ANGULAR Y ROTATION
+	var current_y_rotation = rotation.y
+	var delta_y_rotation = wrapf(current_y_rotation - previous_y_rotation, -PI, PI)
+	var angular_velocity_y = delta_y_rotation / delta
+
+	# FORWARD LINEAR SPEED
+	var displacement = global_position - previous_position
+	var forward_dir = transform.basis.z.normalized()  # Local +Z is forward in Godot
+	var forward_speed = -displacement.dot(forward_dir) / delta  # Negate so +speed = forward
+
+	_update_wheel_spin(delta, forward_speed, angular_velocity_y)
+	
+	# Update tracking vars
+	previous_y_rotation = current_y_rotation
+	previous_position = global_position
+	
+	gpu_particles_3d.draw_pass_1.material.set_shader_parameter("distance_fade", global_position.distance_to(player.global_position))
+
+func walk_to_position(target_position : Vector3, snap_at_end : bool, speed : float = 3, walk_backwards : bool = false, min_distance : float = 0.06, target_rotation : Vector3 = initial_rotation):
 	if global_position.distance_to(target_position) > min_distance or snap_at_end == false:
 		var direction = Vector3()
 		navigation.target_position = target_position
@@ -69,13 +157,16 @@ func walk_to_position(target_position : Vector3, snap_at_end : bool, min_distanc
 		direction = direction.normalized()
 		velocity = direction * speed
 		move_and_slide()
-		rotation.y = lerp_angle(rotation.y, atan2(velocity.x,velocity.z), .1)
+		if walk_backwards:
+			rotation.y = lerp_angle(rotation.y, atan2(velocity.x,velocity.z) + (PI), .1)
+		else:
+			rotation.y = lerp_angle(rotation.y, atan2(velocity.x,velocity.z), .1)
 		return false
 	else:
-		global_position = target_position
-		global_rotation = target_rotation
+		global_position = global_position.move_toward(target_position, get_physics_process_delta_time() * speed)
+		global_rotation_degrees = global_rotation_degrees.move_toward(target_rotation, get_physics_process_delta_time() * 180)
 		return true
-
+	
 func _face_camera_with_spin(node: Node3D, spin_degrees: float) -> void:
 	var to_camera = (camera.global_transform.origin - node.global_transform.origin).normalized()
 	node.look_at(camera.global_transform.origin, Vector3.UP)
@@ -125,3 +216,15 @@ func _reset_right_hand_interval():
 
 func _reset_left_hand_interval():
 	left_hand_interval = randf_range(0.2, 0.5)
+
+func _update_wheel_spin(delta: float, forward_speed: float, angular_velocity_y: float) -> void:
+	var axle_width = 0.5  # meters between wheels
+
+	var wheel_spin_from_linear = (forward_speed / WHEEL_CIRCUMFERENCE) * TAU
+	var wheel_spin_from_rotation = (angular_velocity_y * axle_width / 2.0) / WHEEL_CIRCUMFERENCE * TAU
+
+	var right_wheel_spin = (-wheel_spin_from_linear + wheel_spin_from_rotation) * delta
+	var left_wheel_spin  = (-wheel_spin_from_linear - wheel_spin_from_rotation) * delta
+
+	right_wheel.rotate_x(right_wheel_spin)
+	left_wheel.rotate_x(left_wheel_spin)

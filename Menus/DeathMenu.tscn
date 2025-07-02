@@ -1,0 +1,86 @@
+[gd_scene load_steps=6 format=3 uid="uid://8icy5kk2jdxd"]
+
+[ext_resource type="Script" uid="uid://dk34ou1aws1pg" path="res://Menus/death_menu.gd" id="1_l7ax7"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e7nmd"]
+bg_color = Color(0.0562916, 0.0562916, 0.0562916, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mp6ft"]
+
+[sub_resource type="SystemFont" id="SystemFont_kskoe"]
+font_names = PackedStringArray("Sans-Serif")
+font_stretch = 75
+
+[sub_resource type="Theme" id="Theme_fsme0"]
+default_font = SubResource("SystemFont_kskoe")
+Button/styles/hover = SubResource("StyleBoxFlat_e7nmd")
+Button/styles/normal = SubResource("StyleBoxEmpty_mp6ft")
+
+[node name="DeathMenu" type="Control"]
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -150.0
+offset_right = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_fsme0")
+script = ExtResource("1_l7ax7")
+
+[node name="TextureRect" type="TextureRect" parent="."]
+top_level = true
+z_index = -1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="Main" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -152.0
+offset_top = -38.0
+offset_right = 152.0
+offset_bottom = 38.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 12
+
+[node name="TryAgain" type="Button" parent="Main"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+text = "Try Again"
+
+[node name="MainMenu" type="Button" parent="Main"]
+custom_minimum_size = Vector2(0, 32)
+layout_mode = 2
+text = "Main Menu"
+
+[node name="EyesClosed" type="ColorRect" parent="."]
+visible = false
+modulate = Color(1, 1, 1, 0)
+top_level = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[connection signal="pressed" from="Main/TryAgain" to="." method="_on_enter_home_pressed"]
+[connection signal="pressed" from="Main/TryAgain" to="." method="_on_try_again_pressed"]
+[connection signal="pressed" from="Main/MainMenu" to="." method="_on_main_menu_pressed"]
+[connection signal="pressed" from="Main/MainMenu" to="." method="_on_new_game_pressed"]

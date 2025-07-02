@@ -13,7 +13,6 @@ func enter(argument = null) -> void:
 	previous_player_state = PLAYER.current_state
 	PLAYER.current_state = PLAYER.OPERATING
 	hold_ready = false
-	#ANIMATION_TREE["parameters/Blend3/blend_amount"] = -1
 	operable = argument["operable"]
 	PLAYER.operable = argument["operable"]
 	if !state_args.has("enter_duration"):
@@ -51,7 +50,6 @@ func exit(argument = null):
 	
 func physics_update(delta):
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-	PLAYER.update_animations(delta)
 	PLAYER.velocity = Vector3.ZERO
 
 	if Input.is_action_just_pressed("jump") and entering and in_position:

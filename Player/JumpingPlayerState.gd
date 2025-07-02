@@ -10,7 +10,6 @@ extends PlayerMovementState
 func enter(argument = null) -> void:
 	super.enter(argument)
 	PLAYER.current_state = PLAYER.JUMPING
-	#ANIMATION_TREE["parameters/TimeScale/scale"] = 0.0
 	PLAYER.velocity.y += JUMP_VELOCITY
 	PLAYER.can_interact = false
 	PLAYER.can_eat = false
@@ -23,7 +22,6 @@ func physics_update(delta):
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	PLAYER.update_gravity(delta)
 	PLAYER.update_velocity(SPEED * INPUT_MULTIPLIER, ACCELERATION, DECELERATION, delta)
-	PLAYER.update_animations(delta)
 	
 	if PLAYER.is_on_floor():
 		transition.emit("IdlePlayerState")

@@ -1,11 +1,13 @@
-[gd_scene load_steps=53 format=4 uid="uid://b32u56wkcqspr"]
+[gd_scene load_steps=57 format=4 uid="uid://b32u56wkcqspr"]
 
 [ext_resource type="Material" uid="uid://letqyvnv4e3i" path="res://Entities/Sentinel/Sentinel.tres" id="1_g638l"]
 [ext_resource type="Script" uid="uid://b2mag3ylmjwij" path="res://Entities/Sentinel/Sentinel.gd" id="1_yfb3o"]
 [ext_resource type="ArrayMesh" uid="uid://vtqhwte8w7lw" path="res://Entities/Sentinel/Body.obj" id="2_il0xc"]
 [ext_resource type="ArrayMesh" uid="uid://cjmxgy6ka7j43" path="res://Entities/Sentinel/RightWheel.obj" id="3_ukmwf"]
+[ext_resource type="Texture2D" uid="uid://b6dyqxxymlqnl" path="res://Entities/Sentinel/Screen/OrangeLight.png" id="3_yfb3o"]
 [ext_resource type="Texture2D" uid="uid://bcrqwrid10a1t" path="res://Entities/Sentinel/Eye/eyes.png" id="4_8cxlm"]
 [ext_resource type="ArrayMesh" uid="uid://c4ayuloe7kvqn" path="res://Entities/Sentinel/LeftWheel.obj" id="4_iu3bc"]
+[ext_resource type="Texture2D" uid="uid://uiwsa5l2sig" path="res://Entities/Sentinel/Screen/RedLight.png" id="4_tbrra"]
 [ext_resource type="ArrayMesh" uid="uid://dugovsclk6adp" path="res://Entities/Sentinel/Head.obj" id="5_ae8ia"]
 [ext_resource type="Texture2D" uid="uid://ciljme4u265ls" path="res://Entities/Sentinel/Hands/0001.png" id="6_wjm50"]
 [ext_resource type="Texture2D" uid="uid://brsrv8vyxtusw" path="res://Entities/Sentinel/Hands/0003.png" id="8_tbrra"]
@@ -20,9 +22,9 @@
 [ext_resource type="Texture2D" uid="uid://cdd244a56qo3y" path="res://Entities/Sentinel/CloudTest.png" id="20_5m1cu"]
 [ext_resource type="Texture2D" uid="uid://biqd6djdnxviw" path="res://Entities/Sentinel/Hands/0015.png" id="20_11xf3"]
 [ext_resource type="Texture2D" uid="uid://bc8xnqf2g7tr8" path="res://Entities/Sentinel/Hands/0017.png" id="22_0mabv"]
+[ext_resource type="Texture2D" uid="uid://betkmaknrs84b" path="res://Entities/Sentinel/Screen/GreenLight.png" id="22_kwpyb"]
+[ext_resource type="Texture2D" uid="uid://bv81jki1a6gw1" path="res://Entities/Sentinel/Screen/Glow.png" id="23_wjm50"]
 [ext_resource type="Texture2D" uid="uid://cjetocrsjo5a0" path="res://Entities/Sentinel/Hands/0019.png" id="24_id71x"]
-
-[sub_resource type="Texture2DArray" id="Texture2DArray_3svtp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_yfb3o"]
 radius = 0.26709
@@ -62,11 +64,14 @@ turbulence_influence_min = 0.0
 turbulence_influence_max = 0.01
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_kwpyb"]
+resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("19_kr5c7")
 shader_parameter/albedo_texture = ExtResource("20_5m1cu")
+shader_parameter/distance_fade = 1.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_wjm50"]
+resource_local_to_scene = true
 material = SubResource("ShaderMaterial_kwpyb")
 center_offset = Vector3(0, 0, -0.15)
 
@@ -247,10 +252,26 @@ fill = 1
 fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.8, 0.2)
 
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yfb3o"]
+resource_local_to_scene = true
+transparency = 1
+blend_mode = 1
+albedo_color = Color(0.992188, 0, 0, 1)
+albedo_texture = ExtResource("23_wjm50")
+texture_filter = 0
+
 [node name="Sentinel" type="CharacterBody3D"]
 script = ExtResource("1_yfb3o")
-eye_texture_array = SubResource("Texture2DArray_3svtp")
-aggression = 3
+pursuit_speed_2_min = 0.1
+pursuit_speed_2_max = 0.4
+aggression_0_screen_texture = ExtResource("22_kwpyb")
+aggression_1_screen_texture = ExtResource("22_kwpyb")
+aggression_2_screen_texture = ExtResource("3_yfb3o")
+aggression_3_screen_texture = ExtResource("4_tbrra")
+aggression_0_glow_color = Color(0.493805, 1, 0.332031, 1)
+aggression_1_glow_color = Color(0.494118, 1, 0.333333, 1)
+aggression_2_glow_color = Color(1, 0.691071, 0.253906, 1)
+aggression_3_glow_color = Color(1, 0.363281, 0.363281, 1)
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.425, 0)
@@ -273,18 +294,21 @@ process_material = SubResource("ParticleProcessMaterial_3svtp")
 draw_pass_1 = SubResource("QuadMesh_wjm50")
 
 [node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="."]
+layers = 16
 aabb = AABB(-0.275, 0, -0.275, 0.55, 2.825, 0.55)
 
 [node name="TickingSound" type="AudioStreamPlayer3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1103, 0)
 stream = SubResource("AudioStreamMP3_8cxlm")
 max_db = -4.19
+max_distance = 12.0
 
 [node name="HummingSound" type="AudioStreamPlayer3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1103, 0)
 stream = SubResource("AudioStreamMP3_3svtp")
 max_db = 6.0
 autoplay = true
+max_distance = 12.0
 
 [node name="Head" type="Node3D" parent="."]
 transform = Transform3D(-1, 0, -1.50996e-07, 0, 1, 0, 1.50996e-07, 0, -1, 0, 2.5, 0)
@@ -381,3 +405,28 @@ transform = Transform3D(4.361, 0, 0, 0, -1.90625e-07, 4.361, 0, -4.361, -1.90625
 modulate = Color(0, 0, 0, 1)
 texture_filter = 0
 texture = SubResource("GradientTexture2D_wjm50")
+
+[node name="Screen" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.87178, 0.117705)
+pixel_size = 0.0075
+shaded = true
+texture_filter = 0
+texture = ExtResource("22_kwpyb")
+
+[node name="Glow" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.87178, 0.134912)
+material_override = SubResource("StandardMaterial3D_yfb3o")
+shaded = true
+texture_filter = 0
+texture = ExtResource("23_wjm50")
+
+[node name="Glow2" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.87178, 0.148051)
+material_override = SubResource("StandardMaterial3D_yfb3o")
+pixel_size = 0.0175
+shaded = true
+texture_filter = 0
+texture = ExtResource("23_wjm50")
+
+[node name="JumpscareReference" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 0.806135, -0.591732, 0, 0.591732, 0.806135, 0, 1.86203, 0.97504)

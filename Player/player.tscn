@@ -1,4 +1,4 @@
-[gd_scene load_steps=71 format=3 uid="uid://yyj8cyp2e5ay"]
+[gd_scene load_steps=75 format=3 uid="uid://yyj8cyp2e5ay"]
 
 [ext_resource type="Script" uid="uid://c114y7m4vlt70" path="res://Player/player.gd" id="1_wdnj8"]
 [ext_resource type="Script" uid="uid://ixrme4whr12c" path="res://Player/InteractionRay.gd" id="2_q05cu"]
@@ -16,6 +16,7 @@
 [ext_resource type="Script" uid="uid://w0s48iui8tu2" path="res://Player/JumpingPlayerState.gd" id="9_vebri"]
 [ext_resource type="Script" uid="uid://cildqt7ep3fds" path="res://Inventory/Selector.gd" id="10_aeaei"]
 [ext_resource type="PackedScene" uid="uid://dwm1nfkthahg8" path="res://Inventory/item_viewer.tscn" id="11_p8liy"]
+[ext_resource type="Script" uid="uid://c3gyhoctwikbj" path="res://Player/jumpscare_player_state.gd" id="13_6pogt"]
 [ext_resource type="Script" uid="uid://5v0n2l06m4mv" path="res://Player/user_interface.gd" id="13_px8mj"]
 [ext_resource type="Script" uid="uid://qeabnqpnviwr" path="res://Player/ClimbingPlayerState.gd" id="14_ca6xu"]
 [ext_resource type="Script" uid="uid://b3uk225ktmxi5" path="res://Player/Reticle.gd" id="14_osx73"]
@@ -36,9 +37,11 @@
 [ext_resource type="Shader" uid="uid://ciqqpiy1085xw" path="res://Player/sharpen.gdshader" id="32_v472t"]
 [ext_resource type="AudioStream" uid="uid://he7he6450b1t" path="res://Sounds/footsteps/concrete2.wav" id="33_14omd"]
 [ext_resource type="AudioStream" uid="uid://b4rbich2ys1tp" path="res://Sounds/footsteps/concrete3.wav" id="34_4psrj"]
+[ext_resource type="PackedScene" uid="uid://okthmxanbmf" path="res://Player/AnxietyMeter/AnxietyMeter.tscn" id="34_8ynux"]
 [ext_resource type="AudioStream" uid="uid://cvntqpybpkcu3" path="res://Sounds/footsteps/concrete4.wav" id="35_4w5ii"]
 [ext_resource type="AudioStream" uid="uid://dciae16b1vktv" path="res://Sounds/footsteps/concrete5.wav" id="36_vkyns"]
 [ext_resource type="AudioStream" uid="uid://dqplfk701p45a" path="res://Sounds/footsteps/concrete6.wav" id="37_2fm0b"]
+[ext_resource type="Shader" uid="uid://bhvbeqwy76e4d" path="res://Player/CET.gdshader" id="41_d30e8"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_drjis"]
 radius = 0.25
@@ -300,14 +303,6 @@ _data = {
 &"Walking": SubResource("Animation_1bue1")
 }
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_x4fy4"]
-shader = ExtResource("32_v472t")
-shader_parameter/blur_sharp = -1.0
-shader_parameter/pixel = 1.0
-shader_parameter/noise = 0.0
-shader_parameter/saturation = 0.3
-shader_parameter/temperature = 0.0
-
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o700a"]
 texture = ExtResource("5_q3t4r")
 
@@ -408,6 +403,14 @@ variation_embolden = 0.74
 font = SubResource("FontVariation_3f030")
 font_size = 23
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_x4fy4"]
+shader = ExtResource("32_v472t")
+shader_parameter/blur_sharp = -1.0
+shader_parameter/pixel = 1.0
+shader_parameter/noise = 0.0
+shader_parameter/saturation = 0.3
+shader_parameter/temperature = 0.0
+
 [sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_447ye"]
 blend_mode = 3
 light_mode = 1
@@ -435,7 +438,24 @@ stream_3/stream = ExtResource("35_4w5ii")
 stream_4/stream = ExtResource("36_vkyns")
 stream_5/stream = ExtResource("37_2fm0b")
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("CAMERA_CONTROLLER", "CAMERA", "ANIMATION_PLAYER", "CROUCH_SHAPECAST", "PAUSE_MENU", "RETICLE", "INTERACTION_RAY", "STATE_MACHINE", "INVENTORY_INTERFACE", "HAND", "HAND_REFERENCE", "PHONE_REFERENCE", "FOOD_REFERENCE", "PHONE_VIEWPORT", "EYES_CLOSED", "VIGNETTE", "NOTIFICATION", "FOOTSTEP_PLAYER", "SHARPEN")]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_6pogt"]
+shader = ExtResource("41_d30e8")
+shader_parameter/resolution = Vector2(320, 180)
+shader_parameter/scan_line_amount = 1.0
+shader_parameter/warp_amount = 0.378
+shader_parameter/noise_amount = 0.03
+shader_parameter/interference_amount = 0.2
+shader_parameter/grille_amount = 0.1
+shader_parameter/grille_size = 1.0
+shader_parameter/vignette_amount = 0.6
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/aberation_amount = 1.0
+shader_parameter/roll_line_amount = 0.0
+shader_parameter/roll_speed = 1.0
+shader_parameter/scan_line_strength = -8.0
+shader_parameter/pixel_strength = -2.0
+
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("CAMERA_CONTROLLER", "CAMERA", "ANIMATION_PLAYER", "CROUCH_SHAPECAST", "PAUSE_MENU", "RETICLE", "INTERACTION_RAY", "STATE_MACHINE", "INVENTORY_INTERFACE", "HAND", "HAND_REFERENCE", "PHONE_REFERENCE", "FOOD_REFERENCE", "PHONE_VIEWPORT", "EYES_CLOSED", "VIGNETTE", "NOTIFICATION", "FOOTSTEP_PLAYER", "SHARPEN", "ANXIETY_METER", "JUMPSCARE_BLACKOUT", "JUMPSCARE_TIMER")]
 collision_layer = 3
 collision_mask = 3
 floor_snap_length = 0.02
@@ -460,6 +480,9 @@ VIGNETTE = NodePath("Vignette")
 NOTIFICATION = NodePath("UserInterface/Notification")
 FOOTSTEP_PLAYER = NodePath("AudioStreamPlayer3D")
 SHARPEN = NodePath("Sharpen")
+ANXIETY_METER = NodePath("UserInterface/AnxietyMeter")
+JUMPSCARE_BLACKOUT = NodePath("UserInterface/JumpscareBlackout")
+JUMPSCARE_TIMER = NodePath("UserInterface/JumpscareBlackout/JumpscareTimer")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -522,6 +545,7 @@ CURRENT_STATE = NodePath("IdlePlayerState")
 
 [node name="IdlePlayerState" type="Node" parent="PlayerStateMachine"]
 script = ExtResource("5_krajs")
+SPEED = 1.5
 CALORIES_COST = 0.2
 
 [node name="WalkingPlayerState" type="Node" parent="PlayerStateMachine"]
@@ -560,16 +584,9 @@ CALORIES_COST = 0.2
 script = ExtResource("19_qd0hp")
 CALORIES_COST = 0.2
 
-[node name="Sharpen" type="ColorRect" parent="."]
-z_index = -2
-material = SubResource("ShaderMaterial_x4fy4")
-use_parent_material = true
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
+[node name="JumpscarePlayerState" type="Node" parent="PlayerStateMachine"]
+script = ExtResource("13_6pogt")
+CALORIES_COST = 0.2
 
 [node name="UserInterface" type="Control" parent="."]
 process_mode = 3
@@ -636,6 +653,7 @@ offset_right = 210.0
 offset_bottom = 50.0
 theme = ExtResource("15_yyynn")
 script = ExtResource("16_s62yi")
+metadata/_edit_use_anchors_ = true
 
 [node name="MarginContainer" type="MarginContainer" parent="UserInterface/DebugPanel"]
 layout_mode = 2
@@ -644,7 +662,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="PauseMenu" parent="UserInterface" node_paths=PackedStringArray("blur", "user_interface") instance=ExtResource("17_h78f1")]
-visible = false
+z_index = 101
 layout_mode = 1
 offset_left = -101.0
 offset_top = -189.0
@@ -818,6 +836,30 @@ theme_override_styles/normal = SubResource("StyleBoxFlat_0uvpq")
 script = ExtResource("27_jeciu")
 items = Array[ExtResource("28_qgj1u")]([ExtResource("29_qoa65"), ExtResource("30_dsrbk")])
 
+[node name="JumpscareBlackout" type="ColorRect" parent="UserInterface"]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="JumpscareTimer" type="Timer" parent="UserInterface/JumpscareBlackout"]
+wait_time = 2.0
+one_shot = true
+
+[node name="AnxietyMeter" parent="UserInterface" instance=ExtResource("34_8ynux")]
+layout_mode = 1
+offset_left = -25.0
+offset_top = 9.00003
+offset_right = -25.0
+offset_bottom = 9.00003
+rotation = -0.137595
+scale = Vector2(1.93, 1.93)
+
 [node name="Notification" type="PanelContainer" parent="UserInterface"]
 layout_mode = 1
 anchors_preset = 5
@@ -856,8 +898,19 @@ one_shot = true
 [node name="HideTimer" type="Timer" parent="UserInterface/Notification"]
 one_shot = true
 
+[node name="Sharpen" type="ColorRect" parent="."]
+z_index = 1
+material = SubResource("ShaderMaterial_x4fy4")
+use_parent_material = true
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="EyesClosed" type="ColorRect" parent="."]
-visible = false
+z_index = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -882,5 +935,18 @@ expand_mode = 1
 stream = SubResource("AudioStreamRandomizer_u7773")
 pitch_scale = 1.37
 bus = &"Footsteps"
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+visible = false
+
+[node name="CRTFilter" type="ColorRect" parent="CanvasLayer"]
+z_index = 1
+material = SubResource("ShaderMaterial_6pogt")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
 
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]
