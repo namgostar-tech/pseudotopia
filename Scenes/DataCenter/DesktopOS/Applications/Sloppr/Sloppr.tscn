@@ -1,0 +1,22 @@
+[gd_scene load_steps=3 format=3 uid="uid://ygomswwe7frp"]
+
+[ext_resource type="Script" uid="uid://cb2c6t1smx4yu" path="res://Scenes/DataCenter/DesktopOS/Applications/Sloppr/sloppr.gd" id="1_t8x6b"]
+[ext_resource type="PackedScene" uid="uid://d08khv2f1oo3j" path="res://PhoneOS/Sloppr/Sloppr.tscn" id="2_uelqd"]
+
+[node name="Sloppr" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t8x6b")
+default_size = Vector2(199, 364)
+min_size = Vector2(199, 364)
+can_maximize = false
+
+[node name="Sloppr" parent="." instance=ExtResource("2_uelqd")]
+layout_mode = 0
+offset_right = 192.0
+offset_bottom = 336.0
+is_desktop_edition = true

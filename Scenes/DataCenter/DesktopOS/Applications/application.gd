@@ -7,3 +7,4 @@ extends Control
 @export var default_size : Vector2
 @export var default_pos : Vector2
 @export var min_size : Vector2
+@export var can_maximize : bool = true

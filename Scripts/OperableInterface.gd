@@ -3,18 +3,26 @@ extends Operable
 
 @onready var interface_container: SubViewportContainer = $SubViewportContainer
 @onready var sub_viewport: SubViewport = $SubViewportContainer/SubViewport
+@onready var look_from_expanded: Node3D = $LookFromExpanded
 
 @export var interface_scale : Vector2 = Vector2.ONE
 @export var expanded_interface_scale : Vector2 = Vector2.ONE
 @export var offset_ratio : Vector2 = Vector2.ZERO
+@export var hover_to_expand : bool = false
+@export var LOOK_FROM_EXPANDED : Node3D
 
 @export var desktop_os : DesktopOS
 
 var modulate = 1.0
 var expanded : bool = false
+var is_mouse_over : bool = false
+var look_from_at_start : Vector3
 
 func _ready():
 	super._ready()
+	look_from_at_start = LOOK_FROM.global_position
+	interface_container.mouse_entered.connect(on_mouse_enter)
+	interface_container.mouse_exited.connect(on_mouse_exit)
 
 func _process(delta: float) -> void:
 	if PLAYER.STATE_MACHINE.CURRENT_STATE is OperatingPlayerState and \
@@ -29,17 +37,30 @@ func _process(delta: float) -> void:
 	if Input.is_action_just_pressed("ui_text_submit"):
 		sub_viewport.gui_release_focus()
 	
+	if hover_to_expand:
+		expanded = is_mouse_over
+		if expanded:
+			LOOK_FROM.global_position = LOOK_FROM_EXPANDED.global_position
+		else:
+			LOOK_FROM.global_position = look_from_at_start
+	
 	if expanded:
 		center_interface()
 	else:
 		position_interface()
 		
 
+func on_mouse_enter():
+	is_mouse_over = true
+
+func on_mouse_exit():
+	is_mouse_over = false
+
 func center_interface():
 	var window_size = compute_window_size()
 	interface_container.scale = Vector2.ONE * (window_size.y / 648.0) * expanded_interface_scale
 	interface_container.position = (Vector2(window_size) / 2.0) - ((interface_container.size / 2.0) * interface_container.scale)
-	interface_container.modulate = Color(1.0, 1.0, 1.0, 1.0)
+	interface_container.modulate = Color(1.0, 1.0, 1.0, 0.0)
 
 func position_interface():
 	var window_size = compute_window_size()

@@ -35,6 +35,12 @@ func enter(argument = null) -> void:
 	entering = true
 	if previous_player_state != PLAYER.IN_MENU:
 		operable.entering.emit()
+	match PLAYER.HAND.get_child_count():
+		1:
+			PLAYER.INVENTORY_INTERFACE.pick_up(PLAYER.HAND.get_child(0))
+		2:
+			PLAYER.INVENTORY_INTERFACE.pick_up(PLAYER.HAND.get_child(0))
+			PLAYER.HAND.get_child(1).queue_free()
 	move_camera(entering)
 	
 func exit(argument = null):
@@ -54,7 +60,10 @@ func physics_update(delta):
 
 	if Input.is_action_just_pressed("jump") and entering and in_position:
 		begin_exit()
-
+	
+	if entering and in_position:
+		PLAYER.CAMERA_CONTROLLER.global_position = lerp(PLAYER.CAMERA_CONTROLLER.global_position, operable.LOOK_FROM.global_position, delta * 15)
+	
 	if operable.can_enter_menus and entering and in_position:
 		if Input.is_action_just_pressed("inventory"):
 			going_into_menu = true

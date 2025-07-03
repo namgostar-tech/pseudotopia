@@ -6,6 +6,8 @@ extends App
 @onready var thumbs_up: Button = $ThumbsUp
 @onready var thumbs_down: Button = $ThumbsDown
 
+@export var is_desktop_edition : bool = false
+
 var sports_handles_string : String = "dribble_guy,sporty_guru,dribble_guy270,runner_guy_69,runner_guy_26,striker_king,racer_guru660,goalie_king_86,sportsman_central_hub,striker_guy,hoops_genius,striker_guy_hub,sportsman_junkie,dribble_zone,racer_queen_98,hoops_zone124,sporty_fan_x,athlete_genius701,striker_fan84,sportsman_genius,racer_king_67,dribble_fan_75,dribble_junkie_64,dribble_central,goalie_genius,dribble_central_z,goalie_queen_z,runner_guru_z,slam_fan_x,athlete_genius_98,goalie_king,sporty_lover960,sportsman_king_tv,racer_zone_43,dribble_king_27,racer_vibes_83,sportsman_girl_tv,athlete_lover,runner_fan_64,striker_central_71,slam_lover,dribble_lover_tv,goalie_king397,athlete_genius_55,slam_genius_12,sportsman_guy_x,slam_vibes_z,athlete_guru_tv,striker_guy_z,hoops_central_tv,slam_zone639,slam_king356,runner_genius_48,runner_queen,athlete_queen_11,slam_girl197,sportsman_guru,runner_genius_73,racer_genius_x,runner_zone_tv,sporty_king,athlete_vibes_tv,runner_lover_60,dribble_guy554"
 var food_handles_string : String = "sips_queen222,bite_guy,chef_lover_tv,foodie_lover838,sips_vibes_85,bite_king776,nibbles_girl_77,snacker_girl,forkful_queen_hub,chef_king_hub,snacker_genius_64,sips_vibes_49,taster_genius,sips_junkie,taster_junkie_64,taster_zone_63,chef_guy_hub,chef_central629,chef_king724,gourmet_vibes931,nibbles_guru,chef_guru_x,gourmet_zone,bite_girl_21,bite_lover_46,sips_vibes,foodie_zone_83,bite_zone209,sips_zone_94,sips_guy524,taster_zone_45,gourmet_guru_39,yum_genius_70,gourmet_king_tv,gourmet_girl142,forkful_central_hub,bite_zone_hub,taster_zone_64,sips_junkie_23,taster_lover53,snacker_lover130,yum_lover,gourmet_lover_73,yum_king_40,chef_guru_tv,gourmet_junkie_51,chef_queen_50,nibbles_genius277,yum_zone379,taster_king754,foodie_junkie806,gourmet_fan841,yum_junkie_z,taster_genius785,foodie_king_z,gourmet_fan_32,snacker_fan_hub,taster_vibes87,taster_junkie_44,yum_guru_74,bite_king139,nibbles_guy108,bite_guru_73,foodie_guru_z"
 var fashion_handles_string : String = "draped_queen808,vogue_vibes_hub,draped_guru_99,trendz_girl535,stylista_king826,stylista_genius222,vogue_junkie_tv,trendz_central404,fitcheck_guru,couture_fan712,fitcheck_guru348,threads_girl961,threads_fan_40,styled_vibes_12,chic_lover_tv,chic_fan,runway_king186,couture_king,threads_genius,threads_zone333,stylista_fan_64,couture_central495,trendz_guy611,runway_fan814,threads_king11,threads_genius550,trendz_genius,vogue_guru_64,threads_king_73,runway_fan_83,draped_guru834,runway_queen688,chic_vibes_64,couture_lover_z,threads_genius861,runway_king478,styled_guy428,chic_queen_64,vogue_king_70,styled_junkie_76,couture_fan_x,runway_junkie140,stylista_genius_83,couture_queen853,stylista_central894,styled_central,couture_vibes_tv,trendz_lover806,chic_guy,stylista_central_86,vogue_girl377,threads_fan985,runway_guru,couture_fan_43,vogue_guy_31,stylista_guy827,chic_queen_40,fitcheck_guru906,styled_lover852,fitcheck_zone_48,styled_central_x,fitcheck_queen739,couture_guy,runway_fan_tv"
@@ -64,7 +66,7 @@ func _ready() -> void:
 	
 func _process(delta):
 	super._process(delta)
-	if Input.is_action_just_pressed("ui_accept") and player.phone_in_hand:
+	if Input.is_action_just_pressed("ui_accept") and (player.phone_in_hand or is_desktop_edition):
 		if mouse_over == thumbs_up:
 			preference_dict[slop.animation] += 5.0
 			thumbs_up.scale = Vector2.ONE * 0.7

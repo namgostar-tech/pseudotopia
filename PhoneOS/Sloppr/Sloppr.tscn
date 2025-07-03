@@ -1,4 +1,4 @@
-[gd_scene load_steps=800 format=3 uid="uid://d08khv2f1oo3j"]
+[gd_scene load_steps=799 format=3 uid="uid://d08khv2f1oo3j"]
 
 [ext_resource type="Script" uid="uid://cdf6gqhohuq3j" path="res://PhoneOS/Sloppr/sloppr.gd" id="1_4lq1a"]
 [ext_resource type="Texture2D" uid="uid://ogyqg76aslav" path="res://PhoneOS/Sloppr/Categories/animals.jpg" id="2_ktgv6"]
@@ -5496,19 +5496,6 @@ variation_embolden = -0.71
 [sub_resource type="LabelSettings" id="LabelSettings_atxba"]
 font = SubResource("FontVariation_s3hqw")
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mip8x"]
-bg_color = Color(0.0625, 0.0625, 0.0625, 1)
-border_width_left = 1
-border_width_top = 1
-border_width_right = 1
-border_width_bottom = 1
-border_color = Color(0, 0, 0, 0.282353)
-border_blend = true
-corner_radius_top_left = 5
-corner_radius_top_right = 5
-shadow_color = Color(0, 0, 0, 0.282353)
-shadow_size = 8
-
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_aigwa"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tk5py"]
@@ -5543,11 +5530,10 @@ scale = Vector2(0.629, 0.629)
 texture = SubResource("GradientTexture2D_vqbwe")
 
 [node name="Slop" type="AnimatedSprite2D" parent="."]
-z_index = 2
 position = Vector2(96, 147)
 scale = Vector2(0.667, 0.667)
 sprite_frames = SubResource("SpriteFrames_cds6k")
-animation = &"decor"
+animation = &"animals"
 speed_scale = 0.0
 
 [node name="Handle" type="Label" parent="Slop"]
@@ -5560,23 +5546,9 @@ label_settings = SubResource("LabelSettings_atxba")
 horizontal_alignment = 1
 uppercase = true
 
-[node name="Panel" type="Panel" parent="Slop/Handle"]
-z_index = -1
-layout_mode = 1
-anchors_preset = -1
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -4.0
-offset_top = -4.0
-offset_right = 4.0
-offset_bottom = -17.0
-grow_horizontal = 2
-grow_vertical = 2
-theme_override_styles/panel = SubResource("StyleBoxFlat_mip8x")
-
 [node name="AnimatedSprite2D" type="Sprite2D" parent="Slop"]
 modulate = Color(1, 1, 1, 0.317647)
-z_index = -2
+z_index = -1
 position = Vector2(0, 1.49925)
 scale = Vector2(2, 2)
 texture = ExtResource("4_vqbwe")

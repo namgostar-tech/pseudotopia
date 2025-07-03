@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://otb3ttyr1nfl"]
+[gd_scene load_steps=18 format=3 uid="uid://otb3ttyr1nfl"]
 
 [ext_resource type="Script" uid="uid://w3q840vd1quj" path="res://Scenes/DataCenter/DesktopOS/home_screen.gd" id="1_dnis6"]
 [ext_resource type="Texture2D" uid="uid://d3ue213b7r0m2" path="res://tinyutopi.png" id="2_ifakr"]
@@ -10,6 +10,8 @@
 [ext_resource type="Texture2D" uid="uid://psp88t64i0rk" path="res://Scenes/DataCenter/DesktopOS/Applications/Security/Security.png" id="8_5ttui"]
 [ext_resource type="PackedScene" uid="uid://b830usu02dys1" path="res://Scenes/DataCenter/DesktopOS/Applications/Manager/Manager.tscn" id="8_ouggo"]
 [ext_resource type="PackedScene" uid="uid://coflrtrqmur0o" path="res://Scenes/DataCenter/DesktopOS/Applications/Security/Security.tscn" id="9_moisn"]
+[ext_resource type="Texture2D" uid="uid://bb0tsbv3hy2mj" path="res://PhoneOS/HomeScreen/Sloppr.png" id="10_5emeq"]
+[ext_resource type="PackedScene" uid="uid://ygomswwe7frp" path="res://Scenes/DataCenter/DesktopOS/Applications/Sloppr/Sloppr.tscn" id="11_l4bbu"]
 
 [sub_resource type="Gradient" id="Gradient_chbru"]
 colors = PackedColorArray(0.360547, 0.464534, 0.5849, 1, 0.594937, 0.652043, 0.729275, 1)
@@ -132,6 +134,19 @@ application_name = "Security"
 application = ExtResource("9_moisn")
 icon_texture = ExtResource("8_5ttui")
 
+[node name="SlopprButton" type="Button" parent="TaskBar/TaskBarContainer"]
+custom_minimum_size = Vector2(32, 0)
+layout_mode = 2
+icon = ExtResource("10_5emeq")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("4_nkajv")
+always_visible = false
+application_name = "Sloppr"
+application = ExtResource("11_l4bbu")
+icon_texture = ExtResource("10_5emeq")
+
 [node name="Time" type="Label" parent="TaskBar"]
 layout_mode = 0
 offset_left = 721.0
@@ -217,7 +232,14 @@ application_name = "Security"
 application = ExtResource("9_moisn")
 icon_texture = ExtResource("8_5ttui")
 
+[node name="SlopprButton" parent="ApplicationButtonContainer" instance=ExtResource("3_xep44")]
+layout_mode = 2
+application_name = "Sloppr"
+application = ExtResource("11_l4bbu")
+icon_texture = ExtResource("10_5emeq")
+
 [connection signal="pressed" from="TaskBar/TaskBarContainer/Home" to="." method="_on_home_pressed"]
 [connection signal="pressed" from="TaskBar/TaskBarContainer/ClockButton" to="TaskBar/TaskBarContainer/ClockButton" method="_on_pressed"]
 [connection signal="pressed" from="TaskBar/TaskBarContainer/ManagerButton" to="TaskBar/TaskBarContainer/ManagerButton" method="_on_pressed"]
 [connection signal="pressed" from="TaskBar/TaskBarContainer/SecurityButton" to="TaskBar/TaskBarContainer/SecurityButton" method="_on_pressed"]
+[connection signal="pressed" from="TaskBar/TaskBarContainer/SlopprButton" to="TaskBar/TaskBarContainer/SlopprButton" method="_on_pressed"]

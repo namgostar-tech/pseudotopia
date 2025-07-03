@@ -71,7 +71,7 @@ func _process(delta: float) -> void:
 	
 	if player.current_state == player.JUMPSCARE:
 		player.jumpscare(jumpscare_reference.global_position, jumpscare_reference.global_rotation_degrees, delta)
-
+		
 	if camera:
 		_update_hands(delta)
 		match aggression:

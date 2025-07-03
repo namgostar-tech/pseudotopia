@@ -62,6 +62,9 @@ desktop_os = NodePath("../../../..")
 [node name="SecurityButton" parent="HomeScreen/TaskBar/TaskBarContainer" index="4" node_paths=PackedStringArray("desktop_os")]
 desktop_os = NodePath("../../../..")
 
+[node name="SlopprButton" parent="HomeScreen/TaskBar/TaskBarContainer" index="5" node_paths=PackedStringArray("desktop_os")]
+desktop_os = NodePath("../../../..")
+
 [node name="ClockButton" parent="HomeScreen/ApplicationButtonContainer" index="0" node_paths=PackedStringArray("desktop_os")]
 desktop_os = NodePath("../../..")
 
@@ -69,6 +72,9 @@ desktop_os = NodePath("../../..")
 desktop_os = NodePath("../../..")
 
 [node name="SecurityButton" parent="HomeScreen/ApplicationButtonContainer" index="2" node_paths=PackedStringArray("desktop_os")]
+desktop_os = NodePath("../../..")
+
+[node name="SlopprButton" parent="HomeScreen/ApplicationButtonContainer" index="3" node_paths=PackedStringArray("desktop_os")]
 desktop_os = NodePath("../../..")
 
 [node name="Applications" type="Control" parent="."]
@@ -82,18 +88,6 @@ mouse_filter = 2
 
 [node name="LockScreen" parent="." instance=ExtResource("1_tuurg")]
 layout_mode = 1
-
-[node name="ExpandButton" type="Button" parent="."]
-layout_mode = 1
-anchors_preset = 1
-anchor_left = 1.0
-anchor_right = 1.0
-offset_left = -48.0
-offset_top = 32.0
-offset_right = -13.0
-offset_bottom = 67.0
-grow_horizontal = 0
-text = "+"
 
 [node name="Panel" type="PanelContainer" parent="."]
 visible = false
@@ -159,6 +153,7 @@ theme_override_font_sizes/font_size = 12
 text = "Off Task"
 
 [node name="Warning" type="Label" parent="."]
+visible = false
 layout_mode = 0
 offset_left = 52.0
 offset_top = 16.0

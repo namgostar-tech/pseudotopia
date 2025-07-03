@@ -409,14 +409,12 @@ texture = SubResource("GradientTexture2D_wjm50")
 [node name="Screen" type="Sprite3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.87178, 0.117705)
 pixel_size = 0.0075
-shaded = true
 texture_filter = 0
 texture = ExtResource("22_kwpyb")
 
 [node name="Glow" type="Sprite3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.87178, 0.134912)
 material_override = SubResource("StandardMaterial3D_yfb3o")
-shaded = true
 texture_filter = 0
 texture = ExtResource("23_wjm50")
 
@@ -424,7 +422,6 @@ texture = ExtResource("23_wjm50")
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.87178, 0.148051)
 material_override = SubResource("StandardMaterial3D_yfb3o")
 pixel_size = 0.0175
-shaded = true
 texture_filter = 0
 texture = ExtResource("23_wjm50")
 
