@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3 uid="uid://b7i7060ta1o0v"]
+
+[ext_resource type="Script" uid="uid://2qrvemawrc40" path="res://Scripts/Drop.gd" id="1_m1vck"]
+[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_otdjg"]
+[ext_resource type="Texture2D" uid="uid://b2o3sppukkbaq" path="res://Models/WetFloorSign/WetFloorSign.png" id="3_sfp5a"]
+[ext_resource type="ArrayMesh" uid="uid://x1vx1ooqlbth" path="res://Models/WetFloorSign/WetFloorSign.obj" id="4_wdfmo"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="5_xlmin"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_0lk7r"]
+render_priority = 0
+shader = ExtResource("2_otdjg")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("3_sfp5a")
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/normal_scale = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/in_hand = false
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gvu0n"]
+points = PackedVector3Array(0.203448, -0.309923, 0.217486, -0.203489, -0.309923, 0.217486, 0.203448, -0.316427, 0.197773, 0.20425, -0.263152, 0.179166, 0.20425, -0.25609, 0.20037, 0.0773152, 0.282542, 0.0338491, 0.138157, -0.257453, 0.202073, -0.138197, -0.257453, 0.202073, -0.0773553, 0.282542, 0.0338491, -0.20429, -0.25609, 0.20037, -0.20429, -0.263152, 0.179166, -0.203489, -0.316427, 0.197773, 0.203448, -0.316427, -0.197815, 0.20425, -0.263152, -0.179251, 0.204691, 0.267551, -4.25875e-05, 0.204691, 0.27802, 0.0104315, 0.20425, 0.168311, 0.0588847, 0.203448, 0.279754, 0.0209056, 0.0773152, 0.316427, -4.25875e-05, -0.0773553, 0.316427, -4.25875e-05, -0.203489, 0.279754, 0.0209056, -0.20429, 0.168311, 0.0588847, -0.204731, 0.27802, 0.0104315, -0.204731, 0.267551, -4.25875e-05, -0.20429, -0.263152, -0.179251, -0.203489, -0.316427, -0.197815, 0.203448, -0.309923, -0.217486, 0.20425, -0.25609, -0.200412, 0.204691, 0.27802, -0.0104741, 0.204691, 0.288489, -4.25875e-05, 0.138278, 0.30633, -4.25875e-05, 0.203448, 0.279754, -0.0209482, 0.0773152, 0.282542, -0.0338917, -0.0773553, 0.282542, -0.0338917, -0.203489, 0.279754, -0.0209482, -0.138318, 0.30633, -4.25875e-05, -0.204731, 0.288489, -4.25875e-05, -0.204731, 0.27802, -0.0104741, -0.20429, -0.25609, -0.200412, -0.203489, -0.309923, -0.217486, 0.138157, -0.257453, -0.202116, 0.20425, 0.168311, -0.0589273, -0.138197, -0.257453, -0.202116, -0.20429, 0.168311, -0.0589273)
+
+[sub_resource type="FontVariation" id="FontVariation_xa3ls"]
+base_font = ExtResource("5_xlmin")
+variation_embolden = 0.2
+opentype_features = {
+2053468783: 1
+}
+
+[node name="WetFloorSign" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "COLLISION_SHAPE_3D")]
+script = ExtResource("1_m1vck")
+quantity = 0
+mesh = NodePath("WetFloorSign")
+quantity_label = NodePath("QuantityLabel")
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://2qrvemawrc40"
+
+[node name="WetFloorSign" type="MeshInstance3D" parent="."]
+layers = 3
+material_override = SubResource("ShaderMaterial_0lk7r")
+mesh = ExtResource("4_wdfmo")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_gvu0n")
+
+[node name="QuantityLabel" type="Label3D" parent="."]
+sorting_offset = 1.0
+visibility_range_end = 4.0
+visibility_range_end_margin = 2.0
+visibility_range_fade_mode = 1
+pixel_size = 0.0025
+offset = Vector2(63.81, -78.72)
+billboard = 1
+double_sided = false
+no_depth_test = true
+render_priority = 1
+outline_render_priority = 0
+outline_modulate = Color(0, 0, 0, 0.384314)
+text = "0"
+font = SubResource("FontVariation_xa3ls")
+font_size = 64
+outline_size = 16

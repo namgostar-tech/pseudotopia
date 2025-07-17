@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bhmc4ns831lka"]
+
+[ext_resource type="PackedScene" uid="uid://d1wjkqhobrs8k" path="res://Models/Cone/Cone.tscn" id="1_rgebl"]
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="2_evfc8"]
+
+[resource]
+script = ExtResource("2_evfc8")
+title = "Cone"
+description = ""
+stackable = true
+drop = ExtResource("1_rgebl")

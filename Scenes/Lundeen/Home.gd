@@ -5,23 +5,53 @@ extends Node3D
 @export var player: Player 
 @export var world_environment: WorldEnvironment
 @export var reflection_probes : ProbeCollection
+@export var time_scale : Curve
 
 var lights : Array[Lamp]
 var game_time := Vector2(30, 6)
+var game_time_task_started := Vector2(30, 6)
+var game_time_pending := Vector2(30, 6)
 var ready_to_save : bool
 var timer : Timer
+var current_task
+var begin_incrementing_time : bool = false
+var play_time_between_tasks : float = 0.0
+var game_time_between_tasks : float = 0.0
+var instances_between_tasks : int = 0
+var in_between_tasks : bool = false
 
 func _ready():
 	TaskManager.clear_tasks()
+	TaskManager.task_completed.connect(on_task_completed)
+	TaskManager.task_created.connect(on_task_created)
 	load_data()
 	timer = Timer.new()
 	add_child(timer)
-	timer.wait_time = 60
+	timer.wait_time = 1
 	timer.start()
+	timer.one_shot = false
 	timer.timeout.connect(increment_time)
 
 func increment_time():
-	game_time.x += 1
+	set_pending_game_time()
+	var minutes_to_complete_task = time_vector_to_minutes(game_time_pending) - time_vector_to_minutes(game_time_task_started)
+	var minutes_remaining = time_vector_to_minutes(game_time_pending) - time_vector_to_minutes(game_time)
+	var minutes_passed = time_vector_to_minutes(game_time) - time_vector_to_minutes(game_time_task_started)
+	var progress : float = minutes_passed / minutes_to_complete_task
+	var seconds_per_minute = 999.0
+	if current_task and current_task["estimated_time"] == 0:
+		seconds_per_minute = compute_between_task_play_time_effect() / minutes_to_complete_task
+		timer.wait_time = seconds_per_minute
+		in_between_tasks = true
+	elif current_task:
+		seconds_per_minute = current_task["estimated_time"] / minutes_to_complete_task
+		timer.wait_time = seconds_per_minute / time_scale.sample(progress)
+		in_between_tasks = false
+	if begin_incrementing_time and minutes_remaining > 1.0:
+		game_time.x += 1
+	else:
+		begin_incrementing_time = true
+	timer.start()
 
 func _process(delta):
 	if game_time.x >= 60:
@@ -30,6 +60,45 @@ func _process(delta):
 	if game_time.y >= 24:
 		game_time.y -= 24
 	Global.save_global()
+
+func set_pending_game_time():
+	var first_incomplete_task = TaskManager.get_first_incomplete_task()
+	if first_incomplete_task and current_task != first_incomplete_task:
+		current_task = first_incomplete_task
+		game_time_task_started = game_time
+		if current_task["game_time_effect"] == 0:
+			game_time_pending = game_time + Vector2(compute_between_task_game_time_effect(), 0)
+		else:
+			game_time_pending = game_time + Vector2(current_task["game_time_effect"], 0)
+		if game_time_pending.x >= 60:
+			game_time_pending.x -= 60
+			game_time_pending.y += 1
+		if game_time_pending.y >= 24:
+			game_time_pending.y -= 24
+
+func compute_between_task_game_time_effect():
+	if game_time_between_tasks != 0 and instances_between_tasks != 0:
+		return game_time_between_tasks / instances_between_tasks
+	else:
+		return 0
+
+func compute_between_task_play_time_effect():
+	if play_time_between_tasks != 0 and instances_between_tasks != 0:
+		return play_time_between_tasks / instances_between_tasks
+	else:
+		return 0
+
+func on_task_completed(task_instance_id, correct):
+	if task_instance_id == current_task["instance_id"]:
+		game_time = game_time_pending
+		set_pending_game_time()
+
+func on_task_created(task_instance_id):
+	if task_instance_id and current_task and task_instance_id != current_task["instance_id"]:
+		set_pending_game_time()
+
+func time_vector_to_minutes(time : Vector2):
+	return (time.y * 60.0) + time.x
 
 func save_data(dict_arg : Dictionary = {}):
 	var file = FileAccess.open(save_path, FileAccess.WRITE)

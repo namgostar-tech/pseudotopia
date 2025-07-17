@@ -62,6 +62,10 @@ func _ready() -> void:
 		default_pos = new_application.default_pos
 	if new_application.min_size:
 		min_size = new_application.min_size
+	if new_application.max_size and new_application.max_size != Vector2.ZERO:
+		max_size = new_application.max_size
+	if !new_application.can_maximize:
+		maximize_button.hide()
 	size = default_size
 	position = default_pos
 	container.add_child(new_application)

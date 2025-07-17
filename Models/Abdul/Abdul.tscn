@@ -456,6 +456,7 @@ custom_fov = 75.0
 enter_duration = 1.0
 exit_duration = 1.0
 can_enter_menus = true
+can_use_items = true
 COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
 
 [node name="Node3D" type="Node3D" parent="AbdulOperable" index="0"]
@@ -467,5 +468,5 @@ shape = SubResource("BoxShape3D_lykeh")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="3"]
 libraries = {
-"": SubResource("AnimationLibrary_jdoyt")
+&"": SubResource("AnimationLibrary_jdoyt")
 }

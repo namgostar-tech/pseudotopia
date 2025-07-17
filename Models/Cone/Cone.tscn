@@ -1,0 +1,68 @@
+[gd_scene load_steps=9 format=3 uid="uid://d1wjkqhobrs8k"]
+
+[ext_resource type="Script" uid="uid://2qrvemawrc40" path="res://Scripts/Drop.gd" id="1_sowhn"]
+[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_6dq55"]
+[ext_resource type="Texture2D" uid="uid://xo4f1rucqsal" path="res://Models/Cone/cone.png" id="3_bx1tn"]
+[ext_resource type="ArrayMesh" uid="uid://cv8n8603biry0" path="res://Models/Cone/cone.obj" id="4_k5chx"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="5_6xwku"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_px1lr"]
+render_priority = 0
+shader = ExtResource("2_6dq55")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("3_bx1tn")
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.5
+shader_parameter/metallic = 0.0
+shader_parameter/normal_scale = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(1, 1, 1)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/in_hand = false
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_uy7bi"]
+points = PackedVector3Array(-0.207874, -0.27, -0.16494, -0.207874, -0.27, 0.164899, -0.207874, -0.220049, -0.16494, -0.16494, -0.27, -0.207874, -0.16494, -0.27, 0.207874, -0.207874, -0.220049, 0.164899, -0.16494, -0.220049, -0.207874, -0.0373994, 0.269947, -0.0216095, 0.164899, -0.27, -0.207874, 0.164899, -0.27, 0.207874, -0.16494, -0.220049, 0.207874, -0.0373994, 0.269947, 0.0215281, 0.164899, -0.220049, -0.207874, -4.071e-05, 0.269947, -0.0431782, -4.071e-05, 0.183365, -0.0736187, 0.207874, -0.27, -0.16494, 0.207874, -0.27, 0.164899, 0.164899, -0.220049, 0.207874, -4.071e-05, 0.183365, 0.0735779, -4.071e-05, 0.269947, 0.0431375, 0.207874, -0.220049, -0.16494, 0.0373587, 0.269947, -0.0216095, 0.207874, -0.220049, 0.164899, 0.0373587, 0.269947, 0.0215281)
+
+[sub_resource type="FontVariation" id="FontVariation_xa3ls"]
+base_font = ExtResource("5_6xwku")
+variation_embolden = 0.2
+opentype_features = {
+2053468783: 1
+}
+
+[node name="Cone" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "COLLISION_SHAPE_3D")]
+script = ExtResource("1_sowhn")
+quantity = 0
+mesh = NodePath("Cone")
+quantity_label = NodePath("QuantityLabel")
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://2qrvemawrc40"
+
+[node name="Cone" type="MeshInstance3D" parent="."]
+layers = 3
+material_override = SubResource("ShaderMaterial_px1lr")
+mesh = ExtResource("4_k5chx")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("ConvexPolygonShape3D_uy7bi")
+
+[node name="QuantityLabel" type="Label3D" parent="."]
+sorting_offset = 1.0
+visibility_range_end = 4.0
+visibility_range_end_margin = 2.0
+visibility_range_fade_mode = 1
+pixel_size = 0.0025
+offset = Vector2(63.81, -78.72)
+billboard = 1
+double_sided = false
+no_depth_test = true
+render_priority = 1
+outline_render_priority = 0
+outline_modulate = Color(0, 0, 0, 0.384314)
+text = "0"
+font = SubResource("FontVariation_xa3ls")
+font_size = 64
+outline_size = 16

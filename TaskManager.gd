@@ -1,6 +1,7 @@
 extends Node
 
 signal task_completed(task_instance_id, correct)
+signal task_created(task_instance_id)
 
 var task_templates : Dictionary =  {
 	"wake_up": {
@@ -8,84 +9,108 @@ var task_templates : Dictionary =  {
 		"description": "Get out of bed.",
 		"scene": "apartment",
 		"dependencies": [],
-		"required_for_travel": false
+		"required_for_travel": false,
+		"estimated_time": 3.0,
+		"game_time_effect": 0.0
 	},
 	"go_to_lobby": {
 		"name": "Go to the Lobby",
 		"description": "Find the elevator at the end of the hallway, and go to the first floor.",
 		"scene": "apartment",
 		"dependencies": [],
-		"required_for_travel": false
+		"required_for_travel": false,
+		"estimated_time": 120.0,
+		"game_time_effect": 10.0
 	},
 	"go_to_cafe": {
 		"name": "Go to the Cafe",
 		"description": "Get in your car and set the destination to Cafe Sairas.",
 		"scene": "apartment",
 		"dependencies": [],
-		"required_for_travel": false
+		"required_for_travel": false,
+		"estimated_time": 30.0,
+		"game_time_effect": 10.0
 	},
 	"buy_coffee": {
 		"name": "Buy a Coffee",
 		"description": "Order a coffee from the barista at Cafe Sairas.",
 		"scene": "cafe",
 		"dependencies": [],
-		"required_for_travel": true
+		"required_for_travel": true,
+		"estimated_time": 60.0,
+		"game_time_effect": 6.0
 	},
 	"buy_drink": {
 		"name": "Buy a Drink",
 		"description": "Something to take the edge off. Order a drink from the bartender at Cafe Sairas.",
 		"scene": "cafe",
 		"dependencies": [],
-		"required_for_travel": false
+		"required_for_travel": false,
+		"estimated_time": 60.0,
+		"game_time_effect": 6.0
 	},
 	"drink_coffee": {
 		"name": "Drink your Coffee",
 		"description": "Slam that hot cup of joe real quick before you head to work.",
 		"scene": "cafe",
 		"dependencies": [],
-		"required_for_travel": true
+		"required_for_travel": true,
+		"estimated_time": 10.0,
+		"game_time_effect": 1.0
 	},
 	"go_to_work": {
 		"name": "Go to the Data Center",
 		"description": "It's time for work. Get in your car and set the destination to the Utopi Data Center.",
 		"scene": "cafe",
 		"dependencies": [],
-		"required_for_travel": false
+		"required_for_travel": false,
+		"estimated_time": 20.0,
+		"game_time_effect": 1.0
 	},
 	"go_to_bed": {
 		"name": "Go to Bed",
 		"description": "It's time for bed. Take the elevator up to floor 33, south wing, room 07.",
 		"scene": "apartment",
 		"dependencies": [],
-		"required_for_travel": false
+		"required_for_travel": false,
+		"estimated_time": 120.0,
+		"game_time_effect": 15.0
 	},
 	"clock_in": {
 		"name": "Clock In",
 		"description": "Find your desk, log into your computer, and clock in to work.",
 		"scene": "data_center",
 		"dependencies": [],
-		"required_for_travel": false
+		"required_for_travel": false,
+		"estimated_time": 45.0,
+		"game_time_effect": 2.0
 	},
 	"check_in_employees": {
 		"name": "Check in Employees",
 		"description": "Check in your fellow co-workers using the 'Manager' application on your desktop.",
 		"scene": "data_center",
 		"dependencies": [],
-		"required_for_travel": false
+		"required_for_travel": false,
+		"estimated_time": 120.0,
+		"game_time_effect": 20.0
 	},
 	"wait_for_instruction": {
 		"name": "Wait for Further Instruction",
 		"description": "Take this time to slop on 'Sloppr', relax, or explore.",
 		"scene": "data_center",
 		"dependencies": [],
-		"required_for_travel": false
+		"required_for_travel": false,
+		"estimated_time": 0.0,
+		"game_time_effect": 0.0
 	},
 	"check_on_employee": {
 		"name": "Check on Employee #",
 		"description": "Check the cameras to see if this employee is on task or wasting time on Sloppr. (You may need to go find them if they are not visible on camera.)",
 		"scene": "data_center",
 		"dependencies": [],
-		"required_for_travel": false
+		"required_for_travel": false,
+		"estimated_time": 60.0,
+		"game_time_effect": 5.0
 	}
 }
 
@@ -114,6 +139,7 @@ func create_task_instance(template_id, custom_data = {}):
 		print("Task instance created:", template_id, " ID: ", instance_id, " Data:", custom_data)
 		if !first_incomplete:
 			get_tree().current_scene.player.NOTIFICATION.task_notify()
+		task_created.emit(instance_id)
 		return instance_id
 	else:
 		printerr("Error: Task template not found: ", template_id)

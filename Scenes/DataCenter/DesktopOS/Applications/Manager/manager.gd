@@ -23,6 +23,13 @@ var currently_selected_index = -1
 
 var attempts_left : int = 2
 
+func _ready():
+	get_tree().current_scene.worker_terminated.connect(on_worker_terminated)
+
+func on_worker_terminated(worker_identity):
+	if employee_id_lineedit.text == str(worker_identity.worker_id) and employee_id_lineedit.visible:
+		populate_identity()
+
 func populate_identity():
 	var index : int = -1
 	if employee_id_lineedit.text.is_valid_int():

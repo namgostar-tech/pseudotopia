@@ -17,6 +17,7 @@ var modulate = 1.0
 var expanded : bool = false
 var is_mouse_over : bool = false
 var look_from_at_start : Vector3
+var in_use : bool = false
 
 func _ready():
 	super._ready()
@@ -29,10 +30,12 @@ func _process(delta: float) -> void:
 	PLAYER.STATE_MACHINE.CURRENT_STATE.is_in_position() and \
 	PLAYER.STATE_MACHINE.CURRENT_STATE.operable == self:
 		interface_container.mouse_filter = Control.MOUSE_FILTER_PASS
+		in_use = true
 	else:
 		interface_container.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		expanded = false
 		sub_viewport.gui_release_focus()
+		in_use = false
 	
 	if Input.is_action_just_pressed("ui_text_submit"):
 		sub_viewport.gui_release_focus()

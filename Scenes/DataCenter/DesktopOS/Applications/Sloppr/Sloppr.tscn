@@ -13,6 +13,7 @@ grow_vertical = 2
 script = ExtResource("1_t8x6b")
 default_size = Vector2(199, 364)
 min_size = Vector2(199, 364)
+max_size = Vector2(199, 364)
 can_maximize = false
 
 [node name="Sloppr" parent="." instance=ExtResource("2_uelqd")]

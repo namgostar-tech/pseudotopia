@@ -5,6 +5,7 @@ extends App
 @onready var handle: Label = $Slop/Handle
 @onready var thumbs_up: Button = $ThumbsUp
 @onready var thumbs_down: Button = $ThumbsDown
+@onready var foreground: ColorRect = $Foreground
 
 @export var is_desktop_edition : bool = false
 
@@ -52,6 +53,7 @@ var preference_dict : Dictionary = {
 var slop_resting_position : Vector2
 var next_slop_resting_position : Vector2
 var mouse_over : Control
+var disabled : bool = false
 
 func _ready() -> void:
 	super._ready()
@@ -63,17 +65,20 @@ func _ready() -> void:
 	thumbs_up.mouse_exited.connect(thumbs_up_mouse_exited)
 	thumbs_down.mouse_entered.connect(thumbs_down_mouse_entered)
 	thumbs_down.mouse_exited.connect(thumbs_down_mouse_exited)
+	foreground.mouse_entered.connect(foreground_mouse_entered)
+	foreground.mouse_exited.connect(foreground_mouse_exited)
 	
 func _process(delta):
 	super._process(delta)
+	print(mouse_over)
 	if Input.is_action_just_pressed("ui_accept") and (player.phone_in_hand or is_desktop_edition):
-		if mouse_over == thumbs_up:
+		if mouse_over == thumbs_up and !disabled:
 			preference_dict[slop.animation] += 5.0
 			thumbs_up.scale = Vector2.ONE * 0.7
-		elif mouse_over == thumbs_down:
+		elif mouse_over == thumbs_down and !disabled:
 			preference_dict[slop.animation] -= 5.0
 			thumbs_down.scale = Vector2.ONE * 0.7
-		else:
+		elif (mouse_over == foreground or !is_desktop_edition) and !disabled:
 			scroll_slop()
 	if mouse_over == thumbs_up:
 		thumbs_up.scale = lerp(thumbs_up.scale, Vector2.ONE * 1.2, delta * 15)
@@ -87,7 +92,6 @@ func _process(delta):
 
 func _physics_process(delta: float) -> void:
 	preference_dict[slop.animation] += 0.1
-	print(preference_dict)
 
 func thumbs_up_mouse_entered():
 	mouse_over = thumbs_up
@@ -99,6 +103,12 @@ func thumbs_down_mouse_entered():
 	mouse_over = thumbs_down
 
 func thumbs_down_mouse_exited():
+	mouse_over = null
+
+func foreground_mouse_entered():
+	mouse_over = foreground
+	
+func foreground_mouse_exited():
 	mouse_over = null
 
 func scroll_slop():

@@ -28,6 +28,7 @@ extends CharacterBody3D
 @export var aggression_1_glow_color : Color = Color.WHITE
 @export var aggression_2_glow_color : Color = Color.WHITE
 @export var aggression_3_glow_color : Color = Color.WHITE
+@export var server_room : ServerRoom
 
 @onready var glow: Sprite3D = $Glow
 
@@ -35,6 +36,7 @@ var camera: Camera3D
 var player: Player
 var initial_position: Vector3
 var initial_rotation: Vector3 = Vector3(0.0, 0.0, 0.0)
+var pursuing_employee : Worker
 
 # Timers and intervals for each hand
 var right_hand_timer: float = 0.0
@@ -59,20 +61,45 @@ func _ready():
 	previous_position = initial_position
 	previous_y_rotation = rotation.y
 
-func _process(delta: float) -> void:
-	if player.anxiety >= 0.85:
+func _physics_process(delta: float) -> void:
+	# ANGULAR Y ROTATION
+	var current_y_rotation = rotation.y
+	var delta_y_rotation = wrapf(current_y_rotation - previous_y_rotation, -PI, PI)
+	var angular_velocity_y = delta_y_rotation / delta
+
+	# FORWARD LINEAR SPEED
+	var displacement = global_position - previous_position
+	var forward_dir = transform.basis.z.normalized()  # Local +Z is forward in Godot
+	var forward_speed = -displacement.dot(forward_dir) / delta  # Negate so +speed = forward
+
+	_update_wheel_spin(delta, forward_speed, angular_velocity_y)
+	
+	# Update tracking vars
+	previous_y_rotation = current_y_rotation
+	previous_position = global_position
+	
+	gpu_particles_3d.draw_pass_1.material.set_shader_parameter("distance_fade", global_position.distance_to(player.global_position))
+
+	if server_room and !server_room.player_on_floor:
+		aggression = 0
+		hide()
+	elif player.anxiety >= 0.85:
 		aggression = 3
+		show()
 	elif player.anxiety >= 0.5:
 		aggression = 2
+		show()
 	elif player.anxiety >= 0.2:
 		aggression = 1
+		show()
 	else:
 		aggression = 0
+		show()
 	
 	if player.current_state == player.JUMPSCARE:
 		player.jumpscare(jumpscare_reference.global_position, jumpscare_reference.global_rotation_degrees, delta)
 		
-	if camera:
+	if camera and visible and !pursuing_employee:
 		_update_hands(delta)
 		match aggression:
 			3:
@@ -81,7 +108,6 @@ func _process(delta: float) -> void:
 					ticking_sound.stream_paused = false
 					if !ticking_sound.playing:
 						ticking_sound.play()
-					print(global_position.distance_to(player.global_position))
 					if global_position.distance_to(player.global_position) < 0.6:
 						player.jumpscare(jumpscare_reference.global_position, jumpscare_reference.global_rotation_degrees, delta)
 				else:
@@ -129,25 +155,22 @@ func _process(delta: float) -> void:
 				glow.material_override.albedo_color = aggression_0_glow_color
 				walk_to_position(initial_position, true, retreat_speed, true)
 				ticking_sound.stream_paused = true
-
-func _physics_process(delta: float) -> void:
-	# ANGULAR Y ROTATION
-	var current_y_rotation = rotation.y
-	var delta_y_rotation = wrapf(current_y_rotation - previous_y_rotation, -PI, PI)
-	var angular_velocity_y = delta_y_rotation / delta
-
-	# FORWARD LINEAR SPEED
-	var displacement = global_position - previous_position
-	var forward_dir = transform.basis.z.normalized()  # Local +Z is forward in Godot
-	var forward_speed = -displacement.dot(forward_dir) / delta  # Negate so +speed = forward
-
-	_update_wheel_spin(delta, forward_speed, angular_velocity_y)
-	
-	# Update tracking vars
-	previous_y_rotation = current_y_rotation
-	previous_position = global_position
-	
-	gpu_particles_3d.draw_pass_1.material.set_shader_parameter("distance_fade", global_position.distance_to(player.global_position))
+	elif pursuing_employee:
+		if server_room.current_floor == pursuing_employee.worker_identity.stationed:
+			show()
+		else:
+			hide()
+		head.rotation_degrees = Vector3(0.0, -180.0, 0.0)
+		screen.texture = aggression_3_screen_texture
+		glow.material_override.albedo_color = aggression_3_glow_color
+		walk_to_position(pursuing_employee.global_position, true, pursuit_speed_3, false)
+		if global_position.distance_to(pursuing_employee.global_position) < 1.0:
+			pursuing_employee.global_position. y -= 100
+			pursuing_employee.worker_identity.status = 1
+			get_tree().current_scene.worker_terminated.emit(pursuing_employee.worker_identity)
+			pursuing_employee = null
+			global_position = initial_position
+			global_rotation_degrees = initial_rotation
 
 func walk_to_position(target_position : Vector3, snap_at_end : bool, speed : float = 3, walk_backwards : bool = false, min_distance : float = 0.06, target_rotation : Vector3 = initial_rotation):
 	if global_position.distance_to(target_position) > min_distance or snap_at_end == false:

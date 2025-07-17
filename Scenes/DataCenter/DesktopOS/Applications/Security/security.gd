@@ -8,6 +8,7 @@ var security_cameras : Array
 
 var server_room_cam_view
 var expanded
+var server_cam
 
 func _ready() -> void:
 	security_cameras = get_tree().current_scene.cameras.get_children()
@@ -21,9 +22,14 @@ func _ready() -> void:
 			new_camera_view.expand.connect(expand_view)
 			if cam.server_room:
 				server_room_cam_view = new_camera_view
+				server_cam = cam
 
 func _process(delta):
 	desktop_os.server_room_floor_selected = server_room_cam_view.multi_cam.value
+	if int(server_room_cam_view.multi_cam.value) in get_tree().current_scene.disabled_cameras:
+		server_cam.camera_disabled = true
+	else:
+		server_cam.camera_disabled = false
 
 func expand_view(cam_view : CameraView):
 	if expanded:

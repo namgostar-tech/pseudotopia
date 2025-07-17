@@ -35,12 +35,13 @@ func enter(argument = null) -> void:
 	entering = true
 	if previous_player_state != PLAYER.IN_MENU:
 		operable.entering.emit()
-	match PLAYER.HAND.get_child_count():
-		1:
-			PLAYER.INVENTORY_INTERFACE.pick_up(PLAYER.HAND.get_child(0))
-		2:
-			PLAYER.INVENTORY_INTERFACE.pick_up(PLAYER.HAND.get_child(0))
-			PLAYER.HAND.get_child(1).queue_free()
+	if !operable.can_use_items:
+		match PLAYER.HAND.get_child_count():
+			1:
+				PLAYER.INVENTORY_INTERFACE.pick_up(PLAYER.HAND.get_child(0))
+			2:
+				PLAYER.INVENTORY_INTERFACE.pick_up(PLAYER.HAND.get_child(0))
+				PLAYER.HAND.get_child(1).queue_free()
 	move_camera(entering)
 	
 func exit(argument = null):

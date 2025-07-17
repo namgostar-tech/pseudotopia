@@ -49,10 +49,13 @@ func _process(delta):
 		cafe_sairas.disabled = true
 
 func _on_utopi_apartments_pressed() -> void:
+	get_tree().current_scene.save_data()
 	Global.change_to_scene("res://Scenes/Apartment/Apartment.tscn")
 
 func _on_utopi_data_center_pressed() -> void:
+	get_tree().current_scene.save_data()
 	Global.change_to_scene("res://Scenes/DataCenter/DataCenter.tscn")
 
 func _on_cafe_sairas_pressed() -> void:
+	get_tree().current_scene.save_data()
 	Global.change_to_scene("res://Scenes/Cafe/Cafe.tscn")

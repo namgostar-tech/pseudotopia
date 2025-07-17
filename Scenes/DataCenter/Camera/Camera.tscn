@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://d2wo58w5jb2f3"]
+[gd_scene load_steps=9 format=3 uid="uid://d2wo58w5jb2f3"]
 
 [ext_resource type="Texture2D" uid="uid://dablk5ix3qwhd" path="res://Scenes/DataCenter/Camera/Camera.png" id="1_8ei11"]
 [ext_resource type="Script" uid="uid://x44r8mi7ul34" path="res://Scenes/DataCenter/Camera/camera.gd" id="1_h3sd8"]
@@ -16,6 +16,12 @@ diffuse_mode = 2
 specular_mode = 2
 albedo_texture = ExtResource("1_8ei11")
 texture_filter = 0
+
+[sub_resource type="LabelSettings" id="LabelSettings_252jg"]
+font_size = 72
+
+[sub_resource type="LabelSettings" id="LabelSettings_sft7y"]
+font_size = 32
 
 [node name="Camera" type="Node3D"]
 script = ExtResource("1_h3sd8")
@@ -37,3 +43,48 @@ transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 
 cull_mask = 1048557
 
 [node name="SubViewport" type="SubViewport" parent="."]
+
+[node name="DisabledScreen" type="ColorRect" parent="SubViewport"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.3125, 0.3125, 0.3125, 1)
+
+[node name="Label" type="Label" parent="SubViewport/DisabledScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -31.0
+offset_top = -87.5
+offset_right = 31.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "ⓘ"
+label_settings = SubResource("LabelSettings_252jg")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="SubViewport/DisabledScreen"]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -167.5
+offset_top = -30.0
+offset_right = 167.5
+offset_bottom = 68.9999
+grow_horizontal = 2
+grow_vertical = 2
+text = "Live feed unavailable."
+label_settings = SubResource("LabelSettings_sft7y")
+horizontal_alignment = 1
+vertical_alignment = 1

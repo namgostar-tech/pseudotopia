@@ -7,6 +7,7 @@ extends Control
 @onready var applications: Control = $Applications
 @onready var task_bar_container: HBoxContainer = $HomeScreen/TaskBar/TaskBarContainer
 @onready var warning: Label = $Warning
+@onready var workstation: OperableInterface = $"../../.."
 
 @export var application_container : PackedScene
 @export var clock_application : PackedScene

@@ -6,6 +6,7 @@ extends Interactable
 @export var enter_duration : float = 0.5
 @export var exit_duration : float = 0.5
 @export var can_enter_menus : bool = false
+@export var can_use_items : bool = false
 
 signal entering
 signal entered

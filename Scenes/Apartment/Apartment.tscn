@@ -1,4 +1,4 @@
-[gd_scene load_steps=161 format=3 uid="uid://bpu5f3ir3c2n7"]
+[gd_scene load_steps=162 format=3 uid="uid://bpu5f3ir3c2n7"]
 
 [ext_resource type="Script" uid="uid://bxmqlh5flf8j5" path="res://Scenes/Apartment/Apartment.gd" id="1_ctcc6"]
 [ext_resource type="Texture2D" uid="uid://dbcekuovda1n" path="res://Scenes/Apartment/ApartmentTexture.png" id="2_hxpil"]
@@ -76,6 +76,10 @@
 [ext_resource type="Texture2D" uid="uid://prvqsvakowwl" path="res://Scenes/Apartment/Fence/BarbedWire.png" id="74_6fsk3"]
 [ext_resource type="PackedScene" uid="uid://b32u56wkcqspr" path="res://Entities/Sentinel/Sentinel.tscn" id="76_8vs7e"]
 [ext_resource type="PackedScene" uid="uid://wwng0jbmob26" path="res://Models/Charger/Charger.tscn" id="76_eygrb"]
+
+[sub_resource type="Curve" id="Curve_8vs7e"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.513762, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -4.80467, 0.0, 0, 0]
+point_count = 3
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_oydo7"]
 sky_top_color = Color(0.298089, 0.32032, 0.352071, 1)
@@ -553,6 +557,7 @@ script = ExtResource("1_ctcc6")
 save_path = "user://apartment_save.tres"
 player = NodePath("Player")
 world_environment = NodePath("WorldEnvironment")
+time_scale = SubResource("Curve_8vs7e")
 
 [node name="MorningStart" type="Node3D" parent="."]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, -1.66842, 145.002, -4.27444)

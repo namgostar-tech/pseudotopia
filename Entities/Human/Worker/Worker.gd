@@ -11,6 +11,8 @@ var state = STATE.WALKING_TO_CHECK_IN
 var phone : Node3D
 
 @onready var placeholder: Node3D = $Placeholder
+@onready var id_bubble: Sprite3D = $IDBubble
+@onready var id_label: Label3D = $IDBubble/IDLabel
 
 @export var worker_identity : WorkerIdentity
 @export var server_room : ServerRoom
@@ -29,6 +31,7 @@ func _ready() -> void:
 		animation_player = new_worker_model.animation_player
 		phone = new_worker_model.phone
 		animation_tree.anim_player = animation_tree.get_path_to(animation_player)
+		id_label.text = str(worker_identity.worker_id)
 	pick_random_work_station()
 
 func pick_random_work_station():
@@ -59,6 +62,25 @@ func _process(delta: float) -> void:
 		phone.show()
 	else:
 		phone.hide()
+		
+func _physics_process(delta: float) -> void:
+	
+	
+	if worker_identity.clocked_in:
+		id_bubble.scale = lerp(id_bubble.scale, Vector3.ONE * 0.5, delta * 8)
+		id_bubble.modulate = lerp(id_bubble.modulate, Color(1.0, 1.0, 1.0, 0.0), delta * 10)
+		if id_bubble.modulate.a < 0.1:
+			id_bubble.hide()
+	elif state == STATE.WAITING_TO_CHECK_IN and !id_bubble.visible and !worker_identity.clocked_in:
+		show_bubble()
+		
+func show_bubble():
+	id_bubble.modulate = Color(1.0, 1.0, 1.0, 0.0)
+	id_bubble.scale = Vector3.ONE * 0.5
+	id_bubble.show()
+	var tween = get_tree().create_tween().set_ease(Tween.EASE_OUT).set_trans(Tween.TRANS_BACK).set_parallel(true)
+	tween.tween_property(id_bubble, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.3)
+	tween.tween_property(id_bubble, "scale", Vector3.ONE, 0.5)
 
 func interact():
 	Dialogic.VAR.worker_id = worker_identity.worker_id

@@ -1,4 +1,4 @@
-[gd_scene load_steps=75 format=3 uid="uid://yyj8cyp2e5ay"]
+[gd_scene load_steps=76 format=3 uid="uid://yyj8cyp2e5ay"]
 
 [ext_resource type="Script" uid="uid://c114y7m4vlt70" path="res://Player/player.gd" id="1_wdnj8"]
 [ext_resource type="Script" uid="uid://ixrme4whr12c" path="res://Player/InteractionRay.gd" id="2_q05cu"]
@@ -34,6 +34,7 @@
 [ext_resource type="Script" uid="uid://x48q1wm4h18f" path="res://Player/task_list.gd" id="31_wnxka"]
 [ext_resource type="AudioStream" uid="uid://d2nxsw6838x1g" path="res://Sounds/footsteps/concrete1.wav" id="32_8evgs"]
 [ext_resource type="Texture2D" uid="uid://jm2byyqi2de7" path="res://Inventory/big_slot.png" id="32_f4lon"]
+[ext_resource type="Resource" uid="uid://bhmc4ns831lka" path="res://Inventory/Items/Cone.tres" id="32_ie76m"]
 [ext_resource type="Shader" uid="uid://ciqqpiy1085xw" path="res://Player/sharpen.gdshader" id="32_v472t"]
 [ext_resource type="AudioStream" uid="uid://he7he6450b1t" path="res://Sounds/footsteps/concrete2.wav" id="33_14omd"]
 [ext_resource type="AudioStream" uid="uid://b4rbich2ys1tp" path="res://Sounds/footsteps/concrete3.wav" id="34_4psrj"]
@@ -834,7 +835,7 @@ theme_override_fonts/font = SubResource("SystemFont_x4fch")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_2byo7")
 theme_override_styles/normal = SubResource("StyleBoxFlat_0uvpq")
 script = ExtResource("27_jeciu")
-items = Array[ExtResource("28_qgj1u")]([ExtResource("29_qoa65"), ExtResource("30_dsrbk")])
+items = Array[ExtResource("28_qgj1u")]([ExtResource("29_qoa65"), ExtResource("30_dsrbk"), ExtResource("32_ie76m")])
 
 [node name="JumpscareBlackout" type="ColorRect" parent="UserInterface"]
 visible = false
