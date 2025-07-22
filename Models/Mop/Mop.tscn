@@ -1,0 +1,155 @@
+[gd_scene load_steps=12 format=3 uid="uid://dahvmt3mgvcs1"]
+
+[ext_resource type="Script" uid="uid://dpn2di4jtlnwo" path="res://Models/Mop/Mop.gd" id="1_3hw88"]
+[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_3hw88"]
+[ext_resource type="ArrayMesh" uid="uid://b4u7n8l8moeuo" path="res://Models/Mop/Mop.obj" id="2_ubvpu"]
+[ext_resource type="Texture2D" uid="uid://b8ef1u2kbk88y" path="res://Models/Mop/Mop.png" id="3_sw1l3"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="3_v5hd6"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_cit8i"]
+render_priority = 0
+shader = ExtResource("2_3hw88")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("3_sw1l3")
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/normal_scale = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/in_hand = false
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_3hw88"]
+points = PackedVector3Array(-0.16624, -1.19068, -1.51321e-05, -0.0831526, -1.23269, -1.51321e-05, -0.0831526, -1.19068, 0.0672135, -0.156509, -1.06013, 0.0420803, -0.156509, -1.06013, -0.0420954, -0.0831526, -1.19068, -0.0672438, -3.2559e-05, -1.19068, -0.077291, 0.0830874, -1.23269, -1.51321e-05, -3.2559e-05, -1.19068, 0.077291, -3.2559e-05, 0.4321, 0.0332739, -0.0332936, 0.4321, -1.51321e-05, -3.2559e-05, 0.4321, -0.033289, 0.0830874, -1.19068, -0.0672438, 0.16624, -1.19068, -1.51321e-05, 0.0830874, -1.19068, 0.0672135, 0.033261, 0.4321, -1.51321e-05, -3.2559e-05, 0.477122, -1.51321e-05, 0.156476, -1.06013, 0.0420803, 0.156476, -1.06013, -0.0420954)
+
+[sub_resource type="FontVariation" id="FontVariation_sw1l3"]
+base_font = ExtResource("3_v5hd6")
+variation_embolden = 0.2
+opentype_features = {
+2053468783: 1
+}
+
+[sub_resource type="Animation" id="Animation_3hw88"]
+resource_name = "use"
+length = 0.5
+step = 0.0333333
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mop:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, -0.025, 0, 0.025, 0, -0.665473, -0.0707081, 0.208365, 0.266667, -0.833966, 0, -0.025, 0, 0.025, 0),
+"times": PackedFloat32Array(0, 0.1, 0.5)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mop:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0, 0),
+"points": PackedFloat32Array(0, -0.025, 0, 0.025, 0, 0.12164, -0.0707081, 0.0894773, 0.1, -0.131186, -0.937215, -0.1, 0, 0.133333, 0.046852, 0, -0.025, 0, 0.025, 0),
+"times": PackedFloat32Array(0, 0.133333, 0.366667, 0.5)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Mop:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(0, -0.025, 0, 0.025, 0, 0.0466769, -0.0666667, 0.515372, 0.1, -0.552854, 0, -0.025, 0, 0.025, 0),
+"times": PackedFloat32Array(0, 0.133333, 0.5)
+}
+
+[sub_resource type="Animation" id="Animation_sw1l3"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mop:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mop:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Mop:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_cit8i"]
+_data = {
+&"RESET": SubResource("Animation_sw1l3"),
+&"use": SubResource("Animation_3hw88")
+}
+
+[node name="Mop" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "COLLISION_SHAPE_3D")]
+transform = Transform3D(0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 0, 1, 0, 0, 0)
+script = ExtResource("1_3hw88")
+mesh = NodePath("Mop")
+quantity_label = NodePath("QuantityLabel")
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://2qrvemawrc40"
+
+[node name="Mop" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.372964, 0)
+material_override = SubResource("ShaderMaterial_cit8i")
+mesh = ExtResource("2_ubvpu")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.372964, 0)
+shape = SubResource("ConvexPolygonShape3D_3hw88")
+
+[node name="QuantityLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1.0967, 0)
+sorting_offset = 1.0
+visibility_range_end = 4.0
+visibility_range_end_margin = 2.0
+visibility_range_fade_mode = 1
+pixel_size = 0.0025
+offset = Vector2(66.435, -38.27)
+billboard = 1
+double_sided = false
+no_depth_test = true
+render_priority = 1
+outline_render_priority = 0
+outline_modulate = Color(0, 0, 0, 0.384314)
+text = "0"
+font = SubResource("FontVariation_sw1l3")
+font_size = 64
+outline_size = 16
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_cit8i")
+}

@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://borgrky4ekcbo"]
+
+[ext_resource type="PackedScene" uid="uid://ctc2dnrdnlvuf" path="res://Models/PaperTowel/PaperTowel.tscn" id="1_iqou0"]
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="1_wt3u1"]
+
+[resource]
+script = ExtResource("1_wt3u1")
+title = "Paper Towel"
+description = ""
+stackable = true
+drop = ExtResource("1_iqou0")
+custom_position = Vector3(0, 0, 0)
+custom_rotation_degrees = Vector3(0, 0, 0)
+metadata/_custom_type_script = "uid://dhkwk4mddovli"

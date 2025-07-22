@@ -5,3 +5,6 @@ extends Resource
 @export var description : String
 @export var stackable : bool
 @export var drop : PackedScene
+
+@export var custom_position : Vector3
+@export var custom_rotation_degrees : Vector3

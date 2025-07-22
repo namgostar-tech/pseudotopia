@@ -14,9 +14,11 @@ texture_filter = 0
 [sub_resource type="BoxShape3D" id="BoxShape3D_yhw8g"]
 size = Vector3(0.063, 2.5, 1)
 
-[node name="MetalPushDoor" type="RigidBody3D"]
+[node name="MetalPushDoor" type="RigidBody3D" node_paths=PackedStringArray("mesh_instance", "COLLISION_SHAPE_3D")]
 freeze = true
 script = ExtResource("1_8cab0")
+mesh_instance = NodePath("MetalPushDoor")
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
 
 [node name="MetalPushDoor" type="MeshInstance3D" parent="."]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)

@@ -106,15 +106,16 @@ func update_camera(delta) -> void:
 		if looking_at_phone:
 			item.position.x = lerpf(item.position.x, 0, delta * 20)
 			item.position.y = lerpf(item.position.y, 0, delta * 20)
-			item.rotation.y = lerpf(item.rotation.y, 0, delta * 20)
-			item.rotation.z = lerpf(item.rotation.z, 0, delta * 20)
-			item.rotation.x = lerpf(item.rotation.x, 0, delta * 20)
+			item.rotation.y = lerp_angle(item.rotation.y, 0, delta * 20)
+			item.rotation.z = lerp_angle(item.rotation.z, 0, delta * 20)
+			item.rotation.x = lerp_angle(item.rotation.x, 0, delta * 20)
 		else:
-			item.position.x = lerpf(item.position.x, hand_bobbing_vector.x, delta * 5)
-			item.position.y = lerpf(item.position.y, hand_bobbing_vector.y, delta * 5)
-			item.rotation.y = lerpf(item.rotation.y, _rotation_input * -0.007, delta * 20)
-			item.rotation.z = lerpf(item.rotation.z, _rotation_input * -0.002, delta * 20)
-			item.rotation.x = lerpf(item.rotation.x, _tilt_input * -0.14, delta * 1)
+			item.position.x = lerpf(item.position.x, hand_bobbing_vector.x + item.item.custom_position.x, delta * 8)
+			item.position.y = lerpf(item.position.y, hand_bobbing_vector.y + item.item.custom_position.y, delta * 8)
+			item.position.z = lerpf(item.position.z, item.item.custom_position.z, delta * 8)
+			item.rotation.y = lerp_angle(item.rotation.y, (_rotation_input * -0.007) + deg_to_rad(item.item.custom_rotation_degrees.y), delta * 20)
+			item.rotation.z = lerp_angle(item.rotation.z, (_rotation_input * -0.002) + deg_to_rad(item.item.custom_rotation_degrees.z), delta * 20)
+			item.rotation.x = lerp_angle(item.rotation.x, (_tilt_input * -0.14) + deg_to_rad(item.item.custom_rotation_degrees.x), delta * 5)
 
 	
 func _ready():

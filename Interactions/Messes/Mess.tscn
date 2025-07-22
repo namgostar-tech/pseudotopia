@@ -1,0 +1,121 @@
+[gd_scene load_steps=20 format=3 uid="uid://dfsmwyo1mwl1g"]
+
+[ext_resource type="PackedScene" uid="uid://d1wjkqhobrs8k" path="res://Models/Cone/Cone.tscn" id="1_npwqo"]
+[ext_resource type="Script" uid="uid://bnh0c2pe6eo6j" path="res://Interactions/Messes/Mess.gd" id="1_y5wyg"]
+[ext_resource type="Resource" uid="uid://bhmc4ns831lka" path="res://Inventory/Items/Cone.tres" id="2_d7kgw"]
+[ext_resource type="PackedScene" uid="uid://b7i7060ta1o0v" path="res://Models/WetFloorSign/WetFloorSign.tscn" id="2_qbnjr"]
+[ext_resource type="Script" uid="uid://btj6tbtd44mtv" path="res://Interactions/Messes/puddle.gd" id="3_olmhe"]
+[ext_resource type="Texture2D" uid="uid://vps658a4857p" path="res://Interactions/Messes/Puddle.png" id="3_qbnjr"]
+[ext_resource type="Texture2D" uid="uid://2mxsm3gcdo3b" path="res://Interactions/Messes/Puddle1.png" id="4_uqght"]
+[ext_resource type="Resource" uid="uid://cnch56c6cpaq4" path="res://Inventory/Items/WetFloorSign.tres" id="4_y5wyg"]
+[ext_resource type="Texture2D" uid="uid://q24jttrbpn55" path="res://Interactions/Messes/Puddle2.png" id="5_olmhe"]
+[ext_resource type="Texture2D" uid="uid://bmfoimw10d600" path="res://Interactions/Messes/Puddle3.png" id="6_e67y0"]
+[ext_resource type="Texture2D" uid="uid://do8jovi5lf5gv" path="res://Interactions/Messes/Puddle4.png" id="7_d7kgw"]
+[ext_resource type="Texture2D" uid="uid://b5xqig85lbnfd" path="res://Interactions/Messes/Puddle5.png" id="8_y5wyg"]
+[ext_resource type="Texture2D" uid="uid://csa6ovc4jhkry" path="res://Interactions/Messes/Puddle6.png" id="9_dnj7x"]
+[ext_resource type="Texture2D" uid="uid://c0ucar43r6rup" path="res://Interactions/Messes/Puddle7.png" id="10_224e3"]
+[ext_resource type="Texture2D" uid="uid://cmghdonhebehw" path="res://Interactions/Messes/Puddle8.png" id="11_qiji2"]
+[ext_resource type="Texture2D" uid="uid://b7hmoh44x8yht" path="res://Interactions/Messes/Puddle9.png" id="12_6p1ku"]
+[ext_resource type="Texture2D" uid="uid://c1ckvgaxssxlk" path="res://Interactions/Messes/Puddle10.png" id="13_xw7b1"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mhtq4"]
+animations = [{
+"frames": [{
+"duration": 50.0,
+"texture": ExtResource("3_qbnjr")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_uqght")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_olmhe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_e67y0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_d7kgw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_y5wyg")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_dnj7x")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_224e3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_qiji2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_6p1ku")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_xw7b1")
+}],
+"loop": true,
+"name": &"default",
+"speed": 12.0
+}]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_e67y0"]
+size = Vector3(1.30078, 0.0211792, 1.07019)
+
+[node name="Mess" type="Node3D"]
+script = ExtResource("1_y5wyg")
+
+[node name="Cone" parent="." instance=ExtResource("1_npwqo")]
+transform = Transform3D(0.973547, 0, 0.228487, 0, 1, 0, -0.228487, 0, 0.973547, -0.635226, 0, -0.639127)
+freeze = true
+item = ExtResource("2_d7kgw")
+quantity = 1
+
+[node name="Cone2" parent="." instance=ExtResource("1_npwqo")]
+transform = Transform3D(0.962786, 0, -0.270264, 0, 1, 0, 0.270264, 0, 0.962786, 1.25253, 0, -0.309912)
+freeze = true
+item = ExtResource("2_d7kgw")
+quantity = 1
+
+[node name="Cone3" parent="." instance=ExtResource("1_npwqo")]
+transform = Transform3D(0.765517, 0, -0.643416, 0, 1, 0, 0.643416, 0, 0.765517, -0.243374, 0, 0.836845)
+freeze = true
+item = ExtResource("2_d7kgw")
+quantity = 1
+
+[node name="WetFloorSign" parent="." instance=ExtResource("2_qbnjr")]
+transform = Transform3D(0.374056, 0, -0.927406, 0, 1, 0, 0.927406, 0, 0.374056, -0.553353, 0.0452902, 0.21243)
+freeze = true
+item = ExtResource("4_y5wyg")
+quantity = 1
+
+[node name="WetFloorSign2" parent="." instance=ExtResource("2_qbnjr")]
+transform = Transform3D(0.80165, 0, -0.597793, 0, 1, 0, 0.597793, 0, 0.80165, 0.300373, 0.0452902, -0.39876)
+freeze = true
+item = ExtResource("4_y5wyg")
+quantity = 1
+
+[node name="WetFloorSign3" parent="." instance=ExtResource("2_qbnjr")]
+transform = Transform3D(0.754824, 0, 0.655927, 0, 1, 0, -0.655927, 0, 0.754824, 0.62052, 0.0452902, 0.488922)
+freeze = true
+item = ExtResource("4_y5wyg")
+quantity = 1
+
+[node name="Puddle" type="RigidBody3D" parent="." node_paths=PackedStringArray("COLLISION_SHAPE_3D")]
+freeze = true
+script = ExtResource("3_olmhe")
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://b7c5nqp4u4dbw"
+
+[node name="Sprite3D" type="AnimatedSprite3D" parent="Puddle"]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0.0108574, -0.266213, 0.0511751)
+modulate = Color(0.357559, 0.376909, 0.417969, 1)
+pixel_size = 0.025
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_mhtq4")
+frame = 4
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Puddle"]
+transform = Transform3D(0.996437, 0, -0.0843387, 0, 1, 0, 0.0843387, 0, 0.996437, 0.0244883, -0.267059, 0.0481069)
+shape = SubResource("BoxShape3D_e67y0")

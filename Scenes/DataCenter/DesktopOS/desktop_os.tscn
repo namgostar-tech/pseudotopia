@@ -65,6 +65,9 @@ desktop_os = NodePath("../../../..")
 [node name="SlopprButton" parent="HomeScreen/TaskBar/TaskBarContainer" index="5" node_paths=PackedStringArray("desktop_os")]
 desktop_os = NodePath("../../../..")
 
+[node name="NewsButton" parent="HomeScreen/TaskBar/TaskBarContainer" index="6" node_paths=PackedStringArray("desktop_os")]
+desktop_os = NodePath("../../../..")
+
 [node name="ClockButton" parent="HomeScreen/ApplicationButtonContainer" index="0" node_paths=PackedStringArray("desktop_os")]
 desktop_os = NodePath("../../..")
 
@@ -75,6 +78,9 @@ desktop_os = NodePath("../../..")
 desktop_os = NodePath("../../..")
 
 [node name="SlopprButton" parent="HomeScreen/ApplicationButtonContainer" index="3" node_paths=PackedStringArray("desktop_os")]
+desktop_os = NodePath("../../..")
+
+[node name="NewsButton" parent="HomeScreen/ApplicationButtonContainer" index="4" node_paths=PackedStringArray("desktop_os")]
 desktop_os = NodePath("../../..")
 
 [node name="Applications" type="Control" parent="."]

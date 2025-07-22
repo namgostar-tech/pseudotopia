@@ -104,7 +104,8 @@ func disable():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
 func drop(container : ItemContainer, drop_one : bool = false, holding : bool = false):
-	var new_drop : Drop = container.slot.item.drop.instantiate()
+	var new_drop_duplicate = container.slot.item.drop.duplicate()
+	var new_drop : Drop = new_drop_duplicate.instantiate()
 	new_drop.item = container.slot.item
 	new_drop.quantity = container.slot.quantity
 	if drop_one:
@@ -123,6 +124,8 @@ func drop(container : ItemContainer, drop_one : bool = false, holding : bool = f
 			new_drop.screen_mesh.material_override = new_screen_material
 		new_drop.freeze = true
 		new_drop.COLLISION_SHAPE_3D.disabled = true
+		new_drop.position = new_drop.item.custom_position - Vector3(0, 0.05, 0)
+		new_drop.rotation_degrees = new_drop.item.custom_rotation_degrees - Vector3(5, 10, 5)
 		get_tree().current_scene.player.HAND.add_child(new_drop)
 	else:
 		var new_material = new_drop.mesh.material_override.duplicate()

@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://2phljt6juehs"]
+
+[ext_resource type="PackedScene" uid="uid://d2ibqcy2je3ba" path="res://Models/SprayBottle/SprayBottle.tscn" id="1_1iih8"]
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="2_3dwci"]
+
+[resource]
+script = ExtResource("2_3dwci")
+title = "Spray Bottle"
+description = ""
+stackable = true
+drop = ExtResource("1_1iih8")
+custom_position = Vector3(0, 0.07, 0.035)
+custom_rotation_degrees = Vector3(-3.885, -0.785, 7.35)

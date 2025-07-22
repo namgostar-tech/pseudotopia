@@ -1,0 +1,87 @@
+[gd_scene load_steps=11 format=3 uid="uid://ctc2dnrdnlvuf"]
+
+[ext_resource type="Script" uid="uid://2qrvemawrc40" path="res://Scripts/Drop.gd" id="1_girxo"]
+[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_mht3u"]
+[ext_resource type="Texture2D" uid="uid://eov1k6cglkj6" path="res://Models/PaperTowel/PaperTowel.png" id="3_q8xpq"]
+[ext_resource type="ArrayMesh" uid="uid://8kkduxne2kov" path="res://Models/PaperTowel/PaperTowel.obj" id="4_d6a80"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="5_q8xpq"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_b5aew"]
+render_priority = 0
+shader = ExtResource("2_mht3u")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("3_q8xpq")
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/normal_scale = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/in_hand = false
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_mht3u"]
+height = 0.515137
+radius = 0.144531
+
+[sub_resource type="FontVariation" id="FontVariation_d6a80"]
+base_font = ExtResource("5_q8xpq")
+variation_embolden = 0.2
+opentype_features = {
+2053468783: 1
+}
+
+[sub_resource type="Gradient" id="Gradient_7a6co"]
+interpolation_mode = 2
+colors = PackedColorArray(0, 0, 0, 0.752941, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_q8xpq"]
+gradient = SubResource("Gradient_7a6co")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8, 0.2)
+
+[node name="PaperTowel" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "shadow", "COLLISION_SHAPE_3D")]
+script = ExtResource("1_girxo")
+mesh = NodePath("PaperTowel")
+quantity_label = NodePath("QuantityLabel")
+shadow = NodePath("Decal")
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://2qrvemawrc40"
+
+[node name="PaperTowel" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_b5aew")
+mesh = ExtResource("4_d6a80")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_mht3u")
+
+[node name="QuantityLabel" type="Label3D" parent="."]
+visible = false
+sorting_offset = 1.0
+visibility_range_end = 4.0
+visibility_range_end_margin = 2.0
+visibility_range_fade_mode = 1
+pixel_size = 0.0025
+offset = Vector2(63.81, -104.17)
+billboard = 1
+double_sided = false
+no_depth_test = true
+render_priority = 1
+outline_render_priority = 0
+outline_modulate = Color(0, 0, 0, 0.384314)
+text = "0"
+font = SubResource("FontVariation_d6a80")
+font_size = 64
+outline_size = 16
+
+[node name="Decal" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.373399, 0)
+top_level = true
+size = Vector3(0.4, 0.4, 0.4)
+texture_albedo = SubResource("GradientTexture2D_q8xpq")

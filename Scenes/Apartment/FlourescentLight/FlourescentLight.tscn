@@ -26,4 +26,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.00278664, -0.278469, 0.0003
 light_color = Color(1, 0.9275, 0.85, 1)
 light_energy = 6.0
 light_specular = 0.0
+light_cull_mask = 4294967291
+shadow_opacity = 0.3
+shadow_blur = 4.705
 omni_range = 14.0

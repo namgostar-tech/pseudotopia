@@ -85,6 +85,15 @@ var task_templates : Dictionary =  {
 		"estimated_time": 45.0,
 		"game_time_effect": 2.0
 	},
+	"daily_briefing": {
+		"name": "Watch Daily Briefing",
+		"description": "Open the 'news' app on your computer to watch the CEO's daily briefing.",
+		"scene": "data_center",
+		"dependencies": [],
+		"required_for_travel": false,
+		"estimated_time": 180.0,
+		"game_time_effect": 30.0
+	},
 	"check_in_employees": {
 		"name": "Check in Employees",
 		"description": "Check in your fellow co-workers using the 'Manager' application on your desktop.",
@@ -111,6 +120,42 @@ var task_templates : Dictionary =  {
 		"required_for_travel": false,
 		"estimated_time": 60.0,
 		"game_time_effect": 5.0
+	},
+	"clean_up_mess_server_room": {
+		"name": "Clean Up the Mess on Floor #",
+		"description": "Someone made a mess. Go find it and clean it up. You'll need supplies from the janitorial closet.",
+		"scene": "data_center",
+		"dependencies": [],
+		"required_for_travel": false,
+		"estimated_time": 180.0,
+		"game_time_effect": 30.0
+	},
+	"clean_up_mess_bathroom": {
+		"name": "Clean Up the Mess in the Bathroom",
+		"description": "Someone made a mess. Go find it and clean it up. You'll need supplies from the janitorial closet.",
+		"scene": "data_center",
+		"dependencies": [],
+		"required_for_travel": false,
+		"estimated_time": 60.0,
+		"game_time_effect": 15.0
+	},
+	"plunge_toilet": {
+		"name": "Plunge the Toilet",
+		"description": "A useless fucking nobody clogged the toilet. Go plunge their shit, won't you?",
+		"scene": "data_center",
+		"dependencies": [],
+		"required_for_travel": false,
+		"estimated_time": 45.0,
+		"game_time_effect": 15.0
+	},
+	"return_utility_items": {
+		"name": "Return Utility Items",
+		"description": "Return everything back to it's rightful place in the utility closet.",
+		"scene": "data_center",
+		"dependencies": [],
+		"required_for_travel": false,
+		"estimated_time": 45.0,
+		"game_time_effect": 15.0
 	}
 }
 

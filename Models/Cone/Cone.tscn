@@ -1,4 +1,4 @@
-[gd_scene load_steps=9 format=3 uid="uid://d1wjkqhobrs8k"]
+[gd_scene load_steps=11 format=3 uid="uid://d1wjkqhobrs8k"]
 
 [ext_resource type="Script" uid="uid://2qrvemawrc40" path="res://Scripts/Drop.gd" id="1_sowhn"]
 [ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_6dq55"]
@@ -33,11 +33,24 @@ opentype_features = {
 2053468783: 1
 }
 
-[node name="Cone" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "COLLISION_SHAPE_3D")]
+[sub_resource type="Gradient" id="Gradient_7a6co"]
+interpolation_mode = 2
+colors = PackedColorArray(0, 0, 0, 0.752941, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_6dq55"]
+gradient = SubResource("Gradient_7a6co")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8, 0.2)
+
+[node name="Cone" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "shadow", "COLLISION_SHAPE_3D")]
 script = ExtResource("1_sowhn")
 quantity = 0
 mesh = NodePath("Cone")
 quantity_label = NodePath("QuantityLabel")
+shadow = NodePath("Decal")
 COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
 metadata/_custom_type_script = "uid://2qrvemawrc40"
 
@@ -50,6 +63,7 @@ mesh = ExtResource("4_k5chx")
 shape = SubResource("ConvexPolygonShape3D_uy7bi")
 
 [node name="QuantityLabel" type="Label3D" parent="."]
+visible = false
 sorting_offset = 1.0
 visibility_range_end = 4.0
 visibility_range_end_margin = 2.0
@@ -66,3 +80,9 @@ text = "0"
 font = SubResource("FontVariation_xa3ls")
 font_size = 64
 outline_size = 16
+
+[node name="Decal" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.570685, 0)
+top_level = true
+size = Vector3(0.8, 0.8, 0.8)
+texture_albedo = SubResource("GradientTexture2D_6dq55")

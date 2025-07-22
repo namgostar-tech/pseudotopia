@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bc0q8vmri74ps"]
+
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="1_4s4i6"]
+[ext_resource type="PackedScene" uid="uid://co6u3kbsxpbny" path="res://Models/CardboardBox/CardboardBox.tscn" id="1_gnsxu"]
+
+[resource]
+script = ExtResource("1_4s4i6")
+title = "Cardboard Box"
+description = ""
+stackable = true
+drop = ExtResource("1_gnsxu")
+custom_position = Vector3(0.045, -0.04, -0.065)
+custom_rotation_degrees = Vector3(-3.33, 5.525, 1.045)
+metadata/_custom_type_script = "uid://dhkwk4mddovli"

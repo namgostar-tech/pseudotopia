@@ -1,0 +1,86 @@
+[gd_scene load_steps=11 format=3 uid="uid://co6u3kbsxpbny"]
+
+[ext_resource type="Script" uid="uid://2qrvemawrc40" path="res://Scripts/Drop.gd" id="1_7a6co"]
+[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_sutur"]
+[ext_resource type="Texture2D" uid="uid://dq0jvmjh1uvvc" path="res://Models/CardboardBox/CardboardBox.png" id="3_fpbyt"]
+[ext_resource type="ArrayMesh" uid="uid://b7fuhpdi7ftn3" path="res://Models/CardboardBox/CardboardBox.obj" id="4_ynmme"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="5_4aglw"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mxj1i"]
+render_priority = 0
+shader = ExtResource("2_sutur")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("3_fpbyt")
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/normal_scale = 1.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/in_hand = false
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_158i0"]
+size = Vector3(0.53793, 0.358437, 0.35907)
+
+[sub_resource type="FontVariation" id="FontVariation_khsse"]
+base_font = ExtResource("5_4aglw")
+variation_embolden = 0.2
+opentype_features = {
+2053468783: 1
+}
+
+[sub_resource type="Gradient" id="Gradient_7a6co"]
+interpolation_mode = 2
+colors = PackedColorArray(0, 0, 0, 0.752941, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_sutur"]
+gradient = SubResource("Gradient_7a6co")
+width = 32
+height = 32
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(0.8, 0.2)
+
+[node name="CardboardBox" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "shadow", "COLLISION_SHAPE_3D")]
+script = ExtResource("1_7a6co")
+mesh = NodePath("CardboardBox")
+quantity_label = NodePath("QuantityLabel")
+shadow = NodePath("Decal")
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://2qrvemawrc40"
+
+[node name="CardboardBox" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_mxj1i")
+mesh = ExtResource("4_ynmme")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_158i0")
+
+[node name="QuantityLabel" type="Label3D" parent="."]
+visible = false
+sorting_offset = 1.0
+visibility_range_end = 4.0
+visibility_range_end_margin = 2.0
+visibility_range_fade_mode = 1
+pixel_size = 0.0025
+offset = Vector2(63.81, -78.72)
+billboard = 1
+double_sided = false
+no_depth_test = true
+render_priority = 1
+outline_render_priority = 0
+outline_modulate = Color(0, 0, 0, 0.384314)
+text = "0"
+font = SubResource("FontVariation_khsse")
+font_size = 64
+outline_size = 16
+
+[node name="Decal" type="Decal" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.478201, 0)
+top_level = true
+size = Vector3(0.8, 0.8, 0.8)
+texture_albedo = SubResource("GradientTexture2D_sutur")

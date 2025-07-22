@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://budij4y04pxxs"]
+
+[ext_resource type="PackedScene" uid="uid://dahvmt3mgvcs1" path="res://Models/Mop/Mop.tscn" id="1_5nwo1"]
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="1_n48yo"]
+
+[resource]
+script = ExtResource("1_n48yo")
+title = "Mop"
+description = ""
+stackable = true
+drop = ExtResource("1_5nwo1")
+custom_position = Vector3(0.055, 0.187, 0)
+custom_rotation_degrees = Vector3(180, 0, 0)
+metadata/_custom_type_script = "uid://dhkwk4mddovli"

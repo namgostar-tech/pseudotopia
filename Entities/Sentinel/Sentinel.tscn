@@ -34,7 +34,7 @@ height = 2.85
 offsets = PackedFloat32Array(0.146853, 0.426573, 0.748252, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_3svtp"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_yfb3o"]
 gradient = SubResource("Gradient_8cxlm")
 
 [sub_resource type="Curve" id="Curve_5m1cu"]
@@ -42,7 +42,7 @@ _limits = [0.0, 100.0, 0.0, 1.0]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.615385, 0), 0.0, 0.0, 0, 0, Vector2(1, 20.2247), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_8cxlm"]
+[sub_resource type="CurveTexture" id="CurveTexture_tbrra"]
 curve = SubResource("Curve_5m1cu")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3svtp"]
@@ -53,17 +53,17 @@ linear_accel_min = 0.199998
 linear_accel_max = 0.199998
 damping_min = 0.05
 damping_max = 0.1
-damping_curve = SubResource("CurveTexture_8cxlm")
+damping_curve = SubResource("CurveTexture_tbrra")
 scale_min = 1.2
 scale_max = 1.6
-color_ramp = SubResource("GradientTexture1D_3svtp")
+color_ramp = SubResource("GradientTexture1D_yfb3o")
 turbulence_enabled = true
 turbulence_noise_strength = 0.05
 turbulence_noise_scale = 1.476
 turbulence_influence_min = 0.0
 turbulence_influence_max = 0.01
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_kwpyb"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f0ys1"]
 resource_local_to_scene = true
 render_priority = 0
 shader = ExtResource("19_kr5c7")
@@ -72,7 +72,7 @@ shader_parameter/distance_fade = 1.0
 
 [sub_resource type="QuadMesh" id="QuadMesh_wjm50"]
 resource_local_to_scene = true
-material = SubResource("ShaderMaterial_kwpyb")
+material = SubResource("ShaderMaterial_f0ys1")
 center_offset = Vector3(0, 0, -0.15)
 
 [sub_resource type="AudioStreamMP3" id="AudioStreamMP3_8cxlm"]
@@ -285,7 +285,6 @@ height = 2.85
 radius = 0.8
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="."]
-visible = false
 amount = 12
 lifetime = 5.0
 preprocess = 1.0

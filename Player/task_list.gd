@@ -69,5 +69,8 @@ func task_notify(task_instance_id: int = 0, correct: bool = true) -> void:
 		if first_incomplete["name"] == "Check on Employee #":
 			var worker_id = first_incomplete["worker_to_check"].worker_identity.worker_id
 			notify(first_incomplete["name"], first_incomplete["description"], worker_id)
+		elif first_incomplete["name"] == "Clean Up the Mess on Floor #":
+			var current_floor = first_incomplete["current_floor"]
+			notify(first_incomplete["name"], first_incomplete["description"], str(current_floor))
 		else:
 			notify(first_incomplete["name"], first_incomplete["description"])

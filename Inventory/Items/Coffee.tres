@@ -6,6 +6,8 @@
 [resource]
 script = ExtResource("2_f0inl")
 title = "Coffee"
-description = ""
+description = "Hold right-click to drink while in hand."
 stackable = false
 drop = ExtResource("1_cfs8s")
+custom_position = Vector3(0, 0, 0)
+custom_rotation_degrees = Vector3(0, 0, 0)

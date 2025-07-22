@@ -1,6 +1,7 @@
-[gd_scene load_steps=76 format=3 uid="uid://yyj8cyp2e5ay"]
+[gd_scene load_steps=85 format=3 uid="uid://yyj8cyp2e5ay"]
 
 [ext_resource type="Script" uid="uid://c114y7m4vlt70" path="res://Player/player.gd" id="1_wdnj8"]
+[ext_resource type="Script" uid="uid://cdj0vt1lr5ox" path="res://Player/hand.gd" id="2_6eb1q"]
 [ext_resource type="Script" uid="uid://ixrme4whr12c" path="res://Player/InteractionRay.gd" id="2_q05cu"]
 [ext_resource type="Texture2D" uid="uid://d2n8v6kl00pjk" path="res://Player/flashlight_test.jpg" id="3_vx5ft"]
 [ext_resource type="Script" uid="uid://c8waoap1j20cp" path="res://Player/state_machine.gd" id="4_ag5iy"]
@@ -36,12 +37,19 @@
 [ext_resource type="Texture2D" uid="uid://jm2byyqi2de7" path="res://Inventory/big_slot.png" id="32_f4lon"]
 [ext_resource type="Resource" uid="uid://bhmc4ns831lka" path="res://Inventory/Items/Cone.tres" id="32_ie76m"]
 [ext_resource type="Shader" uid="uid://ciqqpiy1085xw" path="res://Player/sharpen.gdshader" id="32_v472t"]
+[ext_resource type="Resource" uid="uid://cgtinw1u76orq" path="res://Inventory/Items/Coffee.tres" id="33_1l10g"]
 [ext_resource type="AudioStream" uid="uid://he7he6450b1t" path="res://Sounds/footsteps/concrete2.wav" id="33_14omd"]
 [ext_resource type="AudioStream" uid="uid://b4rbich2ys1tp" path="res://Sounds/footsteps/concrete3.wav" id="34_4psrj"]
+[ext_resource type="Resource" uid="uid://bc0q8vmri74ps" path="res://Inventory/Items/CardboardBox.tres" id="34_6rl0i"]
 [ext_resource type="PackedScene" uid="uid://okthmxanbmf" path="res://Player/AnxietyMeter/AnxietyMeter.tscn" id="34_8ynux"]
 [ext_resource type="AudioStream" uid="uid://cvntqpybpkcu3" path="res://Sounds/footsteps/concrete4.wav" id="35_4w5ii"]
+[ext_resource type="Resource" uid="uid://cnch56c6cpaq4" path="res://Inventory/Items/WetFloorSign.tres" id="35_7x5p2"]
+[ext_resource type="Resource" uid="uid://borgrky4ekcbo" path="res://Inventory/Items/PaperTowel.tres" id="36_7x5p2"]
 [ext_resource type="AudioStream" uid="uid://dciae16b1vktv" path="res://Sounds/footsteps/concrete5.wav" id="36_vkyns"]
 [ext_resource type="AudioStream" uid="uid://dqplfk701p45a" path="res://Sounds/footsteps/concrete6.wav" id="37_2fm0b"]
+[ext_resource type="Resource" uid="uid://2phljt6juehs" path="res://Inventory/Items/SprayBottle.tres" id="37_6eb1q"]
+[ext_resource type="Resource" uid="uid://ceyhwhiog0tww" path="res://Inventory/Items/Plunger.tres" id="39_gvnt1"]
+[ext_resource type="Resource" uid="uid://budij4y04pxxs" path="res://Inventory/Items/Mop.tres" id="40_1kmt7"]
 [ext_resource type="Shader" uid="uid://bhvbeqwy76e4d" path="res://Player/CET.gdshader" id="41_d30e8"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_drjis"]
@@ -49,6 +57,10 @@ radius = 0.25
 
 [sub_resource type="CapsuleMesh" id="CapsuleMesh_1tohl"]
 radius = 0.25
+
+[sub_resource type="Curve" id="Curve_6eb1q"]
+_data = [Vector2(0.00242131, 0.772442), 0.0, -1.01746, 0, 0, Vector2(1, 0.364004), 0.0, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="BoxMesh" id="BoxMesh_mxewq"]
 
@@ -441,7 +453,7 @@ stream_5/stream = ExtResource("37_2fm0b")
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_6pogt"]
 shader = ExtResource("41_d30e8")
-shader_parameter/resolution = Vector2(320, 180)
+shader_parameter/resolution = Vector2(640, 360)
 shader_parameter/scan_line_amount = 1.0
 shader_parameter/warp_amount = 0.378
 shader_parameter/noise_amount = 0.03
@@ -501,6 +513,8 @@ near = 0.02
 
 [node name="Hand" type="Node3D" parent="CameraController/Camera3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -1, 0)
+script = ExtResource("2_6eb1q")
+size_curve = SubResource("Curve_6eb1q")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="CameraController/Camera3D"]
 transform = Transform3D(0.55, 0, 0, 0, 0.55, 0, 0, 0, 0.55, 0, 0, 0)
@@ -835,7 +849,7 @@ theme_override_fonts/font = SubResource("SystemFont_x4fch")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_2byo7")
 theme_override_styles/normal = SubResource("StyleBoxFlat_0uvpq")
 script = ExtResource("27_jeciu")
-items = Array[ExtResource("28_qgj1u")]([ExtResource("29_qoa65"), ExtResource("30_dsrbk"), ExtResource("32_ie76m")])
+items = Array[ExtResource("28_qgj1u")]([ExtResource("29_qoa65"), ExtResource("30_dsrbk"), ExtResource("32_ie76m"), ExtResource("33_1l10g"), ExtResource("34_6rl0i"), ExtResource("35_7x5p2"), ExtResource("36_7x5p2"), ExtResource("37_6eb1q"), ExtResource("39_gvnt1"), ExtResource("40_1kmt7")])
 
 [node name="JumpscareBlackout" type="ColorRect" parent="UserInterface"]
 visible = false

@@ -24,6 +24,8 @@ var moving = false
 var moving_from = Vector2.ZERO
 var previous_pos = min_size
 var previous_size = max_size
+var can_move : bool = true
+var can_resize : bool = true
 
 enum RESIZING {RIGHT, BOTTOM, CORNER, NONE}
 
@@ -64,11 +66,22 @@ func _ready() -> void:
 		min_size = new_application.min_size
 	if new_application.max_size and new_application.max_size != Vector2.ZERO:
 		max_size = new_application.max_size
+	if !new_application.can_minimize:
+		minimize_button.hide()
 	if !new_application.can_maximize:
 		maximize_button.hide()
+	if !new_application.can_close:
+		close_button.hide()
+	if !new_application.can_move:
+		can_move = false
+	if !new_application.can_resize:
+		can_resize = false
 	size = default_size
 	position = default_pos
 	container.add_child(new_application)
+	new_application.container = self
+	if new_application.auto_maximize:
+		maximize()
 	label.text = new_application.name
 
 func minimize():
@@ -93,22 +106,26 @@ func close():
 		queue_free()
 
 func _on_right_grab_button_down() -> void:
-	resizing = RESIZING.RIGHT
-	maximized = false
+	if can_resize:
+		resizing = RESIZING.RIGHT
+		maximized = false
 
 func _on_bottom_grab_button_down() -> void:
-	resizing = RESIZING.BOTTOM
-	maximized = false
+	if can_resize:
+		resizing = RESIZING.BOTTOM
+		maximized = false
 
 func _on_corner_grab_button_down() -> void:
-	resizing = RESIZING.CORNER
-	maximized = false
+	if can_resize:
+		resizing = RESIZING.CORNER
+		maximized = false
 
 func _on_top_grab_button_down() -> void:
-	moving = true
-	if maximized:
-		size = previous_size
-		maximized = false
-		moving_from = top_grab.size / 2.0
-	else:
-		moving_from = get_local_mouse_position()
+	if can_move:
+		moving = true
+		if maximized:
+			size = previous_size
+			maximized = false
+			moving_from = top_grab.size / 2.0
+		else:
+			moving_from = get_local_mouse_position()

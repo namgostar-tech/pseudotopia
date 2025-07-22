@@ -45,11 +45,14 @@ func execute_cmd():
 	exit_cmd()
 	if !cmd_array.is_empty():
 		match cmd_array[0]:
+			"mouse":
+				Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+				executed = true
 			"give":
 				if len(cmd_array) == 3 and cmd_array[2].is_valid_int():
 					give(cmd_array[1], int(cmd_array[2]))
 				else:
-					give (cmd_array[1], 1)
+					give(cmd_array[1], 1)
 				executed = true
 			"add_anxiety":
 				if len(cmd_array) == 2 and cmd_array[1].is_valid_float():
@@ -94,6 +97,10 @@ func execute_cmd():
 				if len(cmd_array) == 2:
 					Global.night = cmd_array[1] == "true"
 					executed = true
+			"time_scale":
+				if len(cmd_array) == 2:
+					Engine.time_scale = float(cmd_array[1])
+					executed = true
 			"set_day":
 				if len(cmd_array) == 2:
 					match cmd_array[1]:
@@ -123,6 +130,6 @@ func execute_cmd():
 
 func give(item_name, quantity):
 	for item in items:
-		if item.title.to_lower() == item_name:
+		if item.title.to_lower().replace(" ", "_") == item_name:
 			player.INVENTORY_INTERFACE.give(item, quantity)
 			print("Gave player " + str(quantity) + " " + item_name)

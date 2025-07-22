@@ -8,6 +8,10 @@ extends Interactable
 @export var locked : bool = false
 @export var opens_opposite : bool = true
 
+@export var light_spilling_in : Light3D
+@export var from_light : FlourescentLight
+@export var mesh_instance : MeshInstance3D
+
 var open : bool = false
 
 var start_rot : float = 0.0
@@ -25,6 +29,15 @@ func interact():
 func _physics_process(delta):
 	rotation_degrees.y = lerpf(rotation_degrees.y, target_rot, delta * 10)
 	collision.disabled = abs(rotation_degrees.y - target_rot) > 2
+
+func _process(delta: float) -> void:
+	if light_spilling_in:
+		mesh_instance.layers = 0xfffff
+		var distance_to_target = remap(abs(target_rot - rotation_degrees.y), 90, 0, 0, 1)
+		if !open:
+			distance_to_target = 1 - distance_to_target
+		light_spilling_in.light_energy = from_light.omni_light_3d.light_energy * 0.2 * distance_to_target
+		light_spilling_in.light_color = from_light.omni_light_3d.light_color
 	
 func toggle_door():
 	if open:

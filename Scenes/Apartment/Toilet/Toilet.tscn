@@ -1,0 +1,425 @@
+[gd_scene load_steps=49 format=3 uid="uid://cuhrlv7b16vak"]
+
+[ext_resource type="Script" uid="uid://dveotjajrduby" path="res://Scenes/Apartment/Toilet/Toilet.gd" id="1_h5gel"]
+[ext_resource type="Texture2D" uid="uid://dbfw4dvfsrbx6" path="res://Scenes/Apartment/Toilet/Toilet.png" id="2_h5gel"]
+[ext_resource type="ArrayMesh" uid="uid://naxd4wv3oi2u" path="res://Scenes/Apartment/Toilet/Toilet.obj" id="3_8wbfu"]
+[ext_resource type="ArrayMesh" uid="uid://24htdcc6uq8f" path="res://Scenes/Apartment/Toilet/ToiletLid.obj" id="4_naqyw"]
+[ext_resource type="Texture2D" uid="uid://ch601o4tskgag" path="res://Scenes/Apartment/Toilet/Full.png" id="5_8wbfu"]
+[ext_resource type="Texture2D" uid="uid://cvsudouxkb05p" path="res://Scenes/Apartment/Toilet/Full1.png" id="5_gjuua"]
+[ext_resource type="Texture2D" uid="uid://05jtlvu0nuky" path="res://Scenes/Apartment/Toilet/Full2.png" id="6_yr2xe"]
+[ext_resource type="Texture2D" uid="uid://nm243s0iqka8" path="res://Scenes/Apartment/Toilet/Full3.png" id="7_fovyf"]
+[ext_resource type="Texture2D" uid="uid://cybhmp0cas2ql" path="res://Scenes/Apartment/Toilet/Half.png" id="9_lt03b"]
+[ext_resource type="Texture2D" uid="uid://28dqbvr244np" path="res://Scenes/Apartment/Toilet/Half1.png" id="10_nfwnj"]
+[ext_resource type="Texture2D" uid="uid://n18j73cwpkxp" path="res://Scenes/Apartment/Toilet/Half2.png" id="11_ge28f"]
+[ext_resource type="Texture2D" uid="uid://ckyqsaeqeqsdi" path="res://Scenes/Apartment/Toilet/Half3.png" id="12_3lw10"]
+[ext_resource type="Texture2D" uid="uid://cr13fn3mpr5ae" path="res://Scenes/Apartment/Toilet/Half4.png" id="13_jfv4o"]
+[ext_resource type="Texture2D" uid="uid://byq6n7q5u715u" path="res://Scenes/Apartment/Toilet/Quarter.png" id="14_h6qje"]
+[ext_resource type="Texture2D" uid="uid://bq5k4061qg366" path="res://Scenes/Apartment/Toilet/Quarter1.png" id="15_hq7no"]
+[ext_resource type="Texture2D" uid="uid://d0hxrbehfs0qf" path="res://Scenes/Apartment/Toilet/Quarter2.png" id="16_rce4u"]
+[ext_resource type="Texture2D" uid="uid://crmmlcofgk2sg" path="res://Scenes/Apartment/Toilet/Quarter3.png" id="17_sbvpl"]
+[ext_resource type="Texture2D" uid="uid://ckd1xnx5hetdq" path="res://Scenes/Apartment/Toilet/Quarter4.png" id="18_7n2tl"]
+[ext_resource type="Texture2D" uid="uid://cnkrmbx1rv6uq" path="res://Scenes/Apartment/Toilet/Quarter5.png" id="19_tejwk"]
+[ext_resource type="Texture2D" uid="uid://c0snostl278o5" path="res://Scenes/Apartment/Toilet/Empty.png" id="20_pqh3l"]
+[ext_resource type="Texture2D" uid="uid://bvxr1wte1jqkk" path="res://Particles/MediumCloud.png" id="21_nfwnj"]
+[ext_resource type="Texture2D" uid="uid://i7unckjq45c" path="res://Particles/LargeBlob.png" id="22_ge28f"]
+[ext_resource type="Texture2D" uid="uid://cgy7i14aeenl0" path="res://Particles/SmallBlob.png" id="22_jfv4o"]
+[ext_resource type="Texture2D" uid="uid://ba0ypqn4fh18p" path="res://Particles/MediumBlob.png" id="23_3lw10"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_blrt1"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("2_h5gel")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gjuua"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("2_h5gel")
+texture_filter = 0
+
+[sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_h5gel"]
+data = PackedVector3Array(0.0965, -0.3898, -0.3303, 0, -0.5644, -0.3504, 0.0965, -0.5644, -0.3504, 0.131, -0.6189, -0.3707, 0.0965, -0.5644, -0.3504, 0.0801, -0.6189, -0.3707, 0.0965, -0.5644, -0.3504, 0, -0.5644, -0.3504, 0.0801, -0.6189, -0.3707, 0.0801, -0.6189, -0.3707, 0, -0.5644, -0.3504, 0, -0.6189, -0.3707, 0, -0.5644, -0.3504, -0.0801, -0.6189, -0.3707, 0, -0.6189, -0.3707, -0.0965, -0.5644, -0.3504, -0.0801, -0.6189, -0.3707, 0, -0.5644, -0.3504, -0.0801, -0.6189, -0.3707, -0.0965, -0.5644, -0.3504, -0.131, -0.6189, -0.3707, -0.0965, -0.5644, -0.3504, 0, -0.5644, -0.3504, -0.0965, -0.3898, -0.3303, 0, -0.3898, -0.3303, 0, -0.5644, -0.3504, 0.0965, -0.3898, -0.3303, -0.0965, -0.3898, -0.3303, 0, -0.5644, -0.3504, 0, -0.3898, -0.3303, 0.0965, -0.3898, -0.3303, 0.0965, -0.1654, -0.3723, 0, -0.3898, -0.3303, 0, -0.3898, -0.3303, -0.0965, -0.1654, -0.3723, -0.0965, -0.3898, -0.3303, 0, -0.3898, -0.3303, 0.0965, -0.1654, -0.3723, 0, -0.1654, -0.3723, 0, -0.1654, -0.3723, -0.0965, -0.1654, -0.3723, 0, -0.3898, -0.3303, 0.0965, 0.0224, -0.4595, 0, -0.1654, -0.3723, 0.0965, -0.1654, -0.3723, -0.0965, -0.1654, -0.3723, 0, -0.1654, -0.3723, -0.0965, 0.0224, -0.4595, 0, 0.0224, -0.4595, 0, -0.1654, -0.3723, 0.0965, 0.0224, -0.4595, -0.0965, 0.0224, -0.4595, 0, -0.1654, -0.3723, 0, 0.0224, -0.4595, -0.3774, 0.5465, -0.4595, -0.348, 0.0224, -0.0926, -0.348, 0.0224, -0.4595, -0.3774, 0.5465, -0.0926, -0.348, 0.0224, -0.0926, -0.3774, 0.5465, -0.4595, -0.1934, -0.5644, 0.3242, -0.1649, -0.4786, 0.3959, -0.2026, -0.5644, 0.3894, -0.2662, -0.6189, 0.3903, -0.1934, -0.5644, 0.3242, -0.2026, -0.5644, 0.3894, -0.1311, -0.6188, 0.1982, -0.1934, -0.5644, 0.3242, -0.2662, -0.6189, 0.3903, -0.1311, -0.6188, 0.1982, -0.0965, -0.5644, 0.2145, -0.1934, -0.5644, 0.3242, -0.2662, -0.6189, 0.3903, -0.2026, -0.5644, 0.3894, -0.2232, -0.5644, 0.5014, -0.0965, -0.5644, 0.2145, -0.155, -0.478, 0.3253, -0.1934, -0.5644, 0.3242, -0.155, -0.478, 0.3253, -0.1649, -0.4786, 0.3959, -0.1934, -0.5644, 0.3242, -0.1004, -0.4929, 0.2073, -0.155, -0.478, 0.3253, -0.0965, -0.5644, 0.2145, -0.2662, -0.6189, 0.3903, -0.2232, -0.5644, 0.5014, -0.2238, -0.6189, 0.6806, -0.1004, -0.4929, 0.2073, -0.1248, -0.4144, 0.2468, -0.155, -0.478, 0.3253, -0.1059, -0.3476, 0.1358, -0.1248, -0.4144, 0.2468, -0.1004, -0.4929, 0.2073, -0.1657, -0.4002, 0.3405, -0.1649, -0.4786, 0.3959, -0.155, -0.478, 0.3253, -0.155, -0.478, 0.3253, -0.1248, -0.4144, 0.2468, -0.1657, -0.4002, 0.3405, -0.1248, -0.4144, 0.2468, -0.1059, -0.3476, 0.1358, -0.1377, -0.3469, 0.235, -0.1248, -0.4144, 0.2468, -0.1377, -0.3469, 0.235, -0.1657, -0.4002, 0.3405, -0.1377, -0.3469, 0.235, -0.1059, -0.3476, 0.1358, -0.1358, -0.208, 0.1173, -0.1358, -0.208, 0.1173, -0.1059, -0.3476, 0.1358, -0.0965, -0.2344, 0.0503, -0.0965, -0.2344, 0.0503, -0.1373, -0.0352, 0.0637, -0.1358, -0.208, 0.1173, -0.0965, -0.0351, -0.0092, -0.1373, -0.0352, 0.0637, -0.0965, -0.2344, 0.0503, -0.1373, -0.0352, 0.0637, -0.3075, -0.0352, 0.1822, -0.1358, -0.208, 0.1173, -0.1358, -0.208, 0.1173, -0.3075, -0.0352, 0.1822, -0.2833, -0.208, 0.2324, -0.1358, -0.208, 0.1173, -0.2833, -0.208, 0.2324, -0.1377, -0.3469, 0.235, -0.3075, -0.0352, 0.1822, -0.3789, -0.0352, 0.5367, -0.2833, -0.208, 0.2324, -0.1657, -0.4002, 0.3405, -0.1377, -0.3469, 0.235, -0.2233, -0.3379, 0.3573, -0.1377, -0.3469, 0.235, -0.2833, -0.208, 0.2324, -0.2233, -0.3379, 0.3573, -0.2833, -0.208, 0.2324, -0.3789, -0.0352, 0.5367, -0.3448, -0.208, 0.5367, -0.3448, -0.208, 0.5367, -0.2233, -0.3379, 0.3573, -0.2833, -0.208, 0.2324, -0.3448, -0.208, 0.5367, -0.3789, -0.0352, 0.5367, -0.285, -0.2081, 0.76, -0.285, -0.2081, 0.76, -0.3789, -0.0352, 0.5367, -0.3091, -0.0352, 0.791, -0.1657, -0.4002, 0.3405, -0.2233, -0.3379, 0.3573, -0.1708, -0.4014, 0.3825, -0.1708, -0.4014, 0.3825, -0.1649, -0.4786, 0.3959, -0.1657, -0.4002, 0.3405, -0.2598, -0.3379, 0.5367, -0.2233, -0.3379, 0.3573, -0.3448, -0.208, 0.5367, -0.1708, -0.4014, 0.3825, -0.1852, -0.479, 0.5006, -0.1649, -0.4786, 0.3959, -0.1852, -0.479, 0.5006, -0.2026, -0.5644, 0.3894, -0.1649, -0.4786, 0.3959, -0.2232, -0.5644, 0.5014, -0.2026, -0.5644, 0.3894, -0.1852, -0.479, 0.5006, -0.2233, -0.3379, 0.3573, -0.1965, -0.4028, 0.5159, -0.1708, -0.4014, 0.3825, -0.2598, -0.3379, 0.5367, -0.1965, -0.4028, 0.5159, -0.2233, -0.3379, 0.3573, -0.1965, -0.4028, 0.5159, -0.1852, -0.479, 0.5006, -0.1708, -0.4014, 0.3825, -0.2598, -0.3379, 0.5367, -0.3448, -0.208, 0.5367, -0.2249, -0.338, 0.6831, -0.2249, -0.338, 0.6831, -0.3448, -0.208, 0.5367, -0.285, -0.2081, 0.76, -0.2598, -0.3379, 0.5367, -0.1683, -0.4044, 0.6272, -0.1965, -0.4028, 0.5159, -0.2249, -0.338, 0.6831, -0.1683, -0.4044, 0.6272, -0.2598, -0.3379, 0.5367, -0.1965, -0.4028, 0.5159, -0.1607, -0.48, 0.6033, -0.1852, -0.479, 0.5006, -0.1607, -0.48, 0.6033, -0.2232, -0.5644, 0.5014, -0.1852, -0.479, 0.5006, -0.1683, -0.4044, 0.6272, -0.1607, -0.48, 0.6033, -0.1965, -0.4028, 0.5159, -0.1943, -0.5644, 0.6206, -0.2232, -0.5644, 0.5014, -0.1607, -0.48, 0.6033, -0.2238, -0.6189, 0.6806, -0.2232, -0.5644, 0.5014, -0.1943, -0.5644, 0.6206, -0.1683, -0.4044, 0.6272, -0.0952, -0.4811, 0.6784, -0.1607, -0.48, 0.6033, -0.0952, -0.4811, 0.6784, -0.1943, -0.5644, 0.6206, -0.1607, -0.48, 0.6033, -0.2238, -0.6189, 0.6806, -0.1943, -0.5644, 0.6206, -0.1149, -0.5644, 0.7103, -0.1149, -0.5644, 0.7103, -0.1943, -0.5644, 0.6206, -0.0952, -0.4811, 0.6784, -0.2238, -0.6189, 0.6806, -0.1149, -0.5644, 0.7103, 0, -0.6193, 0.8064, 0, -0.6193, 0.8064, -0.1149, -0.5644, 0.7103, 0, -0.5644, 0.7379, -0.0952, -0.4811, 0.6784, 0, -0.5644, 0.7379, -0.1149, -0.5644, 0.7103, 0, -0.4817, 0.7018, 0, -0.5644, 0.7379, -0.0952, -0.4811, 0.6784, -0.1022, -0.4056, 0.7017, -0.0952, -0.4811, 0.6784, -0.1683, -0.4044, 0.6272, -0.0952, -0.4811, 0.6784, -0.1022, -0.4056, 0.7017, 0, -0.4817, 0.7018, -0.2249, -0.338, 0.6831, -0.1022, -0.4056, 0.7017, -0.1683, -0.4044, 0.6272, 0, -0.4817, 0.7018, -0.1022, -0.4056, 0.7017, 0, -0.4048, 0.7267, 0, -0.4048, 0.7267, -0.1022, -0.4056, 0.7017, 0, -0.338, 0.8112, -0.1411, -0.338, 0.7807, -0.1022, -0.4056, 0.7017, -0.2249, -0.338, 0.6831, 0, -0.338, 0.8112, -0.1022, -0.4056, 0.7017, -0.1411, -0.338, 0.7807, -0.2249, -0.338, 0.6831, -0.285, -0.2081, 0.76, -0.1411, -0.338, 0.7807, -0.1411, -0.338, 0.7807, -0.1496, -0.2081, 0.8824, 0, -0.338, 0.8112, -0.1411, -0.338, 0.7807, -0.285, -0.2081, 0.76, -0.1496, -0.2081, 0.8824, -0.285, -0.2081, 0.76, -0.3091, -0.0352, 0.791, -0.1496, -0.2081, 0.8824, 0, -0.338, 0.8112, -0.1496, -0.2081, 0.8824, 0, -0.2081, 0.9132, -0.1496, -0.2081, 0.8824, -0.3091, -0.0352, 0.791, -0.153, -0.0352, 0.914, -0.1496, -0.2081, 0.8824, -0.153, -0.0352, 0.914, 0, -0.2081, 0.9132, 0, -0.2081, 0.9132, -0.153, -0.0352, 0.914, 0, -0.0352, 0.9449, 0, 0.5465, -0.0926, -0.0965, 0.0224, -0.0926, -0.3774, 0.5465, -0.0926, -0.3774, 0.5465, -0.0926, -0.0965, 0.0224, -0.0926, -0.348, 0.0224, -0.0926, 0, 0.0224, -0.0926, -0.0965, 0.0224, -0.0926, 0, 0.5465, -0.0926, -0.0965, 0.0224, -0.0926, 0, 0.0224, -0.0926, -0.0965, -0.0351, -0.0926, -0.0965, -0.0351, -0.0926, 0, 0.0224, -0.0926, 0, -0.0351, -0.0926, 0, -0.0351, -0.0926, 0, 0.0224, -0.0926, 0.0965, -0.0351, -0.0926, 0.0965, -0.0351, -0.0926, 0, 0.0224, -0.0926, 0.0965, 0.0224, -0.0926, 0, 0.5465, -0.0926, 0.0965, 0.0224, -0.0926, 0, 0.0224, -0.0926, 0, 0.5465, -0.0926, 0.3774, 0.5465, -0.0926, 0.0965, 0.0224, -0.0926, 0.0965, 0.0224, -0.0926, 0.3774, 0.5465, -0.0926, 0.348, 0.0224, -0.0926, 0.0494, -0.0351, 0.0232, 0, -0.0351, -0.0926, 0.0965, -0.0351, -0.0092, 0.0965, -0.0351, -0.0092, 0, -0.0351, -0.0926, 0.0965, -0.0351, -0.0926, 0, -0.0351, 0.0105, 0, -0.0351, -0.0926, 0.0494, -0.0351, 0.0232, 0, -0.0351, 0.0105, 0.0494, -0.0351, 0.0232, -0.0494, -0.0351, 0.0232, -0.0494, -0.0351, 0.0232, 0, -0.0351, -0.0926, 0, -0.0351, 0.0105, -0.0494, -0.0351, 0.0232, -0.0965, -0.0351, -0.0092, 0, -0.0351, -0.0926, 0, -0.0351, -0.0926, -0.0965, -0.0351, -0.0092, -0.0965, -0.0351, -0.0926, -0.0965, -0.3898, -0.3303, -0.0965, -0.4511, -0.0926, -0.0965, -0.5644, -0.3504, -0.131, -0.6189, -0.3707, -0.0965, -0.5644, -0.3504, -0.131, -0.6189, -0.3303, -0.0965, -0.5644, -0.0926, -0.131, -0.6189, -0.3303, -0.0965, -0.5644, -0.3504, -0.0965, -0.5644, -0.3504, -0.0965, -0.4511, -0.0926, -0.0965, -0.5644, -0.0926, -0.1311, -0.619, -0.0926, -0.131, -0.6189, -0.3303, -0.0965, -0.5644, -0.0926, -0.0965, -0.5644, -0.0926, -0.1311, -0.6188, 0.1982, -0.1311, -0.619, -0.0926, -0.0965, -0.5644, 0.2145, -0.1311, -0.6188, 0.1982, -0.0965, -0.5644, -0.0926, -0.0965, -0.5644, -0.0926, -0.1004, -0.4929, 0.2073, -0.0965, -0.5644, 0.2145, -0.0965, -0.4511, -0.0926, -0.1004, -0.4929, 0.2073, -0.0965, -0.5644, -0.0926, -0.1004, -0.4929, 0.2073, -0.0965, -0.4511, -0.0926, -0.1059, -0.3476, 0.1358, -0.0965, -0.3379, -0.0926, -0.0965, -0.4511, -0.0926, -0.0965, -0.3898, -0.3303, -0.1059, -0.3476, 0.1358, -0.0965, -0.4511, -0.0926, -0.0965, -0.3379, -0.0926, -0.0965, -0.3898, -0.3303, -0.0965, -0.1654, -0.3723, -0.0965, -0.3379, -0.0926, -0.0965, -0.3379, -0.0926, -0.0965, -0.2344, 0.0503, -0.1059, -0.3476, 0.1358, -0.0965, -0.3379, -0.0926, -0.0965, -0.1654, -0.3723, -0.0965, -0.0351, -0.0926, -0.0965, -0.3379, -0.0926, -0.0965, -0.0351, -0.0926, -0.0965, -0.2344, 0.0503, -0.0965, -0.2344, 0.0503, -0.0965, -0.0351, -0.0926, -0.0965, -0.0351, -0.0092, -0.0965, -0.1654, -0.3723, -0.0965, 0.0224, -0.4595, -0.0965, -0.0351, -0.0926, -0.0965, -0.0351, -0.0926, -0.0965, 0.0224, -0.4595, -0.0965, 0.0224, -0.0926, -0.348, 0.0224, -0.4595, -0.0965, 0.0224, -0.0926, -0.0965, 0.0224, -0.4595, -0.348, 0.0224, -0.0926, -0.0965, 0.0224, -0.0926, -0.348, 0.0224, -0.4595, 0.0965, 0.0224, -0.4595, 0, 0.5465, -0.4595, 0, 0.0224, -0.4595, 0, 0.0224, -0.4595, 0, 0.5465, -0.4595, -0.0965, 0.0224, -0.4595, 0.0965, 0.0224, -0.4595, 0.3774, 0.5465, -0.4595, 0, 0.5465, -0.4595, 0.348, 0.0224, -0.4595, 0.3774, 0.5465, -0.4595, 0.0965, 0.0224, -0.4595, -0.3774, 0.5465, -0.4595, -0.0965, 0.0224, -0.4595, 0, 0.5465, -0.4595, -0.348, 0.0224, -0.4595, -0.0965, 0.0224, -0.4595, -0.3774, 0.5465, -0.4595, 0.1708, -0.4014, 0.3825, 0.2233, -0.3379, 0.3573, 0.1657, -0.4002, 0.3405, 0.1708, -0.4014, 0.3825, 0.1657, -0.4002, 0.3405, 0.1649, -0.4786, 0.3959, 0.1965, -0.4028, 0.5159, 0.2233, -0.3379, 0.3573, 0.1708, -0.4014, 0.3825, 0.1852, -0.479, 0.5006, 0.1708, -0.4014, 0.3825, 0.1649, -0.4786, 0.3959, 0.1965, -0.4028, 0.5159, 0.1708, -0.4014, 0.3825, 0.1852, -0.479, 0.5006, 0.2026, -0.5644, 0.3894, 0.1852, -0.479, 0.5006, 0.1649, -0.4786, 0.3959, 0.1607, -0.48, 0.6033, 0.1965, -0.4028, 0.5159, 0.1852, -0.479, 0.5006, 0.2232, -0.5644, 0.5014, 0.1852, -0.479, 0.5006, 0.2026, -0.5644, 0.3894, 0.2232, -0.5644, 0.5014, 0.1607, -0.48, 0.6033, 0.1852, -0.479, 0.5006, 0.2232, -0.5644, 0.5014, 0.2026, -0.5644, 0.3894, 0.2662, -0.6189, 0.3903, 0.2238, -0.6189, 0.6806, 0.2232, -0.5644, 0.5014, 0.2662, -0.6189, 0.3903, 0.2026, -0.5644, 0.3894, 0.1934, -0.5644, 0.3242, 0.2662, -0.6189, 0.3903, 0.1649, -0.4786, 0.3959, 0.1934, -0.5644, 0.3242, 0.2026, -0.5644, 0.3894, 0.2662, -0.6189, 0.3903, 0.1934, -0.5644, 0.3242, 0.1311, -0.6188, 0.1982, 0.1934, -0.5644, 0.3242, 0.0965, -0.5644, 0.2145, 0.1311, -0.6188, 0.1982, 0.155, -0.478, 0.3253, 0.1934, -0.5644, 0.3242, 0.1649, -0.4786, 0.3959, 0.155, -0.478, 0.3253, 0.0965, -0.5644, 0.2145, 0.1934, -0.5644, 0.3242, 0.1649, -0.4786, 0.3959, 0.1657, -0.4002, 0.3405, 0.155, -0.478, 0.3253, 0.1004, -0.4929, 0.2073, 0.0965, -0.5644, 0.2145, 0.155, -0.478, 0.3253, 0.1004, -0.4929, 0.2073, 0.155, -0.478, 0.3253, 0.1248, -0.4144, 0.2468, 0.1248, -0.4144, 0.2468, 0.155, -0.478, 0.3253, 0.1657, -0.4002, 0.3405, 0.1004, -0.4929, 0.2073, 0.1248, -0.4144, 0.2468, 0.1059, -0.3476, 0.1358, 0.1248, -0.4144, 0.2468, 0.1657, -0.4002, 0.3405, 0.1377, -0.3469, 0.235, 0.1377, -0.3469, 0.235, 0.1059, -0.3476, 0.1358, 0.1248, -0.4144, 0.2468, 0.1377, -0.3469, 0.235, 0.1657, -0.4002, 0.3405, 0.2233, -0.3379, 0.3573, 0.1377, -0.3469, 0.235, 0.1358, -0.208, 0.1173, 0.1059, -0.3476, 0.1358, 0.1059, -0.3476, 0.1358, 0.1358, -0.208, 0.1173, 0.0965, -0.2344, 0.0503, 0.1373, -0.0352, 0.0637, 0.0965, -0.2344, 0.0503, 0.1358, -0.208, 0.1173, 0.0965, -0.0351, -0.0092, 0.0965, -0.2344, 0.0503, 0.1373, -0.0352, 0.0637, 0.1373, -0.0352, 0.0637, 0.1358, -0.208, 0.1173, 0.3075, -0.0352, 0.1822, 0.1358, -0.208, 0.1173, 0.1377, -0.3469, 0.235, 0.2833, -0.208, 0.2324, 0.3075, -0.0352, 0.1822, 0.1358, -0.208, 0.1173, 0.2833, -0.208, 0.2324, 0.2833, -0.208, 0.2324, 0.1377, -0.3469, 0.235, 0.2233, -0.3379, 0.3573, 0.3075, -0.0352, 0.1822, 0.2833, -0.208, 0.2324, 0.3789, -0.0352, 0.5367, 0.2233, -0.3379, 0.3573, 0.3448, -0.208, 0.5367, 0.2833, -0.208, 0.2324, 0.3789, -0.0352, 0.5367, 0.2833, -0.208, 0.2324, 0.3448, -0.208, 0.5367, 0.2598, -0.3379, 0.5367, 0.3448, -0.208, 0.5367, 0.2233, -0.3379, 0.3573, 0.2598, -0.3379, 0.5367, 0.2233, -0.3379, 0.3573, 0.1965, -0.4028, 0.5159, 0.3448, -0.208, 0.5367, 0.285, -0.2081, 0.76, 0.3789, -0.0352, 0.5367, 0.3789, -0.0352, 0.5367, 0.285, -0.2081, 0.76, 0.3091, -0.0352, 0.791, 0.2598, -0.3379, 0.5367, 0.2249, -0.338, 0.6831, 0.3448, -0.208, 0.5367, 0.3448, -0.208, 0.5367, 0.2249, -0.338, 0.6831, 0.285, -0.2081, 0.76, 0.1683, -0.4044, 0.6272, 0.2598, -0.3379, 0.5367, 0.1965, -0.4028, 0.5159, 0.2249, -0.338, 0.6831, 0.2598, -0.3379, 0.5367, 0.1683, -0.4044, 0.6272, 0.1683, -0.4044, 0.6272, 0.1965, -0.4028, 0.5159, 0.1607, -0.48, 0.6033, 0.285, -0.2081, 0.76, 0.1496, -0.2081, 0.8824, 0.3091, -0.0352, 0.791, 0.3091, -0.0352, 0.791, 0.1496, -0.2081, 0.8824, 0.153, -0.0352, 0.914, 0.1496, -0.2081, 0.8824, 0, -0.2081, 0.9132, 0.153, -0.0352, 0.914, 0.153, -0.0352, 0.914, 0, -0.2081, 0.9132, 0, -0.0352, 0.9449, 0.1496, -0.2081, 0.8824, 0, -0.338, 0.8112, 0, -0.2081, 0.9132, 0.285, -0.2081, 0.76, 0.1411, -0.338, 0.7807, 0.1496, -0.2081, 0.8824, 0.1411, -0.338, 0.7807, 0, -0.338, 0.8112, 0.1496, -0.2081, 0.8824, 0.2249, -0.338, 0.6831, 0.1411, -0.338, 0.7807, 0.285, -0.2081, 0.76, 0.1022, -0.4056, 0.7017, 0, -0.338, 0.8112, 0.1411, -0.338, 0.7807, 0.1411, -0.338, 0.7807, 0.2249, -0.338, 0.6831, 0.1022, -0.4056, 0.7017, 0.1022, -0.4056, 0.7017, 0.2249, -0.338, 0.6831, 0.1683, -0.4044, 0.6272, 0, -0.4048, 0.7267, 0, -0.338, 0.8112, 0.1022, -0.4056, 0.7017, 0.1022, -0.4056, 0.7017, 0, -0.4817, 0.7018, 0, -0.4048, 0.7267, 0.1022, -0.4056, 0.7017, 0.1683, -0.4044, 0.6272, 0.0952, -0.4811, 0.6784, 0.0952, -0.4811, 0.6784, 0, -0.4817, 0.7018, 0.1022, -0.4056, 0.7017, 0.0952, -0.4811, 0.6784, 0.1683, -0.4044, 0.6272, 0.1607, -0.48, 0.6033, 0, -0.4817, 0.7018, 0.0952, -0.4811, 0.6784, 0, -0.5644, 0.7379, 0.1943, -0.5644, 0.6206, 0.0952, -0.4811, 0.6784, 0.1607, -0.48, 0.6033, 0.1943, -0.5644, 0.6206, 0.1607, -0.48, 0.6033, 0.2232, -0.5644, 0.5014, 0.1943, -0.5644, 0.6206, 0.2232, -0.5644, 0.5014, 0.2238, -0.6189, 0.6806, 0.1149, -0.5644, 0.7103, 0.0952, -0.4811, 0.6784, 0.1943, -0.5644, 0.6206, 0, -0.5644, 0.7379, 0.0952, -0.4811, 0.6784, 0.1149, -0.5644, 0.7103, 0.1149, -0.5644, 0.7103, 0.1943, -0.5644, 0.6206, 0.2238, -0.6189, 0.6806, 0, -0.5644, 0.7379, 0.1149, -0.5644, 0.7103, 0, -0.6193, 0.8064, 0, -0.6193, 0.8064, 0.1149, -0.5644, 0.7103, 0.2238, -0.6189, 0.6806, 0.0965, -0.3898, -0.3303, 0.0965, -0.4511, -0.0926, 0.0965, -0.3379, -0.0926, 0.0965, -0.3898, -0.3303, 0.0965, -0.3379, -0.0926, 0.0965, -0.1654, -0.3723, 0.0965, -0.3898, -0.3303, 0.0965, -0.5644, -0.3504, 0.0965, -0.4511, -0.0926, 0.0965, -0.4511, -0.0926, 0.1059, -0.3476, 0.1358, 0.0965, -0.3379, -0.0926, 0.1059, -0.3476, 0.1358, 0.0965, -0.2344, 0.0503, 0.0965, -0.3379, -0.0926, 0.1004, -0.4929, 0.2073, 0.1059, -0.3476, 0.1358, 0.0965, -0.4511, -0.0926, 0.0965, -0.3379, -0.0926, 0.0965, -0.2344, 0.0503, 0.0965, -0.0351, -0.0926, 0.0965, -0.1654, -0.3723, 0.0965, -0.3379, -0.0926, 0.0965, -0.0351, -0.0926, 0.0965, -0.0351, -0.0926, 0.0965, -0.2344, 0.0503, 0.0965, -0.0351, -0.0092, 0.0965, -0.1654, -0.3723, 0.0965, -0.0351, -0.0926, 0.0965, 0.0224, -0.4595, 0.0965, 0.0224, -0.4595, 0.0965, -0.0351, -0.0926, 0.0965, 0.0224, -0.0926, 0.0965, -0.4511, -0.0926, 0.0965, -0.5644, -0.0926, 0.1004, -0.4929, 0.2073, 0.0965, -0.4511, -0.0926, 0.0965, -0.5644, -0.3504, 0.0965, -0.5644, -0.0926, 0.1004, -0.4929, 0.2073, 0.0965, -0.5644, -0.0926, 0.0965, -0.5644, 0.2145, 0.0965, -0.5644, 0.2145, 0.0965, -0.5644, -0.0926, 0.1311, -0.6188, 0.1982, 0.1311, -0.6188, 0.1982, 0.0965, -0.5644, -0.0926, 0.1311, -0.619, -0.0926, 0.1311, -0.619, -0.0926, 0.0965, -0.5644, -0.0926, 0.131, -0.6189, -0.3303, 0.131, -0.6189, -0.3303, 0.0965, -0.5644, -0.0926, 0.0965, -0.5644, -0.3504, 0.131, -0.6189, -0.3303, 0.0965, -0.5644, -0.3504, 0.131, -0.6189, -0.3707, -0.3789, -0.0352, 0.5367, 0.3789, -0.0352, 0.5367, 0, -0.0352, 0.9449, 0.153, -0.0352, 0.914, 0, -0.0352, 0.9449, 0.3789, -0.0352, 0.5367, 0.3091, -0.0352, 0.791, 0.153, -0.0352, 0.914, 0.3789, -0.0352, 0.5367, 0, -0.0352, 0.9449, -0.153, -0.0352, 0.914, -0.3789, -0.0352, 0.5367, -0.3091, -0.0352, 0.791, -0.3789, -0.0352, 0.5367, -0.153, -0.0352, 0.914, -0.3789, -0.0352, 0.5367, -0.1373, -0.0352, 0.0637, 0.3789, -0.0352, 0.5367, -0.3075, -0.0352, 0.1822, -0.1373, -0.0352, 0.0637, -0.3789, -0.0352, 0.5367, -0.0965, -0.0351, -0.0092, -0.0494, -0.0351, 0.0232, -0.1373, -0.0352, 0.0637, -0.0494, -0.0351, 0.0232, 0.0494, -0.0351, 0.0232, -0.1373, -0.0352, 0.0637, 0.0494, -0.0351, 0.0232, 0.1373, -0.0352, 0.0637, -0.1373, -0.0352, 0.0637, 0.0965, -0.0351, -0.0092, 0.1373, -0.0352, 0.0637, 0.0494, -0.0351, 0.0232, 0, 0.5465, -0.4595, -0.3774, 0.5465, -0.0926, -0.3774, 0.5465, -0.4595, 0, 0.5465, -0.0926, -0.3774, 0.5465, -0.0926, 0, 0.5465, -0.4595, 0.3774, 0.5465, -0.4595, 0.348, 0.0224, -0.0926, 0.3774, 0.5465, -0.0926, 0.348, 0.0224, -0.4595, 0.348, 0.0224, -0.0926, 0.3774, 0.5465, -0.4595, 0, 0.5465, -0.0926, 0.3774, 0.5465, -0.4595, 0.3774, 0.5465, -0.0926, 0.3075, -0.0352, 0.1822, 0.3789, -0.0352, 0.5367, 0.1373, -0.0352, 0.0637, 0, 0.5465, -0.4595, 0.3774, 0.5465, -0.4595, 0, 0.5465, -0.0926, 0.0965, 0.0224, -0.4595, 0.0965, 0.0224, -0.0926, 0.348, 0.0224, -0.4595, 0.348, 0.0224, -0.4595, 0.0965, 0.0224, -0.0926, 0.348, 0.0224, -0.0926, 0.1373, -0.0352, 0.0637, 0.3789, -0.0352, 0.5367, -0.1373, -0.0352, 0.0637)
+
+[sub_resource type="Animation" id="Animation_naqyw"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ToiletLid:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ToiletLid:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ToiletLid:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+
+[sub_resource type="Animation" id="Animation_blrt1"]
+resource_name = "close_lid"
+length = 0.3
+step = 0.0333333
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ToiletLid:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0, 0),
+"points": PackedFloat32Array(-1.42168, -0.15, 0, 0.133333, 0.33081, 0.00667337, -0.0333333, -0.212025, 0.0333333, 0.012472, 0, -0.0411281, -0.217823, 0.15, 0),
+"times": PackedFloat32Array(0, 0.233333, 0.3)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ToiletLid:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.15, 0, 0.15, 0, 0, -0.15, 0, 0.15, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ToiletLid:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.15, 0, 0.15, 0, 0, -0.15, 0, 0.15, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+
+[sub_resource type="Animation" id="Animation_8wbfu"]
+resource_name = "open_lid"
+length = 0.3
+step = 0.0333333
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ToiletLid:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, 0, 0, 0, 0, -1.42168, -0.175, 0, 0, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ToiletLid:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("ToiletLid:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0, 0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0, 0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0, 0.3)
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gjuua"]
+_data = {
+&"RESET": SubResource("Animation_naqyw"),
+&"close_lid": SubResource("Animation_blrt1"),
+&"open_lid": SubResource("Animation_8wbfu")
+}
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_naqyw"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_gjuua")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_yr2xe")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_fovyf")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_8wbfu")
+}],
+"loop": true,
+"name": &"Full",
+"speed": 2.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_g8kaf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_lt03b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_nfwnj")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_ge28f")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_3lw10")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_jfv4o")
+}],
+"loop": true,
+"name": &"Half",
+"speed": 3.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_mifff"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("14_h6qje")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_hq7no")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_rce4u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("17_sbvpl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_7n2tl")
+}, {
+"duration": 1.0,
+"texture": ExtResource("19_tejwk")
+}],
+"loop": true,
+"name": &"Quarter",
+"speed": 4.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_ge28f"]
+offsets = PackedFloat32Array(0.146853, 0.426573, 0.748252, 1)
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_3svtp"]
+gradient = SubResource("Gradient_ge28f")
+
+[sub_resource type="Curve" id="Curve_3lw10"]
+_limits = [0.0, 100.0, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.615385, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_8cxlm"]
+curve = SubResource("Curve_3lw10")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jfv4o"]
+radial_velocity_min = 0.0499776
+radial_velocity_max = 0.199978
+gravity = Vector3(0, 0.1, 0)
+linear_accel_min = 0.199998
+linear_accel_max = 0.199998
+damping_min = 0.05
+damping_max = 0.1
+damping_curve = SubResource("CurveTexture_8cxlm")
+scale_min = 1.2
+scale_max = 1.6
+color_ramp = SubResource("GradientTexture1D_3svtp")
+turbulence_enabled = true
+turbulence_noise_strength = 0.05
+turbulence_noise_scale = 1.476
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.01
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h6qje"]
+transparency = 4
+diffuse_mode = 2
+specular_mode = 2
+albedo_color = Color(0.613281, 0.505328, 0.366531, 0.431373)
+albedo_texture = ExtResource("21_nfwnj")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_hq7no"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_h6qje")
+size = Vector2(0.6, 0.6)
+center_offset = Vector3(0, 0, -0.15)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_3lw10"]
+direction = Vector3(0, 1, 0)
+spread = 60.0
+initial_velocity_min = 3.0
+initial_velocity_max = 5.0
+scale_min = 0.7
+scale_max = 1.4
+scale_over_velocity_max = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rce4u"]
+transparency = 4
+albedo_color = Color(0.457031, 0.368443, 0.264221, 1)
+albedo_texture = ExtResource("22_jfv4o")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_jfv4o"]
+material = SubResource("StandardMaterial3D_rce4u")
+size = Vector2(0.02, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hq7no"]
+transparency = 4
+albedo_color = Color(0.386719, 0.311065, 0.222061, 1)
+albedo_texture = ExtResource("23_3lw10")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_h6qje"]
+material = SubResource("StandardMaterial3D_hq7no")
+size = Vector2(0.05, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jfv4o"]
+transparency = 4
+albedo_color = Color(0.332031, 0.268478, 0.186768, 1)
+albedo_texture = ExtResource("22_ge28f")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_rce4u"]
+material = SubResource("StandardMaterial3D_jfv4o")
+size = Vector2(0.09, 0.09)
+
+[node name="Toilet" type="RigidBody3D" node_paths=PackedStringArray("COLLISION_SHAPE_3D")]
+freeze = true
+script = ExtResource("1_h5gel")
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://b7c5nqp4u4dbw"
+
+[node name="Toilet" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_blrt1")
+mesh = ExtResource("3_8wbfu")
+
+[node name="ToiletLid" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_gjuua")
+mesh = ExtResource("4_naqyw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+visible = false
+shape = SubResource("ConcavePolygonShape3D_h5gel")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries = {
+&"": SubResource("AnimationLibrary_gjuua")
+}
+
+[node name="Full" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.0671041, 0.470592)
+pixel_size = 0.026
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_naqyw")
+animation = &"Full"
+frame_progress = 0.272677
+
+[node name="Half" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.183826, 0.470592)
+visible = false
+pixel_size = 0.026
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_g8kaf")
+animation = &"Half"
+frame_progress = 0.546513
+
+[node name="Quarter" type="AnimatedSprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.235173, 0.470592)
+visible = false
+pixel_size = 0.026
+shaded = true
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_mifff")
+animation = &"Quarter"
+frame_progress = 0.0586457
+
+[node name="Empty" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, 1, 0, -1, -4.37114e-08, 0, -0.268371, 0.444215)
+pixel_size = 0.026
+shaded = true
+texture_filter = 0
+texture = ExtResource("20_pqh3l")
+
+[node name="Timeout" type="Timer" parent="."]
+wait_time = 0.5
+one_shot = true
+
+[node name="StinkLines" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0134982, -0.086596, 0.547432)
+amount = 6
+lifetime = 2.5
+preprocess = 1.0
+speed_scale = 0.3
+local_coords = true
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_jfv4o")
+draw_pass_1 = SubResource("QuadMesh_hq7no")
+
+[node name="LittleSplash" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0134982, -0.086596, 0.547432)
+emitting = false
+amount = 14
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_3lw10")
+draw_pass_1 = SubResource("QuadMesh_jfv4o")
+
+[node name="MediumSplash" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0134982, -0.086596, 0.547432)
+emitting = false
+amount = 10
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_3lw10")
+draw_pass_1 = SubResource("QuadMesh_h6qje")
+
+[node name="BigSplash" type="GPUParticles3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.0134982, -0.086596, 0.547432)
+emitting = false
+amount = 6
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_3lw10")
+draw_pass_1 = SubResource("QuadMesh_rce4u")

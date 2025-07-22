@@ -1,3 +1,4 @@
+class_name DataCenter
 extends GameScene
 
 @onready var buildings: Node3D = $Buildings
@@ -5,13 +6,17 @@ extends GameScene
 @onready var office_door: Door = $Doors/MetalPushDoor3
 @onready var work_timer: Timer = $WorkTimer
 @onready var pursuit_sentinel: CharacterBody3D = $NavigationRegion3D/ServerRoom/PursuitSentinel
+@onready var utility_closet: DarkRoom = $NavigationRegion3D/UtilityCloset
+@onready var bathroom: Bathroom = $NavigationRegion3D/Bathroom
 
 @export var elevator : Elevator
 @export var workstation : OperableInterface
 @export var server_room : ServerRoom
+@export var mess : PackedScene
 
 var clocked_in : bool = false
 var clocked_in_at : Vector2
+var ready_to_check_in_employees : bool = false
 
 var worker_array : Array[Worker]
 var workers_to_be_checked_on : Array[Worker]
@@ -20,6 +25,7 @@ var has_checked_floor : bool = false
 var disabled_cameras : Array[int]
 
 signal worker_terminated(worker_identity)
+signal mess_cleaned(floor)
 
 func _ready() -> void:
 	super._ready()
@@ -27,10 +33,13 @@ func _ready() -> void:
 		match Global.day:
 			Global.DAYS.MONDAY:
 				game_time = Vector2(58, 7)
-				TaskManager.create_task_instance("clock_in")
-				TaskManager.create_task_instance("check_in_employees")
-				TaskManager.create_task_instance("wait_for_instruction")
-				play_time_between_tasks = 5.0
+				new_bathroom_mess()
+				#TaskManager.create_task_instance("plunge_toilet")
+				#TaskManager.create_task_instance("clock_in")
+				#TaskManager.create_task_instance("daily_briefing")
+				#TaskManager.create_task_instance("check_in_employees")
+				#TaskManager.create_task_instance("wait_for_instruction")
+				play_time_between_tasks = 25.0
 				game_time_between_tasks = 60.0
 				instances_between_tasks = 5
 	await get_tree().create_timer(0.4).timeout
@@ -40,6 +49,7 @@ func _ready() -> void:
 	workers_to_be_checked_on = worker_array
 	work_timer.timeout.connect(new_work_task)
 	worker_terminated.connect(on_worker_terminated)
+	mess_cleaned.connect(cleaned_up_mess)
 	elevator.initialize(1)
 	player.NOTIFICATION.task_notify()
 	TaskManager.task_completed.connect(task_completed)
@@ -63,11 +73,46 @@ func new_check_random_worker_task():
 	})
 	has_checked_floor = false
 
+func new_server_room_mess():
+	var new_mess = mess.duplicate().instantiate()
+	new_mess.current_floor = randi_range(2, 130)
+	get_tree().root.add_child(new_mess)
+	new_mess.global_position = Vector3(17.025, -13.478, -20.83)
+	new_mess.global_rotation_degrees.y = 11.6
+	
+	if utility_closet.stack_of_cones.number_in_stack > 3:
+		utility_closet.stack_of_cones.number_in_stack -= 3
+		
+	if utility_closet.stack_of_signs.number_in_stack > 3:
+		utility_closet.stack_of_signs.number_in_stack -= 3
+	
+	TaskManager.create_task_instance("clean_up_mess_server_room", {
+		"current_floor" : new_mess.current_floor
+	})
+
+func new_bathroom_mess():
+	var new_mess = mess.duplicate().instantiate()
+	bathroom.add_child(new_mess)
+	var new_mess_transform = bathroom.possible_mess_transforms.pick_random()
+	new_mess.global_position = Vector3(new_mess_transform.x, new_mess_transform.y, new_mess_transform.z)
+	new_mess.global_rotation_degrees.y = new_mess_transform.w
+	
+	if utility_closet.stack_of_cones.number_in_stack > 3:
+		utility_closet.stack_of_cones.number_in_stack -= 3
+		
+	if utility_closet.stack_of_signs.number_in_stack > 3:
+		utility_closet.stack_of_signs.number_in_stack -= 3
+	
+	TaskManager.create_task_instance("clean_up_mess_bathroom")
+
 func new_work_task():
 	TaskManager.complete_task("wait_for_instruction")
 	if !workers_to_be_checked_on.is_empty():
-		new_check_random_worker_task()
-	get_tree().current_scene.player.NOTIFICATION.task_notify()
+		new_bathroom_mess()
+		#new_check_random_worker_task()
+	else:
+		new_bathroom_mess()
+	#get_tree().current_scene.player.NOTIFICATION.task_notify()
 
 func worker_checked(on_task : bool):
 	if !on_task:
@@ -75,6 +120,16 @@ func worker_checked(on_task : bool):
 	worker_to_check = null
 	TaskManager.create_task_instance("wait_for_instruction")
 	TaskManager.complete_task("check_on_employee")
+	work_timer.start(play_time_between_tasks / instances_between_tasks)
+
+func cleaned_up_mess(this_mess : Mess):
+	TaskManager.create_task_instance("return_utility_items")
+	if this_mess.current_floor != 0:
+		TaskManager.complete_task("clean_up_mess_server_room")
+	elif this_mess.get_parent() is Bathroom:
+		TaskManager.complete_task("clean_up_mess_bathroom")
+	else:
+		print(this_mess.get_parent())
 	work_timer.start(play_time_between_tasks / instances_between_tasks)
 
 func on_worker_terminated(worker_id : WorkerIdentity):
@@ -95,3 +150,5 @@ func task_completed(task_instance_id, correctly = true):
 		if office_door.open:
 			office_door.toggle_door()
 		office_door.locked = true
+	if task_instance.name == "Watch Daily Briefing":
+		ready_to_check_in_employees = true

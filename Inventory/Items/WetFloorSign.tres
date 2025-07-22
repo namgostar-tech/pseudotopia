@@ -9,3 +9,5 @@ title = "Wet Floor Sign"
 description = ""
 stackable = true
 drop = ExtResource("1_a1bgi")
+custom_position = Vector3(0.03, 0, -0.02)
+custom_rotation_degrees = Vector3(-4.33, -77.385, 8.37)

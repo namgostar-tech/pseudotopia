@@ -20,6 +20,7 @@
 [ext_resource type="PackedScene" uid="uid://l0mxe77xulmr" path="res://Scenes/Apartment/FlourescentLight/FlourescentLight.tscn" id="18_dcfpn"]
 [ext_resource type="PackedScene" uid="uid://dd1qjehnhc8v2" path="res://Scenes/Apartment/Foldout/Foldout.tscn" id="19_0gvja"]
 [ext_resource type="PackedScene" uid="uid://qmqwre3ppgkx" path="res://Scenes/Apartment/Desk/Desktop/Desktop.tscn" id="21_pbj6c"]
+[ext_resource type="ArrayMesh" uid="uid://24htdcc6uq8f" path="res://Scenes/Apartment/Toilet/ToiletLid.obj" id="23_8vs7e"]
 [ext_resource type="Texture2D" uid="uid://dbfw4dvfsrbx6" path="res://Scenes/Apartment/Toilet/Toilet.png" id="23_gocs0"]
 [ext_resource type="ArrayMesh" uid="uid://naxd4wv3oi2u" path="res://Scenes/Apartment/Toilet/Toilet.obj" id="24_gyde5"]
 [ext_resource type="Texture2D" uid="uid://bh8a3cvgfbod7" path="res://Scenes/Apartment/Toilet/ToiletPaper.png" id="25_mr5xw"]
@@ -74,7 +75,6 @@
 [ext_resource type="Texture2D" uid="uid://v66ba2as4uf0" path="res://Scenes/Apartment/Fence/Fence.png" id="73_aj1dg"]
 [ext_resource type="PackedScene" uid="uid://0ohvfsvq8veu" path="res://Scenes/Cafe/Lamppost/LamppostPlus.tscn" id="73_loucw"]
 [ext_resource type="Texture2D" uid="uid://prvqsvakowwl" path="res://Scenes/Apartment/Fence/BarbedWire.png" id="74_6fsk3"]
-[ext_resource type="PackedScene" uid="uid://b32u56wkcqspr" path="res://Entities/Sentinel/Sentinel.tscn" id="76_8vs7e"]
 [ext_resource type="PackedScene" uid="uid://wwng0jbmob26" path="res://Models/Charger/Charger.tscn" id="76_eygrb"]
 
 [sub_resource type="Curve" id="Curve_8vs7e"]
@@ -697,6 +697,10 @@ skeleton = NodePath("../../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="YourFloor/Apartment/Toilet/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_whvy8")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="YourFloor/Apartment/Toilet"]
+material_override = SubResource("StandardMaterial3D_gjnja")
+mesh = ExtResource("23_8vs7e")
 
 [node name="ToiletPaper" type="MeshInstance3D" parent="YourFloor/Apartment"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3.19577, 0.985148, -3.10889)
@@ -2413,9 +2417,3 @@ transform = Transform3D(0.00212918, 0, 0.999997, 0, 1, 0, -0.999997, 0, 0.002129
 
 [node name="Charger" parent="." instance=ExtResource("76_eygrb")]
 transform = Transform3D(0.217036, 0, 0.976164, 0, 1, 0, -0.976164, 0, 0.217036, -4.66593, 145.878, 0.891969)
-
-[node name="Sentinel" parent="." instance=ExtResource("76_8vs7e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.42456, 145.001, 2.41842)
-
-[node name="Sentinel2" parent="." instance=ExtResource("76_8vs7e")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.42456, 145.001, 0.279848)

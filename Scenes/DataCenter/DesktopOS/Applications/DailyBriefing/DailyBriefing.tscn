@@ -1,0 +1,74 @@
+[gd_scene load_steps=5 format=3 uid="uid://mmy2vhdlenx5"]
+
+[ext_resource type="Script" uid="uid://d3xvqg4ntyaao" path="res://Scenes/DataCenter/DesktopOS/Applications/DailyBriefing/daily_briefing.gd" id="1_xd5eo"]
+[ext_resource type="VideoStream" uid="uid://dm7tb832ac3eu" path="res://Videos/mondaybreifing.ogv" id="2_eo515"]
+
+[sub_resource type="Gradient" id="Gradient_k78cw"]
+colors = PackedColorArray(0, 0, 0, 1, 0.04, 0.04, 0.04, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_xd5eo"]
+gradient = SubResource("Gradient_k78cw")
+use_hdr = true
+fill_from = Vector2(1, 1)
+
+[node name="DailyBriefing" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_xd5eo")
+can_minimize = false
+can_maximize = false
+can_close = false
+auto_maximize = true
+can_move = false
+can_resize = false
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_xd5eo")
+expand_mode = 1
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="Background"]
+layout_mode = 0
+offset_right = 1920.0
+offset_bottom = 1080.0
+stream = ExtResource("2_eo515")
+
+[node name="Skip" type="Button" parent="Background"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -106.0
+offset_top = -62.0
+offset_right = -24.0
+offset_bottom = -24.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Skip >"
+
+[node name="Replay" type="Button" parent="Background"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -45.5
+offset_top = -20.0
+offset_right = 45.5
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Replay"
