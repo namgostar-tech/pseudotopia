@@ -2,6 +2,8 @@ class_name GameScene
 extends Node3D
 
 @export var save_path : String = "user://save.tres"
+@export var load_path_day : String = "user://load.tres"
+@export var load_path_night : String = "user://load.tres"
 @export var player: Player 
 @export var world_environment: WorldEnvironment
 @export var reflection_probes : ProbeCollection
@@ -19,12 +21,16 @@ var play_time_between_tasks : float = 0.0
 var game_time_between_tasks : float = 0.0
 var instances_between_tasks : int = 0
 var in_between_tasks : bool = false
+var passive_anxiety = 0.00001
 
 func _ready():
 	TaskManager.clear_tasks()
 	TaskManager.task_completed.connect(on_task_completed)
 	TaskManager.task_created.connect(on_task_created)
-	load_data()
+	if Global.night:
+		load_data(load_path_night)
+	else:
+		load_data(load_path_day)
 	timer = Timer.new()
 	add_child(timer)
 	timer.wait_time = 1
@@ -39,12 +45,13 @@ func increment_time():
 	var minutes_passed = time_vector_to_minutes(game_time) - time_vector_to_minutes(game_time_task_started)
 	var progress : float = minutes_passed / minutes_to_complete_task
 	var seconds_per_minute = 999.0
-	if current_task and current_task["estimated_time"] == 0:
-		seconds_per_minute = compute_between_task_play_time_effect() / minutes_to_complete_task
-		timer.wait_time = seconds_per_minute
-		in_between_tasks = true
+	if current_task and current_task["game_time_effect"] == 0:
+		if current_task["name"] == "Wait for Further Instruction":
+			seconds_per_minute = compute_between_task_play_time_effect() / minutes_to_complete_task
+			timer.wait_time = seconds_per_minute
+			in_between_tasks = true
 	elif current_task:
-		seconds_per_minute = current_task["estimated_time"] / minutes_to_complete_task
+		seconds_per_minute = current_task["game_time_effect"] / minutes_to_complete_task
 		timer.wait_time = seconds_per_minute / time_scale.sample(progress)
 		in_between_tasks = false
 	if begin_incrementing_time and minutes_remaining > 1.0:
@@ -66,7 +73,7 @@ func set_pending_game_time():
 	if first_incomplete_task and current_task != first_incomplete_task:
 		current_task = first_incomplete_task
 		game_time_task_started = game_time
-		if current_task["game_time_effect"] == 0:
+		if current_task["game_time_effect"] == 0 and current_task["name"] == "Wait for Further Instruction":
 			game_time_pending = game_time + Vector2(compute_between_task_game_time_effect(), 0)
 		else:
 			game_time_pending = game_time + Vector2(current_task["game_time_effect"], 0)
@@ -105,7 +112,8 @@ func save_data(dict_arg : Dictionary = {}):
 	var save_dictionary = {
 		"game_time" : game_time,
 		#"player_global_transform" : player.global_transform,
-		"player_inventory" : player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.save_inv_array()
+		"player_inventory" : player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.save_inv_array(),
+		"player_balance" : player.balance
 		#"player_camera_rotation" : player._camera_rotation,
 		#"player_camera_height" : player.camera_height,
 		#"player_rotation" : player._player_rotation,
@@ -118,8 +126,10 @@ func save_data(dict_arg : Dictionary = {}):
 		save_dictionary[key] = dict_arg[key]
 	Global.carry_over_data = {
 		"game_time" : get_tree().current_scene.game_time,
-		"player_inventory" : get_tree().current_scene.player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.save_inv_array()
+		"player_inventory" : get_tree().current_scene.player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.save_inv_array(),
+		"player_balance" : get_tree().current_scene.player.balance
 	}
+	print("I just saved the following save dictionary: " + str(save_dictionary))
 	file.store_var(save_dictionary)
 
 func get_instanced_drops_as_dicts_array(hand_only : bool = false) -> Array:
@@ -139,17 +149,20 @@ func get_instanced_drops_as_dicts_array(hand_only : bool = false) -> Array:
 			drop_dicts_array.append(drop_dict)
 	return drop_dicts_array
 
-func load_data():
+func load_data(load_from_path):
 	for drop in get_tree().get_nodes_in_group("Drops"):
 		drop.queue_free()
-	if FileAccess.file_exists(save_path):
-		var file = FileAccess.open(save_path, FileAccess.READ)
+	if FileAccess.file_exists(load_from_path):
+		var file = FileAccess.open(load_from_path, FileAccess.READ)
 		var load_dictionary : Dictionary = file.get_var()
 		var player_state_args : Dictionary = {}
 		if load_dictionary.has("game_time"):
 			game_time = load_dictionary["game_time"]
 		if load_dictionary.has("player_inventory"):
 			player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.load_inv_array(load_dictionary["player_inventory"])
+		if load_dictionary.has("player_balance"):
+			player.balance = load_dictionary["player_balance"]
+		print("I just tried loading the following dictionary: " + str(load_dictionary))
 		#if load_dictionary.has("player_global_transform"):
 		#	player.global_transform = load_dictionary["player_global_transform"]
 		#if load_dictionary.has("player_camera_rotation"):
@@ -204,12 +217,14 @@ func load_data():
 		#		new_drop.linear_velocity = drop_dict["linear_velocity"]
 		#		new_drop.angular_velocity = drop_dict["angular_velocity"]
 		#		get_tree().root.add_child(new_drop)
-		#	print(load_dictionary["instanced_drops"].size())
 
 	if Global.carry_over_data.has("game_time"):
 		game_time = Global.carry_over_data["game_time"]
 
 	if Global.carry_over_data.has("player_inventory"):
 		player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.load_inv_array(Global.carry_over_data["player_inventory"])
+
+	if Global.carry_over_data.has("player_balance"):
+		player.balance = Global.carry_over_data["player_balance"]
 
 	ready_to_save = true

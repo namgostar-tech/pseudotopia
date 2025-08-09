@@ -20,6 +20,7 @@ extends CharacterBody3D
 @export var HAND_REFERENCE : Node3D
 @export var PHONE_REFERENCE : Node3D
 @export var FOOD_REFERENCE : Node3D
+@export var VAPE_REFERENCE : Node3D
 @export var PHONE_VIEWPORT : SubViewport
 @export var EYES_CLOSED : ColorRect
 @export var VIGNETTE: TextureRect
@@ -29,9 +30,24 @@ extends CharacterBody3D
 @export var ANXIETY_METER: AnxietyMeter
 @export var JUMPSCARE_BLACKOUT: ColorRect
 @export var JUMPSCARE_TIMER: Timer
+@export var VAPE_TIMER: Timer
+@export var VAPE_TIMEOUT: Timer
+@export var VAPE_CLOUDS : Node3D
+@export var LOCAL_VAPE_CLOUD : GPUParticles3D
+@export var CAFFEINE_TIMER : Timer
+@export var caffeine_min_timescale : float
+
+@onready var walking_player_state: WalkingPlayerState = $PlayerStateMachine/WalkingPlayerState
+@onready var sprinting_player_state: SprintingPlayerState = $PlayerStateMachine/SprintingPlayerState
+@onready var crouching_player_state: CrouchingPlayerState = $PlayerStateMachine/CrouchingPlayerState
+@onready var jumping_player_state: JumpingPlayerState = $PlayerStateMachine/JumpingPlayerState
+@onready var climbing_player_state: ClimbingPlayerState = $PlayerStateMachine/ClimbingPlayerState
+
+var player_speeds_at_start : Dictionary = {}
 
 enum {IDLE, WALKING, SPRINTING, CROUCHING, JUMPING, CLIMBING, OPERATING, IN_MENU, JUMPSCARE}
 
+var balance : int = 0
 var operable : Operable = null
 var total_calories : float = 0.0
 var current_state : int = IDLE
@@ -39,8 +55,11 @@ var current_animation : int = WALKING
 var looking_at_phone : bool = false
 var phone_in_hand : bool = false
 var eating : bool = false
+var vaping : bool = false
+var was_vaping : bool = false
 var can_interact : bool = false
 var can_eat : bool = false
+var can_vape : bool = true
 var hand_pos_index : int = 0
 var hand_new_pos_index : int = 0
 var food_ref_at_start : Vector3
@@ -58,6 +77,7 @@ var head_bobbing_index : float = 0.0
 var curr_event : InputEvent
 var food_tween : Tween
 var anxiety : float = 0.0
+var vape_cloud_index : int = 0
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 
@@ -123,11 +143,20 @@ func _ready():
 	CROUCH_SHAPECAST.add_exception($".")
 	INTERACTION_RAY.interaction.connect(on_player_interaction)
 	footstep.connect(play_footstep_noise)
+	VAPE_TIMER.timeout.connect(start_vape_timeout)
+	VAPE_TIMEOUT.timeout.connect(end_vape_timeout)
 	food_ref_at_start = FOOD_REFERENCE.position
 	CAMERA_CONTROLLER.position.y = camera_height
 	_player_rotation = rotation
 	EYES_CLOSED.show()
 	VIGNETTE.show()
+	player_speeds_at_start = {
+		"walking" : walking_player_state.SPEED,
+		"sprinting" : sprinting_player_state.SPEED,
+		"crouching" : crouching_player_state.SPEED,
+		"jumping" : jumping_player_state.SPEED,
+		"climbing" : climbing_player_state.SPEED
+	}
 	player_ready.emit()
 	await get_tree().create_timer(0.01).timeout
 	open_eyes(1)
@@ -157,6 +186,7 @@ func _process(delta):
 		phone_in_hand = item is Phone
 	else:
 		phone_in_hand = false
+		
 
 func add_anxiety(add_level : float):
 	var new_level = clampf(anxiety + add_level, 0.0, 1.0)
@@ -167,35 +197,113 @@ func _physics_process(delta):
 	Global.debug.add_property("Velocity","%.2f" % velocity.length(), 2)
 	Global.debug.add_property("Calories", total_calories, 5)
 	total_calories -= STATE_MACHINE.CURRENT_STATE.CALORIES_COST * delta
+	
+	eating = Input.is_action_pressed("eat") and \
+	can_eat == true and \
+	HAND.get_child_count() > 0 and \
+	HAND.get_child(0) is Consumable 
+	
+	vaping = Input.is_action_pressed("eat") and \
+	can_eat == true and \
+	can_vape == true and \
+	HAND.get_child_count() > 0 and \
+	HAND.get_child(0) is GoopBar and \
+	HAND.get_child(0).item.custom_data["level"] > 0.0
+	
+	if !CAFFEINE_TIMER.is_stopped():
+		Engine.time_scale = remap(CAFFEINE_TIMER.time_left, 0.0, 15.0, 1.0, caffeine_min_timescale)
+		walking_player_state.SPEED = remap(CAFFEINE_TIMER.time_left, 0.0, 15.0, player_speeds_at_start["walking"], (player_speeds_at_start["walking"] / caffeine_min_timescale) * 1.6)
+		sprinting_player_state.SPEED = remap(CAFFEINE_TIMER.time_left, 0.0, 15.0, player_speeds_at_start["sprinting"], (player_speeds_at_start["sprinting"] / caffeine_min_timescale) * 1.6)
+		crouching_player_state.SPEED = remap(CAFFEINE_TIMER.time_left, 0.0, 15.0, player_speeds_at_start["crouching"], (player_speeds_at_start["crouching"] / caffeine_min_timescale) * 1.6)
+		jumping_player_state.SPEED = remap(CAFFEINE_TIMER.time_left, 0.0, 15.0, player_speeds_at_start["jumping"], (player_speeds_at_start["jumping"] / caffeine_min_timescale) * 1.6)
+		climbing_player_state.SPEED = remap(CAFFEINE_TIMER.time_left, 0.0, 15.0, player_speeds_at_start["climbing"], (player_speeds_at_start["climbing"] / caffeine_min_timescale) * 1.6)
+	else:
+		#Engine.time_scale = 1.0
+		walking_player_state.SPEED = player_speeds_at_start["walking"]
+		sprinting_player_state.SPEED = player_speeds_at_start["sprinting"]
+		crouching_player_state.SPEED = player_speeds_at_start["crouching"]
+		jumping_player_state.SPEED = player_speeds_at_start["jumping"]
+		climbing_player_state.SPEED = player_speeds_at_start["climbing"]
+	
+	if eating:
+		tween_hand(FOOD_REFERENCE, 0.21, 1)
+	else:
+		FOOD_REFERENCE.position.y = food_ref_at_start.y
+		FOOD_REFERENCE.rotation.x = 0.0
+		if food_tween and food_tween.is_valid():
+			food_tween.kill()
+	
 	if looking_at_phone:
 		#move_hand(PHONE_REFERENCE, 5, delta)
 		tween_hand(PHONE_REFERENCE, 0.21, 2)
-	elif eating:
-		tween_hand(FOOD_REFERENCE, 0.21, 1)
-	else:
+	elif vaping:
+		if VAPE_TIMER.is_stopped():
+			VAPE_TIMER.start(HAND.get_child(0).item.custom_data["duration"])
+		was_vaping = true
+		tween_hand(VAPE_REFERENCE, 0.21, 1)
+		HAND.get_child(0).item.custom_data["level"] -= HAND.get_child(0).item.custom_data["use_amount"] * delta
+		add_anxiety(HAND.get_child(0).item.custom_data["anxiety_deduction"])
+	elif !eating:
 		#move_hand(HAND_REFERENCE, 10, delta)
 		tween_hand(HAND_REFERENCE, 0.21, 0)
-		
-	eating = Input.is_action_pressed("eat") and can_eat == true and HAND.get_child_count() > 0 and HAND.get_child(0) is Consumable
+	
+	if !vaping:
+		if was_vaping:
+			exhale_vape()
+			was_vaping = false
+		VAPE_TIMER.stop()
 	
 	var first_incomplete = TaskManager.get_first_incomplete_task()
 	if first_incomplete:
 		if first_incomplete["name"] != "Wait for Further Instruction":
-			add_anxiety(0.0001)
+			add_anxiety(get_tree().current_scene.passive_anxiety)
+
+func start_vape_timeout():
+	VAPE_TIMEOUT.start()
+	can_vape = false
+	
+func end_vape_timeout():
+	can_vape = true
+
+func player_vape():
+	var goop_bar : GoopBar
+	if HAND.get_child_count() > 0 and HAND.get_child(0) is GoopBar:
+		goop_bar = HAND.get_child(0)
+		VAPE_TIMER.start(HAND.get_child(0).item.custom_data["duration"])
+
+func exhale_vape():
+	vape_cloud_index = (vape_cloud_index + 1) % 4
+	var vape_cloud : GPUParticles3D = VAPE_CLOUDS.get_child(vape_cloud_index)
+	vape_cloud.amount_ratio = clamp(remap(VAPE_TIMER.time_left, 0.0, 3.0, 1.0, 0.2), 0.2, 1.0)
+	LOCAL_VAPE_CLOUD.amount_ratio = clamp(remap(VAPE_TIMER.time_left, 0.0, 3.0, 1.0, 0.2), 0.2, 1.0)
+	vape_cloud.restart()
+	vape_cloud.emitting = true
+	LOCAL_VAPE_CLOUD.restart()
+	LOCAL_VAPE_CLOUD.emitting = true
 
 func player_eat():
 	FOOD_REFERENCE.position.y = food_ref_at_start.y
+	FOOD_REFERENCE.rotation.x = 0.0
 	var eating_time = 1.0
+	if !eating and food_tween.is_valid():
+		food_tween.kill()
 	if HAND.get_child_count() > 0 and HAND.get_child(0) is Consumable:
 		eating_time = HAND.get_child(0).EATING_TIME
 	if food_tween:
 		food_tween.kill()
 		food_tween = null
-	food_tween = get_tree().create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).set_parallel(false).set_loops(4)
-	if eating:
-		food_tween.tween_property(FOOD_REFERENCE, "position:y", food_ref_at_start.y + 0.03, eating_time / 8.0)
-		food_tween.tween_property(FOOD_REFERENCE, "position:y", food_ref_at_start.y, eating_time / 8.0)
-		await food_tween.finished
+	if HAND.get_child_count() > 0 and HAND.get_child(0) is Consumable and HAND.get_child(0) is not Beverage:
+		food_tween = get_tree().create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).set_parallel(false).set_loops(8)
+		if eating:
+			food_tween.tween_property(FOOD_REFERENCE, "position:y", food_ref_at_start.y + 0.03, eating_time / 16.0)
+			food_tween.tween_property(FOOD_REFERENCE, "position:y", food_ref_at_start.y, eating_time / 16.0)
+			await food_tween.finished
+	elif HAND.get_child_count() > 0 and HAND.get_child(0) is Consumable:
+		food_tween = get_tree().create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).set_parallel(true)
+		if eating:
+			food_tween.tween_property(FOOD_REFERENCE, "position:y", food_ref_at_start.y + 0.03, eating_time)
+			food_tween.tween_property(FOOD_REFERENCE, "rotation_degrees:x", 60.0, eating_time)
+			await food_tween.finished
 	food_tween.kill()
 	food_tween = null
 	if HAND.get_child_count() > 0 and HAND.get_child(0) is Consumable and !food_tween and eating:
@@ -211,11 +319,23 @@ func tween_hand(new_reference : Node3D, duration, hpi):
 		await get_tree().create_timer(duration).timeout
 		if eating:
 			player_eat()
+		if vaping:
+			player_vape()
 		hand_pos_index = hpi
 	elif hand_pos_index == hpi and hand_new_pos_index == hpi:
 		CAMERA.rotation = Vector3.ZERO
 		HAND.transform = new_reference.transform
-	
+
+func summon_drop(new_item : Item):
+	var drop = new_item.drop.instantiate()
+	drop.item = new_item.duplicate()
+	get_tree().root.add_child(drop)
+	drop.rotation_degrees.x = randf_range(-10, 10)
+	drop.rotation_degrees.y = randf_range(-10, 10)
+	drop.rotation_degrees.z = randf_range(-10, 10)
+	drop.global_position = (CAMERA_CONTROLLER.global_transform.basis * (Vector3.FORWARD * 0.75)) + CAMERA_CONTROLLER.global_position
+
+
 func move_hand(new_reference : Node3D, time_mult, delta):
 	CAMERA.rotation.z = lerpf(CAMERA.rotation.z, 0.0, delta * 5)
 	CAMERA.rotation.x = lerpf(CAMERA.rotation.x, 0.0, delta * 5)

@@ -31,6 +31,15 @@ var task_templates : Dictionary =  {
 		"estimated_time": 30.0,
 		"game_time_effect": 10.0
 	},
+	"go_to_cafe_night": {
+		"name": "Go to the Cafe",
+		"description": "It's time to wind down with a drink or two at the 'cafe'.",
+		"scene": "data_center",
+		"dependencies": [],
+		"required_for_travel": false,
+		"estimated_time": 30.0,
+		"game_time_effect": 10.0
+	},
 	"buy_coffee": {
 		"name": "Buy a Coffee",
 		"description": "Order a coffee from the barista at Cafe Sairas.",
@@ -79,6 +88,15 @@ var task_templates : Dictionary =  {
 	"clock_in": {
 		"name": "Clock In",
 		"description": "Find your desk, log into your computer, and clock in to work.",
+		"scene": "data_center",
+		"dependencies": [],
+		"required_for_travel": false,
+		"estimated_time": 45.0,
+		"game_time_effect": 2.0
+	},
+	"clock_out": {
+		"name": "Clock Out",
+		"description": "That's enough for today. Clock out and log out of the computer.",
 		"scene": "data_center",
 		"dependencies": [],
 		"required_for_travel": false,
@@ -155,7 +173,16 @@ var task_templates : Dictionary =  {
 		"dependencies": [],
 		"required_for_travel": false,
 		"estimated_time": 45.0,
-		"game_time_effect": 15.0
+		"game_time_effect": 0.0,
+	},
+	"flip_economy_lever": {
+		"name": "Enable Economic Power Configuration",
+		"description": "It's time to enable the economic power configuration for the building. Head to the basement and find the lever.",
+		"scene": "data_center",
+		"dependencies": [],
+		"required_for_travel": false,
+		"estimated_time": 120.0,
+		"game_time_effect": 30.0
 	}
 }
 

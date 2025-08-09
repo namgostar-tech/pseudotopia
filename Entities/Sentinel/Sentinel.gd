@@ -14,6 +14,7 @@ extends CharacterBody3D
 @onready var screen: Sprite3D = $Screen
 @onready var jumpscare_reference: Node3D = $JumpscareReference
 
+@export var screen_off : bool = false
 @export var pursuit_speed_2_min : float = 1.5
 @export var pursuit_speed_2_max : float = 1.5
 @export var pursuit_speed_3 : float = 2.5
@@ -31,6 +32,7 @@ extends CharacterBody3D
 @export var server_room : ServerRoom
 
 @onready var glow: Sprite3D = $Glow
+@onready var glow_2: Sprite3D = $Glow2
 
 var camera: Camera3D
 var player: Player
@@ -80,6 +82,10 @@ func _physics_process(delta: float) -> void:
 	
 	gpu_particles_3d.draw_pass_1.material.set_shader_parameter("distance_fade", global_position.distance_to(player.global_position))
 
+	screen.visible = !screen_off
+	glow.visible = screen.visible
+	glow_2.visible = screen.visible
+
 	if server_room and !server_room.player_on_floor:
 		aggression = 0
 		hide()
@@ -96,7 +102,7 @@ func _physics_process(delta: float) -> void:
 		aggression = 0
 		show()
 	
-	if player.current_state == player.JUMPSCARE:
+	if player.current_state == player.JUMPSCARE and global_position.distance_to(player.global_position) < 0.8:
 		player.jumpscare(jumpscare_reference.global_position, jumpscare_reference.global_rotation_degrees, delta)
 		
 	if camera and visible and !pursuing_employee:

@@ -34,6 +34,7 @@ fov = 15.0
 
 [node name="OmniLight3D" type="OmniLight3D" parent="SubViewport"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.293207, 0.509858, -0.138239)
+light_energy = 3.0
 
 [node name="ItemHolder" type="Node3D" parent="SubViewport"]
 transform = Transform3D(0.866444, 0.0037346, 0.499261, 0.170257, 0.937824, -0.302488, -0.469348, 0.347091, 0.811936, 0, 0, -1.58365)

@@ -1,4 +1,4 @@
-[gd_scene load_steps=85 format=3 uid="uid://yyj8cyp2e5ay"]
+[gd_scene load_steps=99 format=3 uid="uid://yyj8cyp2e5ay"]
 
 [ext_resource type="Script" uid="uid://c114y7m4vlt70" path="res://Player/player.gd" id="1_wdnj8"]
 [ext_resource type="Script" uid="uid://cdj0vt1lr5ox" path="res://Player/hand.gd" id="2_6eb1q"]
@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://d2n8v6kl00pjk" path="res://Player/flashlight_test.jpg" id="3_vx5ft"]
 [ext_resource type="Script" uid="uid://c8waoap1j20cp" path="res://Player/state_machine.gd" id="4_ag5iy"]
 [ext_resource type="Script" uid="uid://de67s6ws7efv2" path="res://Inventory/InventoryInterface.gd" id="5_btgku"]
+[ext_resource type="Texture2D" uid="uid://bvxr1wte1jqkk" path="res://Particles/MediumCloud.png" id="5_c4i3b"]
 [ext_resource type="Script" uid="uid://ds3apw51r424w" path="res://Player/IdlePlayerState.gd" id="5_krajs"]
 [ext_resource type="Texture2D" uid="uid://bw262ekxt5h2t" path="res://Inventory/slot.png" id="5_q3t4r"]
 [ext_resource type="Texture2D" uid="uid://7m48x6rs55ou" path="res://Inventory/selection.png" id="6_3m3bh"]
@@ -50,6 +51,7 @@
 [ext_resource type="Resource" uid="uid://2phljt6juehs" path="res://Inventory/Items/SprayBottle.tres" id="37_6eb1q"]
 [ext_resource type="Resource" uid="uid://ceyhwhiog0tww" path="res://Inventory/Items/Plunger.tres" id="39_gvnt1"]
 [ext_resource type="Resource" uid="uid://budij4y04pxxs" path="res://Inventory/Items/Mop.tres" id="40_1kmt7"]
+[ext_resource type="Resource" uid="uid://pdoxfu63suh4" path="res://Inventory/Items/GoopBar.tres" id="41_1kmt7"]
 [ext_resource type="Shader" uid="uid://bhvbeqwy76e4d" path="res://Player/CET.gdshader" id="41_d30e8"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_drjis"]
@@ -63,6 +65,99 @@ _data = [Vector2(0.00242131, 0.772442), 0.0, -1.01746, 0, 0, Vector2(1, 0.364004
 point_count = 2
 
 [sub_resource type="BoxMesh" id="BoxMesh_mxewq"]
+
+[sub_resource type="Curve" id="Curve_uvbbp"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.0992366, 1), 0.0, 0.0, 0, 0, Vector2(0.664122, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_7v2uk"]
+curve = SubResource("Curve_uvbbp")
+
+[sub_resource type="Curve" id="Curve_c4i3b"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 3), 0.0, 0.0, 0, 0, Vector2(1, 1.01124), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_uvbbp"]
+curve = SubResource("Curve_c4i3b")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_qas3k"]
+direction = Vector3(0, 0.5, -1)
+spread = 15.75
+initial_velocity_min = 3.0
+initial_velocity_max = 5.0
+radial_velocity_min = 0.0499776
+radial_velocity_max = 0.199978
+gravity = Vector3(0, 0.805, 0)
+linear_accel_min = 0.199998
+linear_accel_max = 0.199998
+damping_min = 2.0
+damping_max = 4.0
+scale_min = 1.2
+scale_max = 1.6
+scale_over_velocity_min = 1.0
+scale_over_velocity_max = 4.0
+scale_over_velocity_curve = SubResource("CurveTexture_uvbbp")
+alpha_curve = SubResource("CurveTexture_7v2uk")
+turbulence_enabled = true
+turbulence_noise_strength = 0.05
+turbulence_noise_scale = 1.476
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.01
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ntwt4"]
+transparency = 4
+diffuse_mode = 2
+specular_mode = 2
+vertex_color_use_as_albedo = true
+albedo_color = Color(1, 1, 1, 0.286275)
+albedo_texture = ExtResource("5_c4i3b")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_kdg72"]
+resource_local_to_scene = true
+material = SubResource("StandardMaterial3D_ntwt4")
+size = Vector2(0.6, 0.6)
+center_offset = Vector3(0, 0, -0.15)
+
+[sub_resource type="Curve" id="Curve_7v2uk"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.0992366, 1), 0.0, 0.0, 0, 0, Vector2(0.196078, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 4
+
+[sub_resource type="CurveTexture" id="CurveTexture_m6nl3"]
+curve = SubResource("Curve_7v2uk")
+
+[sub_resource type="Curve" id="Curve_8hx1r"]
+_limits = [0.0, 3.0, 0.0, 1.0]
+_data = [Vector2(0, 3), 0.0, 0.0, 0, 0, Vector2(1, 1.01124), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_qas3k"]
+curve = SubResource("Curve_8hx1r")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_ntwt4"]
+direction = Vector3(0, 0.5, -1)
+spread = 15.75
+initial_velocity_min = 1.0
+initial_velocity_max = 3.0
+radial_velocity_min = 0.0499776
+radial_velocity_max = 0.199978
+gravity = Vector3(0, 0.805, 0)
+linear_accel_min = 0.199998
+linear_accel_max = 0.199998
+damping_min = 2.0
+damping_max = 4.0
+scale_min = 1.2
+scale_max = 1.6
+scale_over_velocity_min = 1.0
+scale_over_velocity_max = 4.0
+scale_over_velocity_curve = SubResource("CurveTexture_qas3k")
+alpha_curve = SubResource("CurveTexture_m6nl3")
+turbulence_enabled = true
+turbulence_noise_strength = 0.05
+turbulence_noise_scale = 1.476
+turbulence_influence_min = 0.0
+turbulence_influence_max = 0.01
 
 [sub_resource type="SphereShape3D" id="SphereShape3D_ls8lb"]
 radius = 0.25
@@ -468,7 +563,7 @@ shader_parameter/roll_speed = 1.0
 shader_parameter/scan_line_strength = -8.0
 shader_parameter/pixel_strength = -2.0
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("CAMERA_CONTROLLER", "CAMERA", "ANIMATION_PLAYER", "CROUCH_SHAPECAST", "PAUSE_MENU", "RETICLE", "INTERACTION_RAY", "STATE_MACHINE", "INVENTORY_INTERFACE", "HAND", "HAND_REFERENCE", "PHONE_REFERENCE", "FOOD_REFERENCE", "PHONE_VIEWPORT", "EYES_CLOSED", "VIGNETTE", "NOTIFICATION", "FOOTSTEP_PLAYER", "SHARPEN", "ANXIETY_METER", "JUMPSCARE_BLACKOUT", "JUMPSCARE_TIMER")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("CAMERA_CONTROLLER", "CAMERA", "ANIMATION_PLAYER", "CROUCH_SHAPECAST", "PAUSE_MENU", "RETICLE", "INTERACTION_RAY", "STATE_MACHINE", "INVENTORY_INTERFACE", "HAND", "HAND_REFERENCE", "PHONE_REFERENCE", "FOOD_REFERENCE", "VAPE_REFERENCE", "PHONE_VIEWPORT", "EYES_CLOSED", "VIGNETTE", "NOTIFICATION", "FOOTSTEP_PLAYER", "SHARPEN", "ANXIETY_METER", "JUMPSCARE_BLACKOUT", "JUMPSCARE_TIMER", "VAPE_TIMER", "VAPE_TIMEOUT", "VAPE_CLOUDS", "LOCAL_VAPE_CLOUD", "CAFFEINE_TIMER")]
 collision_layer = 3
 collision_mask = 3
 floor_snap_length = 0.02
@@ -487,6 +582,7 @@ HAND = NodePath("CameraController/Camera3D/Hand")
 HAND_REFERENCE = NodePath("CameraController/HandReference")
 PHONE_REFERENCE = NodePath("CameraController/PhoneReference")
 FOOD_REFERENCE = NodePath("CameraController/FoodReference")
+VAPE_REFERENCE = NodePath("CameraController/VapeReference")
 PHONE_VIEWPORT = NodePath("UserInterface/PhoneContainer/PhoneViewport")
 EYES_CLOSED = NodePath("EyesClosed")
 VIGNETTE = NodePath("Vignette")
@@ -496,6 +592,12 @@ SHARPEN = NodePath("Sharpen")
 ANXIETY_METER = NodePath("UserInterface/AnxietyMeter")
 JUMPSCARE_BLACKOUT = NodePath("UserInterface/JumpscareBlackout")
 JUMPSCARE_TIMER = NodePath("UserInterface/JumpscareBlackout/JumpscareTimer")
+VAPE_TIMER = NodePath("VapeTimer")
+VAPE_TIMEOUT = NodePath("VapeTimeout")
+VAPE_CLOUDS = NodePath("CameraController/VapeClouds")
+LOCAL_VAPE_CLOUD = NodePath("CameraController/LocalVapeCloud")
+CAFFEINE_TIMER = NodePath("CaffeineTimer")
+caffeine_min_timescale = 0.6
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -535,6 +637,9 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.263214)
 [node name="FoodReference" type="Node3D" parent="CameraController"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.0980074, -0.224033)
 
+[node name="VapeReference" type="Node3D" parent="CameraController"]
+transform = Transform3D(0.969481, 0.239351, 0.0530809, -0.202455, 0.903705, -0.377265, -0.138268, 0.355005, 0.924583, -0.00612468, -0.0980074, -0.224033)
+
 [node name="SpotLight3D" type="SpotLight3D" parent="CameraController"]
 visible = false
 light_energy = 2.0
@@ -543,6 +648,68 @@ shadow_enabled = true
 shadow_opacity = 0.0
 spot_range = 8.71395
 spot_angle = 43.9824
+
+[node name="VapeClouds" type="Node3D" parent="CameraController"]
+
+[node name="1" type="GPUParticles3D" parent="CameraController/VapeClouds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.185188, 0)
+emitting = false
+amount = 10
+lifetime = 2.0
+one_shot = true
+speed_scale = 0.25
+explosiveness = 0.95
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_qas3k")
+draw_pass_1 = SubResource("QuadMesh_kdg72")
+
+[node name="2" type="GPUParticles3D" parent="CameraController/VapeClouds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.185188, 0)
+emitting = false
+amount = 10
+lifetime = 2.0
+one_shot = true
+speed_scale = 0.25
+explosiveness = 0.95
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_qas3k")
+draw_pass_1 = SubResource("QuadMesh_kdg72")
+
+[node name="3" type="GPUParticles3D" parent="CameraController/VapeClouds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.185188, 0)
+emitting = false
+amount = 10
+lifetime = 2.0
+one_shot = true
+speed_scale = 0.25
+explosiveness = 0.95
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_qas3k")
+draw_pass_1 = SubResource("QuadMesh_kdg72")
+
+[node name="4" type="GPUParticles3D" parent="CameraController/VapeClouds"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.185188, 0)
+emitting = false
+amount = 10
+lifetime = 2.0
+one_shot = true
+speed_scale = 0.25
+explosiveness = 0.95
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_qas3k")
+draw_pass_1 = SubResource("QuadMesh_kdg72")
+
+[node name="LocalVapeCloud" type="GPUParticles3D" parent="CameraController"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.600944, 0.0289093)
+emitting = false
+amount = 10
+lifetime = 2.0
+one_shot = true
+explosiveness = 0.95
+local_coords = true
+transform_align = 1
+process_material = SubResource("ParticleProcessMaterial_ntwt4")
+draw_pass_1 = SubResource("QuadMesh_kdg72")
 
 [node name="ShapeCast3D" type="ShapeCast3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0)
@@ -584,7 +751,6 @@ CALORIES_COST = 0.3
 [node name="JumpingPlayerState" type="Node" parent="PlayerStateMachine"]
 script = ExtResource("9_vebri")
 SPEED = 3.0
-JUMP_VELOCITY = 4.0
 CALORIES_COST = 10.0
 
 [node name="ClimbingPlayerState" type="Node" parent="PlayerStateMachine"]
@@ -849,7 +1015,7 @@ theme_override_fonts/font = SubResource("SystemFont_x4fch")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_2byo7")
 theme_override_styles/normal = SubResource("StyleBoxFlat_0uvpq")
 script = ExtResource("27_jeciu")
-items = Array[ExtResource("28_qgj1u")]([ExtResource("29_qoa65"), ExtResource("30_dsrbk"), ExtResource("32_ie76m"), ExtResource("33_1l10g"), ExtResource("34_6rl0i"), ExtResource("35_7x5p2"), ExtResource("36_7x5p2"), ExtResource("37_6eb1q"), ExtResource("39_gvnt1"), ExtResource("40_1kmt7")])
+items = Array[ExtResource("28_qgj1u")]([ExtResource("29_qoa65"), ExtResource("30_dsrbk"), ExtResource("32_ie76m"), ExtResource("33_1l10g"), ExtResource("34_6rl0i"), ExtResource("35_7x5p2"), ExtResource("36_7x5p2"), ExtResource("37_6eb1q"), ExtResource("39_gvnt1"), ExtResource("40_1kmt7"), ExtResource("41_1kmt7")])
 
 [node name="JumpscareBlackout" type="ColorRect" parent="UserInterface"]
 visible = false
@@ -963,5 +1129,22 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+
+[node name="VapeTimer" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="VapeTimeout" type="Timer" parent="."]
+wait_time = 3.0
+one_shot = true
+
+[node name="CaffeineTimer" type="Timer" parent="."]
+wait_time = 15.0
+one_shot = true
+
+[node name="OmniLight3D" type="OmniLight3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+light_energy = 0.078
+omni_attenuation = 2.0
 
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]

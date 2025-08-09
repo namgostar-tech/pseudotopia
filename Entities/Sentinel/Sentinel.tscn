@@ -278,11 +278,12 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.425, 0)
 shape = SubResource("CapsuleShape3D_yfb3o")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
+path_desired_distance = 0.6
 path_height_offset = 0.5
 path_postprocessing = 1
 avoidance_enabled = true
-height = 2.85
-radius = 0.8
+height = 2.5
+radius = 0.4
 
 [node name="GPUParticles3D" type="GPUParticles3D" parent="."]
 amount = 12

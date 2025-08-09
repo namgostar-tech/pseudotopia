@@ -6,6 +6,7 @@ extends Interactable
 @export var item : Item
 @export var number_in_stack : int = 1
 @export var max_stack_size : int = 12
+@export var can_pull_from_stack : bool = false
 
 var full : bool
 
@@ -29,7 +30,7 @@ func interact():
 			number_in_stack = max_stack_size
 			PLAYER.HAND.get_child(0).quantity = player_will_keep
 		update_visible_meshes()
-	elif number_in_stack > 1:
+	elif number_in_stack > 1 and can_pull_from_stack:
 		var new_drop = Drop.new()
 		new_drop.item = item
 		PLAYER.INVENTORY_INTERFACE.pick_up(new_drop)

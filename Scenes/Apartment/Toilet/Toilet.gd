@@ -50,7 +50,11 @@ func plunge():
 	if clog_level == 0:
 		TaskManager.complete_task("plunge_toilet")
 	update_liquid_level()
-	
+
+func clog_toilet():
+	clog_level = 3
+	TaskManager.create_task_instance("plunge_toilet")
+
 func update_liquid_level():
 	match clog_level:
 		3:
@@ -92,4 +96,4 @@ func update_liquid_level():
 			half.stop()
 			quarter.stop()
 			stink_lines.emitting = false
-			stink_lines.amount = 0
+			stink_lines.amount = 1

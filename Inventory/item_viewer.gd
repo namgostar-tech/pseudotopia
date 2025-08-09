@@ -7,7 +7,8 @@ extends SubViewportContainer
 @onready var camera_3d: Camera3D = $SubViewport/Camera3D
 
 func _ready():
-	calculate_new_fov()
+	if fov_curve:
+		calculate_new_fov()
 
 func calculate_new_fov():
 	var mesh : MeshInstance3D
@@ -15,7 +16,10 @@ func calculate_new_fov():
 	var mesh_aabb_height : float
 	var mesh_aabb_width : float
 	if item_holder and item_holder.get_child_count() > 0 and item_holder.get_child(0).mesh:
-		mesh = item_holder.get_child(0).mesh
+		if item_holder.get_child(0) is MeshInstance3D:
+			mesh = item_holder.get_child(0)
+		else:
+			mesh = item_holder.get_child(0).mesh
 		mesh_aabb = mesh.get_aabb() * mesh.global_transform
 		mesh_aabb_height = mesh_aabb.size.y
 		mesh_aabb_width = mesh_aabb.size.x
@@ -25,4 +29,5 @@ func calculate_new_fov():
 			camera_3d.fov = fov_curve.sample(mesh_aabb_height)
 
 func _on_item_holder_child_entered_tree(node: Node) -> void:
-	calculate_new_fov()
+	if fov_curve:
+		calculate_new_fov()

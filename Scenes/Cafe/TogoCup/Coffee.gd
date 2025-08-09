@@ -1,4 +1,5 @@
-extends Consumable
+class_name Coffee
+extends Beverage
 
 func eat():
 	super.eat()

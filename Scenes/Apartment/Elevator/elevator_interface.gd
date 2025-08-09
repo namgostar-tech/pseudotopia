@@ -1,7 +1,7 @@
 extends Control
 
 @export var displaying_level = 0
-@export var minimum_floor = 1
+@export var minimum_floor = 0
 @export var maximum_floor = 130
 @export var minimum_level = 0
 @export var maximum_level = 5
@@ -29,8 +29,8 @@ func populate_buttons():
 
 func generate_array():
 	var result = []
-	var start = 22
-	while start > 0:
+	var start = minimum_floor + 21
+	while start >= minimum_floor:
 		result.append_array([start, start + 1, start + 2])
 		start -= 3
 	return result

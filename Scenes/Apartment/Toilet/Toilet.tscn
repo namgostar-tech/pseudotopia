@@ -232,7 +232,7 @@ animations = [{
 offsets = PackedFloat32Array(0.146853, 0.426573, 0.748252, 1)
 colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0)
 
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_3svtp"]
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_jfv4o"]
 gradient = SubResource("Gradient_ge28f")
 
 [sub_resource type="Curve" id="Curve_3lw10"]
@@ -240,7 +240,7 @@ _limits = [0.0, 100.0, 0.0, 1.0]
 _data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.615385, 0), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
 point_count = 3
 
-[sub_resource type="CurveTexture" id="CurveTexture_8cxlm"]
+[sub_resource type="CurveTexture" id="CurveTexture_h6qje"]
 curve = SubResource("Curve_3lw10")
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_jfv4o"]
@@ -251,17 +251,17 @@ linear_accel_min = 0.199998
 linear_accel_max = 0.199998
 damping_min = 0.05
 damping_max = 0.1
-damping_curve = SubResource("CurveTexture_8cxlm")
+damping_curve = SubResource("CurveTexture_h6qje")
 scale_min = 1.2
 scale_max = 1.6
-color_ramp = SubResource("GradientTexture1D_3svtp")
+color_ramp = SubResource("GradientTexture1D_jfv4o")
 turbulence_enabled = true
 turbulence_noise_strength = 0.05
 turbulence_noise_scale = 1.476
 turbulence_influence_min = 0.0
 turbulence_influence_max = 0.01
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_h6qje"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sbvpl"]
 transparency = 4
 diffuse_mode = 2
 specular_mode = 2
@@ -271,7 +271,7 @@ texture_filter = 0
 
 [sub_resource type="QuadMesh" id="QuadMesh_hq7no"]
 resource_local_to_scene = true
-material = SubResource("StandardMaterial3D_h6qje")
+material = SubResource("StandardMaterial3D_sbvpl")
 size = Vector2(0.6, 0.6)
 center_offset = Vector3(0, 0, -0.15)
 
@@ -284,14 +284,14 @@ scale_min = 0.7
 scale_max = 1.4
 scale_over_velocity_max = 1.0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rce4u"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jfv4o"]
 transparency = 4
 albedo_color = Color(0.457031, 0.368443, 0.264221, 1)
 albedo_texture = ExtResource("22_jfv4o")
 texture_filter = 0
 
 [sub_resource type="QuadMesh" id="QuadMesh_jfv4o"]
-material = SubResource("StandardMaterial3D_rce4u")
+material = SubResource("StandardMaterial3D_jfv4o")
 size = Vector2(0.02, 0.02)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hq7no"]
@@ -304,14 +304,14 @@ texture_filter = 0
 material = SubResource("StandardMaterial3D_hq7no")
 size = Vector2(0.05, 0.05)
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jfv4o"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rce4u"]
 transparency = 4
 albedo_color = Color(0.332031, 0.268478, 0.186768, 1)
 albedo_texture = ExtResource("22_ge28f")
 texture_filter = 0
 
 [sub_resource type="QuadMesh" id="QuadMesh_rce4u"]
-material = SubResource("StandardMaterial3D_jfv4o")
+material = SubResource("StandardMaterial3D_rce4u")
 size = Vector2(0.09, 0.09)
 
 [node name="Toilet" type="RigidBody3D" node_paths=PackedStringArray("COLLISION_SHAPE_3D")]

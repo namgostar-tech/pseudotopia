@@ -49,7 +49,7 @@ func update_quantity_label():
 func _process(delta):
 	if shadow:
 		shadow.global_position = global_position + shadow_offset
-	if current_scene is DataCenter and get_parent() is not ItemHolder and get_parent() is not Hand:
+	if current_scene and current_scene is DataCenter and get_parent() is not ItemHolder and get_parent() is not Hand:
 		if current_scene.server_room.current_floor == current_floor or current_floor == 0:
 			if not previous_applied:
 				visible = previous_visibility

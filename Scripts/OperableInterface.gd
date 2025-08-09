@@ -3,7 +3,6 @@ extends Operable
 
 @onready var interface_container: SubViewportContainer = $SubViewportContainer
 @onready var sub_viewport: SubViewport = $SubViewportContainer/SubViewport
-@onready var look_from_expanded: Node3D = $LookFromExpanded
 
 @export var interface_scale : Vector2 = Vector2.ONE
 @export var expanded_interface_scale : Vector2 = Vector2.ONE

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dghny2wcimesq"]
+
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="1_mi6ak"]
+[ext_resource type="PackedScene" uid="uid://cme71nx46q3wd" path="res://Models/YumChips/YumChips.tscn" id="1_us2f4"]
+
+[resource]
+script = ExtResource("1_mi6ak")
+title = "Yum Chips"
+description = "Reduces your anxiety in one burst"
+stackable = false
+drop = ExtResource("1_us2f4")
+price = 30.0
+custom_position = Vector3(0, 0, 0)
+custom_rotation_degrees = Vector3(0, 0, 0)
+custom_data = {
+"vending_machine_scale": 0.7
+}
+metadata/_custom_type_script = "uid://dhkwk4mddovli"

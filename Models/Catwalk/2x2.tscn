@@ -1,0 +1,71 @@
+[gd_scene load_steps=12 format=3 uid="uid://dqq8b2digcyld"]
+
+[ext_resource type="Texture2D" uid="uid://d2yg553x2hqxk" path="res://Models/Catwalk/Grating.png" id="1_l7rv8"]
+[ext_resource type="ArrayMesh" uid="uid://3cko1m1tokv0" path="res://Models/Catwalk/Grating.obj" id="2_1if1r"]
+[ext_resource type="Texture2D" uid="uid://gei6hyh5ek3x" path="res://Models/Catwalk/Railing.png" id="3_p74ol"]
+[ext_resource type="ArrayMesh" uid="uid://d3us5m4rw60mh" path="res://Models/Catwalk/Railing.obj" id="4_t1cvf"]
+[ext_resource type="Texture2D" uid="uid://btvno56f7dkv3" path="res://Models/Catwalk/Steel.png" id="5_p74ol"]
+[ext_resource type="ArrayMesh" uid="uid://bg1h4y8f0bs22" path="res://Models/Catwalk/Steel.obj" id="6_t1cvf"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ea1ya"]
+transparency = 4
+cull_mode = 2
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_l7rv8")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s5b4m"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("3_p74ol")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bhbwd"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("5_p74ol")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_l7rv8"]
+size = Vector3(2, 1, 2)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_1if1r"]
+size = Vector3(2, 1, 0.1)
+
+[node name="2x2" type="StaticBody3D"]
+
+[node name="Grating" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_ea1ya")
+mesh = ExtResource("2_1if1r")
+
+[node name="Railing" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_s5b4m")
+mesh = ExtResource("4_t1cvf")
+
+[node name="Railing2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_s5b4m")
+mesh = ExtResource("4_t1cvf")
+
+[node name="Steel" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 1.74846e-07, 0, 1, 0, -1.74846e-07, 0, 1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_bhbwd")
+mesh = ExtResource("6_t1cvf")
+
+[node name="Steel2" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, -2.62268e-07, 0, 1, 0, 2.62268e-07, 0, -1, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_bhbwd")
+mesh = ExtResource("6_t1cvf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, -2.98023e-08)
+shape = SubResource("BoxShape3D_l7rv8")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0.95)
+shape = SubResource("BoxShape3D_1if1r")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, -0.95)
+shape = SubResource("BoxShape3D_1if1r")

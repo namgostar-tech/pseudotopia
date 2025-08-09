@@ -1,0 +1,30 @@
+class_name VendingSelection
+extends Button
+
+@onready var item_viewer: ItemViewer = $ItemViewer
+@onready var item_holder: ItemHolder = $ItemViewer/SubViewport/ItemHolder
+@onready var label: Label = $Label
+@onready var vending_machine: VendingMachine = $"../../../../.."
+
+var mouse_over : bool
+
+var item : Item
+
+func _ready():
+	mouse_entered.connect(mouse_enter)
+	mouse_exited.connect(mouse_exit)
+	pressed.connect(pressed_buy_item)
+	label.text = name
+
+func mouse_enter():
+	mouse_over = true
+	label.text = str(item.price)
+
+func mouse_exit():
+	mouse_over = false
+	label.text = item.title
+
+func pressed_buy_item():
+	if item.price < get_tree().current_scene.player.balance:
+		get_tree().current_scene.player.balance -= item.price
+		vending_machine.buy_item(item)

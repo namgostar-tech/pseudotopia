@@ -1,0 +1,720 @@
+[gd_scene load_steps=29 format=3 uid="uid://c1lifffi38531"]
+
+[ext_resource type="Script" uid="uid://j8vukk2mlgue" path="res://Scenes/DataCenter/DesktopOS/Applications/Stocks/stocks.gd" id="1_at5yq"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="2_8ge1l"]
+[ext_resource type="Script" uid="uid://d1sy322y0efb" path="res://Scenes/DataCenter/DesktopOS/Applications/Stocks/StockTicker.gd" id="3_q2q8b"]
+[ext_resource type="FontFile" uid="uid://c5duasyqwkjrb" path="res://Models/Abdul/JETBRAINSMONO[WGHT].TTF" id="4_y8mg4"]
+[ext_resource type="Script" uid="uid://bstaam6fkugt6" path="res://Scenes/DataCenter/DesktopOS/Applications/Stocks/index_selector.gd" id="5_c641v"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y8mg4"]
+
+[sub_resource type="FontVariation" id="FontVariation_y8mg4"]
+base_font = ExtResource("4_y8mg4")
+variation_embolden = 0.36
+
+[sub_resource type="Theme" id="Theme_c641v"]
+default_font = SubResource("FontVariation_y8mg4")
+default_font_size = 24
+Button/styles/focus = SubResource("StyleBoxEmpty_y8mg4")
+LineEdit/fonts/font = SubResource("FontVariation_y8mg4")
+
+[sub_resource type="Gradient" id="Gradient_at5yq"]
+colors = PackedColorArray(0.0234375, 0.0234375, 0.0234375, 1, 0.164706, 0.164706, 0.164706, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_8ge1l"]
+gradient = SubResource("Gradient_at5yq")
+use_hdr = true
+fill_from = Vector2(1, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_q2q8b"]
+base_font = ExtResource("2_8ge1l")
+variation_embolden = 0.13
+
+[sub_resource type="LabelSettings" id="LabelSettings_y8mg4"]
+font = SubResource("FontVariation_q2q8b")
+font_size = 13
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.313726)
+shadow_offset = Vector2(0, 2.28)
+
+[sub_resource type="LabelSettings" id="LabelSettings_c641v"]
+font = SubResource("FontVariation_q2q8b")
+font_size = 36
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.313726)
+shadow_offset = Vector2(0, 2.28)
+
+[sub_resource type="LabelSettings" id="LabelSettings_0646o"]
+font = SubResource("FontVariation_q2q8b")
+font_size = 22
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.313726)
+shadow_offset = Vector2(0, 2.28)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q2q8b"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.1, 0.1, 0.1, 0.784314)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.121094, 0.121094, 0.121094, 1)
+border_blend = true
+corner_radius_top_left = 7
+corner_radius_top_right = 7
+corner_radius_bottom_right = 7
+corner_radius_bottom_left = 7
+corner_detail = 5
+shadow_color = Color(0, 0, 0, 0.117647)
+shadow_size = 4
+
+[sub_resource type="Gradient" id="Gradient_c641v"]
+colors = PackedColorArray(1, 1, 1, 0.278431, 1, 1, 1, 1)
+
+[sub_resource type="Gradient" id="Gradient_i8r33"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.513726)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_c641v"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(1, 1, 1, 0.6)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+corner_detail = 5
+shadow_size = 1
+shadow_offset = Vector2(0.19, 0.685)
+
+[sub_resource type="LabelSettings" id="LabelSettings_i8r33"]
+font = ExtResource("4_y8mg4")
+font_size = 12
+font_color = Color(1, 1, 1, 0.694118)
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.258824)
+
+[sub_resource type="FontVariation" id="FontVariation_c641v"]
+base_font = ExtResource("2_8ge1l")
+variation_embolden = 0.13
+
+[sub_resource type="LabelSettings" id="LabelSettings_18xg4"]
+font = SubResource("FontVariation_c641v")
+font_size = 42
+shadow_size = 6
+shadow_color = Color(0, 0, 0, 0.313726)
+shadow_offset = Vector2(0, 2.28)
+
+[sub_resource type="Gradient" id="Gradient_w0nmu"]
+colors = PackedColorArray(1, 1, 1, 0, 1, 1, 1, 0.513726)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_c641v"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y8mg4"]
+bg_color = Color(0.12, 0.12, 0.12, 0.388235)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.09, 0.09, 0.09, 0.235294)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.12549)
+shadow_size = 2
+shadow_offset = Vector2(0, 0.585)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_i8r33"]
+bg_color = Color(0, 0, 0, 0.388235)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0, 0, 0, 0.235294)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(0, 0, 0, 0.12549)
+shadow_size = 2
+shadow_offset = Vector2(0, 0.585)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w0nmu"]
+bg_color = Color(1, 1, 1, 0.705882)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(1, 1, 1, 0.521569)
+border_blend = true
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_right = 4
+corner_radius_bottom_left = 4
+shadow_color = Color(1, 1, 1, 0.0823529)
+shadow_size = 3
+shadow_offset = Vector2(0, 0.585)
+
+[sub_resource type="Theme" id="Theme_18xg4"]
+default_font = SubResource("FontVariation_y8mg4")
+default_font_size = 24
+Button/colors/font_hover_pressed_color = Color(0.129412, 0.129412, 0.129412, 1)
+Button/colors/font_pressed_color = Color(0.128906, 0.128906, 0.128906, 1)
+Button/styles/focus = SubResource("StyleBoxEmpty_y8mg4")
+Button/styles/hover = SubResource("StyleBoxFlat_y8mg4")
+Button/styles/normal = SubResource("StyleBoxFlat_i8r33")
+Button/styles/pressed = SubResource("StyleBoxFlat_w0nmu")
+LineEdit/fonts/font = SubResource("FontVariation_y8mg4")
+
+[sub_resource type="LabelSettings" id="LabelSettings_w0nmu"]
+
+[node name="Stocks" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_c641v")
+script = ExtResource("1_at5yq")
+default_size = Vector2(520, 375)
+min_size = Vector2(520, 375)
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_8ge1l")
+expand_mode = 1
+
+[node name="BalanceTitle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -157.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 39.0
+grow_horizontal = 0
+text = "UTOPICOIN Balance:"
+label_settings = SubResource("LabelSettings_y8mg4")
+horizontal_alignment = 2
+
+[node name="Balance" type="Label" parent="BalanceTitle"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -141.0
+offset_top = 16.0
+offset_bottom = 39.0
+grow_horizontal = 0
+text = "ü1000"
+label_settings = SubResource("LabelSettings_c641v")
+horizontal_alignment = 2
+
+[node name="StockBalanceTitle" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -157.0
+offset_top = 79.0
+offset_right = -16.0
+offset_bottom = 102.0
+grow_horizontal = 0
+text = "IndexA Balance:"
+label_settings = SubResource("LabelSettings_y8mg4")
+horizontal_alignment = 2
+
+[node name="Balance" type="Label" parent="StockBalanceTitle"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -141.0
+offset_top = 16.0
+offset_bottom = 39.0
+grow_horizontal = 0
+text = "100.0"
+label_settings = SubResource("LabelSettings_c641v")
+horizontal_alignment = 2
+
+[node name="CoinBalance" type="Label" parent="StockBalanceTitle"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -141.0
+offset_top = 56.0
+offset_bottom = 79.0
+grow_horizontal = 0
+text = "▲ ü1000"
+label_settings = SubResource("LabelSettings_0646o")
+horizontal_alignment = 2
+
+[node name="IndexAContainer" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -180.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_q2q8b")
+
+[node name="IndexA" type="Node2D" parent="IndexAContainer"]
+script = ExtResource("3_q2q8b")
+min_delta = -3.0
+max_delta = 3.0
+price_padding = 3.0
+
+[node name="StockLine" type="Line2D" parent="IndexAContainer/IndexA"]
+points = PackedVector2Array(0, -1)
+width = 4.0
+gradient = SubResource("Gradient_c641v")
+
+[node name="BoughtAtLine" type="Line2D" parent="IndexAContainer/IndexA"]
+points = PackedVector2Array(96, 0, 935, 0)
+width = 4.0
+gradient = SubResource("Gradient_i8r33")
+
+[node name="MaxMarker" type="Panel" parent="IndexAContainer"]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 44.0
+offset_bottom = 19.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_c641v")
+
+[node name="MaxLabel" type="Label" parent="IndexAContainer/MaxMarker"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = -8.0
+offset_right = 77.0
+offset_bottom = 9.0
+text = "1000.0"
+label_settings = SubResource("LabelSettings_i8r33")
+
+[node name="MinMarker" type="Panel" parent="IndexAContainer"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -19.0
+offset_right = 44.0
+offset_bottom = -16.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_c641v")
+
+[node name="MinLabel" type="Label" parent="IndexAContainer/MinMarker"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = -8.0
+offset_right = 77.0
+offset_bottom = 9.0
+text = "1000.0"
+label_settings = SubResource("LabelSettings_i8r33")
+
+[node name="MidMarker" type="Panel" parent="IndexAContainer"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 16.0
+offset_top = -1.5
+offset_right = 44.0
+offset_bottom = 1.5
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c641v")
+
+[node name="MidLabel" type="Label" parent="IndexAContainer/MidMarker"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = -8.0
+offset_right = 77.0
+offset_bottom = 9.0
+text = "1000.0"
+label_settings = SubResource("LabelSettings_i8r33")
+
+[node name="ValueLabel" type="Label" parent="IndexAContainer"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -64.0
+offset_right = -24.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "100.0"
+label_settings = SubResource("LabelSettings_18xg4")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="IndexBContainer" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -180.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_q2q8b")
+
+[node name="IndexB" type="Node2D" parent="IndexBContainer"]
+script = ExtResource("3_q2q8b")
+index_char = "B"
+
+[node name="StockLine" type="Line2D" parent="IndexBContainer/IndexB"]
+points = PackedVector2Array(0, -1)
+width = 4.0
+gradient = SubResource("Gradient_c641v")
+
+[node name="BoughtAtLine" type="Line2D" parent="IndexBContainer/IndexB"]
+points = PackedVector2Array(96, 0, 935, 0)
+width = 4.0
+gradient = SubResource("Gradient_w0nmu")
+
+[node name="MaxMarker" type="Panel" parent="IndexBContainer"]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 44.0
+offset_bottom = 19.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_c641v")
+
+[node name="MaxLabel" type="Label" parent="IndexBContainer/MaxMarker"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = -8.0
+offset_right = 77.0
+offset_bottom = 9.0
+text = "1000.0"
+label_settings = SubResource("LabelSettings_i8r33")
+
+[node name="MinMarker" type="Panel" parent="IndexBContainer"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -19.0
+offset_right = 44.0
+offset_bottom = -16.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_c641v")
+
+[node name="MinLabel" type="Label" parent="IndexBContainer/MinMarker"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = -8.0
+offset_right = 77.0
+offset_bottom = 9.0
+text = "1000.0"
+label_settings = SubResource("LabelSettings_i8r33")
+
+[node name="MidMarker" type="Panel" parent="IndexBContainer"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 16.0
+offset_top = -1.5
+offset_right = 44.0
+offset_bottom = 1.5
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c641v")
+
+[node name="MidLabel" type="Label" parent="IndexBContainer/MidMarker"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = -8.0
+offset_right = 77.0
+offset_bottom = 9.0
+text = "1000.0"
+label_settings = SubResource("LabelSettings_i8r33")
+
+[node name="ValueLabel" type="Label" parent="IndexBContainer"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -64.0
+offset_right = -24.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "100.0"
+label_settings = SubResource("LabelSettings_18xg4")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="IndexCContainer" type="Panel" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -180.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_q2q8b")
+
+[node name="IndexC" type="Node2D" parent="IndexCContainer"]
+script = ExtResource("3_q2q8b")
+index_char = "C"
+min_delta = -8.0
+max_delta = 8.0
+price_padding = 8.0
+
+[node name="StockLine" type="Line2D" parent="IndexCContainer/IndexC"]
+points = PackedVector2Array(0, -1)
+width = 4.0
+gradient = SubResource("Gradient_c641v")
+
+[node name="BoughtAtLine" type="Line2D" parent="IndexCContainer/IndexC"]
+points = PackedVector2Array(96, 0, 935, 0)
+width = 4.0
+gradient = SubResource("Gradient_i8r33")
+
+[node name="MaxMarker" type="Panel" parent="IndexCContainer"]
+layout_mode = 1
+offset_left = 16.0
+offset_top = 16.0
+offset_right = 44.0
+offset_bottom = 19.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_c641v")
+
+[node name="MaxLabel" type="Label" parent="IndexCContainer/MaxMarker"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = -8.0
+offset_right = 77.0
+offset_bottom = 9.0
+text = "1000.0"
+label_settings = SubResource("LabelSettings_i8r33")
+
+[node name="MinMarker" type="Panel" parent="IndexCContainer"]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -19.0
+offset_right = 44.0
+offset_bottom = -16.0
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_c641v")
+
+[node name="MinLabel" type="Label" parent="IndexCContainer/MinMarker"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = -8.0
+offset_right = 77.0
+offset_bottom = 9.0
+text = "1000.0"
+label_settings = SubResource("LabelSettings_i8r33")
+
+[node name="MidMarker" type="Panel" parent="IndexCContainer"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 16.0
+offset_top = -1.5
+offset_right = 44.0
+offset_bottom = 1.5
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_c641v")
+
+[node name="MidLabel" type="Label" parent="IndexCContainer/MidMarker"]
+layout_mode = 0
+offset_left = 33.0
+offset_top = -8.0
+offset_right = 77.0
+offset_bottom = 9.0
+text = "1000.0"
+label_settings = SubResource("LabelSettings_i8r33")
+
+[node name="ValueLabel" type="Label" parent="IndexCContainer"]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -150.0
+offset_top = -64.0
+offset_right = -24.0
+offset_bottom = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "100.0"
+label_settings = SubResource("LabelSettings_18xg4")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="InvisibleContainer" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -180.0
+offset_bottom = -20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_c641v")
+
+[node name="IndexSelector" type="Control" parent="InvisibleContainer"]
+layout_mode = 1
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -128.0
+offset_top = 16.0
+offset_right = -16.0
+offset_bottom = 50.0
+grow_horizontal = 0
+theme = SubResource("Theme_18xg4")
+script = ExtResource("5_c641v")
+
+[node name="A" type="Button" parent="InvisibleContainer/IndexSelector"]
+layout_mode = 1
+offset_right = 32.0
+offset_bottom = 35.0
+toggle_mode = true
+action_mode = 0
+text = "A"
+
+[node name="B" type="Button" parent="InvisibleContainer/IndexSelector"]
+layout_mode = 1
+offset_left = 40.0
+offset_right = 72.0
+offset_bottom = 35.0
+toggle_mode = true
+action_mode = 0
+text = "B"
+
+[node name="C" type="Button" parent="InvisibleContainer/IndexSelector"]
+layout_mode = 1
+offset_left = 80.0
+offset_right = 112.0
+offset_bottom = 35.0
+toggle_mode = true
+action_mode = 0
+text = "C"
+
+[node name="SpinBox" type="SpinBox" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -155.0
+offset_top = -157.0
+offset_right = -20.0
+offset_bottom = -116.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_constants/buttons_width = 32
+max_value = 99999.0
+alignment = 1
+prefix = "ü"
+
+[node name="BuyButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -155.0
+offset_top = -109.0
+offset_right = -98.0
+offset_bottom = -68.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = SubResource("Theme_c641v")
+text = "BUY"
+
+[node name="SellButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -91.0
+offset_top = -109.0
+offset_right = -24.0
+offset_bottom = -68.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = SubResource("Theme_c641v")
+text = "SELL"
+
+[node name="SellAllButton" type="Button" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -155.0
+offset_top = -61.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = SubResource("Theme_c641v")
+text = "SELL ALL"
+
+[node name="Approximately" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -155.0
+offset_top = -184.0
+offset_right = -24.0
+offset_bottom = -159.0
+grow_horizontal = 0
+grow_vertical = 0
+theme = SubResource("Theme_c641v")
+text = "≈100 Units A"
+label_settings = SubResource("LabelSettings_w0nmu")
+horizontal_alignment = 1

@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bwgwwy1c7g5ct"]
+
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="1_mqpkp"]
+[ext_resource type="PackedScene" uid="uid://dvwic0ubyol52" path="res://Models/SillyDrink/SillyDrink.tscn" id="1_sqi14"]
+
+[resource]
+script = ExtResource("1_mqpkp")
+title = "Silly Drink"
+description = "Speeds you up and increases your reaction time"
+stackable = false
+drop = ExtResource("1_sqi14")
+price = 30.0
+custom_position = Vector3(0, 0, 0)
+custom_rotation_degrees = Vector3(0, 0, 0)
+custom_data = {
+"vending_machine_scale": 0.7
+}
+metadata/_custom_type_script = "uid://dhkwk4mddovli"

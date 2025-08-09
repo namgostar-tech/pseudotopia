@@ -3,6 +3,9 @@ extends Interactable
 
 @onready var sprite_3d: AnimatedSprite3D = $Sprite3D
 @onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
+@onready var little_splash: GPUParticles3D = $LittleSplash
+@onready var medium_splash: GPUParticles3D = $MediumSplash
+@onready var big_splash: GPUParticles3D = $BigSplash
 
 @export var current_floor : int = 0
 
@@ -16,6 +19,13 @@ func _ready() -> void:
 func interact():
 	super.interact()
 	if PLAYER.HAND.get_child_count() > 0 and PLAYER.HAND.get_child(0) is Mop:
+		can_interact = false
+		little_splash.emitting = true
+		medium_splash.emitting = true
+		big_splash.emitting = true
+		var tween = get_tree().create_tween()
+		tween.tween_property(sprite_3d, "modulate:a", 0.0, 0.5)
+		await tween.finished
 		queue_free()
 
 func _process(delta):

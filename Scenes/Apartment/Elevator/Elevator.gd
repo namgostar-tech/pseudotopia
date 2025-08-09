@@ -37,7 +37,7 @@ func _ready() -> void:
 func initialize(sf):
 	station_floor = sf
 	target_floor = sf
-	var rand_floor = randi_range(2, 60)
+	var rand_floor = randi_range(2, 20)
 	if rand_floor == sf:
 		curr_floor = rand_floor + 8
 	else:

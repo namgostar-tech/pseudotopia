@@ -1,0 +1,67 @@
+[gd_scene load_steps=9 format=3 uid="uid://bfikjo5qtqo5m"]
+
+[ext_resource type="Script" uid="uid://2qrvemawrc40" path="res://Scripts/Drop.gd" id="1_a5w3l"]
+[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="3_wkeac"]
+[ext_resource type="Texture2D" uid="uid://dgdpa4helaf3f" path="res://Models/SillyDrink/SillyDrink.png" id="4_obrnh"]
+[ext_resource type="ArrayMesh" uid="uid://8ib1cp3fofso" path="res://Models/SillyDrink/Crushed.obj" id="5_hlk4x"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="6_7muog"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_15rlh"]
+render_priority = 0
+shader = ExtResource("3_wkeac")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("4_obrnh")
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/normal_scale = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/in_hand = false
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_a5w3l"]
+height = 0.143501
+radius = 0.114746
+
+[sub_resource type="FontVariation" id="FontVariation_gtub1"]
+base_font = ExtResource("6_7muog")
+variation_embolden = 0.2
+opentype_features = {
+2053468783: 1
+}
+
+[node name="CrushedCan" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "COLLISION_SHAPE_3D")]
+script = ExtResource("1_a5w3l")
+mesh = NodePath("SillyDrink")
+quantity_label = NodePath("QuantityLabel")
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://2qrvemawrc40"
+
+[node name="SillyDrink" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_15rlh")
+mesh = ExtResource("5_hlk4x")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_a5w3l")
+
+[node name="QuantityLabel" type="Label3D" parent="."]
+sorting_offset = 1.0
+visibility_range_end = 4.0
+visibility_range_end_margin = 2.0
+visibility_range_fade_mode = 1
+pixel_size = 0.0025
+offset = Vector2(42, -27.34)
+billboard = 1
+double_sided = false
+no_depth_test = true
+render_priority = 1
+outline_render_priority = 0
+outline_modulate = Color(0, 0, 0, 0.384314)
+text = "0"
+font = SubResource("FontVariation_gtub1")
+font_size = 64
+outline_size = 16

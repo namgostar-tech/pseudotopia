@@ -14,3 +14,16 @@ func _on_home_pressed() -> void:
 
 func _process(delta):
 	time_label.text = desktop_os.time_string
+
+func _on_sign_out_pressed() -> void:
+	desktop_os.lock_screen.show()
+	var first_incomplete = TaskManager.get_first_incomplete_task()
+	if first_incomplete:
+		if first_incomplete["name"] == "Clock Out":
+			TaskManager.complete_task("clock_out")
+			TaskManager.create_task_instance("go_to_cafe_night")
+			Global.night = true
+
+func _on_minimize_all_pressed() -> void:
+	for application_container in desktop_os.applications.get_children():
+		application_container.minimize()

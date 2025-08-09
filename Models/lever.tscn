@@ -1,0 +1,51 @@
+[gd_scene load_steps=9 format=3 uid="uid://dy3ot63vrbul5"]
+
+[ext_resource type="Script" uid="uid://pdhts7cbt4m3" path="res://Models/Lever/Lever.gd" id="1_y1co5"]
+[ext_resource type="Texture2D" uid="uid://ce6il5luydvrr" path="res://Models/Lever/Lever.png" id="2_wfuee"]
+[ext_resource type="ArrayMesh" uid="uid://df1vxqd1tdvr1" path="res://Models/Lever/Lever.obj" id="3_q5xvk"]
+[ext_resource type="FontFile" uid="uid://j3idhf5dr12r" path="res://PhoneOS/Sloppr/Font/Sublima-ExtraBold.otf" id="4_pr80k"]
+[ext_resource type="ArrayMesh" uid="uid://bp01xt1ksywe2" path="res://Models/Lever/Switch.obj" id="4_wfuee"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qm0rg"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("2_wfuee")
+texture_filter = 0
+
+[sub_resource type="FontVariation" id="FontVariation_mn1lq"]
+base_font = ExtResource("4_pr80k")
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_y1co5"]
+size = Vector3(0.4, 0.708069, 0.208923)
+
+[node name="Lever" type="RigidBody3D" node_paths=PackedStringArray("COLLISION_SHAPE_3D")]
+freeze = true
+script = ExtResource("1_y1co5")
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://b7c5nqp4u4dbw"
+
+[node name="Lever" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_qm0rg")
+mesh = ExtResource("3_q5xvk")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Switch" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_qm0rg")
+mesh = ExtResource("4_wfuee")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(6.08162, 0, 0, 0, 6.08162, 0, 0, 0, 6.08162, 0, 1.04517, -0.0813656)
+texture_filter = 0
+modulate = Color(0, 0, 0, 1)
+outline_modulate = Color(0, 0, 0, 0.113725)
+text = "ECONOMIC
+POWER
+CONFIGURATION"
+font = SubResource("FontVariation_mn1lq")
+font_size = 11
+outline_size = 7
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.0391541)
+shape = SubResource("BoxShape3D_y1co5")

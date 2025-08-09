@@ -1,0 +1,68 @@
+class_name VendingMachine
+extends OperableInterface
+
+@export var available_items : Array[Item]
+@export var server_vending_machine : bool = false
+
+@onready var shelves: Node3D = $Shelves
+@onready var selection_container: VBoxContainer = $SubViewportContainer/SubViewport/Menu/SelectionContainer
+@onready var selection_button: VendingSelection = $SubViewportContainer/SubViewport/Menu/SelectionContainer/Selection
+@onready var drop_location: Node3D = $DropLocation
+@onready var balance_label: Label = $SubViewportContainer/SubViewport/Menu/BalanceLabel
+@onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
+
+var selection : VendingSelection
+
+func _ready():
+	super._ready()
+	selection = selection_button.duplicate()
+	selection_button.queue_free()
+	stock_shelves()
+	stock_menu()
+
+func _process(delta: float) -> void:
+	super._process(delta)
+	if PLAYER:
+		balance_label.text = "Bal: ü" + str(PLAYER.balance)
+	if server_vending_machine:
+		var server_room: ServerRoom = $".."
+		if server_room.current_floor % 5 != 0:
+			collision_shape_3d.disabled = true
+			hide()
+		else:
+			collision_shape_3d.disabled = false
+			show()
+
+func stock_shelves():
+	for child in shelves.get_children():
+		if available_items[child.get_index()]:
+			var mesh = available_items[child.get_index()].drop.instantiate().mesh.duplicate()
+			var mesh_scale = 1.0
+			if available_items[child.get_index()].custom_data.has("vending_machine_scale"):
+				mesh_scale = available_items[child.get_index()].custom_data["vending_machine_scale"]
+			for spot in child.get_children():
+				mesh.scale = Vector3.ONE * mesh_scale
+				spot.add_child(mesh.duplicate())
+
+func stock_menu():
+	var index : int = 0
+	for item in unique_array(available_items):
+		if item:
+			var new_selection : VendingSelection = selection.duplicate()
+			var mesh = unique_array(available_items)[index].drop.instantiate().mesh.duplicate()
+			new_selection.item = item
+			selection_container.add_child(new_selection)
+			new_selection.item_holder.add_child(mesh.duplicate())
+		index += 1
+
+func unique_array(arr: Array) -> Array:
+	var dict := {}
+	for a in arr:
+		dict[a] = 1
+	return dict.keys()
+
+func buy_item(item : Item):
+	var new_drop = item.drop.instantiate()
+	new_drop.item = item.duplicate()
+	get_tree().root.add_child(new_drop)
+	new_drop.global_position = drop_location.global_position

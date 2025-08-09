@@ -1,0 +1,70 @@
+[gd_scene load_steps=10 format=3 uid="uid://dvwic0ubyol52"]
+
+[ext_resource type="Script" uid="uid://crightsnxweem" path="res://Models/SillyDrink/silly_drink.gd" id="1_f1bhv"]
+[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_f1bhv"]
+[ext_resource type="ArrayMesh" uid="uid://eveul50nvi7g" path="res://Models/SillyDrink/SillyDrink.obj" id="2_kjssf"]
+[ext_resource type="Resource" uid="uid://4j1iy1njh5xo" path="res://Inventory/Items/CrushedCan.tres" id="2_yg0u0"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="3_32u8i"]
+[ext_resource type="Texture2D" uid="uid://dgdpa4helaf3f" path="res://Models/SillyDrink/SillyDrink.png" id="3_yg0u0"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_15rlh"]
+render_priority = 0
+shader = ExtResource("2_f1bhv")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("3_yg0u0")
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/normal_scale = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/in_hand = false
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_32u8i"]
+height = 0.375549
+radius = 0.0761719
+
+[sub_resource type="FontVariation" id="FontVariation_gtub1"]
+base_font = ExtResource("3_32u8i")
+variation_embolden = 0.2
+opentype_features = {
+2053468783: 1
+}
+
+[node name="SillyDrink" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "COLLISION_SHAPE_3D")]
+script = ExtResource("1_f1bhv")
+EATING_TIME = 1.5
+byproduct = ExtResource("2_yg0u0")
+mesh = NodePath("SillyDrink")
+quantity_label = NodePath("QuantityLabel")
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://bh1xl7uh5rhgc"
+
+[node name="SillyDrink" type="MeshInstance3D" parent="."]
+material_override = SubResource("ShaderMaterial_15rlh")
+mesh = ExtResource("2_kjssf")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("CylinderShape3D_32u8i")
+
+[node name="QuantityLabel" type="Label3D" parent="."]
+sorting_offset = 1.0
+visibility_range_end = 4.0
+visibility_range_end_margin = 2.0
+visibility_range_fade_mode = 1
+pixel_size = 0.0025
+offset = Vector2(42, -60.335)
+billboard = 1
+double_sided = false
+no_depth_test = true
+render_priority = 1
+outline_render_priority = 0
+outline_modulate = Color(0, 0, 0, 0.384314)
+text = "0"
+font = SubResource("FontVariation_gtub1")
+font_size = 64
+outline_size = 16

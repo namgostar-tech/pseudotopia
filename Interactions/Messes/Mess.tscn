@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=3 uid="uid://dfsmwyo1mwl1g"]
+[gd_scene load_steps=30 format=3 uid="uid://dfsmwyo1mwl1g"]
 
 [ext_resource type="PackedScene" uid="uid://d1wjkqhobrs8k" path="res://Models/Cone/Cone.tscn" id="1_npwqo"]
 [ext_resource type="Script" uid="uid://bnh0c2pe6eo6j" path="res://Interactions/Messes/Mess.gd" id="1_y5wyg"]
@@ -17,6 +17,9 @@
 [ext_resource type="Texture2D" uid="uid://cmghdonhebehw" path="res://Interactions/Messes/Puddle8.png" id="11_qiji2"]
 [ext_resource type="Texture2D" uid="uid://b7hmoh44x8yht" path="res://Interactions/Messes/Puddle9.png" id="12_6p1ku"]
 [ext_resource type="Texture2D" uid="uid://c1ckvgaxssxlk" path="res://Interactions/Messes/Puddle10.png" id="13_xw7b1"]
+[ext_resource type="Texture2D" uid="uid://cgy7i14aeenl0" path="res://Particles/SmallBlob.png" id="18_qiji2"]
+[ext_resource type="Texture2D" uid="uid://ba0ypqn4fh18p" path="res://Particles/MediumBlob.png" id="19_6p1ku"]
+[ext_resource type="Texture2D" uid="uid://i7unckjq45c" path="res://Particles/LargeBlob.png" id="20_xw7b1"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mhtq4"]
 animations = [{
@@ -61,6 +64,45 @@ animations = [{
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_e67y0"]
 size = Vector3(1.30078, 0.0211792, 1.07019)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_mhtq4"]
+direction = Vector3(0, 1, 0)
+spread = 60.0
+initial_velocity_min = 3.0
+initial_velocity_max = 5.0
+scale_min = 0.7
+scale_max = 1.4
+scale_over_velocity_max = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2s351"]
+transparency = 4
+albedo_color = Color(0.376471, 0.415686, 0.47451, 1)
+albedo_texture = ExtResource("18_qiji2")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_rk3o4"]
+material = SubResource("StandardMaterial3D_2s351")
+size = Vector2(0.02, 0.02)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qiji2"]
+transparency = 4
+albedo_color = Color(0.376471, 0.415686, 0.47451, 1)
+albedo_texture = ExtResource("19_6p1ku")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_6p1ku"]
+material = SubResource("StandardMaterial3D_qiji2")
+size = Vector2(0.05, 0.05)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xw7b1"]
+transparency = 4
+albedo_color = Color(0.376471, 0.415686, 0.47451, 1)
+albedo_texture = ExtResource("20_xw7b1")
+texture_filter = 0
+
+[sub_resource type="QuadMesh" id="QuadMesh_mhtq4"]
+material = SubResource("StandardMaterial3D_xw7b1")
+size = Vector2(0.09, 0.09)
 
 [node name="Mess" type="Node3D"]
 script = ExtResource("1_y5wyg")
@@ -119,3 +161,39 @@ frame = 4
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Puddle"]
 transform = Transform3D(0.996437, 0, -0.0843387, 0, 1, 0, 0.0843387, 0, 0.996437, 0.0244883, -0.267059, 0.0481069)
 shape = SubResource("BoxShape3D_e67y0")
+
+[node name="LittleSplash" type="GPUParticles3D" parent="Puddle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0149795, -0.215637, -0.00177497)
+emitting = false
+amount = 14
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_mhtq4")
+draw_pass_1 = SubResource("QuadMesh_rk3o4")
+
+[node name="MediumSplash" type="GPUParticles3D" parent="Puddle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0149795, -0.215637, -0.00177497)
+emitting = false
+amount = 10
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_mhtq4")
+draw_pass_1 = SubResource("QuadMesh_6p1ku")
+
+[node name="BigSplash" type="GPUParticles3D" parent="Puddle"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.0149795, -0.215637, -0.00177497)
+emitting = false
+amount = 6
+lifetime = 0.4
+one_shot = true
+explosiveness = 1.0
+local_coords = true
+transform_align = 3
+process_material = SubResource("ParticleProcessMaterial_mhtq4")
+draw_pass_1 = SubResource("QuadMesh_mhtq4")

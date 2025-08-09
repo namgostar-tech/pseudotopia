@@ -47,7 +47,6 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="LockScreen" parent="OSContainer" instance=ExtResource("2_aud40")]
-visible = false
 layout_mode = 1
 
 [node name="PhoneOverlay" type="TextureRect" parent="."]

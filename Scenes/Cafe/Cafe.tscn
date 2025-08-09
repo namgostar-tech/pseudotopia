@@ -567,6 +567,8 @@ albedo_color = Color(0, 0, 0, 1)
 [node name="Cafe" type="Node3D" node_paths=PackedStringArray("player", "world_environment")]
 script = ExtResource("1_ltmnw")
 save_path = "user://cafe_save.tres"
+load_path_day = "user://apartment_save.tres"
+load_path_night = "user://data_center_save.tres"
 player = NodePath("Player")
 world_environment = NodePath("WorldEnvironment")
 time_scale = SubResource("Curve_inl2p")
@@ -1601,14 +1603,14 @@ idle_station = NodePath("../BaristaIdleStation")
 
 [node name="Skeleton3D" parent="NavigationRegion3D/Barista/Barista/metarig" index="0"]
 bones/0/position = Vector3(0, 1.0099, -0.0552)
-bones/2/rotation = Quaternion(-0.0717212, -4.91258e-20, -1.07365e-18, 0.997425)
-bones/3/rotation = Quaternion(-0.00211173, -2.11473e-20, 7.00241e-19, 0.999998)
-bones/5/rotation = Quaternion(-0.0876642, -4.12878e-19, -1.42137e-18, 0.99615)
-bones/7/rotation = Quaternion(-0.61177, -0.334036, -0.367477, 0.615725)
+bones/2/rotation = Quaternion(-0.0761732, 0, 0, 0.997095)
+bones/3/rotation = Quaternion(0.000597028, 0, 0, 1)
+bones/5/rotation = Quaternion(-0.0930777, 0, 0, 0.995659)
+bones/7/rotation = Quaternion(-0.606633, -0.343264, -0.358617, 0.620936)
 bones/8/rotation = Quaternion(-0.341223, 0.696343, -0.512108, 0.369349)
 bones/9/rotation = Quaternion(0.177136, 0.00148526, -0.0101278, 0.984133)
 bones/10/rotation = Quaternion(-0.0243256, -0.00269189, -0.0253131, 0.99938)
-bones/11/rotation = Quaternion(-0.61177, 0.334036, 0.367477, 0.615725)
+bones/11/rotation = Quaternion(-0.606633, 0.343264, 0.358617, 0.620936)
 bones/12/rotation = Quaternion(0.341223, 0.696343, -0.512108, -0.369349)
 bones/13/rotation = Quaternion(0.177136, -0.00148526, 0.0101278, 0.984133)
 bones/14/rotation = Quaternion(-0.0243256, 0.00269189, 0.0253131, 0.99938)
@@ -1624,10 +1626,10 @@ bones/26/rotation = Quaternion(-0.527469, -0.00412971, 0.00665714, 0.849539)
 bones/27/rotation = Quaternion(-4.3074e-08, 0.961249, -0.275683, -3.01752e-07)
 
 [node name="BoneAttachment3D" parent="NavigationRegion3D/Barista/Barista/metarig/Skeleton3D" index="7"]
-transform = Transform3D(-0.998419, -0.0561765, 0.00206694, 0.0561159, -0.993816, 0.0958166, -0.00332833, 0.0957812, 0.995397, -0.255116, 1.03177, -0.0489721)
+transform = Transform3D(-0.996332, -0.0854326, 0.00498298, 0.0855049, -0.991386, 0.0992053, -0.00353515, 0.0992676, 0.995054, -0.271914, 1.03881, -0.0489946)
 
 [node name="BeehaveTree" parent="NavigationRegion3D/Barista" index="4" node_paths=PackedStringArray("blackboard")]
-blackboard = NodePath("@Node@43892")
+blackboard = NodePath("@Node@214681")
 
 [node name="Walk" parent="NavigationRegion3D/Barista/BeehaveTree/SelectorReactiveComposite/WorkOnOrder/SelectorReactiveComposite/WalkToWorkStation" index="1" node_paths=PackedStringArray("target")]
 target = NodePath("../../../../../../../BaristaWorkStation")

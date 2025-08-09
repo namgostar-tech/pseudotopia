@@ -192,3 +192,7 @@ shaded = true
 double_sided = false
 texture_filter = 0
 texture = ExtResource("8_oudsj")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="."]
+spot_range = 8.0
+spot_angle_attenuation = 2.54912

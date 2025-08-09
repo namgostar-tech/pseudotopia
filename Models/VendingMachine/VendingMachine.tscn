@@ -1,0 +1,398 @@
+[gd_scene load_steps=34 format=3 uid="uid://cf8q0om58qakr"]
+
+[ext_resource type="Script" uid="uid://dsu76mq0dkag7" path="res://Models/VendingMachine/vending_machine.gd" id="1_uy4xn"]
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="2_3vb2g"]
+[ext_resource type="Texture2D" uid="uid://jdpn7olovuhw" path="res://Models/VendingMachine/VendingMachine.png" id="2_uy4xn"]
+[ext_resource type="Resource" uid="uid://pdoxfu63suh4" path="res://Inventory/Items/GoopBar.tres" id="3_3vb2g"]
+[ext_resource type="Resource" uid="uid://piq5ew4mewaq" path="res://Inventory/Items/GoopMax.tres" id="3_e26qf"]
+[ext_resource type="ArrayMesh" uid="uid://biv80pqw75dqy" path="res://Models/VendingMachine/VendingMachine.obj" id="3_q6ago"]
+[ext_resource type="Resource" uid="uid://plbdu2ew66b2" path="res://Inventory/Items/GoopPro.tres" id="4_7yagj"]
+[ext_resource type="Resource" uid="uid://bwgwwy1c7g5ct" path="res://Inventory/Items/SillyDrink.tres" id="6_7yagj"]
+[ext_resource type="Resource" uid="uid://dghny2wcimesq" path="res://Inventory/Items/YumChips.tres" id="7_0r3kl"]
+[ext_resource type="ArrayMesh" uid="uid://dnt6eqeiic8sq" path="res://Models/VendingMachine/Flap.obj" id="7_83mkw"]
+[ext_resource type="Script" uid="uid://cdcsif4wk4f0r" path="res://Models/VendingMachine/selection.gd" id="7_p6lg7"]
+[ext_resource type="Script" uid="uid://bq0un48luwjo4" path="res://Inventory/item_viewer.gd" id="8_x0214"]
+[ext_resource type="Script" uid="uid://cak5pr8mb1frd" path="res://Inventory/item_holder.gd" id="9_8dn64"]
+[ext_resource type="Script" uid="uid://bqtfisolb6i1w" path="res://Models/GoopBar/goop_bar.gd" id="10_kqicq"]
+[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="11_ia6u4"]
+[ext_resource type="Texture2D" uid="uid://uw7640olteef" path="res://Models/GoopBar/GoopBar.png" id="12_e26qf"]
+[ext_resource type="ArrayMesh" uid="uid://bdgguwdus6dcs" path="res://Models/GoopBar/GoopBar.obj" id="13_7yagj"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="14_0r3kl"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e36dq"]
+transparency = 4
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("2_uy4xn")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_uy4xn"]
+size = Vector3(2.022, 2.912, 1.305)
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_uy4xn"]
+viewport_path = NodePath("SubViewportContainer/SubViewport")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q6ago"]
+resource_local_to_scene = true
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = SubResource("ViewportTexture_uy4xn")
+texture_filter = 0
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_uy4xn"]
+size = Vector2(0.244, 0.481)
+
+[sub_resource type="Gradient" id="Gradient_tcloa"]
+colors = PackedColorArray(0.18359, 0.18359, 0.18359, 1, 0.241156, 0.241156, 0.241156, 1)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_3vb2g"]
+frequency = 0.0371
+fractal_gain = 1.045
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_3vb2g"]
+width = 16
+height = 32
+generate_mipmaps = false
+normalize = false
+color_ramp = SubResource("Gradient_tcloa")
+noise = SubResource("FastNoiseLite_3vb2g")
+
+[sub_resource type="Gradient" id="Gradient_44633"]
+colors = PackedColorArray(0, 0, 0, 0.309804, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_83mkw"]
+gradient = SubResource("Gradient_44633")
+fill_from = Vector2(1, 1)
+
+[sub_resource type="Environment" id="Environment_um8ai"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_c6kia"]
+render_priority = 0
+shader = ExtResource("11_ia6u4")
+shader_parameter/albedo = Color(1, 1, 1, 1)
+shader_parameter/texture_albedo = ExtResource("12_e26qf")
+shader_parameter/point_size = 1.0
+shader_parameter/roughness = 1.0
+shader_parameter/metallic_texture_channel = Vector4(0, 0, 0, 0)
+shader_parameter/specular = 0.0
+shader_parameter/metallic = 0.0
+shader_parameter/normal_scale = 0.0
+shader_parameter/uv1_scale = Vector3(1, 1, 1)
+shader_parameter/uv1_offset = Vector3(0, 0, 0)
+shader_parameter/uv2_scale = Vector3(0, 0, 0)
+shader_parameter/uv2_offset = Vector3(0, 0, 0)
+shader_parameter/in_hand = false
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_hg4x0"]
+points = PackedVector3Array(-0.066313, -0.0710161, -0.0189856, -0.066313, -0.0710161, 0.0189773, -0.066313, 0.0709964, -0.0189856, -0.0425945, -0.0710161, -0.042703, -0.0425945, -0.094734, -0.0189856, -0.0425945, -0.0710161, 0.042703, -0.066313, 0.0709964, 0.0189773, -0.0425945, -0.094734, 0.0189773, -0.0425945, 0.0947142, -0.0189856, -0.0425945, 0.0709964, -0.042703, 0.0425816, -0.0710161, -0.042703, 0.0425816, -0.094734, -0.0189856, 0.0425816, -0.0710161, 0.042703, -0.0425945, 0.0709964, 0.042703, -0.0425945, 0.0947142, 0.0189773, 0.0425816, -0.094734, 0.0189773, 0.0207066, 0.120263, -0.0189856, 0.0425816, 0.0709964, -0.042703, 0.066313, -0.0710161, -0.0189856, 0.066313, -0.0710161, 0.0189773, 0.0425816, 0.0709964, 0.042703, 0.0207066, 0.120263, 0.0189773, 0.0580044, 0.120263, -0.0189856, 0.066313, 0.0709964, -0.0189856, 0.066313, 0.0709964, 0.0189773, 0.0580044, 0.120263, 0.0189773)
+
+[sub_resource type="LabelSettings" id="LabelSettings_4km8e"]
+font = ExtResource("14_0r3kl")
+font_size = 11
+shadow_color = Color(0, 0, 0, 0.305882)
+
+[sub_resource type="LabelSettings" id="LabelSettings_e26qf"]
+font = ExtResource("14_0r3kl")
+font_size = 12
+shadow_size = 2
+shadow_color = Color(0, 0, 0, 0.447059)
+
+[node name="VendingMachine" type="RigidBody3D" node_paths=PackedStringArray("LOOK_FROM", "COLLISION_SHAPE_3D")]
+freeze = true
+script = ExtResource("1_uy4xn")
+available_items = Array[ExtResource("2_3vb2g")]([ExtResource("3_e26qf"), ExtResource("4_7yagj"), ExtResource("3_3vb2g"), ExtResource("6_7yagj"), ExtResource("7_0r3kl"), null])
+interface_scale = Vector2(1.718, 1.718)
+offset_ratio = Vector2(0.027, 0.069)
+LOOK_FROM = NodePath("LookFrom")
+custom_fov = 75.0
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://b5vho2cde8dsj"
+
+[node name="VendingMachine" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_e36dq")
+mesh = ExtResource("3_q6ago")
+
+[node name="Flap" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.233, -0.893801, 0.633)
+material_override = SubResource("StandardMaterial3D_e36dq")
+mesh = ExtResource("7_83mkw")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_uy4xn")
+
+[node name="LookFrom" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.735, -0.095, 1.293)
+
+[node name="Screen" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0.735272, -0.0948112, 0.681696)
+material_override = SubResource("StandardMaterial3D_q6ago")
+mesh = SubResource("PlaneMesh_uy4xn")
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer"]
+handle_input_locally = false
+size = Vector2i(98, 192)
+render_target_update_mode = 4
+
+[node name="Menu" type="Control" parent="SubViewportContainer/SubViewport"]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.0
+offset_top = -96.0
+offset_right = 49.0
+offset_bottom = 96.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="TextureRect" parent="SubViewportContainer/SubViewport/Menu"]
+texture_filter = 1
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+texture = SubResource("NoiseTexture2D_3vb2g")
+
+[node name="TextureRect" type="TextureRect" parent="SubViewportContainer/SubViewport/Menu/ColorRect"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_83mkw")
+expand_mode = 1
+
+[node name="SelectionContainer" type="VBoxContainer" parent="SubViewportContainer/SubViewport/Menu"]
+layout_mode = 0
+offset_left = 12.0
+offset_top = 12.0
+offset_right = 86.0
+offset_bottom = 320.0
+
+[node name="Selection" type="Button" parent="SubViewportContainer/SubViewport/Menu/SelectionContainer"]
+custom_minimum_size = Vector2(0, 22)
+layout_mode = 2
+script = ExtResource("7_p6lg7")
+
+[node name="ItemViewer" type="SubViewportContainer" parent="SubViewportContainer/SubViewport/Menu/SelectionContainer/Selection"]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -6.0
+offset_top = -15.5
+offset_right = 25.0
+offset_bottom = 15.5
+grow_vertical = 2
+mouse_filter = 2
+stretch = true
+script = ExtResource("8_x0214")
+
+[node name="SubViewport" type="SubViewport" parent="SubViewportContainer/SubViewport/Menu/SelectionContainer/Selection/ItemViewer"]
+own_world_3d = true
+transparent_bg = true
+handle_input_locally = false
+msaa_3d = 1
+screen_space_aa = 1
+size = Vector2i(31, 31)
+render_target_update_mode = 4
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="SubViewportContainer/SubViewport/Menu/SelectionContainer/Selection/ItemViewer/SubViewport"]
+environment = SubResource("Environment_um8ai")
+
+[node name="Camera3D" type="Camera3D" parent="SubViewportContainer/SubViewport/Menu/SelectionContainer/Selection/ItemViewer/SubViewport"]
+fov = 15.0
+
+[node name="OmniLight3D" type="OmniLight3D" parent="SubViewportContainer/SubViewport/Menu/SelectionContainer/Selection/ItemViewer/SubViewport"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.293207, 0.509858, -0.138239)
+
+[node name="ItemHolder" type="Node3D" parent="SubViewportContainer/SubViewport/Menu/SelectionContainer/Selection/ItemViewer/SubViewport"]
+transform = Transform3D(0.866444, 0.0037346, 0.499261, 0.170257, 0.937824, -0.302488, -0.469348, 0.347091, 0.811936, 0, 0, -1.58365)
+script = ExtResource("9_8dn64")
+
+[node name="GoopBar" type="RigidBody3D" parent="SubViewportContainer/SubViewport/Menu/SelectionContainer/Selection/ItemViewer/SubViewport/ItemHolder" node_paths=PackedStringArray("mesh", "COLLISION_SHAPE_3D")]
+script = ExtResource("10_kqicq")
+mesh = NodePath("GoopBar")
+COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
+metadata/_custom_type_script = "uid://bh1xl7uh5rhgc"
+
+[node name="GoopBar" type="MeshInstance3D" parent="SubViewportContainer/SubViewport/Menu/SelectionContainer/Selection/ItemViewer/SubViewport/ItemHolder/GoopBar"]
+material_override = SubResource("ShaderMaterial_c6kia")
+mesh = ExtResource("13_7yagj")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="SubViewportContainer/SubViewport/Menu/SelectionContainer/Selection/ItemViewer/SubViewport/ItemHolder/GoopBar"]
+shape = SubResource("ConvexPolygonShape3D_hg4x0")
+
+[node name="Label" type="Label" parent="SubViewportContainer/SubViewport/Menu/SelectionContainer/Selection"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Goop Bar"
+label_settings = SubResource("LabelSettings_4km8e")
+horizontal_alignment = 2
+vertical_alignment = 1
+
+[node name="BalanceLabel" type="Label" parent="SubViewportContainer/SubViewport/Menu"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -28.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Bal: 1000"
+label_settings = SubResource("LabelSettings_e26qf")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Shelves" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.208891)
+
+[node name="0" type="Node3D" parent="Shelves"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73634, 1.14153, 0.484326)
+
+[node name="0" type="Node3D" parent="Shelves/0"]
+
+[node name="1" type="Node3D" parent="Shelves/0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 0)
+
+[node name="2" type="Node3D" parent="Shelves/0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
+
+[node name="3" type="Node3D" parent="Shelves/0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
+
+[node name="4" type="Node3D" parent="Shelves/0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+
+[node name="5" type="Node3D" parent="Shelves/0"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="1" type="Node3D" parent="Shelves"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.73634, 0.774574, 0.484326)
+
+[node name="0" type="Node3D" parent="Shelves/1"]
+
+[node name="1" type="Node3D" parent="Shelves/1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 0)
+
+[node name="2" type="Node3D" parent="Shelves/1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
+
+[node name="3" type="Node3D" parent="Shelves/1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
+
+[node name="4" type="Node3D" parent="Shelves/1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+
+[node name="5" type="Node3D" parent="Shelves/1"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="2" type="Node3D" parent="Shelves"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.736, 0.405382, 0.484)
+
+[node name="0" type="Node3D" parent="Shelves/2"]
+
+[node name="1" type="Node3D" parent="Shelves/2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 0)
+
+[node name="2" type="Node3D" parent="Shelves/2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
+
+[node name="3" type="Node3D" parent="Shelves/2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
+
+[node name="4" type="Node3D" parent="Shelves/2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+
+[node name="5" type="Node3D" parent="Shelves/2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="3" type="Node3D" parent="Shelves"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.736, 0.0394292, 0.484)
+
+[node name="0" type="Node3D" parent="Shelves/3"]
+
+[node name="1" type="Node3D" parent="Shelves/3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 0)
+
+[node name="2" type="Node3D" parent="Shelves/3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
+
+[node name="3" type="Node3D" parent="Shelves/3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
+
+[node name="4" type="Node3D" parent="Shelves/3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+
+[node name="5" type="Node3D" parent="Shelves/3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="4" type="Node3D" parent="Shelves"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.736, -0.327047, 0.484)
+
+[node name="0" type="Node3D" parent="Shelves/4"]
+
+[node name="1" type="Node3D" parent="Shelves/4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 0)
+
+[node name="2" type="Node3D" parent="Shelves/4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
+
+[node name="3" type="Node3D" parent="Shelves/4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
+
+[node name="4" type="Node3D" parent="Shelves/4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+
+[node name="5" type="Node3D" parent="Shelves/4"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="5" type="Node3D" parent="Shelves"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.736, -0.696142, 0.484)
+
+[node name="0" type="Node3D" parent="Shelves/5"]
+
+[node name="1" type="Node3D" parent="Shelves/5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.2, 0, 0)
+
+[node name="2" type="Node3D" parent="Shelves/5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, 0, 0)
+
+[node name="3" type="Node3D" parent="Shelves/5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6, 0, 0)
+
+[node name="4" type="Node3D" parent="Shelves/5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8, 0, 0)
+
+[node name="5" type="Node3D" parent="Shelves/5"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 0)
+
+[node name="DropLocation" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.247724, -1.08379, 0.888616)
+
+[connection signal="child_entered_tree" from="SubViewportContainer/SubViewport/Menu/SelectionContainer/Selection/ItemViewer/SubViewport/ItemHolder" to="SubViewportContainer/SubViewport/Menu/SelectionContainer/Selection/ItemViewer" method="_on_item_holder_child_entered_tree"]

@@ -47,6 +47,7 @@ func put_slot(new_slot : Slot) -> bool:
 			if item_holder.get_child_count() > 0:
 				item_holder.get_child(0).queue_free()
 			var drop : Drop = slot.item.drop.instantiate()
+			drop.item = new_slot.item
 			item_holder.add_child(drop)
 			drop.freeze = true
 			succeed = true

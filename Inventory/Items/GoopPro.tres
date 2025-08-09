@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://plbdu2ew66b2"]
+
+[ext_resource type="PackedScene" uid="uid://blohd5xvsnxgk" path="res://Models/GoopPro/GoopPro.tscn" id="1_c6wm3"]
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="2_ou2ei"]
+
+[resource]
+script = ExtResource("2_ou2ei")
+title = "Goop Pro"
+description = "Lowers your anxiety even more"
+stackable = false
+drop = ExtResource("1_c6wm3")
+price = 100.0
+custom_position = Vector3(-0.026, 0.025, 0.075)
+custom_rotation_degrees = Vector3(9.915, 2.327, 11.965)
+custom_data = {
+"anxiety_deduction": -0.002,
+"duration": 4.0,
+"level": 1.0,
+"use_amount": 0.03
+}
+metadata/_custom_type_script = "uid://dhkwk4mddovli"

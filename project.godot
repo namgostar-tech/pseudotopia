@@ -30,7 +30,6 @@ manager/music/bus="Music"
 Global="*res://global.gd"
 BeehaveGlobalMetrics="*res://addons/beehave/metrics/beehave_global_metrics.gd"
 BeehaveGlobalDebugger="*res://addons/beehave/debug/global_debugger.gd"
-EmbedGameAutoload="*res://addons/fabimakesgames.embed_game/embed_game_autoload.gd"
 TaskManager="*res://TaskManager.gd"
 Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
 SoundManager="*res://addons/resonate/sound_manager/sound_manager.gd"
@@ -87,7 +86,6 @@ glossary/default_case_sensitive=true
 
 [display]
 
-window/size/mode=3
 window/size/initial_screen=1
 window/per_pixel_transparency/allowed=true
 window/vsync/vsync_mode=2
@@ -99,7 +97,7 @@ movie_writer/movie_file="C:/Users/nexag/OneDrive/Desktop/Recordings/Movie.avi"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/anthonyec.camera_preview/plugin.cfg", "res://addons/beehave/plugin.cfg", "res://addons/dialogic/plugin.cfg", "res://addons/fabimakesgames.embed_game/plugin.cfg", "res://addons/resonate/plugin.cfg")
+enabled=PackedStringArray("res://addons/anthonyec.camera_preview/plugin.cfg", "res://addons/beehave/plugin.cfg", "res://addons/dialogic/plugin.cfg", "res://addons/resonate/plugin.cfg")
 
 [global_group]
 
@@ -322,6 +320,7 @@ dialogic_default_action={
 
 [physics]
 
+3d/physics_engine="Jolt Physics"
 3d/default_gravity=12.0
 
 [rendering]

@@ -555,6 +555,8 @@ uv1_triplanar = true
 [node name="Apartment" type="Node3D" node_paths=PackedStringArray("player", "world_environment")]
 script = ExtResource("1_ctcc6")
 save_path = "user://apartment_save.tres"
+load_path_day = "user://apartment_save.tres"
+load_path_night = "user://cafe_save.tres"
 player = NodePath("Player")
 world_environment = NodePath("WorldEnvironment")
 time_scale = SubResource("Curve_8vs7e")

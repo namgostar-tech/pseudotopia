@@ -58,6 +58,10 @@ func execute_cmd():
 				if len(cmd_array) == 2 and cmd_array[1].is_valid_float():
 					player.add_anxiety(float(cmd_array[1]))
 				executed = true
+			"add_balance":
+				if len(cmd_array) == 2 and cmd_array[1].is_valid_int():
+					player.balance += int(cmd_array[1])
+				executed = true
 			"reset":
 				get_tree().reload_current_scene()
 				executed = true
