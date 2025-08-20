@@ -1,4 +1,4 @@
-[gd_scene load_steps=29 format=3 uid="uid://blbrespd80spf"]
+[gd_scene load_steps=30 format=3 uid="uid://blbrespd80spf"]
 
 [ext_resource type="PackedScene" uid="uid://b32u56wkcqspr" path="res://Entities/Sentinel/Sentinel.tscn" id="1_8318y"]
 [ext_resource type="PackedScene" uid="uid://dqq8b2digcyld" path="res://Models/Catwalk/2x2.tscn" id="1_agdk6"]
@@ -55,6 +55,9 @@ diffuse_mode = 2
 specular_mode = 2
 albedo_texture = ExtResource("18_wm1in")
 texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_deid3"]
+size = Vector3(36.4435, 14.0552, 57.0773)
 
 [node name="CatwalkTuesday" type="Node3D" node_paths=PackedStringArray("economy_lever")]
 script = ExtResource("1_deid3")
@@ -1118,5 +1121,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.0078, 1.05204, -14.9407)
 text = "BAD
 BOY
 LEVER"
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.9717, -11.1941, 0.0308228)
+shape = SubResource("BoxShape3D_deid3")
 
 [editable path="Lever2"]

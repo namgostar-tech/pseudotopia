@@ -5568,7 +5568,6 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="ThumbsUp" type="Button" parent="."]
-z_index = 1
 layout_mode = 0
 offset_left = 28.0
 offset_top = 255.0

@@ -19,7 +19,7 @@ func notify(
 	title_text: String,
 	description_text: String,
 	custom_data = "",
-	duration: float = 3.0,
+	duration: float = 6.0,
 	size_y: float = 171.0,
 	size_x: float = 662.0
 ) -> void:
@@ -65,7 +65,7 @@ func notify(
 
 func task_notify(task_instance_id: int = 0, correct: bool = true) -> void:
 	var first_incomplete = TaskManager.get_first_incomplete_task()
-	if first_incomplete:
+	if first_incomplete and first_incomplete is Dictionary:
 		if first_incomplete["name"] == "Check on Employee #":
 			var worker_id = first_incomplete["worker_to_check"].worker_identity.worker_id
 			notify(first_incomplete["name"], first_incomplete["description"], worker_id)

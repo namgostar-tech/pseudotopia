@@ -53,6 +53,7 @@ func stock_menu():
 			new_selection.item = item
 			selection_container.add_child(new_selection)
 			new_selection.item_holder.add_child(mesh.duplicate())
+			new_selection.label.text = item.title
 		index += 1
 
 func unique_array(arr: Array) -> Array:
@@ -64,5 +65,7 @@ func unique_array(arr: Array) -> Array:
 func buy_item(item : Item):
 	var new_drop = item.drop.instantiate()
 	new_drop.item = item.duplicate()
+	if new_drop.item.custom_data and new_drop.item.custom_data.has("level"):
+		new_drop.item.custom_data["level"] = 1.0
 	get_tree().root.add_child(new_drop)
 	new_drop.global_position = drop_location.global_position

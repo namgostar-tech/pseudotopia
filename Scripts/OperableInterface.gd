@@ -40,7 +40,9 @@ func _process(delta: float) -> void:
 		sub_viewport.gui_release_focus()
 	
 	if hover_to_expand:
-		expanded = is_mouse_over
+		expanded = is_mouse_over or \
+		interface_container.get_local_mouse_position().x < 0 or \
+		interface_container.get_local_mouse_position().y > 0
 		if expanded:
 			LOOK_FROM.global_position = LOOK_FROM_EXPANDED.global_position
 		else:

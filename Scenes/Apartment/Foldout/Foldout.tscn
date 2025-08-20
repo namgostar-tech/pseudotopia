@@ -16,6 +16,8 @@ points = PackedVector3Array(-1.3206, -1.07759, -0.368044, 1.42152, 0.00721502, 0
 [node name="Foldout" type="RigidBody3D" node_paths=PackedStringArray("LOOK_FROM")]
 script = ExtResource("1_gaanr")
 LOOK_FROM = NodePath("LookFrom")
+can_enter_menus = true
+can_use_items = true
 
 [node name="Foldout" type="MeshInstance3D" parent="."]
 material_override = SubResource("StandardMaterial3D_c64od")

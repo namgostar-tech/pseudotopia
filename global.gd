@@ -73,7 +73,7 @@ func load_global():
 		return file.get_var()
 	return null
 
-func change_to_scene(to_scene : String):
+func change_to_scene(to_scene : String, show_date_time : bool = false):
 	var player = get_tree().current_scene.player
 	if player:
 		player.close_eyes()
@@ -82,7 +82,10 @@ func change_to_scene(to_scene : String):
 	await get_tree().create_timer(0.2).timeout
 	if get_tree().current_scene is GameScene:
 		get_tree().current_scene.save_data()
-	get_tree().change_scene_to_file(to_scene)
+	if show_date_time:
+		get_tree().change_scene_to_file("res://Menus/DateTime.tscn")
+	else:
+		get_tree().change_scene_to_file(to_scene)
 
 func close_out_inventory():
 	var player = get_tree().current_scene.player

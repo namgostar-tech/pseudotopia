@@ -5,6 +5,7 @@ extends GridContainer
 @export var ITEM_CONTAINER_COUNT : int = 10
 @export var ITEM_CONTAINER : ItemContainer
 @export var slot_array : Array
+@export var item_array :  Array[Item]
 
 var item_containers : Array[ItemContainer]
 
@@ -32,10 +33,18 @@ func save_inv_array():
 	var save_array : Array = []
 	for i in ITEM_CONTAINER_COUNT:
 		if item_containers[i].slot:
-			save_array.append({
-				"item" : item_containers[i].slot.item.resource_path,
-				"quantity" : item_containers[i].slot.quantity
-			})
+			if item_containers[i].slot.item.custom_data:
+				save_array.append({
+					"item" : item_containers[i].slot.item.title,
+					"item_custom_data" : item_containers[i].slot.item.custom_data,
+					"quantity" : item_containers[i].slot.quantity
+				})
+			else:
+				save_array.append({
+					"item" : item_containers[i].slot.item.title,
+					"item_custom_data" : null,
+					"quantity" : item_containers[i].slot.quantity
+				})
 		else:
 			save_array.append(null)
 	return save_array
@@ -46,7 +55,14 @@ func load_inv_array(save_array : Array = []):
 		for i in save_array:
 			if i and i["quantity"] > 0:
 				var new_slot : Slot = Slot.new()
-				new_slot.item = load(i["item"])
+				var new_item : Item
+				for item in item_array:
+					if item.title == i["item"]:
+						new_item = item
+				new_slot.item = new_item
+				if new_slot.item and new_slot.item.custom_data:
+					new_slot.item = new_item.duplicate(true)
+					new_slot.item.custom_data = i["item_custom_data"]
 				new_slot.quantity = i["quantity"]
 				new_slot_array.append(new_slot)
 			else:

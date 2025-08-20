@@ -1,0 +1,305 @@
+[gd_scene load_steps=17 format=3 uid="uid://xb5bq8krk1m8"]
+
+[ext_resource type="Script" uid="uid://cx4hww6pyvgo7" path="res://TheEnd/the_end.gd" id="1_7d2ju"]
+[ext_resource type="FontFile" uid="uid://j3idhf5dr12r" path="res://PhoneOS/Sloppr/Font/Sublima-ExtraBold.otf" id="1_ebrs2"]
+[ext_resource type="Shader" uid="uid://bhvbeqwy76e4d" path="res://Player/CET.gdshader" id="1_h2fj1"]
+[ext_resource type="Texture2D" uid="uid://bfowv3ys5wuy4" path="res://Menus/pseudotopia.png" id="3_s8jo5"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7d2ju"]
+
+[sub_resource type="FontVariation" id="FontVariation_s8jo5"]
+base_font = ExtResource("1_ebrs2")
+
+[sub_resource type="LabelSettings" id="LabelSettings_esyc8"]
+font = SubResource("FontVariation_s8jo5")
+font_size = 32
+font_color = Color(1, 0.195313, 0.195313, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_y10g0"]
+base_font = ExtResource("1_ebrs2")
+variation_embolden = -0.7
+
+[sub_resource type="LabelSettings" id="LabelSettings_xnist"]
+font = SubResource("FontVariation_y10g0")
+font_size = 32
+
+[sub_resource type="FontVariation" id="FontVariation_yjcyf"]
+base_font = ExtResource("1_ebrs2")
+variation_embolden = -0.7
+
+[sub_resource type="LabelSettings" id="LabelSettings_80wye"]
+font = SubResource("FontVariation_yjcyf")
+font_size = 48
+font_color = Color(1, 0.699219, 0.699219, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_esyc8"]
+bg_color = Color(0, 0, 0, 1)
+
+[sub_resource type="FontVariation" id="FontVariation_7d2ju"]
+base_font = ExtResource("1_ebrs2")
+
+[sub_resource type="LabelSettings" id="LabelSettings_ebrs2"]
+font = SubResource("FontVariation_7d2ju")
+font_size = 48
+font_color = Color(1, 0.921661, 0.410156, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_7d2ju"]
+font = SubResource("FontVariation_7d2ju")
+font_size = 48
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_7d2ju"]
+shader = ExtResource("1_h2fj1")
+shader_parameter/resolution = Vector2(640, 360)
+shader_parameter/scan_line_amount = 1.0
+shader_parameter/warp_amount = 0.1
+shader_parameter/noise_amount = 0.007
+shader_parameter/interference_amount = 1.0
+shader_parameter/grille_amount = 0.1
+shader_parameter/grille_size = 1.0
+shader_parameter/vignette_amount = 0.0
+shader_parameter/vignette_intensity = 0.4
+shader_parameter/aberation_amount = 0.5
+shader_parameter/roll_line_amount = 0.0
+shader_parameter/roll_speed = 1.0
+shader_parameter/scan_line_strength = -8.0
+shader_parameter/pixel_strength = -2.0
+
+[node name="TheEnd" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7d2ju")
+
+[node name="Scroll" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 3000.0
+offset_bottom = 6181.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxEmpty_7d2ju")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Scroll"]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 512.0
+offset_right = -512.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 48
+
+[node name="Label" type="Label" parent="Scroll/VBoxContainer"]
+layout_mode = 2
+text = "EMERGENCY ACTION NOTIFICATION"
+label_settings = SubResource("LabelSettings_esyc8")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Scroll/VBoxContainer"]
+layout_mode = 2
+text = "At 10:42 AM local time, emergency management officials reported a deliberate act of sabotage at the UTOPI Data Center in METRO. Malicious software triggered a rapid and uncontrolled escalation in core facility temperatures, resulting in widespread thermal failure of critical systems and catastrophic rupture of high-density energy storage units across multiple floors."
+label_settings = SubResource("LabelSettings_xnist")
+autowrap_mode = 3
+
+[node name="Label3" type="Label" parent="Scroll/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "EMERGENCY ACTION NOTIFICATION"
+label_settings = SubResource("LabelSettings_esyc8")
+horizontal_alignment = 1
+
+[node name="Label4" type="Label" parent="Scroll/VBoxContainer"]
+layout_mode = 2
+text = "The incident has produced hazardous smoke, airborne particulates, and structural instability within and around the facility. Residents and businesses within a five-mile radius are ordered to shelter in place immediately. Secure all openings, disable HVAC systems drawing outside air, and remain indoors until further notice."
+label_settings = SubResource("LabelSettings_xnist")
+autowrap_mode = 3
+
+[node name="Label5" type="Label" parent="Scroll/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "EMERGENCY ACTION NOTIFICATION"
+label_settings = SubResource("LabelSettings_esyc8")
+horizontal_alignment = 1
+
+[node name="Label6" type="Label" parent="Scroll/VBoxContainer"]
+layout_mode = 2
+text = "Avoid all travel to METRO. Emergency operations are ongoing. This is a developing situation. Stay tuned to official channels for verified updates and instructions."
+label_settings = SubResource("LabelSettings_xnist")
+autowrap_mode = 3
+
+[node name="Label7" type="Label" parent="Scroll/VBoxContainer"]
+visible = false
+layout_mode = 2
+text = "EMERGENCY ACTION NOTIFICATION"
+label_settings = SubResource("LabelSettings_esyc8")
+horizontal_alignment = 1
+
+[node name="Label9" type="Label" parent="Scroll/VBoxContainer"]
+layout_mode = 2
+text = "Shelter in place within five miles of the UTOPI Data Center. Hazardous conditions and active response operations continue."
+label_settings = SubResource("LabelSettings_80wye")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Label8" type="Label" parent="Scroll/VBoxContainer"]
+layout_mode = 2
+text = "EMERGENCY ACTION NOTIFICATION"
+label_settings = SubResource("LabelSettings_esyc8")
+horizontal_alignment = 1
+
+[node name="Label10" type="Label" parent="Scroll/VBoxContainer"]
+layout_mode = 2
+text = "Shelter in place within five miles of the UTOPI Data Center. Hazardous conditions and active response operations continue."
+label_settings = SubResource("LabelSettings_80wye")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Label11" type="Label" parent="Scroll/VBoxContainer"]
+layout_mode = 2
+text = "EMERGENCY ACTION NOTIFICATION"
+label_settings = SubResource("LabelSettings_esyc8")
+horizontal_alignment = 1
+
+[node name="Label12" type="Label" parent="Scroll/VBoxContainer"]
+layout_mode = 2
+text = "Shelter in place within five miles of the UTOPI Data Center. Hazardous conditions and active response operations continue."
+label_settings = SubResource("LabelSettings_80wye")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="TextureRect" type="TextureRect" parent="Scroll/VBoxContainer"]
+layout_mode = 2
+texture = ExtResource("3_s8jo5")
+expand_mode = 5
+
+[node name="Label13" type="Label" parent="Scroll/VBoxContainer"]
+layout_mode = 2
+text = "Designed and Programmed by 
+Kyle Roshan Namgostar"
+label_settings = SubResource("LabelSettings_xnist")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Label14" type="Label" parent="Scroll/VBoxContainer"]
+layout_mode = 2
+text = "Sound Design and Music by
+Sean 'StuBaby' Stewart"
+label_settings = SubResource("LabelSettings_xnist")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Label15" type="Label" parent="Scroll/VBoxContainer"]
+layout_mode = 2
+text = "Written Dialogue by
+Hayden Namgostar"
+label_settings = SubResource("LabelSettings_xnist")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Label18" type="Label" parent="Scroll/VBoxContainer"]
+layout_mode = 2
+text = "'Actors':
+Worker 12018 - Sean Stewart
+Worker 51985 - Logan Hoffman
+Worker 20449 - Wesley Shaw"
+label_settings = SubResource("LabelSettings_xnist")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Label17" type="Label" parent="Scroll/VBoxContainer"]
+layout_mode = 2
+text = "Special Thanks:
+
+Ginger Cordoba
+Mohammad Namgostar
+Shane Magennis
+The Cafe Mokka Crew
+The Stim House
+Noah Oliver Smith (Yeat)
+"
+label_settings = SubResource("LabelSettings_xnist")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Label16" type="Label" parent="Scroll/VBoxContainer"]
+layout_mode = 2
+text = "Made in Godot"
+label_settings = SubResource("LabelSettings_xnist")
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 111.0
+grow_horizontal = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_esyc8")
+
+[node name="Panel2" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = -111.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_esyc8")
+
+[node name="Label" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -211.0
+offset_top = 48.0
+offset_right = 211.0
+offset_bottom = 93.0
+grow_horizontal = 2
+text = "EMERGENCY ALERT SYSTEM"
+label_settings = SubResource("LabelSettings_ebrs2")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -317.0
+offset_top = -101.0
+offset_right = 317.0
+offset_bottom = -34.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "UTOPI TV-16"
+label_settings = SubResource("LabelSettings_7d2ju")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="ColorRect" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_7d2ju")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Cover" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)

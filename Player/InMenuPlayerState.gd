@@ -4,6 +4,7 @@ extends PlayerMovementState
 var arg : String
 var operable : Operable
 
+
 @export var SPEED: float = 5.0
 @export var ACCELERATION : float = 0.1
 @export var DECELERATION : float = 0.25
@@ -37,11 +38,11 @@ func exit(argument = null):
 			PLAYER.looking_at_phone = false
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	operable = null
-	
+
 func physics_update(delta):
 	if !operable:
 		PLAYER.update_gravity(delta)
-		PLAYER.update_velocity(SPEED, ACCELERATION, DECELERATION, delta)
+	PLAYER.update_velocity(SPEED, ACCELERATION, DECELERATION, delta, true)
 	PLAYER.velocity.x = 0
 	PLAYER.velocity.z = 0
 	

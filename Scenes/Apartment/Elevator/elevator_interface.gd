@@ -2,9 +2,9 @@ extends Control
 
 @export var displaying_level = 0
 @export var minimum_floor = 0
-@export var maximum_floor = 130
+@export var maximum_floor = 50
 @export var minimum_level = 0
-@export var maximum_level = 5
+@export var maximum_level = 2
 
 @onready var elevator_button : ElevatorButton = $"ColorRect/GridContainer/1"
 @onready var grid_container: GridContainer = $ColorRect/GridContainer
@@ -25,7 +25,13 @@ func populate_buttons():
 		var new_button = template_button.duplicate()
 		new_button.floor = floor_value + (displaying_level * 24)
 		new_button.is_valid = floor_value + (displaying_level * 24) >= minimum_floor and floor_value + (displaying_level * 24) <= maximum_floor
+		new_button.name = str(floor_value)
 		grid_container.add_child(new_button)
+	if get_tree().current_scene.floors_disabled.size() > 0:
+		for floor in get_tree().current_scene.floors_disabled:
+			for button in grid_container.get_children():
+				if button.text == str(floor):
+					button.disabled = true
 
 func generate_array():
 	var result = []

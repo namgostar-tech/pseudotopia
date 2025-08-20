@@ -31,8 +31,11 @@ func finished_briefing():
 	replay_button.show()
 
 func replay():
+	replay_button.hide()
+	skip_button.show()
 	video_stream_player.play()
 
 func skipped():
 	video_stream_player.stop()
+	skip_button.hide()
 	finished_briefing()

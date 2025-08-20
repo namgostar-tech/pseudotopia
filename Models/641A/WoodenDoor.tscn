@@ -1,0 +1,33 @@
+[gd_scene load_steps=6 format=3 uid="uid://bwdy2gkc5f6rr"]
+
+[ext_resource type="Script" uid="uid://cydpwinxoig4x" path="res://Scripts/Door.gd" id="1_a0si5"]
+[ext_resource type="Texture2D" uid="uid://cvgreif3vqfqd" path="res://Models/641A/WoodenDoor.png" id="2_xv0gj"]
+[ext_resource type="ArrayMesh" uid="uid://cpjqyqlswoc4o" path="res://Scenes/Apartment/WoodenDoor/WoodenDoor.obj" id="3_as52f"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iosld"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("2_xv0gj")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_yhw8g"]
+size = Vector3(0.063, 2.5, 1)
+
+[node name="WoodenDoor" type="RigidBody3D"]
+freeze = true
+script = ExtResource("1_a0si5")
+
+[node name="WoodenDoor" type="MeshInstance3D" parent="."]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+material_override = SubResource("StandardMaterial3D_iosld")
+mesh = ExtResource("3_as52f")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+shape = SubResource("BoxShape3D_yhw8g")
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+shape = SubResource("BoxShape3D_yhw8g")

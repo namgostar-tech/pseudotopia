@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://owwrnh1kh1fs"]
+[gd_scene load_steps=26 format=3 uid="uid://owwrnh1kh1fs"]
 
 [ext_resource type="Texture2D" uid="uid://dlw1cfukgubth" path="res://Scenes/Cafe/Houses/House2.png" id="1_0jhx3"]
 [ext_resource type="ArrayMesh" uid="uid://bapo3mrbay4gi" path="res://Scenes/Cafe/Houses/House2.obj" id="2_4nrpl"]
@@ -103,7 +103,10 @@ distance_fade_max_distance = 75.0
 size = Vector2(22.2, 0.844)
 center_offset = Vector3(0, 0.422, 0)
 
-[node name="House2" type="Node3D"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_s3gry"]
+size = Vector3(22.2, 10.1, 18.8)
+
+[node name="House2" type="StaticBody3D"]
 
 [node name="House" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
@@ -159,16 +162,20 @@ material_override = SubResource("StandardMaterial3D_7oofe")
 mesh = SubResource("QuadMesh_asane")
 
 [node name="Fir9" parent="." instance=ExtResource("10_sn26o")]
-transform = Transform3D(-1.09489, 0, -0.715763, 0, 1.30809, 0, 0.715763, 0, -1.09489, -5.40124, 1.416, 6.93198)
+transform = Transform3D(-1.09489, 0, -0.715763, 0, 1.30809, 0, 0.715763, 0, -1.09489, -5.40124, 0.504924, 6.93198)
 
 [node name="Fir13" parent="." instance=ExtResource("10_sn26o")]
-transform = Transform3D(-1.24847, 0, -0.390429, 0, 1.30809, 0, 0.390429, 0, -1.24847, -8.10186, 0.728413, 9.34833)
+transform = Transform3D(-1.24847, 0, -0.390429, 0, 1.30809, 0, 0.390429, 0, -1.24847, -8.10186, -0.182663, 9.34833)
 
 [node name="Fir10" parent="." instance=ExtResource("10_sn26o")]
-transform = Transform3D(-1.09489, 0, -0.715763, 0, 1.30809, 0, 0.715763, 0, -1.09489, 8.10186, 0.793455, 10.2722)
+transform = Transform3D(-1.09489, 0, -0.715763, 0, 1.30809, 0, 0.715763, 0, -1.09489, 8.10186, -0.117621, 10.2722)
 
 [node name="Fir11" parent="." instance=ExtResource("10_sn26o")]
-transform = Transform3D(-0.856531, 0, -0.988663, 0, 1.30809, 0, 0.988663, 0, -0.856531, 6.87804, 0.118895, -1.25635)
+transform = Transform3D(-0.856531, 0, -0.988663, 0, 1.30809, 0, 0.988663, 0, -0.856531, 6.87804, -0.792181, -1.25635)
 
 [node name="Fir12" parent="." instance=ExtResource("10_sn26o")]
-transform = Transform3D(-0.391589, 0, -1.2481, 0, 1.30809, 0, 1.2481, 0, -0.391589, -7.5346, 0.620188, -2.9466)
+transform = Transform3D(-0.391589, 0, -1.2481, 0, 1.30809, 0, 1.2481, 0, -0.391589, -7.5346, -0.290888, -2.9466)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.76837e-07, 4.05, 3.1)
+shape = SubResource("BoxShape3D_s3gry")

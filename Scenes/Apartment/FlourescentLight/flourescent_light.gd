@@ -12,13 +12,12 @@ var area : Area3D
 var dimming : bool = false
 var init_max_bright : float = 0.0
 var init_min_bright : float = 0.0 
-
-func _init() -> void:
-	init_max_bright = max_bright
-	init_min_bright = min_bright
+	
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	init_max_bright = max_bright
+	init_min_bright = min_bright
 	disable_light()
 	var parent = get_parent()
 	if parent is Area3D:

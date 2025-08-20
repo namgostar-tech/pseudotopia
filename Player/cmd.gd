@@ -65,6 +65,9 @@ func execute_cmd():
 			"reset":
 				get_tree().reload_current_scene()
 				executed = true
+			"open_basement":
+				get_tree().current_scene.open_basement()
+				executed = true
 			"empty":
 				primary_inventory.clear_inv()
 				executed = true

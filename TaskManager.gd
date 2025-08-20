@@ -41,7 +41,7 @@ var task_templates : Dictionary =  {
 		"game_time_effect": 10.0
 	},
 	"buy_coffee": {
-		"name": "Buy a Coffee",
+		"name": "Grab a Coffee",
 		"description": "Order a coffee from the barista at Cafe Sairas.",
 		"scene": "cafe",
 		"dependencies": [],
@@ -183,6 +183,15 @@ var task_templates : Dictionary =  {
 		"required_for_travel": false,
 		"estimated_time": 120.0,
 		"game_time_effect": 30.0
+	},
+	"just_hang_out": {
+		"name": "Just Hang Out!",
+		"description": "You've been a good boy, right? Just hang out today! No tasks. Don't do ANYTHING.",
+		"scene": "data_center",
+		"dependencies": [],
+		"required_for_travel": false,
+		"estimated_time": 120.0,
+		"game_time_effect": 30.0
 	}
 }
 
@@ -274,3 +283,4 @@ func get_first_incomplete_task():
 	for instance in active_task_instances:
 		if !active_task_instances[instance].completed:
 			return active_task_instances[instance]
+	return null

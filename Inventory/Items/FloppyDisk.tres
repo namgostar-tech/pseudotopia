@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dged06c8had4w"]
+
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="1_i4g0w"]
+[ext_resource type="PackedScene" uid="uid://dy76rjqb03jyx" path="res://Models/FloppyDisk/FloppyDisk.tscn" id="1_r844f"]
+
+[resource]
+script = ExtResource("1_i4g0w")
+title = "Floppy Disk"
+description = "The technology to end all technology."
+stackable = false
+drop = ExtResource("1_r844f")
+price = 0.0
+custom_position = Vector3(0, 0, 0)
+custom_rotation_degrees = Vector3(0, 0, 0)
+custom_data = {}
+metadata/_custom_type_script = "uid://dhkwk4mddovli"

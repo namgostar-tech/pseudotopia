@@ -51,13 +51,73 @@ func _ready() -> void:
 					"check_on_employee",
 					"check_on_employee",
 					"check_on_employee",
+					"clean_up_mess_bathroom"])
+				instances_between_tasks = rand_tasks_to_complete.size() + 1
+				play_time_between_tasks = 90.0
+				game_time_between_tasks = find_game_time_between_tasks(60.0 * 9.0)
+			Global.DAYS.TUESDAY:
+				passive_anxiety = 0.00015
+				game_time = Vector2(58, 7)
+				TaskManager.create_task_instance("clock_in")
+				TaskManager.create_task_instance("daily_briefing")
+				TaskManager.create_task_instance("check_in_employees")
+				TaskManager.create_task_instance("wait_for_instruction")
+				rand_tasks_to_complete = shuffle_no_adjacent_duplicates([
+					"check_on_employee",
+					"check_on_employee",
+					"check_on_employee",
 					"clean_up_mess_server_room",
+					"clean_up_mess_bathroom"])
+				rand_tasks_to_complete.append("flip_economy_lever")
+				instances_between_tasks = rand_tasks_to_complete.size() + 1
+				play_time_between_tasks = 120.0
+				game_time_between_tasks = find_game_time_between_tasks(60.0 * 9.0)
+			Global.DAYS.WEDNESDAY:
+				passive_anxiety = 0.0002
+				game_time = Vector2(58, 7)
+				TaskManager.create_task_instance("clock_in")
+				TaskManager.create_task_instance("daily_briefing")
+				TaskManager.create_task_instance("check_in_employees")
+				TaskManager.create_task_instance("wait_for_instruction")
+				rand_tasks_to_complete = shuffle_no_adjacent_duplicates([
+					"check_on_employee",
+					"check_on_employee",
+					"clean_up_mess_server_room",
+					"clean_up_mess_server_room",
+					"clean_up_mess_bathroom",
 					"clean_up_mess_bathroom",
 					"plunge_toilet"])
 				rand_tasks_to_complete.append("flip_economy_lever")
 				instances_between_tasks = rand_tasks_to_complete.size() + 1
-				play_time_between_tasks = 60.0
+				play_time_between_tasks = 120.0
 				game_time_between_tasks = find_game_time_between_tasks(60.0 * 9.0)
+			Global.DAYS.THURSDAY:
+				passive_anxiety = 0.00025
+				game_time = Vector2(58, 7)
+				TaskManager.create_task_instance("clock_in")
+				TaskManager.create_task_instance("daily_briefing")
+				TaskManager.create_task_instance("check_in_employees")
+				TaskManager.create_task_instance("wait_for_instruction")
+				rand_tasks_to_complete = shuffle_no_adjacent_duplicates([
+					"check_on_employee",
+					"clean_up_mess_server_room",
+					"clean_up_mess_server_room",
+					"clean_up_mess_bathroom",
+					"clean_up_mess_bathroom",
+					"plunge_toilet",
+					"plunge_toilet"])
+				rand_tasks_to_complete.append("flip_economy_lever")
+				instances_between_tasks = rand_tasks_to_complete.size() + 1
+				play_time_between_tasks = 80.0
+				game_time_between_tasks = find_game_time_between_tasks(60.0 * 9.0)
+			Global.DAYS.FRIDAY:
+				passive_anxiety = 0.0003
+				game_time = Vector2(58, 7)
+				TaskManager.create_task_instance("clock_in")
+				TaskManager.create_task_instance("daily_briefing")
+				TaskManager.create_task_instance("check_in_employees")
+				TaskManager.create_task_instance("just_hang_out")
+				open_basement()
 	await get_tree().create_timer(0.4).timeout
 	for worker in get_tree().get_nodes_in_group("worker"):
 		if worker is Worker:
@@ -66,10 +126,10 @@ func _ready() -> void:
 	work_timer.timeout.connect(new_work_task)
 	worker_terminated.connect(on_worker_terminated)
 	mess_cleaned.connect(cleaned_up_mess)
-	basement.catwalk.economy_lever.flipped_switch.connect(enter_economy_mode)
 	elevator.initialize(1)
 	player.NOTIFICATION.task_notify()
 	TaskManager.task_completed.connect(task_completed)
+	
 
 func enter_economy_mode(entering):
 	for light : FlourescentLight in get_tree().get_nodes_in_group("light"):
@@ -99,6 +159,12 @@ func employee_clocked_in():
 		work_timer.start(play_time_between_tasks / instances_between_tasks)
 		office_door.locked = false
 
+func open_basement():
+	floors_disabled.erase(0)
+	elevator.elevator_interface.clear_buttons()
+	elevator.elevator_interface.populate_buttons()
+	
+
 func new_check_random_worker_task():
 	worker_to_check = workers_to_be_checked_on.pick_random()
 	workers_to_be_checked_on.erase(worker_to_check)
@@ -109,7 +175,7 @@ func new_check_random_worker_task():
 
 func new_server_room_mess():
 	var new_mess = mess.duplicate().instantiate()
-	new_mess.current_floor = randi_range(2, 130)
+	new_mess.current_floor = randi_range(2, 50)
 	get_tree().root.add_child(new_mess)
 	new_mess.global_position = Vector3(17.025, -13.478, -20.83)
 	new_mess.global_rotation_degrees.y = 11.6
@@ -147,7 +213,7 @@ func new_work_task():
 	TaskManager.complete_task("wait_for_instruction")
 	if rand_tasks_to_complete.size() > 0:
 		var new_rand_task_to_complete
-		if game_time.y >= 13.0 and rand_tasks_to_complete.has("flip_economy_lever"):
+		if game_time.y >= 1.0 and rand_tasks_to_complete.has("flip_economy_lever"):
 			new_rand_task_to_complete = rand_tasks_to_complete.pop_at(rand_tasks_to_complete.find("flip_economy_lever"))
 		else:
 			new_rand_task_to_complete = rand_tasks_to_complete.pop_front()
@@ -165,6 +231,7 @@ func new_work_task():
 				toilet.clog_toilet()
 			"flip_economy_lever":
 				TaskManager.create_task_instance("flip_economy_lever")
+				open_basement()
 	else:
 		TaskManager.create_task_instance("clock_out")
 	#get_tree().current_scene.player.NOTIFICATION.task_notify()
@@ -193,6 +260,7 @@ func cleaned_up_mess(this_mess : Mess):
 
 func on_worker_terminated(worker_id : WorkerIdentity):
 	disabled_cameras.append(worker_id.stationed)
+	floors_disabled.append(worker_id.stationed)
 
 func _process(delta: float) -> void:
 	super._process(delta)
@@ -228,31 +296,55 @@ func task_completed(task_instance_id, correctly = true):
 		work_timer.start(play_time_between_tasks / instances_between_tasks)
 
 func shuffle_no_adjacent_duplicates(input_array: Array) -> Array:
-	var output = []
-	var counts = {}
+	randomize()
+	var n := input_array.size()
+	if n <= 1:
+		return input_array.duplicate()
 	
-	# Count occurrences of each element
+	# Count occurrences
+	var counts := {}
 	for item in input_array:
 		counts[item] = counts.get(item, 0) + 1
 	
-	# Create a working list of unique values
-	var values = counts.keys()
+	# Quick impossibility check: if any count > ceil(n/2), it's impossible
+	var max_count := 0
+	for c in counts.values():
+		if c > max_count:
+			max_count = c
+	if max_count > int((n + 1) / 2):
+		var fallback := input_array.duplicate()
+		fallback.shuffle()
+		return fallback
 	
-	while output.size() < input_array.size():
-		var candidates = []
+	# Greedy build with a hard cap on attempts to avoid infinite loops
+	var values := counts.keys()
+	var output: Array = []
+	var attempts := 0
+	var max_attempts := n * 4  # generous cap
+	
+	while output.size() < n and attempts < max_attempts:
+		var candidates: Array = []
 		for value in values:
-			if counts[value] > 0:
-				# Disallow adding the same value as the last element
-				if output.size() == 0 or output[-1] != value:
-					candidates.append(value)
+			if counts[value] > 0 and (output.size() == 0 or output[-1] != value):
+				candidates.append(value)
 		
 		if candidates.size() == 0:
-			# Restart the shuffle if no valid candidate is found
-			# (edge case due to bad combination, rare but possible)
-			return shuffle_no_adjacent_duplicates(input_array.duplicate())
+			# Stuck — bail out to a simple random shuffle
+			break
 		
 		var choice = candidates[randi() % candidates.size()]
 		output.append(choice)
 		counts[choice] -= 1
+		attempts += 1
 	
-	return output
+	if output.size() == n:
+		return output
+	
+	# Final fallback: just return a random order
+	var fallback := input_array.duplicate()
+	fallback.shuffle()
+	return fallback
+
+func end_game():
+	await get_tree().create_timer(3).timeout
+	get_tree().change_scene_to_file("res://TheEnd/TheEnd.tscn")

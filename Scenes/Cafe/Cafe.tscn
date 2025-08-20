@@ -1,4 +1,4 @@
-[gd_scene load_steps=144 format=3 uid="uid://d1c5lp7ccnvi7"]
+[gd_scene load_steps=146 format=3 uid="uid://d1c5lp7ccnvi7"]
 
 [ext_resource type="Script" uid="uid://1li2h5vhkkf3" path="res://Scenes/Cafe/Cafe.gd" id="1_ltmnw"]
 [ext_resource type="PackedScene" uid="uid://yyj8cyp2e5ay" path="res://Player/player.tscn" id="2_k38qh"]
@@ -75,6 +75,7 @@
 [ext_resource type="PackedScene" uid="uid://owwrnh1kh1fs" path="res://Scenes/Cafe/Houses/House2.tscn" id="73_5d4t8"]
 [ext_resource type="PackedScene" uid="uid://bqddybj6ed2ph" path="res://Scenes/Cafe/Houses/House3.tscn" id="74_mov3v"]
 [ext_resource type="PackedScene" uid="uid://yqoh047sqhr3" path="res://Entities/Human/Barista/Barista.tscn" id="75_o4sam"]
+[ext_resource type="PackedScene" uid="uid://csgrc6ws87vf0" path="res://Models/Vanagon/Vanagon.tscn" id="76_me2ny"]
 
 [sub_resource type="Curve" id="Curve_inl2p"]
 _data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.5, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -4.89888, 0.0, 0, 0]
@@ -498,6 +499,9 @@ texture_filter = 0
 
 [sub_resource type="ConcavePolygonShape3D" id="ConcavePolygonShape3D_r1bop"]
 data = PackedVector3Array(-11.0976, 0.0857, -12.5, 11.0972, 0.0857, -12.5, -11.0976, 0.0857, -10.0002, -11.0976, 0.0857, -10.0002, 11.0972, 0.0857, -12.5, 11.0976, 0.0857, -10.0002, -11.0976, 0.0857, -10.0002, 11.0976, 0.0857, -10.0002, -11.0976, -0.1143, -10.0002, -11.0976, -0.1143, -10.0002, 11.0976, 0.0857, -10.0002, 11.0976, -0.1143, -10.0002, -11.0976, -0.1143, -10.0002, 11.0976, -0.1143, -10.0002, -11.0976, -0.1143, -0.0002, -11.0976, -0.1143, -0.0002, 11.0976, -0.1143, -10.0002, 11.0972, -0.1143, -0.0002, 11.0972, 0.0857, 9.9998, 11.0972, 0.0857, 12.5, -11.0976, 0.0857, 9.9998, -11.0976, 0.0857, 9.9998, 11.0972, 0.0857, 12.5, -11.0976, 0.0857, 12.4996, 11.0972, -0.1143, 9.9998, 11.0972, 0.0857, 9.9998, -11.0976, -0.1143, 9.9998, -11.0976, -0.1143, 9.9998, 11.0972, 0.0857, 9.9998, -11.0976, 0.0857, 9.9998, 11.0972, -0.1143, -0.0002, 11.0972, -0.1143, 9.9998, -11.0976, -0.1143, -0.0002, -11.0976, -0.1143, -0.0002, 11.0972, -0.1143, 9.9998, -11.0976, -0.1143, 9.9998)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_me2ny"]
+size = Vector3(22.2, 1, 1)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_skjmi"]
 diffuse_mode = 2
@@ -1603,14 +1607,14 @@ idle_station = NodePath("../BaristaIdleStation")
 
 [node name="Skeleton3D" parent="NavigationRegion3D/Barista/Barista/metarig" index="0"]
 bones/0/position = Vector3(0, 1.0099, -0.0552)
-bones/2/rotation = Quaternion(-0.0761732, 0, 0, 0.997095)
-bones/3/rotation = Quaternion(0.000597028, 0, 0, 1)
-bones/5/rotation = Quaternion(-0.0930777, 0, 0, 0.995659)
-bones/7/rotation = Quaternion(-0.606633, -0.343264, -0.358617, 0.620936)
+bones/2/rotation = Quaternion(-0.0770278, -6.64182e-20, -1.45158e-18, 0.997029)
+bones/3/rotation = Quaternion(0.0013283, -3.21973e-20, 1.06613e-18, 0.999999)
+bones/5/rotation = Quaternion(-0.0943907, -5.54939e-19, -1.91042e-18, 0.995535)
+bones/7/rotation = Quaternion(-0.605568, -0.345138, -0.356826, 0.621967)
 bones/8/rotation = Quaternion(-0.341223, 0.696343, -0.512108, 0.369349)
 bones/9/rotation = Quaternion(0.177136, 0.00148526, -0.0101278, 0.984133)
 bones/10/rotation = Quaternion(-0.0243256, -0.00269189, -0.0253131, 0.99938)
-bones/11/rotation = Quaternion(-0.606633, 0.343264, 0.358617, 0.620936)
+bones/11/rotation = Quaternion(-0.605568, 0.345138, 0.356826, 0.621967)
 bones/12/rotation = Quaternion(0.341223, 0.696343, -0.512108, -0.369349)
 bones/13/rotation = Quaternion(0.177136, -0.00148526, 0.0101278, 0.984133)
 bones/14/rotation = Quaternion(-0.0243256, 0.00269189, 0.0253131, 0.99938)
@@ -1626,10 +1630,10 @@ bones/26/rotation = Quaternion(-0.527469, -0.00412971, 0.00665714, 0.849539)
 bones/27/rotation = Quaternion(-4.3074e-08, 0.961249, -0.275683, -3.01752e-07)
 
 [node name="BoneAttachment3D" parent="NavigationRegion3D/Barista/Barista/metarig/Skeleton3D" index="7"]
-transform = Transform3D(-0.996332, -0.0854326, 0.00498298, 0.0855049, -0.991386, 0.0992053, -0.00353515, 0.0992676, 0.995054, -0.271914, 1.03881, -0.0489946)
+transform = Transform3D(-0.995803, -0.0913468, 0.00561852, 0.091452, -0.990834, 0.0994252, -0.00351495, 0.0995219, 0.995029, -0.275296, 1.04031, -0.0491721)
 
 [node name="BeehaveTree" parent="NavigationRegion3D/Barista" index="4" node_paths=PackedStringArray("blackboard")]
-blackboard = NodePath("@Node@214681")
+blackboard = NodePath("@Node@25084")
 
 [node name="Walk" parent="NavigationRegion3D/Barista/BeehaveTree/SelectorReactiveComposite/WorkOnOrder/SelectorReactiveComposite/WalkToWorkStation" index="1" node_paths=PackedStringArray("target")]
 target = NodePath("../../../../../../../BaristaWorkStation")
@@ -1744,11 +1748,11 @@ transform = Transform3D(-0.999713, 0, 0.0239436, 0, 1, 0, -0.0239436, 0, -0.9997
 [node name="Lamppost2" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -6.07318, -2.56122, 10.192)
 
-[node name="Lamppost5" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 2.51405, -2.56122, 10.192)
-
 [node name="Lamppost3" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 18.889, -2.561, 10.192)
+
+[node name="Lamppost5" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6.389, -2.561, 10.192)
 
 [node name="Lamppost4" parent="Outside/Lampposts" instance=ExtResource("63_f3uq4")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 41.083, -2.561, 10.192)
@@ -1799,6 +1803,14 @@ skeleton = NodePath("../../..")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Outside/Road/Road/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_r1bop")
 
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Outside/Road/Road/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, -0.965926, 0, 0.965926, 0.258819, 7.15256e-07, -0.527145, 9.64686)
+shape = SubResource("BoxShape3D_me2ny")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Outside/Road/Road/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, 0.965926, 0, -0.965926, 0.258819, 7.15256e-07, -0.527145, -9.65314)
+shape = SubResource("BoxShape3D_me2ny")
+
 [node name="Road2" type="MeshInstance3D" parent="Outside/Road"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.889, -2.108, 22.193)
 material_override = SubResource("StandardMaterial3D_4sxvs")
@@ -1809,6 +1821,14 @@ skeleton = NodePath("../../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Outside/Road/Road2/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_r1bop")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Outside/Road/Road2/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, -0.965926, 0, 0.965926, 0.258819, 7.15256e-07, -0.527145, 9.64686)
+shape = SubResource("BoxShape3D_me2ny")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Outside/Road/Road2/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, 0.965926, 0, -0.965926, 0.258819, 7.15256e-07, -0.527145, -9.65314)
+shape = SubResource("BoxShape3D_me2ny")
 
 [node name="Road3" type="MeshInstance3D" parent="Outside/Road"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 41.083, -2.108, 22.193)
@@ -1821,6 +1841,14 @@ skeleton = NodePath("../../..")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Outside/Road/Road3/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_r1bop")
 
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Outside/Road/Road3/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, -0.965926, 0, 0.965926, 0.258819, 7.15256e-07, -0.527145, 9.64686)
+shape = SubResource("BoxShape3D_me2ny")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Outside/Road/Road3/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, 0.965926, 0, -0.965926, 0.258819, 7.15256e-07, -0.527145, -9.65314)
+shape = SubResource("BoxShape3D_me2ny")
+
 [node name="Road4" type="MeshInstance3D" parent="Outside/Road"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 63.277, -2.108, 22.193)
 material_override = SubResource("StandardMaterial3D_4sxvs")
@@ -1831,6 +1859,14 @@ skeleton = NodePath("../../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Outside/Road/Road4/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_r1bop")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Outside/Road/Road4/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, -0.965926, 0, 0.965926, 0.258819, 7.15256e-07, -0.527145, 9.64686)
+shape = SubResource("BoxShape3D_me2ny")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Outside/Road/Road4/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, 0.965926, 0, -0.965926, 0.258819, 7.15256e-07, -0.527145, -9.65314)
+shape = SubResource("BoxShape3D_me2ny")
 
 [node name="Road5" type="MeshInstance3D" parent="Outside/Road"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -69.8886, -2.108, 22.193)
@@ -1843,6 +1879,14 @@ skeleton = NodePath("../../..")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Outside/Road/Road5/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_r1bop")
 
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Outside/Road/Road5/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, -0.965926, 0, 0.965926, 0.258819, 7.15256e-07, -0.527145, 9.64686)
+shape = SubResource("BoxShape3D_me2ny")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Outside/Road/Road5/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, 0.965926, 0, -0.965926, 0.258819, 7.15256e-07, -0.527145, -9.65314)
+shape = SubResource("BoxShape3D_me2ny")
+
 [node name="Road6" type="MeshInstance3D" parent="Outside/Road"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -47.6946, -2.108, 22.193)
 material_override = SubResource("StandardMaterial3D_4sxvs")
@@ -1854,6 +1898,14 @@ skeleton = NodePath("../../..")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Outside/Road/Road6/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_r1bop")
 
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Outside/Road/Road6/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, -0.965926, 0, 0.965926, 0.258819, 7.15256e-07, -0.527145, 9.64686)
+shape = SubResource("BoxShape3D_me2ny")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Outside/Road/Road6/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, 0.965926, 0, -0.965926, 0.258819, 7.15256e-07, -0.527145, -9.65314)
+shape = SubResource("BoxShape3D_me2ny")
+
 [node name="Road7" type="MeshInstance3D" parent="Outside/Road"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25.5006, -2.108, 22.193)
 material_override = SubResource("StandardMaterial3D_4sxvs")
@@ -1864,6 +1916,14 @@ skeleton = NodePath("../../..")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Outside/Road/Road7/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_r1bop")
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Outside/Road/Road7/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, -0.965926, 0, 0.965926, 0.258819, 0, -0.527145, 9.64686)
+shape = SubResource("BoxShape3D_me2ny")
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="Outside/Road/Road7/StaticBody3D"]
+transform = Transform3D(1, 0, 0, 0, 0.258819, 0.965926, 0, -0.965926, 0.258819, 0, -0.527145, -9.65314)
+shape = SubResource("BoxShape3D_me2ny")
 
 [node name="Roof" type="MeshInstance3D" parent="Outside"]
 material_override = SubResource("StandardMaterial3D_skjmi")
@@ -2029,6 +2089,9 @@ material_override = SubResource("StandardMaterial3D_j5f88")
 size = Vector3(100, 500, 100)
 
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+
+[node name="Vanagon" parent="." instance=ExtResource("76_me2ny")]
+transform = Transform3D(-1.29823e-07, 0, -2.97, 0, 2.97, 0, 2.97, 0, -1.29823e-07, 18.3785, -1.82261, 13.3263)
 
 [connection signal="interacted" from="NavigationRegion3D/Inside/Doors/WoodenDoor" to="." method="_on_wooden_door_interacted"]
 [connection signal="interacted" from="NavigationRegion3D/Inside/Doors/WoodenDoor2" to="." method="_on_wooden_door_interacted"]

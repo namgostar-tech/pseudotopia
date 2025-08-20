@@ -23,6 +23,8 @@ var currently_selected_index = -1
 
 var attempts_left : int = 2
 
+var possible_stations = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
+
 func _ready():
 	get_tree().current_scene.worker_terminated.connect(on_worker_terminated)
 
@@ -53,7 +55,9 @@ func populate_identity():
 			employed_or_terminated.label_settings.font_color = Color.LIGHT_GREEN
 			station.show()
 			if identities[index].stationed == 0:
-				identities[index].stationed = randi_range(2, 130)
+				var random_station = possible_stations.pick_random()
+				possible_stations.erase(random_station)
+				identities[index].stationed = random_station
 			floor_num.text = "FLOOR " + str(identities[index].stationed)
 		else:
 			employed_or_terminated.text = "TERMINATED"

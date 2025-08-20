@@ -278,7 +278,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.425, 0)
 shape = SubResource("CapsuleShape3D_yfb3o")
 
 [node name="NavigationAgent3D" type="NavigationAgent3D" parent="."]
-path_desired_distance = 0.6
 path_height_offset = 0.5
 path_postprocessing = 1
 avoidance_enabled = true
@@ -429,3 +428,7 @@ texture = ExtResource("23_wjm50")
 
 [node name="JumpscareReference" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 0.806135, -0.591732, 0, 0.591732, 0.806135, 0, 1.86203, 0.97504)
+
+[node name="RayCast3D" type="RayCast3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+target_position = Vector3(0, 0, -10)

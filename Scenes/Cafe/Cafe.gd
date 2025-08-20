@@ -1,3 +1,4 @@
+class_name Cafe
 extends GameScene
 
 @onready var buildings: Node3D = $Buildings

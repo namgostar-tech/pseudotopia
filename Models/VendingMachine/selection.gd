@@ -14,17 +14,24 @@ func _ready():
 	mouse_entered.connect(mouse_enter)
 	mouse_exited.connect(mouse_exit)
 	pressed.connect(pressed_buy_item)
-	label.text = name
 
 func mouse_enter():
 	mouse_over = true
 	label.text = str(item.price)
+	if item.price > get_tree().current_scene.player.balance:
+		modulate = Color.INDIAN_RED
+		disabled = true
+	else:
+		modulate = Color.WHITE
+		disabled = false
 
 func mouse_exit():
 	mouse_over = false
 	label.text = item.title
+	modulate = Color.WHITE
+	disabled = false
 
 func pressed_buy_item():
-	if item.price < get_tree().current_scene.player.balance:
+	if item.price <= get_tree().current_scene.player.balance:
 		get_tree().current_scene.player.balance -= item.price
 		vending_machine.buy_item(item)

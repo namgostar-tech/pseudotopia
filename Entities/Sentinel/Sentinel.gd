@@ -13,14 +13,19 @@ extends CharacterBody3D
 @onready var gpu_particles_3d: GPUParticles3D = $GPUParticles3D
 @onready var screen: Sprite3D = $Screen
 @onready var jumpscare_reference: Node3D = $JumpscareReference
+@onready var glow: Sprite3D = $Glow
+@onready var glow_2: Sprite3D = $Glow2
+@onready var ray_cast_3d: RayCast3D = $RayCast3D
 
 @export var screen_off : bool = false
 @export var pursuit_speed_2_min : float = 1.5
 @export var pursuit_speed_2_max : float = 1.5
 @export var pursuit_speed_3 : float = 2.5
 @export var retreat_speed : float = 1.2
+
 @export_range(-180.0, 180.0, 1.0) var right_hand_spin_degrees: float = 0.0
 @export_range(-180.0, 180.0, 1.0) var left_hand_spin_degrees: float = 0.0
+
 @export var aggression_0_screen_texture : Texture2D
 @export var aggression_1_screen_texture : Texture2D
 @export var aggression_2_screen_texture : Texture2D
@@ -29,29 +34,44 @@ extends CharacterBody3D
 @export var aggression_1_glow_color : Color = Color.WHITE
 @export var aggression_2_glow_color : Color = Color.WHITE
 @export var aggression_3_glow_color : Color = Color.WHITE
-@export var server_room : ServerRoom
 
-@onready var glow: Sprite3D = $Glow
-@onready var glow_2: Sprite3D = $Glow2
+@export var server_room : ServerRoom
 
 var camera: Camera3D
 var player: Player
 var initial_position: Vector3
 var initial_rotation: Vector3 = Vector3(0.0, 0.0, 0.0)
-var pursuing_employee : Worker
 
-# Timers and intervals for each hand
+var pursuing_employee : Worker
+var can_see : bool
+
 var right_hand_timer: float = 0.0
 var right_hand_interval: float = 0.0
 var left_hand_timer: float = 0.0
 var left_hand_interval: float = 0.0
+
 var previous_y_rotation: float = 0.0
 var previous_position: Vector3
 
 @export var aggression : int = 0
 
 const WHEEL_RADIUS := 0.225
-const WHEEL_CIRCUMFERENCE := PI * WHEEL_RADIUS * 2  # ≈ 1.41372
+const WHEEL_CIRCUMFERENCE := PI * WHEEL_RADIUS * 2.0 # ≈ 1.41372
+
+# --- Stabilization / hysteresis helpers ---
+var seen_state := false
+var seen_timer := 0.0
+const SEEN_SWITCH_DELAY := 0.01
+
+var last_nav_target := Vector3.INF
+const NAV_RETARGET_EPS := 0.3
+
+const SPEED_EPS := 0.01
+
+# Simple aggression smoothing (avoid popping around thresholds)
+var smoothed_aggression := 0
+var aggression_timer := 0.0
+const AGGR_SWITCH_DELAY := 0.01
 
 func _ready():
 	camera = get_viewport().get_camera_3d()
@@ -59,150 +79,265 @@ func _ready():
 	_init_hands()
 	eye_sprite.play()
 	initial_position = global_position
-	initial_rotation = global_rotation_degrees
+	initial_rotation = Vector3(0.0, rotation.y * 180.0 / PI, 0.0) # just to keep your export default meaning
 	previous_position = initial_position
 	previous_y_rotation = rotation.y
 
-func _physics_process(delta: float) -> void:
-	# ANGULAR Y ROTATION
-	var current_y_rotation = rotation.y
-	var delta_y_rotation = wrapf(current_y_rotation - previous_y_rotation, -PI, PI)
-	var angular_velocity_y = delta_y_rotation / delta
-
-	# FORWARD LINEAR SPEED
-	var displacement = global_position - previous_position
-	var forward_dir = transform.basis.z.normalized()  # Local +Z is forward in Godot
-	var forward_speed = -displacement.dot(forward_dir) / delta  # Negate so +speed = forward
-
-	_update_wheel_spin(delta, forward_speed, angular_velocity_y)
-	
-	# Update tracking vars
-	previous_y_rotation = current_y_rotation
-	previous_position = global_position
-	
-	gpu_particles_3d.draw_pass_1.material.set_shader_parameter("distance_fade", global_position.distance_to(player.global_position))
-
+func _process(delta: float) -> void:
+	# Keep UI bits light in _process
 	screen.visible = !screen_off
 	glow.visible = screen.visible
 	glow_2.visible = screen.visible
 
-	if server_room and !server_room.player_on_floor:
-		aggression = 0
-		hide()
-	elif player.anxiety >= 0.85:
-		aggression = 3
-		show()
-	elif player.anxiety >= 0.5:
-		aggression = 2
-		show()
-	elif player.anxiety >= 0.2:
-		aggression = 1
-		show()
+	if camera and is_visible_in_tree() and !pursuing_employee:
+		_update_hands(delta)
+
+func _physics_process(delta: float) -> void:
+	# --- Update RayCast to look at the player and resolve now ---
+	if is_instance_valid(player):
+		ray_cast_3d.look_at(player.CAMERA_CONTROLLER.global_position)
+		ray_cast_3d.force_raycast_update()
+
+	var raw_can_see = (ray_cast_3d.get_collider() is Player) and visible_on_screen_notifier_3d.is_on_screen()
+
+	# Debounce visibility to prevent flapping
+	if raw_can_see == seen_state:
+		seen_timer = 0.0
 	else:
-		aggression = 0
-		show()
-	
+		seen_timer += delta
+		if seen_timer >= SEEN_SWITCH_DELAY:
+			seen_state = raw_can_see
+			seen_timer = 0.0
+	can_see = seen_state
+
+	# Aggression decision with simple smoothing (also respects server_room hiding)
+	var target_aggr = _compute_target_aggression()
+	if target_aggr != smoothed_aggression:
+		aggression_timer += delta
+		if aggression_timer >= AGGR_SWITCH_DELAY:
+			smoothed_aggression = target_aggr
+			aggression_timer = 0.0
+	else:
+		aggression_timer = 0.0
+	aggression = smoothed_aggression
+
+	# --- Motion analytics for wheels ---
+	var current_y_rotation = rotation.y
+	var delta_y_rotation = wrapf(current_y_rotation - previous_y_rotation, -PI, PI)
+	var angular_velocity_y = delta_y_rotation / max(delta, 1e-6)
+
+	var displacement = global_position - previous_position
+	var forward_dir = -transform.basis.z.normalized() # -Z is forward in Godot 4
+	var forward_speed = displacement.dot(forward_dir) / max(delta, 1e-6)
+
+	_update_wheel_spin(delta, forward_speed, angular_velocity_y)
+
+	previous_y_rotation = current_y_rotation
+	previous_position = global_position
+
+	# --- Particles glow intensity by distance ---
+	if is_instance_valid(player):
+		gpu_particles_3d.draw_pass_1.material.set_shader_parameter(
+			"distance_fade",
+			global_position.distance_to(player.global_position)
+		)
+
+	# --- Behavior tree ---
+	if pursuing_employee:
+		_handle_employee_pursuit(delta)
+		return
+
+	match aggression:
+		3:
+			# Pursue when not seen; pause ticking when seen
+			if !can_see:
+				_walk_to_position(player.global_position, false, pursuit_speed_3, false)
+				_start_ticking()
+				if global_position.distance_to(player.global_position) < 0.6:
+					player.jumpscare(jumpscare_reference.global_position, jumpscare_reference.global_rotation_degrees, delta)
+			else:
+				_pause_ticking()
+			_show_attack_face(3)
+			_face_camera_with_spin(head, 0.0)
+			_face_camera_with_spin(hands, 180.0)
+		2:
+			if !can_see:
+				var spd = remap(player.anxiety, 0.5, 0.85, pursuit_speed_2_min, pursuit_speed_2_max)
+				_walk_to_position(player.global_position, false, spd, false)
+				_start_ticking()
+			else:
+				_pause_ticking()
+				_walk_to_position(initial_position, true, retreat_speed, true) # back away; face opposite of motion
+			_show_attack_face(2)
+			_face_camera_with_spin(head, 0.0)
+			_face_camera_with_spin(hands, 180.0)
+
+		1:
+			_pause_ticking()
+			_walk_to_position(initial_position, true, retreat_speed, true)
+			_show_attack_face(1)
+			_face_camera_with_spin(head, 0.0)
+		0:
+			_pause_ticking()
+			_walk_to_position(initial_position, true, retreat_speed, true)
+			_show_idle_face()
+			# Gently settle head toward a default orientation (avoid a pop)
+			_lerp_head_to_default(delta)
+
+	# Jumpscare proximity while player is already in JUMPSCARE
 	if player.current_state == player.JUMPSCARE and global_position.distance_to(player.global_position) < 0.8:
 		player.jumpscare(jumpscare_reference.global_position, jumpscare_reference.global_rotation_degrees, delta)
-		
-	if camera and visible and !pursuing_employee:
-		_update_hands(delta)
-		match aggression:
-			3:
-				if !visible_on_screen_notifier_3d.is_on_screen():
-					walk_to_position(player.global_position, false, pursuit_speed_3)
-					ticking_sound.stream_paused = false
-					if !ticking_sound.playing:
-						ticking_sound.play()
-					if global_position.distance_to(player.global_position) < 0.6:
-						player.jumpscare(jumpscare_reference.global_position, jumpscare_reference.global_rotation_degrees, delta)
-				else:
-					ticking_sound.stream_paused = true
-				hands.show()
-				eye_sprite.show()
-				gpu_particles_3d.show()
-				if aggression_3_screen_texture:
-					screen.texture = aggression_3_screen_texture
-				glow.material_override.albedo_color = aggression_3_glow_color
-				_face_camera_with_spin(head, 0)
-			2:
-				if !visible_on_screen_notifier_3d.is_on_screen():
-					walk_to_position(player.global_position, false, remap(player.anxiety, 0.5, 0.85, pursuit_speed_2_min, pursuit_speed_2_max))
-					ticking_sound.stream_paused = false
-					if !ticking_sound.playing:
-						ticking_sound.play()
-				else:
-					ticking_sound.stream_paused = true
-					walk_to_position(initial_position, true, retreat_speed, true)
-				hands.hide()
-				eye_sprite.show()
-				gpu_particles_3d.show()
-				if aggression_2_screen_texture:
-					screen.texture = aggression_2_screen_texture
-				glow.material_override.albedo_color = aggression_2_glow_color
-				_face_camera_with_spin(head, 0)
-			1:
-				hands.hide()
-				eye_sprite.hide()
-				gpu_particles_3d.show()
-				if aggression_1_screen_texture:
-					screen.texture = aggression_1_screen_texture
-				glow.material_override.albedo_color = aggression_1_glow_color
-				_face_camera_with_spin(head, 0)
-				walk_to_position(initial_position, true, retreat_speed, true)
-				ticking_sound.stream_paused = true
-			0:
-				hands.hide()
-				eye_sprite.hide()
-				gpu_particles_3d.hide()
-				head.rotation_degrees = Vector3(0.0, -180.0, 0.0)
-				if aggression_0_screen_texture:
-					screen.texture = aggression_0_screen_texture
-				glow.material_override.albedo_color = aggression_0_glow_color
-				walk_to_position(initial_position, true, retreat_speed, true)
-				ticking_sound.stream_paused = true
-	elif pursuing_employee:
-		if server_room.current_floor == pursuing_employee.worker_identity.stationed:
-			show()
-		else:
-			hide()
-		head.rotation_degrees = Vector3(0.0, -180.0, 0.0)
-		screen.texture = aggression_3_screen_texture
-		glow.material_override.albedo_color = aggression_3_glow_color
-		walk_to_position(pursuing_employee.global_position, true, pursuit_speed_3, false)
-		if global_position.distance_to(pursuing_employee.global_position) < 1.0:
-			pursuing_employee.global_position. y -= 100
-			pursuing_employee.worker_identity.status = 1
-			get_tree().current_scene.worker_terminated.emit(pursuing_employee.worker_identity)
-			pursuing_employee = null
-			global_position = initial_position
-			global_rotation_degrees = initial_rotation
 
-func walk_to_position(target_position : Vector3, snap_at_end : bool, speed : float = 3, walk_backwards : bool = false, min_distance : float = 0.06, target_rotation : Vector3 = initial_rotation):
-	if global_position.distance_to(target_position) > min_distance or snap_at_end == false:
-		var direction = Vector3()
+# --- Behavior helpers ---------------------------------------------------------
+
+func _compute_target_aggression() -> int:
+	if server_room and !server_room.player_on_floor:
+		hide()
+		return 0
+	else:
+		show()
+
+	if player.anxiety >= 0.85:
+		return 3
+	elif player.anxiety >= 0.5:
+		return 2
+	elif player.anxiety >= 0.2:
+		return 1
+	else:
+		return 0
+
+func _handle_employee_pursuit(delta: float) -> void:
+	if server_room.current_floor == pursuing_employee.worker_identity.stationed:
+		show()
+	else:
+		hide()
+
+	# fixed head for worker termination mode
+	_show_attack_face(3)
+
+	_walk_to_position(pursuing_employee.global_position, true, pursuit_speed_3, false)
+	if global_position.distance_to(pursuing_employee.global_position) < 1.0:
+		pursuing_employee.global_position.y -= 100.0
+		pursuing_employee.worker_identity.status = 1
+		get_tree().current_scene.worker_terminated.emit(pursuing_employee.worker_identity)
+		pursuing_employee = null
+		global_position = initial_position
+		# do not snap rotation here; let normal steering take over
+
+func _show_attack_face(level: int) -> void:
+	hands.show()
+	eye_sprite.show()
+	gpu_particles_3d.show()
+	match level:
+		3:
+			if aggression_3_screen_texture: screen.texture = aggression_3_screen_texture
+			glow.material_override.albedo_color = aggression_3_glow_color
+		2:
+			hands.hide() # per your original: hide hands for level 2
+			if aggression_2_screen_texture: screen.texture = aggression_2_screen_texture
+			glow.material_override.albedo_color = aggression_2_glow_color
+		1:
+			hands.hide()
+			eye_sprite.hide()
+			if aggression_1_screen_texture: screen.texture = aggression_1_screen_texture
+			glow.material_override.albedo_color = aggression_1_glow_color
+
+func _show_idle_face() -> void:
+	hands.hide()
+	eye_sprite.hide()
+	gpu_particles_3d.hide()
+	if aggression_0_screen_texture:
+		screen.texture = aggression_0_screen_texture
+	glow.material_override.albedo_color = aggression_0_glow_color
+
+func _start_ticking() -> void:
+	ticking_sound.stream_paused = false
+	if !ticking_sound.playing:
+		ticking_sound.play()
+
+func _pause_ticking() -> void:
+	ticking_sound.stream_paused = true
+
+# --- Navigation & steering ----------------------------------------------------
+
+func _walk_to_position(target_position : Vector3, snap_at_end : bool, speed : float = 3.0, walk_backwards : bool = false, min_distance : float = 0.06) -> bool:
+	# Retarget nav only when it changes significantly (reduces path flapping)
+	if last_nav_target == Vector3.INF or last_nav_target.distance_to(target_position) > NAV_RETARGET_EPS:
 		navigation.target_position = target_position
-		direction = navigation.get_next_path_position() - global_position
-		direction = direction.normalized()
-		velocity = direction * speed
-		move_and_slide()
-		if walk_backwards:
-			rotation.y = lerp_angle(rotation.y, atan2(velocity.x,velocity.z) + (PI), .1)
+		last_nav_target = target_position
+
+	var dist = global_position.distance_to(target_position)
+
+	if dist > min_distance or snap_at_end == false:
+		var next = navigation.get_next_path_position()
+		var dir = (next - global_position)
+		if dir.length() > 0.001:
+			dir = dir.normalized()
 		else:
-			rotation.y = lerp_angle(rotation.y, atan2(velocity.x,velocity.z), .1)
+			dir = Vector3.ZERO
+
+		velocity = dir * speed
+		move_and_slide()
+
+		# Yaw only if we are actually moving (prevents atan2(0,0) thrash)
+		if velocity.length() > SPEED_EPS:
+			var yaw = atan2(velocity.x, velocity.z)
+			if walk_backwards:
+				yaw += PI
+			rotation.y = lerp_angle(rotation.y, yaw, 0.1)
 		return false
 	else:
+		# Arrived: gently finish translating but DO NOT alter yaw here
 		global_position = global_position.move_toward(target_position, get_physics_process_delta_time() * speed)
-		global_rotation_degrees = global_rotation_degrees.move_toward(target_rotation, get_physics_process_delta_time() * 180)
+		velocity = Vector3.ZERO
 		return true
-	
-func _face_camera_with_spin(node: Node3D, spin_degrees: float) -> void:
-	var to_camera = (camera.global_transform.origin - node.global_transform.origin).normalized()
-	node.look_at(camera.global_transform.origin, Vector3.UP)
 
-	var spin_radians = deg_to_rad(spin_degrees)
-	var spin_basis = Basis(to_camera, spin_radians)
-	node.global_transform.basis = spin_basis * node.global_transform.basis
+# --- Head look-at with safe spin ---------------------------------------------
+
+func _face_camera_with_spin(node: Node3D, spin_degrees: float) -> void:
+	if node == null or camera == null:
+		return
+
+	var to_cam: Vector3 = camera.global_transform.origin - node.global_transform.origin
+	if to_cam.length_squared() < 1e-8:
+		return
+
+	var dir := to_cam.normalized()
+
+	# pick a safe up: project UP onto the plane perpendicular to dir, with fallback
+	var up := Vector3.UP
+	var up_proj := up - dir * up.dot(dir) # remove component along dir
+	if up_proj.length_squared() < 1e-6:
+		var alt: Vector3
+		if abs(dir.dot(Vector3.FORWARD)) < 0.999:
+			alt = Vector3.FORWARD
+		else:
+			alt = Vector3.RIGHT
+		up_proj = alt - dir * alt.dot(dir)
+	up_proj = up_proj.normalized()
+
+	# Preserve scale across look_at (Godot normalizes the basis)
+	var saved_scale := node.scale
+	node.look_at(camera.global_transform.origin, up_proj)
+	node.scale = saved_scale
+
+	# apply spin around the view axis (world-space 'dir')
+	var spin_radians := deg_to_rad(spin_degrees)
+	if abs(spin_radians) > 1e-6:
+		var spin_basis := Basis(dir, spin_radians)
+		node.global_transform.basis = spin_basis * node.global_transform.basis
+
+func _lerp_head_to_default(delta: float) -> void:
+	# Ease head back to a neutral facing without popping
+	var target = Vector3(0.0, -PI, 0.0) # ~(-180 deg yaw)
+	var current = head.rotation
+	head.rotation = Vector3(
+		lerp(current.x, target.x, 5.0 * delta),
+		lerp_angle(current.y, target.y, 5.0 * delta),
+		lerp(current.z, target.z, 5.0 * delta)
+	)
+
+# --- Hands -------------------------------------------------------------------
 
 func _init_hands():
 	if randf() > 0.5:
@@ -215,7 +350,7 @@ func _init_hands():
 	_reset_left_hand_interval()
 
 func _update_hands(delta: float) -> void:
-	# Rotate hands
+	# Rotate hands to face camera
 	_face_camera_with_spin(right_hand, right_hand_spin_degrees)
 	_face_camera_with_spin(left_hand, left_hand_spin_degrees)
 
@@ -245,6 +380,8 @@ func _reset_right_hand_interval():
 
 func _reset_left_hand_interval():
 	left_hand_interval = randf_range(0.2, 0.5)
+
+# --- Wheels ------------------------------------------------------------------
 
 func _update_wheel_spin(delta: float, forward_speed: float, angular_velocity_y: float) -> void:
 	var axle_width = 0.5  # meters between wheels

@@ -99,6 +99,7 @@ grow_vertical = 2
 mouse_filter = 2
 
 [node name="LockScreen" parent="." instance=ExtResource("1_tuurg")]
+visible = false
 layout_mode = 1
 
 [node name="Panel" type="PanelContainer" parent="."]

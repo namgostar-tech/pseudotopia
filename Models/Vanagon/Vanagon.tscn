@@ -1,0 +1,28 @@
+[gd_scene load_steps=7 format=3 uid="uid://csgrc6ws87vf0"]
+
+[ext_resource type="Texture2D" uid="uid://dcnfmhqhmdeqh" path="res://Models/Vanagon/Vanagon.png" id="1_iggpw"]
+[ext_resource type="ArrayMesh" uid="uid://b4medifocdype" path="res://Models/Vanagon/Vanagon.obj" id="2_nmka6"]
+[ext_resource type="Texture2D" uid="uid://deh1mkxe5coc6" path="res://Models/Vanagon/VanagonWheels.png" id="3_1bcnx"]
+[ext_resource type="ArrayMesh" uid="uid://cjwn6c8lyxqrx" path="res://Models/Vanagon/VanagonWheels.obj" id="4_if7x0"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1bcnx"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("1_iggpw")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yphf7"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("3_1bcnx")
+texture_filter = 0
+
+[node name="Vanagon" type="StaticBody3D"]
+
+[node name="Vanagon" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_1bcnx")
+mesh = ExtResource("2_nmka6")
+
+[node name="VanagonWheels" type="MeshInstance3D" parent="."]
+material_override = SubResource("StandardMaterial3D_yphf7")
+mesh = ExtResource("4_if7x0")

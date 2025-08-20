@@ -22,6 +22,7 @@ var game_time_between_tasks : float = 0.0
 var instances_between_tasks : int = 0
 var in_between_tasks : bool = false
 var passive_anxiety = 0.00001
+var floors_disabled : Array = [0]
 
 func _ready():
 	TaskManager.clear_tasks()
@@ -126,8 +127,8 @@ func save_data(dict_arg : Dictionary = {}):
 		save_dictionary[key] = dict_arg[key]
 	Global.carry_over_data = {
 		"game_time" : get_tree().current_scene.game_time,
-		"player_inventory" : get_tree().current_scene.player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.save_inv_array(),
-		"player_balance" : get_tree().current_scene.player.balance
+		"player_inventory" : player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.save_inv_array(),
+		"player_balance" : player.balance
 	}
 	print("I just saved the following save dictionary: " + str(save_dictionary))
 	file.store_var(save_dictionary)
@@ -218,13 +219,13 @@ func load_data(load_from_path):
 		#		new_drop.angular_velocity = drop_dict["angular_velocity"]
 		#		get_tree().root.add_child(new_drop)
 
-	if Global.carry_over_data.has("game_time"):
-		game_time = Global.carry_over_data["game_time"]
-
-	if Global.carry_over_data.has("player_inventory"):
-		player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.load_inv_array(Global.carry_over_data["player_inventory"])
-
-	if Global.carry_over_data.has("player_balance"):
-		player.balance = Global.carry_over_data["player_balance"]
+	#if Global.carry_over_data.has("game_time"):
+		#game_time = Global.carry_over_data["game_time"]
+#
+	#if Global.carry_over_data.has("player_inventory"):
+		#player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.load_inv_array(Global.carry_over_data["player_inventory"])
+#
+	#if Global.carry_over_data.has("player_balance"):
+		#player.balance = Global.carry_over_data["player_balance"]
 
 	ready_to_save = true

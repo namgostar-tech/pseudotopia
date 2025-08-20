@@ -1,0 +1,1147 @@
+[gd_scene load_steps=30 format=3 uid="uid://cwmuj7qlpnrco"]
+
+[ext_resource type="Script" uid="uid://dae0hb55gypmn" path="res://Models/Catwalk/catwalk_tuesday.gd" id="1_inavx"]
+[ext_resource type="PackedScene" uid="uid://b32u56wkcqspr" path="res://Entities/Sentinel/Sentinel.tscn" id="2_cxbjp"]
+[ext_resource type="PackedScene" uid="uid://dqq8b2digcyld" path="res://Models/Catwalk/2x2.tscn" id="3_gdha2"]
+[ext_resource type="PackedScene" uid="uid://dxliosypxg2oa" path="res://Models/Catwalk/2x2empty.tscn" id="4_g64vv"]
+[ext_resource type="PackedScene" uid="uid://b71wiqqxmgjjw" path="res://Models/Catwalk/2x2corner.tscn" id="5_g4rbx"]
+[ext_resource type="PackedScene" uid="uid://b7ibv4yu2vcte" path="res://Models/Catwalk/2x2lookout.tscn" id="6_873rd"]
+[ext_resource type="PackedScene" uid="uid://bl7tsgilsfw7u" path="res://Models/Catwalk/2x2single.tscn" id="7_d6fce"]
+[ext_resource type="PackedScene" uid="uid://csap5cqqwv41j" path="res://Models/IndustrialLight/IndustrialLight.tscn" id="8_gvpfv"]
+[ext_resource type="Texture2D" uid="uid://0eosjb6inbb1" path="res://Models/Pipes/Pipe.png" id="9_fytkj"]
+[ext_resource type="Texture2D" uid="uid://d1vrkjndvs1rf" path="res://Scenes/DataCenter/DataCenter.png" id="10_4hcxc"]
+[ext_resource type="ArrayMesh" uid="uid://bqluflb7b6pd8" path="res://Scenes/DataCenter/BasementElevatorContainer.obj" id="11_pphaj"]
+[ext_resource type="PackedScene" uid="uid://bb02271t5p7k2" path="res://Models/Pipes/SmokeStack.tscn" id="12_le54e"]
+[ext_resource type="ArrayMesh" uid="uid://dhphcnrid35f5" path="res://Models/Pipes/Pipe.obj" id="13_pcqd3"]
+[ext_resource type="ArrayMesh" uid="uid://c0xqx06txgtc4" path="res://Models/Pipes/ElbowPipe.obj" id="14_svmc5"]
+[ext_resource type="PackedScene" uid="uid://d1wjkqhobrs8k" path="res://Models/Cone/Cone.tscn" id="15_1gnj3"]
+[ext_resource type="Resource" uid="uid://bhmc4ns831lka" path="res://Inventory/Items/Cone.tres" id="16_p33b5"]
+[ext_resource type="PackedScene" uid="uid://co6u3kbsxpbny" path="res://Models/CardboardBox/CardboardBox.tscn" id="17_cfxo5"]
+[ext_resource type="Resource" uid="uid://bc0q8vmri74ps" path="res://Inventory/Items/CardboardBox.tres" id="18_fisly"]
+[ext_resource type="Texture2D" uid="uid://ph41pqytdp34" path="res://Models/ConcretePillar/ConcretePillar.png" id="19_0n1c3"]
+[ext_resource type="ArrayMesh" uid="uid://bv5py876u1nda" path="res://Models/ConcretePillar/ConcretePillar.obj" id="20_388eg"]
+[ext_resource type="PackedScene" uid="uid://dy3ot63vrbul5" path="res://Models/lever.tscn" id="21_cp5at"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_agdk6"]
+cull_mode = 1
+shading_mode = 0
+albedo_color = Color(0, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_caara"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wm1in"]
+albedo_texture = ExtResource("9_fytkj")
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_8wpex"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("10_4hcxc")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gvdfb"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("9_fytkj")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_deid3"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("9_fytkj")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5lumj"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("19_0n1c3")
+texture_filter = 0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_inavx"]
+size = Vector3(36.4435, 14.0552, 57.0773)
+
+[node name="CatwalkTuesday" type="Node3D" node_paths=PackedStringArray("economy_lever")]
+script = ExtResource("1_inavx")
+economy_lever = NodePath("Lever")
+
+[node name="Sentinel2" parent="." instance=ExtResource("2_cxbjp")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 8.06937, -0.00304753, -1.98559)
+screen_off = true
+pursuit_speed_2_min = 0.3
+pursuit_speed_2_max = 2.0
+pursuit_speed_3 = 5.0
+retreat_speed = 0.8
+
+[node name="Sentinel3" parent="." instance=ExtResource("2_cxbjp")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 8.06937, -0.00304753, 1.96986)
+screen_off = true
+pursuit_speed_2_min = 0.3
+pursuit_speed_2_max = 2.0
+pursuit_speed_3 = 5.0
+retreat_speed = 0.8
+
+[node name="Catwalk" type="Node3D" parent="."]
+
+[node name="2x2" parent="Catwalk" instance=ExtResource("3_gdha2")]
+
+[node name="2x3" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 0, 0)
+
+[node name="2x4" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 0)
+
+[node name="2x5" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 0)
+
+[node name="2x6" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 0)
+
+[node name="2x2empty" parent="Catwalk" instance=ExtResource("4_g64vv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 0)
+
+[node name="2x2empty2" parent="Catwalk" instance=ExtResource("4_g64vv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 0)
+
+[node name="2x2empty3" parent="Catwalk" instance=ExtResource("4_g64vv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 2)
+
+[node name="2x2empty6" parent="Catwalk" instance=ExtResource("4_g64vv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 0)
+
+[node name="2x2corner" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 4, 0, -2)
+
+[node name="2x2corner2" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, 2)
+
+[node name="2x2corner3" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 8, 0, 2)
+
+[node name="2x2corner4" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 8, 0, -2)
+
+[node name="2x2lookout" parent="Catwalk" instance=ExtResource("6_873rd")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 0)
+
+[node name="2x2empty4" parent="Catwalk" instance=ExtResource("4_g64vv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -2)
+
+[node name="2x7" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6, 0, -4)
+
+[node name="2x8" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6, 0, -6)
+
+[node name="2x9" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6, 0, -8)
+
+[node name="2x19" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6, 0, 4)
+
+[node name="2x20" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 8)
+
+[node name="2x21" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 8)
+
+[node name="2x23" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 8)
+
+[node name="2x22" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(0.998014, 0, 0.0629995, 0.000768566, 0.999926, -0.0121753, -0.0629949, 0.0121995, 0.997939, 13, 0, 8)
+
+[node name="2x2corner5" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 6, 0, -10)
+
+[node name="2x2corner7" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(0.98104, 0, -0.193806, 0, 1, 0, 0.193806, 0, 0.98104, 5.695, 0, 7.64174)
+
+[node name="2x2corner6" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 12, 0, -18)
+
+[node name="2x11" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -10)
+
+[node name="2x24" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(0.998656, 0.0252348, 0.0452788, -0.0252089, 0.999682, -0.00114297, -0.0452932, 0, 0.998974, 14.8074, 0, -10)
+
+[node name="2x26" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, -10)
+
+[node name="2x27" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -10)
+
+[node name="2x12" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 12, 0, -12)
+
+[node name="2x14" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 12, 0, -16)
+
+[node name="2x15" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -18)
+
+[node name="2x2single" parent="Catwalk" instance=ExtResource("7_d6fce")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10, 0, -18)
+
+[node name="2x2single2" parent="Catwalk" instance=ExtResource("7_d6fce")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 12, 0, -10)
+
+[node name="2x2single3" parent="Catwalk" instance=ExtResource("7_d6fce")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 22, 0, -10)
+
+[node name="2x28" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10, 0, -22)
+
+[node name="2x29" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 4, 0, -20)
+
+[node name="2x30" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 4, 0, -22)
+
+[node name="2x31" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -24)
+
+[node name="2x32" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, -24)
+
+[node name="2x2corner8" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0, -18)
+
+[node name="2x2corner9" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 4, 0, -24)
+
+[node name="2x2corner10" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 10, 0, -24)
+
+[node name="2x2corner11" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 26, 0, -10)
+
+[node name="2x33" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 22, 0, -12)
+
+[node name="2x50" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 22, 0, -14)
+
+[node name="2x34" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 26, 0, -12)
+
+[node name="2x49" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 26, 0, -14)
+
+[node name="2x2corner12" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 18, 0, 8)
+
+[node name="2x36" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 18, 0, 12)
+
+[node name="2x37" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 18, 0, 14)
+
+[node name="2x45" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6, 0, 20)
+
+[node name="2x46" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6, 0, 22)
+
+[node name="2x47" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6, 0, 24)
+
+[node name="2x48" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6, 0, 26)
+
+[node name="2x2corner13" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 16)
+
+[node name="2x38" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 16)
+
+[node name="2x2corner14" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 22, 0, 16)
+
+[node name="2x39" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(2.98023e-08, 0, 1, 0, 1, 0, -1, 0, 2.98023e-08, 22, 0, 18)
+
+[node name="2x2corner15" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 22, 0, 20)
+
+[node name="2x40" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 20)
+
+[node name="2x41" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 20)
+
+[node name="2x42" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 18)
+
+[node name="2x43" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, 18)
+
+[node name="2x44" parent="Catwalk" instance=ExtResource("3_gdha2")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, 18)
+
+[node name="2x2corner16" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, 20)
+
+[node name="2x2corner17" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 14, 0, 18)
+
+[node name="2x2corner18" parent="Catwalk" instance=ExtResource("5_g4rbx")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 6, 0, 18)
+
+[node name="Lights" type="Node3D" parent="."]
+
+[node name="IndustrialLight" parent="Lights" instance=ExtResource("8_gvpfv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 3.5, 0)
+range = 12.0
+flicker_factor = 0.1
+max_bright = 0.5
+
+[node name="IndustrialLight2" parent="Lights" instance=ExtResource("8_gvpfv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 3.5, -10)
+range = 12.0
+flicker_factor = 0.1
+max_bright = 0.5
+
+[node name="IndustrialLight3" parent="Lights" instance=ExtResource("8_gvpfv")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 3.5, -21)
+range = 12.0
+flicker_factor = 0.1
+max_bright = 0.5
+
+[node name="IndustrialLight5" parent="Lights" instance=ExtResource("8_gvpfv")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 22.7999, 3.5, 18)
+range = 12.0
+flicker_factor = 0.1
+max_bright = 0.5
+
+[node name="IndustrialLight4" parent="Lights" instance=ExtResource("8_gvpfv")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 26, 3.5, -11)
+range = 12.0
+flicker_factor = 0.1
+max_bright = 0.5
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(36.5055, 0, 0, 0, 13.4978, 0, 0, 0, 57.1375, 13.01, 0, 0)
+material_override = SubResource("StandardMaterial3D_agdk6")
+mesh = SubResource("BoxMesh_caara")
+surface_material_override/0 = SubResource("StandardMaterial3D_wm1in")
+
+[node name="BasementElevatorContainer" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.36257, 1.8, -0.00928187)
+material_override = SubResource("StandardMaterial3D_8wpex")
+mesh = ExtResource("11_pphaj")
+
+[node name="SmokeStacks" type="Node3D" parent="."]
+
+[node name="SmokeStack" parent="SmokeStacks" instance=ExtResource("12_le54e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.39352, 0, -14.2626)
+
+[node name="SmokeStack2" parent="SmokeStacks" instance=ExtResource("12_le54e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.3935, 0, -14.2626)
+
+[node name="SmokeStack3" parent="SmokeStacks" instance=ExtResource("12_le54e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.3935, 0, -14.2626)
+
+[node name="SmokeStack4" parent="SmokeStacks" instance=ExtResource("12_le54e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3935, 0, -14.2626)
+
+[node name="SmokeStack5" parent="SmokeStacks" instance=ExtResource("12_le54e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18.3935, 0, -5.26262)
+
+[node name="SmokeStack7" parent="SmokeStacks" instance=ExtResource("12_le54e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.3935, 0, -5.26262)
+
+[node name="SmokeStack8" parent="SmokeStacks" instance=ExtResource("12_le54e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3935, 0, 4.73738)
+
+[node name="SmokeStack9" parent="SmokeStacks" instance=ExtResource("12_le54e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 21.3935, 0, 4.73738)
+
+[node name="SmokeStack10" parent="SmokeStacks" instance=ExtResource("12_le54e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10.3935, 0, 13.7374)
+
+[node name="Pipes" type="Node3D" parent="."]
+
+[node name="Pipe" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 1, 6, -3)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe2" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -3, 6, -3)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe3" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 5, 6, -3)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe11" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 5.6, 6, -12.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe37" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 25.1786, 6, -8.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe38" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 29.1786, 6, -8.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe39" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 33.1786, 6, -8.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe40" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 37.1786, 6, -8.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe12" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 1.6, 6, -12.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe4" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 9, 6, -3)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe8" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(-4.37114e-08, 1, 0, -0.866025, -3.78552e-08, -0.5, -0.5, -2.18557e-08, 0.866025, 18.4, 6, 2.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe35" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(0.5, -2.18557e-08, -0.866025, -0.866025, -3.78552e-08, -0.5, -2.18557e-08, 1, -3.78552e-08, 21.7797, 6, -1)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe36" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(0.5, -2.18557e-08, -0.866025, -0.866025, -3.78552e-08, -0.5, -2.18557e-08, 1, -3.78552e-08, 21.7797, 6, -5)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe5" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 12.4, 6, 0.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe6" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 12.4, 6, 4.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe9" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 9, 6, -9)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe10" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 9, 6.016, -5)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe13" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, -1.8, 6.016, -15.8)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe14" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, -1.8, 6.016, -19.8)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe15" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, -1.8, 6.016, -23.8)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe16" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, -1.8, 6.016, -27.8)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe17" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, -1.8, 6.016, -30.8)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe7" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, 4.37114e-08, 8.74228e-08, 1, -1, -4.37114e-08, 4.37114e-08, 14.4, 5.99564, 2.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../..")
+
+[node name="ElbowPipe" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, 11, 6, -3)
+material_override = SubResource("StandardMaterial3D_deid3")
+mesh = ExtResource("14_svmc5")
+skeleton = NodePath("../..")
+
+[node name="ElbowPipe8" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 1.74846e-07, 7.64274e-15, 0, -4.37114e-08, 1, 1.74846e-07, -1, -4.37114e-08, 21.7826, 6, -7)
+material_override = SubResource("StandardMaterial3D_deid3")
+mesh = ExtResource("14_svmc5")
+skeleton = NodePath("../..")
+
+[node name="ElbowPipe7" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(-1, -8.74228e-08, -3.82137e-15, 0, -4.37114e-08, 1, -8.74228e-08, 1, 4.37114e-08, 21.7808, 6, 0.990397)
+material_override = SubResource("StandardMaterial3D_deid3")
+mesh = ExtResource("14_svmc5")
+skeleton = NodePath("../..")
+
+[node name="ElbowPipe2" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, 7.6, 6, -12.4)
+material_override = SubResource("StandardMaterial3D_deid3")
+mesh = ExtResource("14_svmc5")
+skeleton = NodePath("../..")
+
+[node name="ElbowPipe3" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1.31134e-07, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, -1.31134e-07, -5.73206e-15, -0.4, 6, -12.4)
+material_override = SubResource("StandardMaterial3D_deid3")
+mesh = ExtResource("14_svmc5")
+skeleton = NodePath("../..")
+
+[node name="Pipe18" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 12.3969, 6, 12.3417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe19" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 12.3969, 6, 8.34171)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe20" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 12.3969, 6, 16.3417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe21" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 21.7969, 6, 16.9417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe22" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 21.7969, 6, 12.9417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe23" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 12.3969, 6, 20.3417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe24" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(0.5, -2.18557e-08, -0.866025, -0.866025, -3.78552e-08, -0.5, -2.18557e-08, 1, -3.78552e-08, 6.99692, 6, 29.7417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe25" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 8.99692, 6, 23.7417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe26" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 4.99692, 6, 23.7417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe27" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 18.3969, 6, 20.3417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe28" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 14.3969, 6.016, 20.3417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe29" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 25.1969, 6.016, 9.54171)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe30" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 29.1969, 6.016, 9.54171)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe31" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 33.1969, 6.016, 9.54171)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe32" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 37.1969, 6.016, 9.54171)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe33" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 40.1969, 6.016, 9.54171)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe34" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 8.74228e-08, -4.37114e-08, 4.37114e-08, 8.74228e-08, 1, 8.74228e-08, -1, 8.74228e-08, 6.99692, 5.99564, 25.7417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../..")
+
+[node name="ElbowPipe4" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(-1, -8.74228e-08, -3.82137e-15, 0, -4.37114e-08, 1, -8.74228e-08, 1, 4.37114e-08, 12.3969, 6, 22.3417)
+material_override = SubResource("StandardMaterial3D_deid3")
+mesh = ExtResource("14_svmc5")
+skeleton = NodePath("../..")
+
+[node name="ElbowPipe5" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(-1, -8.74228e-08, -3.82137e-15, 0, -4.37114e-08, 1, -8.74228e-08, 1, 4.37114e-08, 21.7969, 6, 18.9417)
+material_override = SubResource("StandardMaterial3D_deid3")
+mesh = ExtResource("14_svmc5")
+skeleton = NodePath("../..")
+
+[node name="ElbowPipe6" type="MeshInstance3D" parent="Pipes"]
+transform = Transform3D(1, 1.74846e-07, 7.64274e-15, 0, -4.37114e-08, 1, 1.74846e-07, -1, -4.37114e-08, 21.7969, 6, 10.9417)
+material_override = SubResource("StandardMaterial3D_deid3")
+mesh = ExtResource("14_svmc5")
+skeleton = NodePath("../..")
+
+[node name="Pipes2" type="Node3D" parent="."]
+transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 23.2166, -9.14101, 3.83685)
+
+[node name="Pipe" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 1, 6, -3)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe2" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, -3, 6, -3)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe3" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 5, 6, -3)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe11" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 5.6, 6, -12.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe37" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 25.1786, 6, -8.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe38" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 29.1786, 6, -8.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe39" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 33.1786, 6, -8.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe40" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 37.1786, 6, -8.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe12" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 1.6, 6, -12.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe4" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-4.37114e-08, 1, 0, -1, -4.37114e-08, 0, 0, 0, 1, 9, 6, -3)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe8" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-4.37114e-08, 1, 0, -0.866025, -3.78552e-08, -0.5, -0.5, -2.18557e-08, 0.866025, 18.4, 6, 2.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe35" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(0.5, -2.18557e-08, -0.866025, -0.866025, -3.78552e-08, -0.5, -2.18557e-08, 1, -3.78552e-08, 21.7797, 6, -1)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe36" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(0.5, -2.18557e-08, -0.866025, -0.866025, -3.78552e-08, -0.5, -2.18557e-08, 1, -3.78552e-08, 21.7797, 6, -5)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe5" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 12.4, 6, 0.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe6" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 12.4, 6, 4.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe9" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 9, 6, -9)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe10" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 9, 6.016, -5)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe13" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, -1.8, 6.016, -15.8)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe14" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, -1.8, 6.016, -19.8)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe15" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, -1.8, 6.016, -23.8)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe16" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, -1.8, 6.016, -27.8)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe17" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, -1.8, 6.016, -30.8)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe7" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, 4.37114e-08, 8.74228e-08, 1, -1, -4.37114e-08, 4.37114e-08, 14.4, 5.99564, 2.4)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../..")
+
+[node name="ElbowPipe" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, 11, 6, -3)
+material_override = SubResource("StandardMaterial3D_deid3")
+mesh = ExtResource("14_svmc5")
+skeleton = NodePath("../..")
+
+[node name="ElbowPipe8" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1, 1.74846e-07, 7.64274e-15, 0, -4.37114e-08, 1, 1.74846e-07, -1, -4.37114e-08, 21.7826, 6, -7)
+material_override = SubResource("StandardMaterial3D_deid3")
+mesh = ExtResource("14_svmc5")
+skeleton = NodePath("../..")
+
+[node name="ElbowPipe7" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-1, -8.74228e-08, -3.82137e-15, 0, -4.37114e-08, 1, -8.74228e-08, 1, 4.37114e-08, 21.7808, 6, 0.990397)
+material_override = SubResource("StandardMaterial3D_deid3")
+mesh = ExtResource("14_svmc5")
+skeleton = NodePath("../..")
+
+[node name="ElbowPipe2" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-4.37114e-08, 1, 4.37114e-08, 0, -4.37114e-08, 1, 1, 4.37114e-08, 1.91069e-15, 7.6, 6, -12.4)
+material_override = SubResource("StandardMaterial3D_deid3")
+mesh = ExtResource("14_svmc5")
+skeleton = NodePath("../..")
+
+[node name="ElbowPipe3" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1.31134e-07, -1, -4.37114e-08, 0, -4.37114e-08, 1, -1, -1.31134e-07, -5.73206e-15, -0.4, 6, -12.4)
+material_override = SubResource("StandardMaterial3D_deid3")
+mesh = ExtResource("14_svmc5")
+skeleton = NodePath("../..")
+
+[node name="Pipe18" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 12.3969, 6, 12.3417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe19" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 12.3969, 6, 8.34171)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe20" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 12.3969, 6, 16.3417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe21" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 21.7969, 6, 16.9417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe22" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 21.7969, 6, 12.9417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe23" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1.91069e-15, -4.37114e-08, -1, -1, -4.37114e-08, 0, -4.37114e-08, 1, -4.37114e-08, 12.3969, 6, 20.3417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe24" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(0.5, -2.18557e-08, -0.866025, -0.866025, -3.78552e-08, -0.5, -2.18557e-08, 1, -3.78552e-08, 6.99692, 6, 29.7417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe25" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 8.99692, 6, 23.7417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe26" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 4.99692, 6, 23.7417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe41" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-1, -2.59436e-14, -8.74228e-08, -1.06581e-14, 1, -1.74846e-07, 8.74228e-08, -1.74846e-07, -1, 3.60925, 6, 19.5328)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe44" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-1, -2.59436e-14, -8.74228e-08, -1.06581e-14, 1, -1.74846e-07, 8.74228e-08, -1.74846e-07, -1, 3.60925, 2, 19.5328)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe42" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-1, -2.59436e-14, -8.74228e-08, -1.06581e-14, 1, -1.74846e-07, 8.74228e-08, -1.74846e-07, -1, 3.60925, 10, 19.5328)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe43" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-1, -2.59436e-14, -8.74228e-08, -1.06581e-14, 1, -1.74846e-07, 8.74228e-08, -1.74846e-07, -1, 3.60925, 14, 19.5328)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe45" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-1, -2.59436e-14, -8.74228e-08, -1.06581e-14, 1, -1.74846e-07, 8.74228e-08, -1.74846e-07, -1, -5.24418, 6, 19.5328)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe46" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-1, -2.59436e-14, -8.74228e-08, -1.06581e-14, 1, -1.74846e-07, 8.74228e-08, -1.74846e-07, -1, -5.24418, 2, 19.5328)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe47" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-1, -2.59436e-14, -8.74228e-08, -1.06581e-14, 1, -1.74846e-07, 8.74228e-08, -1.74846e-07, -1, -5.24418, 10, 19.5328)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe48" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-1, -2.59436e-14, -8.74228e-08, -1.06581e-14, 1, -1.74846e-07, 8.74228e-08, -1.74846e-07, -1, -5.24418, 14, 19.5328)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe27" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 18.3969, 6, 20.3417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe28" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 14.3969, 6.016, 20.3417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe29" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 25.1969, 6.016, 9.54171)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe30" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 29.1969, 6.016, 9.54171)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe31" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 33.1969, 6.016, 9.54171)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe32" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 37.1969, 6.016, 9.54171)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe33" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(4.37114e-08, -1, 8.74228e-08, -1, -4.37114e-08, 0, 3.82137e-15, -8.74228e-08, -1, 40.1969, 6.016, 9.54171)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkTuesday")
+
+[node name="Pipe34" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1, 8.74228e-08, -4.37114e-08, 4.37114e-08, 8.74228e-08, 1, 8.74228e-08, -1, 8.74228e-08, 6.99692, 5.99564, 25.7417)
+material_override = SubResource("StandardMaterial3D_gvdfb")
+mesh = ExtResource("13_pcqd3")
+skeleton = NodePath("../..")
+
+[node name="ElbowPipe4" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-1, -8.74228e-08, -3.82137e-15, 0, -4.37114e-08, 1, -8.74228e-08, 1, 4.37114e-08, 12.3969, 6, 22.3417)
+material_override = SubResource("StandardMaterial3D_deid3")
+mesh = ExtResource("14_svmc5")
+skeleton = NodePath("../..")
+
+[node name="ElbowPipe5" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(-1, -8.74228e-08, -3.82137e-15, 0, -4.37114e-08, 1, -8.74228e-08, 1, 4.37114e-08, 21.7969, 6, 18.9417)
+material_override = SubResource("StandardMaterial3D_deid3")
+mesh = ExtResource("14_svmc5")
+skeleton = NodePath("../..")
+
+[node name="ElbowPipe6" type="MeshInstance3D" parent="Pipes2"]
+transform = Transform3D(1, 1.74846e-07, 7.64274e-15, 0, -4.37114e-08, 1, 1.74846e-07, -1, -4.37114e-08, 21.7969, 6, 10.9417)
+material_override = SubResource("StandardMaterial3D_deid3")
+mesh = ExtResource("14_svmc5")
+skeleton = NodePath("../..")
+
+[node name="Drops" type="Node3D" parent="."]
+
+[node name="Cone" parent="Drops" instance=ExtResource("15_1gnj3")]
+transform = Transform3D(0.920109, 0, 0.391663, 0, 1, 0, -0.391663, 0, 0.920109, 25.5041, 0.3043, -14.2539)
+item = ExtResource("16_p33b5")
+quantity = 1
+
+[node name="Cone2" parent="Drops" instance=ExtResource("15_1gnj3")]
+transform = Transform3D(0.96681, 0, -0.255496, 0, 1, 0, 0.255496, 0, 0.96681, 25.9704, 0.3043, -14.5173)
+item = ExtResource("16_p33b5")
+quantity = 1
+
+[node name="Cone3" parent="Drops" instance=ExtResource("15_1gnj3")]
+transform = Transform3D(0.981684, 0, 0.190518, 0, 1, 0, -0.190518, 0, 0.981684, 25.5655, 0.3043, -9.38488)
+item = ExtResource("16_p33b5")
+quantity = 1
+
+[node name="Cone4" parent="Drops" instance=ExtResource("15_1gnj3")]
+transform = Transform3D(0.952481, 0, 0.304598, 0, 1, 0, -0.304598, 0, 0.952481, 22.6552, 0.3043, -10.6604)
+item = ExtResource("16_p33b5")
+quantity = 1
+
+[node name="Cone9" parent="Drops" instance=ExtResource("15_1gnj3")]
+transform = Transform3D(0.887799, 0, -0.460231, 0, 1, 0, 0.460231, 0, 0.887799, 12.7316, 0.3043, -10.5007)
+item = ExtResource("16_p33b5")
+quantity = 1
+
+[node name="Cone11" parent="Drops" instance=ExtResource("15_1gnj3")]
+transform = Transform3D(0.963252, 0, -0.268601, 0, 1, 0, 0.268601, 0, 0.963252, 11.3184, 0.3043, -11.3705)
+item = ExtResource("16_p33b5")
+quantity = 1
+
+[node name="Cone14" parent="Drops" instance=ExtResource("15_1gnj3")]
+transform = Transform3D(0.952481, 0, 0.304598, 0, 1, 0, -0.304598, 0, 0.952481, 6.78949, 0.3043, -9.95737)
+item = ExtResource("16_p33b5")
+quantity = 1
+
+[node name="Cone17" parent="Drops" instance=ExtResource("15_1gnj3")]
+transform = Transform3D(0.952481, 0, 0.304598, 0, 1, 0, -0.304598, 0, 0.952481, 6.54813, 0.3043, 4.53252)
+item = ExtResource("16_p33b5")
+quantity = 1
+
+[node name="Cone18" parent="Drops" instance=ExtResource("15_1gnj3")]
+transform = Transform3D(0.952481, 0, 0.304598, 0, 1, 0, -0.304598, 0, 0.952481, 5.49407, 0.3043, 7.251)
+item = ExtResource("16_p33b5")
+quantity = 1
+
+[node name="Cone15" parent="Drops" instance=ExtResource("15_1gnj3")]
+transform = Transform3D(0.990641, 0, -0.136494, 0, 1, 0, 0.136494, 0, 0.990641, 14.1339, 0.3043, -9.63416)
+item = ExtResource("16_p33b5")
+quantity = 1
+
+[node name="Cone16" parent="Drops" instance=ExtResource("15_1gnj3")]
+transform = Transform3D(0.997233, 0, -0.074335, 0, 1, 0, 0.074335, 0, 0.997233, 15.3628, 0.3043, -10.5987)
+item = ExtResource("16_p33b5")
+quantity = 1
+
+[node name="Cone10" parent="Drops" instance=ExtResource("15_1gnj3")]
+transform = Transform3D(0.982222, 0, 0.187724, 0, 1, 0, -0.187724, 0, 0.982222, 17.3316, 0.3043, -9.43142)
+item = ExtResource("16_p33b5")
+quantity = 1
+
+[node name="Cone5" parent="Drops" instance=ExtResource("15_1gnj3")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.4702, 0.3043, -18.2798)
+item = ExtResource("16_p33b5")
+quantity = 1
+
+[node name="Cone6" parent="Drops" instance=ExtResource("15_1gnj3")]
+transform = Transform3D(0.960934, 0, 0.276778, 0, 1, 0, -0.276778, 0, 0.960934, 9.49177, 0.3043, -17.5685)
+item = ExtResource("16_p33b5")
+quantity = 1
+
+[node name="Cone7" parent="Drops" instance=ExtResource("15_1gnj3")]
+transform = Transform3D(0.968679, 0, -0.248318, 0, 1, 0, 0.248318, 0, 0.968679, 6.55206, 0.3043, -18.5106)
+item = ExtResource("16_p33b5")
+quantity = 1
+
+[node name="Cone8" parent="Drops" instance=ExtResource("15_1gnj3")]
+transform = Transform3D(0.908756, 0, -0.417328, 0, 1, 0, 0.417328, 0, 0.908756, 16.5119, 0.3043, 0.693664)
+item = ExtResource("16_p33b5")
+quantity = 1
+
+[node name="CardboardBox" parent="Drops" instance=ExtResource("17_cfxo5")]
+transform = Transform3D(0.860244, 0, 0.509882, 0, 1, 0, -0.509882, 0, 0.860244, 3.6186, 0.3043, 2.47075)
+item = ExtResource("18_fisly")
+
+[node name="CardboardBox2" parent="Drops" instance=ExtResource("17_cfxo5")]
+transform = Transform3D(-0.960566, 0, -0.278052, 0, 1, 0, 0.278052, 0, -0.960566, 3.6186, 0.3043, 1.99831)
+item = ExtResource("18_fisly")
+
+[node name="CardboardBox3" parent="Drops" instance=ExtResource("17_cfxo5")]
+transform = Transform3D(-0.0816427, 0, -0.996662, 0, 1, 0, 0.996662, 0, -0.0816427, 3.6186, 0.65735, 2.21839)
+item = ExtResource("18_fisly")
+
+[node name="CardboardBox4" parent="Drops" instance=ExtResource("17_cfxo5")]
+transform = Transform3D(-3.95778e-08, -0.905436, 0.424484, 1, -4.37114e-08, 0, 1.85548e-08, 0.424484, 0.905436, 4.05292, 0.3043, 2.32155)
+item = ExtResource("18_fisly")
+
+[node name="ConcretePillar" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16.4175, 0, 3.77706)
+material_override = SubResource("StandardMaterial3D_5lumj")
+mesh = ExtResource("20_388eg")
+
+[node name="ConcretePillar2" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.4175, 0, -4.22294)
+material_override = SubResource("StandardMaterial3D_5lumj")
+mesh = ExtResource("20_388eg")
+
+[node name="ConcretePillar3" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.0175, 0, -17.0229)
+material_override = SubResource("StandardMaterial3D_5lumj")
+mesh = ExtResource("20_388eg")
+
+[node name="ConcretePillar6" type="MeshInstance3D" parent="."]
+transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 22.0175, 0, -17.0229)
+material_override = SubResource("StandardMaterial3D_5lumj")
+mesh = ExtResource("20_388eg")
+
+[node name="ConcretePillar7" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.0175, 0, -21.0229)
+material_override = SubResource("StandardMaterial3D_5lumj")
+mesh = ExtResource("20_388eg")
+
+[node name="ConcretePillar8" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.0175, 0, -25.0229)
+material_override = SubResource("StandardMaterial3D_5lumj")
+mesh = ExtResource("20_388eg")
+
+[node name="ConcretePillar4" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8.01753, 0, -29.0229)
+material_override = SubResource("StandardMaterial3D_5lumj")
+mesh = ExtResource("20_388eg")
+
+[node name="ConcretePillar5" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.61753, 0, 12.9771)
+material_override = SubResource("StandardMaterial3D_5lumj")
+mesh = ExtResource("20_388eg")
+
+[node name="Lever" parent="." instance=ExtResource("21_cp5at")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 26.0078, 1.05204, -14.9407)
+can_only_be_enabled = true
+
+[node name="Lever2" parent="." instance=ExtResource("21_cp5at")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 22.0078, 1.05204, -14.9407)
+
+[node name="Label3D" parent="Lever2" index="2"]
+text = "BAD
+BOY
+LEVER"
+
+[node name="Area3D" type="Area3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.9717, -11.1941, 0.0308228)
+shape = SubResource("BoxShape3D_inavx")
+
+[editable path="Lever2"]

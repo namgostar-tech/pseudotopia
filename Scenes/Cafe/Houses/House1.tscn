@@ -1,4 +1,4 @@
-[gd_scene load_steps=25 format=3 uid="uid://ev572oho307b"]
+[gd_scene load_steps=26 format=3 uid="uid://ev572oho307b"]
 
 [ext_resource type="Texture2D" uid="uid://q2diiv6elnt" path="res://Scenes/Cafe/Houses/House.png" id="1_14rs8"]
 [ext_resource type="ArrayMesh" uid="uid://bavay70gy87o0" path="res://Scenes/Cafe/Houses/House.obj" id="2_8j72y"]
@@ -103,7 +103,10 @@ distance_fade_max_distance = 75.0
 size = Vector2(22.2, 0.844)
 center_offset = Vector3(0, 0.422, 0)
 
-[node name="House1" type="Node3D"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_rj1yi"]
+size = Vector3(22.2, 10.1, 18.8)
+
+[node name="House1" type="StaticBody3D"]
 
 [node name="House" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 5)
@@ -169,3 +172,7 @@ transform = Transform3D(-0.856531, 0, -0.988663, 0, 1.30809, 0, 0.988663, 0, -0.
 
 [node name="Fir12" parent="." instance=ExtResource("8_x0jdw")]
 transform = Transform3D(-0.391589, 0, -1.2481, 0, 1.30809, 0, 1.2481, 0, -0.391589, -8.27953, 0.620188, -2.9466)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4.76837e-07, 4.05, 3.1)
+shape = SubResource("BoxShape3D_rj1yi")

@@ -6,6 +6,8 @@ extends Control
 @onready var time_label: Label = $TaskBar/Time
 @onready var date_label: Label = $TaskBar/Date
 
+var dates = ["Monday 1/14", "Tuesday 1/15", "Wednesday 1/16", "Thursday 1/17", "FriYAY! 1/18"]
+
 func _ready():
 	main_menu.hide()
 
@@ -14,6 +16,7 @@ func _on_home_pressed() -> void:
 
 func _process(delta):
 	time_label.text = desktop_os.time_string
+	date_label.text = dates[Global.day]
 
 func _on_sign_out_pressed() -> void:
 	desktop_os.lock_screen.show()

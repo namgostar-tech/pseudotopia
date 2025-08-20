@@ -95,10 +95,11 @@ offset_bottom = -2.0
 grow_vertical = 0
 theme = SubResource("Theme_mrj8l")
 min_value = 2.0
-max_value = 130.0
+max_value = 50.0
 value = 2.0
 alignment = 1
 prefix = "Floor "
 
 [connection signal="pressed" from="Expand" to="." method="_on_expand_pressed"]
+[connection signal="focus_entered" from="Panel/MultiCam" to="." method="_on_multi_cam_focus_entered"]
 [connection signal="value_changed" from="Panel/MultiCam" to="." method="_on_multi_cam_value_changed"]

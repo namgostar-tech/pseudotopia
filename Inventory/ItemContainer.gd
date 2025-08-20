@@ -43,7 +43,7 @@ func put_slot(new_slot : Slot) -> bool:
 		succeed = false
 	elif new_slot and slot == null:
 		slot = new_slot
-		if slot:
+		if slot and slot.item:
 			if item_holder.get_child_count() > 0:
 				item_holder.get_child(0).queue_free()
 			var drop : Drop = slot.item.drop.instantiate()

@@ -25,7 +25,7 @@ extends CharacterBody3D
 @export var EYES_CLOSED : ColorRect
 @export var VIGNETTE: TextureRect
 @export var NOTIFICATION: Notification
-@export var FOOTSTEP_PLAYER : AudioStreamPlayer3D
+@export var FOOTSTEP_PLAYER : RaytracedAudioPlayer3D
 @export var SHARPEN: ColorRect
 @export var ANXIETY_METER: AnxietyMeter
 @export var JUMPSCARE_BLACKOUT: ColorRect
@@ -121,23 +121,6 @@ func update_camera(delta) -> void:
 	
 	last_sin_value = current_sin_value
 	
-	if HAND.get_child_count() > 0:
-		var item = HAND.get_child(0)
-		if looking_at_phone:
-			item.position.x = lerpf(item.position.x, 0, delta * 20)
-			item.position.y = lerpf(item.position.y, 0, delta * 20)
-			item.rotation.y = lerp_angle(item.rotation.y, 0, delta * 20)
-			item.rotation.z = lerp_angle(item.rotation.z, 0, delta * 20)
-			item.rotation.x = lerp_angle(item.rotation.x, 0, delta * 20)
-		else:
-			item.position.x = lerpf(item.position.x, hand_bobbing_vector.x + item.item.custom_position.x, delta * 8)
-			item.position.y = lerpf(item.position.y, hand_bobbing_vector.y + item.item.custom_position.y, delta * 8)
-			item.position.z = lerpf(item.position.z, item.item.custom_position.z, delta * 8)
-			item.rotation.y = lerp_angle(item.rotation.y, (_rotation_input * -0.007) + deg_to_rad(item.item.custom_rotation_degrees.y), delta * 20)
-			item.rotation.z = lerp_angle(item.rotation.z, (_rotation_input * -0.002) + deg_to_rad(item.item.custom_rotation_degrees.z), delta * 20)
-			item.rotation.x = lerp_angle(item.rotation.x, (_tilt_input * -0.14) + deg_to_rad(item.item.custom_rotation_degrees.x), delta * 5)
-
-	
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	CROUCH_SHAPECAST.add_exception($".")
@@ -210,6 +193,23 @@ func _physics_process(delta):
 	HAND.get_child(0) is GoopBar and \
 	HAND.get_child(0).item.custom_data["level"] > 0.0
 	
+	if HAND.get_child_count() > 0:
+		var item = HAND.get_child(0)
+		if looking_at_phone:
+			item.position.x = lerpf(item.position.x, 0, delta * 20)
+			item.position.y = lerpf(item.position.y, 0, delta * 20)
+			item.rotation.y = lerp_angle(item.rotation.y, 0, delta * 20)
+			item.rotation.z = lerp_angle(item.rotation.z, 0, delta * 20)
+			item.rotation.x = lerp_angle(item.rotation.x, 0, delta * 20)
+		else:
+			item.position.x = lerpf(item.position.x, hand_bobbing_vector.x + item.item.custom_position.x, delta * 8)
+			item.position.y = lerpf(item.position.y, hand_bobbing_vector.y + item.item.custom_position.y, delta * 8)
+			item.position.z = lerpf(item.position.z, item.item.custom_position.z, delta * 8)
+			item.rotation.y = lerp_angle(item.rotation.y, (_rotation_input * -0.01) + deg_to_rad(item.item.custom_rotation_degrees.y), delta * 20)
+			item.rotation.z = lerp_angle(item.rotation.z, (_rotation_input * -0.002) + deg_to_rad(item.item.custom_rotation_degrees.z), delta * 20)
+			item.rotation.x = lerp_angle(item.rotation.x, (_tilt_input * 0.04) + deg_to_rad(item.item.custom_rotation_degrees.x), delta * 5)
+
+	
 	if !CAFFEINE_TIMER.is_stopped():
 		Engine.time_scale = remap(CAFFEINE_TIMER.time_left, 0.0, 15.0, 1.0, caffeine_min_timescale)
 		walking_player_state.SPEED = remap(CAFFEINE_TIMER.time_left, 0.0, 15.0, player_speeds_at_start["walking"], (player_speeds_at_start["walking"] / caffeine_min_timescale) * 1.6)
@@ -254,7 +254,7 @@ func _physics_process(delta):
 		VAPE_TIMER.stop()
 	
 	var first_incomplete = TaskManager.get_first_incomplete_task()
-	if first_incomplete:
+	if first_incomplete and first_incomplete is Dictionary:
 		if first_incomplete["name"] != "Wait for Further Instruction":
 			add_anxiety(get_tree().current_scene.passive_anxiety)
 
@@ -386,8 +386,10 @@ func update_input() -> void:
 	_rotation_input = 0.0	
 	_tilt_input = 0.0
 	
-func update_velocity(speed: float, acceleration: float, deceleration: float, delta) -> void:
+func update_velocity(speed: float, acceleration: float, deceleration: float, delta, freeze : bool = false) -> void:
 	var direction = (transform.basis * Vector3(input_dir.x, 0, input_dir.y)).normalized()
+	if freeze:
+		direction = Vector3.ZERO
 	if direction:
 		velocity.x = lerp(velocity.x,direction.x * speed, acceleration)
 		velocity.z = lerp(velocity.z,direction.z * speed, acceleration)
@@ -410,6 +412,7 @@ func jumpscare(target_position, target_rotation, delta):
 	CAMERA.rotation_degrees.z = lerpf(CAMERA.rotation_degrees.z, randf_range(-40.0, 40.0), delta * 20)
 
 func end_jumpscare():
+	STATE_MACHINE.on_child_transition("JumpscarePlayerState")
 	JUMPSCARE_BLACKOUT.show()
 	ANXIETY_METER.flatline()
 	await get_tree().create_timer(3.0).timeout

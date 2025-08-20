@@ -32,3 +32,6 @@ func _on_multi_cam_value_changed(value: float) -> void:
 
 func _on_expand_pressed() -> void:
 	expand.emit(self)
+
+func _on_multi_cam_focus_entered() -> void:
+	multi_cam.value = 0.0

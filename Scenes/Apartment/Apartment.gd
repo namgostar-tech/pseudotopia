@@ -1,5 +1,7 @@
 extends GameScene
 
+@export var phone_item : Item
+
 @onready var your_floor: Node3D = $YourFloor
 @onready var main_hallway: Node3D = $YourFloor/MainHallway
 @onready var left_hallway: Node3D = $YourFloor/LeftHallway
@@ -26,17 +28,45 @@ func _ready():
 				game_time = Vector2(30, 7)
 				player.global_position = morning_start.global_position
 				player.STATE_MACHINE.on_child_transition("OperatingPlayerState", {"operable" : foldout, "enter_duration" : 0.01, "exit_duration" : 5})
+				player.INVENTORY_INTERFACE.give(phone_item, 1)
+				player.balance = 100
+				TaskManager.create_task_instance("wake_up")
+				TaskManager.create_task_instance("go_to_lobby")
+				TaskManager.create_task_instance("go_to_cafe")
+			Global.DAYS.TUESDAY:
+				game_time = Vector2(30, 7)
+				player.global_position = morning_start.global_position
+				player.STATE_MACHINE.on_child_transition("OperatingPlayerState", {"operable" : foldout, "enter_duration" : 0.01, "exit_duration" : 5})
+				TaskManager.create_task_instance("wake_up")
+				TaskManager.create_task_instance("go_to_lobby")
+				TaskManager.create_task_instance("go_to_cafe")
+			Global.DAYS.WEDNESDAY:
+				game_time = Vector2(30, 7)
+				player.global_position = morning_start.global_position
+				player.STATE_MACHINE.on_child_transition("OperatingPlayerState", {"operable" : foldout, "enter_duration" : 0.01, "exit_duration" : 5})
+				TaskManager.create_task_instance("wake_up")
+				TaskManager.create_task_instance("go_to_lobby")
+				TaskManager.create_task_instance("go_to_cafe")
+			Global.DAYS.THURSDAY:
+				game_time = Vector2(30, 7)
+				player.global_position = morning_start.global_position
+				player.STATE_MACHINE.on_child_transition("OperatingPlayerState", {"operable" : foldout, "enter_duration" : 0.01, "exit_duration" : 5})
+				TaskManager.create_task_instance("wake_up")
+				TaskManager.create_task_instance("go_to_lobby")
+				TaskManager.create_task_instance("go_to_cafe")
+			Global.DAYS.FRIDAY:
+				game_time = Vector2(30, 7)
+				player.global_position = morning_start.global_position
+				player.STATE_MACHINE.on_child_transition("OperatingPlayerState", {"operable" : foldout, "enter_duration" : 0.01, "exit_duration" : 5})
 				TaskManager.create_task_instance("wake_up")
 				TaskManager.create_task_instance("go_to_lobby")
 				TaskManager.create_task_instance("go_to_cafe")
 	else:
-		match Global.day:
-			Global.DAYS.MONDAY:
-				game_time = Vector2(0, 21)
-				player.global_position = night_start.global_position
-				player.rotation = night_start.rotation
-				player._player_rotation = night_start.rotation
-				TaskManager.create_task_instance("go_to_bed")
+			game_time = Vector2(0, 21)
+			player.global_position = night_start.global_position
+			player.rotation = night_start.rotation
+			player._player_rotation = night_start.rotation
+			TaskManager.create_task_instance("go_to_bed")
 	await get_tree().create_timer(0.4).timeout
 	player.NOTIFICATION.task_notify()
 	if player in your_floor_area.get_overlapping_bodies():
@@ -49,6 +79,10 @@ func _process(delta: float) -> void:
 	var building_fade_min_distance : float = 200
 	var building_fade_max_distance : float = 75
 	buildings.global_position = player.global_position
+	if Global.night and player.operable == foldout and player.anxiety < 0.02:
+		Global.day += 1
+		Global.night = false
+		Global.change_to_scene("res://Scenes/Apartment/Apartment.tscn", true)
 	if player in your_floor_area.get_overlapping_bodies():
 		building.global_position.z = 4.0
 		ground_floor.hide()
