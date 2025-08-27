@@ -7,6 +7,7 @@ extends DarkRoom
 @onready var stack_of_paper_towel: StackedDrops = $StackOfPaperTowel
 @onready var stack_of_spray_bottles: StackedDrops = $StackOfSprayBottles
 @onready var data_center: DataCenter = $"../.."
+@onready var utility_rack: UtilityRack = $UtilityRack
 
 func _ready():
 	super._ready()
@@ -15,13 +16,16 @@ func _ready():
 	stack_of_boxes.stack_updated.connect(check_stacks)
 	stack_of_paper_towel.stack_updated.connect(check_stacks)
 	stack_of_spray_bottles.stack_updated.connect(check_stacks)
+	utility_rack.item_put.connect(check_stacks)
 
 func check_stacks():
+	print(utility_rack.get_child_count(true))
 	if stack_of_cones.full and \
 	stack_of_signs.full and \
 	stack_of_boxes.full and \
 	stack_of_paper_towel.full and \
-	stack_of_spray_bottles.full:
+	stack_of_spray_bottles.full and \
+	utility_rack.get_child_count(true) > 3:
 		TaskManager.complete_task("return_utility_items")
 		return true
 	return false

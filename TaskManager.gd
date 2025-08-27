@@ -33,7 +33,7 @@ var task_templates : Dictionary =  {
 	},
 	"go_to_cafe_night": {
 		"name": "Go to the Cafe",
-		"description": "It's time to wind down with a drink or two at the 'cafe'.",
+		"description": "It's time to wind down with a friend at Cafe Sairas.",
 		"scene": "data_center",
 		"dependencies": [],
 		"required_for_travel": false,
@@ -148,6 +148,15 @@ var task_templates : Dictionary =  {
 		"estimated_time": 180.0,
 		"game_time_effect": 30.0
 	},
+	"clean_up_mess_worker": {
+		"name": "Clean Up the Mess on Floor #",
+		"description": "An employee left a mess yesterday. Go find it and clean it up. You'll need supplies from the janitorial closet.",
+		"scene": "data_center",
+		"dependencies": [],
+		"required_for_travel": false,
+		"estimated_time": 180.0,
+		"game_time_effect": 30.0
+	},
 	"clean_up_mess_bathroom": {
 		"name": "Clean Up the Mess in the Bathroom",
 		"description": "Someone made a mess. Go find it and clean it up. You'll need supplies from the janitorial closet.",
@@ -192,7 +201,25 @@ var task_templates : Dictionary =  {
 		"required_for_travel": false,
 		"estimated_time": 120.0,
 		"game_time_effect": 30.0
-	}
+	},
+	"find_logan": {
+		"name": "Chat with Logan",
+		"description": "Go take a seat with your old buddy in the Cafe.",
+		"scene": "cafe",
+		"dependencies": [],
+		"required_for_travel": false,
+		"estimated_time": 120.0,
+		"game_time_effect": 30.0
+	},
+	"go_to_apartments": {
+		"name": "Go to the Apartments",
+		"description": "It's getting late. Get in your car and set the destination to the Utopi Apartments.",
+		"scene": "cafe",
+		"dependencies": [],
+		"required_for_travel": false,
+		"estimated_time": 30.0,
+		"game_time_effect": 10.0
+	},
 }
 
 var active_task_instances = {}
@@ -265,7 +292,6 @@ func get_task_status(template_id):
 		var task_name = task_templates[template_id].name
 		for instance in active_task_instances.values():
 			if instance.name == task_name:
-				print("Yeah!")
 				num_tasks += 1
 				if instance.completed:
 					num_complete += 1

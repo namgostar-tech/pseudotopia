@@ -1,6 +1,6 @@
-[gd_scene load_steps=13 format=3 uid="uid://djpirppul2m27"]
+[gd_scene load_steps=12 format=3 uid="uid://djpirppul2m27"]
 
-[ext_resource type="Texture2D" uid="uid://jm2byyqi2de7" path="res://Inventory/big_slot.png" id="1_o0cs5"]
+[ext_resource type="StyleBox" uid="uid://f1u6pltddv6r" path="res://Dialogue/PseudoPanel.tres" id="1_hnfxo"]
 [ext_resource type="Script" uid="uid://177nvdjvt8v0" path="res://Player/PauseMenu.gd" id="1_xrbtq"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="2_hnfxo"]
 
@@ -50,13 +50,6 @@ border_color = Color(0.09375, 0.09375, 0.0878906, 1)
 expand_margin_top = 4.0
 expand_margin_bottom = 4.0
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hnfxo"]
-texture = ExtResource("1_o0cs5")
-texture_margin_left = 30.0
-texture_margin_top = 30.0
-texture_margin_right = 30.0
-texture_margin_bottom = 30.0
-
 [sub_resource type="FontVariation" id="FontVariation_57vwi"]
 base_font = ExtResource("2_hnfxo")
 variation_embolden = 0.6
@@ -76,7 +69,7 @@ MarginContainer/constants/margin_bottom = 10
 MarginContainer/constants/margin_left = 10
 MarginContainer/constants/margin_right = 10
 MarginContainer/constants/margin_top = 10
-PanelContainer/styles/panel = SubResource("StyleBoxTexture_hnfxo")
+PanelContainer/styles/panel = ExtResource("1_hnfxo")
 VBoxContainer/constants/separation = 18
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_jx17k"]
@@ -275,8 +268,8 @@ theme_override_styles/separator = SubResource("StyleBoxEmpty_jx17k")
 [connection signal="pressed" from="MarginContainer/MainMenu/VideoSettings" to="." method="_on_video_settings_pressed"]
 [connection signal="pressed" from="MarginContainer/MainMenu/GameSettings" to="." method="_on_game_settings_pressed"]
 [connection signal="pressed" from="MarginContainer/MainMenu/Save" to="." method="_on_quit_pressed"]
-[connection signal="pressed" from="MarginContainer/MainMenu/QuitToMenu" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="MarginContainer/MainMenu/QuitToMenu" to="." method="_on_quit_to_menu_pressed"]
+[connection signal="pressed" from="MarginContainer/MainMenu/QuitToMenu" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="MarginContainer/MainMenu/Exit" to="." method="_on_quit_pressed"]
 [connection signal="pressed" from="MarginContainer/MainMenu/Exit" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="MarginContainer/VideoSettingsMenu/Back" to="." method="_on_back_pressed"]

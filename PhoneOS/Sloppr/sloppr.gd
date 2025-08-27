@@ -6,6 +6,10 @@ extends App
 @onready var thumbs_up: Button = $ThumbsUp
 @onready var thumbs_down: Button = $ThumbsDown
 @onready var foreground: ColorRect = $Foreground
+@onready var panel: PanelContainer = $Panel
+@onready var title: Label = $Panel/VBoxContainer/Title
+@onready var body: Label = $Panel/VBoxContainer/Body
+@onready var blur: Panel = $Blur
 
 @export var is_desktop_edition : bool = false
 
@@ -34,6 +38,8 @@ var memes_handles : Array = []
 var beauty_handles : Array = []
 var animals_handles : Array = []
 var decor_handles : Array = []
+
+var useable : bool = true
 
 var preference_dict : Dictionary = {
 	"sports" : 0.0,
@@ -70,8 +76,27 @@ func _ready() -> void:
 	
 func _process(delta):
 	super._process(delta)
-	print(mouse_over)
-	if Input.is_action_just_pressed("ui_accept") and (player.phone_in_hand or is_desktop_edition):
+	var first_incomplete_task = TaskManager.get_first_incomplete_task()
+	if get_tree().current_scene is DataCenter and first_incomplete_task and first_incomplete_task is Dictionary:
+		if get_tree().current_scene.clocked_in and first_incomplete_task["name"] != "Wait for Further Instruction":
+			panel.show()
+			if first_incomplete_task["name"] == "Check on Employee #":
+				var worker_id = first_incomplete_task["worker_to_check"].worker_identity.worker_id
+				title.text = first_incomplete_task["name"] + str(worker_id)
+				body.text = first_incomplete_task["description"]
+			elif first_incomplete_task["name"] == "Clean Up the Mess on Floor #":
+				var current_floor = first_incomplete_task["current_floor"]
+				title.text = first_incomplete_task["name"] + str(current_floor)
+				body.text = first_incomplete_task["description"]
+			else:
+				title.text = first_incomplete_task["name"]
+				body.text = first_incomplete_task["description"]
+		else:
+			panel.hide()
+	else:
+		panel.hide()
+	blur.visible = panel.visible
+	if Input.is_action_just_pressed("ui_accept") and (player.phone_in_hand or is_desktop_edition) and !panel.visible:
 		if mouse_over == thumbs_up and !disabled:
 			preference_dict[slop.animation] += 5.0
 			thumbs_up.scale = Vector2.ONE * 0.7

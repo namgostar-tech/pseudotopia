@@ -7,7 +7,6 @@ extends CharacterBody3D
 @onready var navigation: NavigationAgent3D = $NavigationAgent3D
 @onready var eye_sprite: AnimatedSprite3D = $Head/EyeSprite
 @onready var visible_on_screen_notifier_3d: VisibleOnScreenNotifier3D = $VisibleOnScreenNotifier3D
-@onready var ticking_sound: AudioStreamPlayer3D = $TickingSound
 @onready var right_wheel: MeshInstance3D = $Wheels/RightWheel
 @onready var left_wheel: MeshInstance3D = $Wheels/LeftWheel
 @onready var gpu_particles_3d: GPUParticles3D = $GPUParticles3D
@@ -153,10 +152,10 @@ func _physics_process(delta: float) -> void:
 			if !can_see:
 				_walk_to_position(player.global_position, false, pursuit_speed_3, false)
 				_start_ticking()
-				if global_position.distance_to(player.global_position) < 0.6:
-					player.jumpscare(jumpscare_reference.global_position, jumpscare_reference.global_rotation_degrees, delta)
 			else:
 				_pause_ticking()
+			if global_position.distance_to(player.global_position) < 0.7:
+				player.jumpscare(jumpscare_reference.global_position, jumpscare_reference.global_rotation_degrees, delta)
 			_show_attack_face(3)
 			_face_camera_with_spin(head, 0.0)
 			_face_camera_with_spin(hands, 180.0)
@@ -216,7 +215,7 @@ func _handle_employee_pursuit(delta: float) -> void:
 	_show_attack_face(3)
 
 	_walk_to_position(pursuing_employee.global_position, true, pursuit_speed_3, false)
-	if global_position.distance_to(pursuing_employee.global_position) < 1.0:
+	if global_position.distance_to(pursuing_employee.global_position) < 3.0:
 		pursuing_employee.global_position.y -= 100.0
 		pursuing_employee.worker_identity.status = 1
 		get_tree().current_scene.worker_terminated.emit(pursuing_employee.worker_identity)
@@ -251,12 +250,9 @@ func _show_idle_face() -> void:
 	glow.material_override.albedo_color = aggression_0_glow_color
 
 func _start_ticking() -> void:
-	ticking_sound.stream_paused = false
-	if !ticking_sound.playing:
-		ticking_sound.play()
-
+	pass
 func _pause_ticking() -> void:
-	ticking_sound.stream_paused = true
+	pass
 
 # --- Navigation & steering ----------------------------------------------------
 

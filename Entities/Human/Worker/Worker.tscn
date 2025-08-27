@@ -1520,14 +1520,14 @@ bones/2/parent = 1
 bones/2/rest = Transform3D(1, 0, 0, 0, 0.987999, 0.154463, 0, -0.154463, 0.987999, 0, 0.136637, -1.22818e-08)
 bones/2/enabled = true
 bones/2/position = Vector3(0, 0.136637, -1.22818e-08)
-bones/2/rotation = Quaternion(-0.0715117, 0, 0, 0.99744)
+bones/2/rotation = Quaternion(-0.0762538, 0, 0, 0.997088)
 bones/2/scale = Vector3(1, 1, 1)
 bones/3/name = "spine.003"
 bones/3/parent = 2
 bones/3/rest = Transform3D(1, 0, 0, 0, 0.999995, -0.00325431, 0, 0.00325431, 0.999995, 0, 0.172888, -2.79397e-09)
 bones/3/enabled = true
 bones/3/position = Vector3(0, 0.172888, -2.79397e-09)
-bones/3/rotation = Quaternion(-0.00275375, -1.18645e-21, 3.92866e-20, 0.999996)
+bones/3/rotation = Quaternion(0.000630909, 0, 0, 1)
 bones/3/scale = Vector3(1, 1, 1)
 bones/4/name = "spine.004"
 bones/4/parent = 3
@@ -1541,7 +1541,7 @@ bones/5/parent = 4
 bones/5/rest = Transform3D(1, 0, 0, 0, 0.982004, 0.18886, 0, -0.18886, 0.982004, 0, 0.0661636, -6.98492e-08)
 bones/5/enabled = true
 bones/5/position = Vector3(0, 0.0661636, -6.98492e-08)
-bones/5/rotation = Quaternion(-0.0869615, -5.07304e-20, -1.74643e-19, 0.996212)
+bones/5/rotation = Quaternion(-0.0931748, 0, 0, 0.99565)
 bones/5/scale = Vector3(1, 1, 1)
 bones/6/name = "spine.006"
 bones/6/parent = 5
@@ -1562,7 +1562,7 @@ bones/8/parent = 3
 bones/8/rest = Transform3D(0.507095, 0.86189, 0.000529081, -0.0246892, 0.0139123, 0.999598, 0.861537, -0.506904, 0.0283343, 0.0183, 0.137221, 0.0782509)
 bones/8/enabled = true
 bones/8/position = Vector3(0.0183, 0.137221, 0.0782509)
-bones/8/rotation = Quaternion(-0.612002, -0.333614, -0.367885, 0.615481)
+bones/8/rotation = Quaternion(-0.606542, -0.343423, -0.358464, 0.621024)
 bones/8/scale = Vector3(1, 1, 1)
 bones/9/name = "upper_arm.L"
 bones/9/parent = 8
@@ -1590,7 +1590,7 @@ bones/12/parent = 3
 bones/12/rest = Transform3D(0.507095, -0.86189, -0.000529081, 0.0246892, 0.0139123, 0.999598, -0.861537, -0.506904, 0.0283343, -0.0183, 0.137221, 0.0782509)
 bones/12/enabled = true
 bones/12/position = Vector3(-0.0183, 0.137221, 0.0782509)
-bones/12/rotation = Quaternion(-0.612002, 0.333614, 0.367885, 0.615481)
+bones/12/rotation = Quaternion(-0.606542, 0.343423, 0.358464, 0.621024)
 bones/12/scale = Vector3(1, 1, 1)
 bones/13/name = "upper_arm.R"
 bones/13/parent = 12
@@ -1713,7 +1713,7 @@ bones/29/rotation = Quaternion(-0.679706, 0.679706, -0.194936, -0.194936)
 bones/29/scale = Vector3(1, 1, 1)
 
 [node name="Cube_Cube_006" type="BoneAttachment3D" parent="Placeholder/metarig/Skeleton3D"]
-transform = Transform3D(0.491926, 9.31323e-09, 1.86264e-09, 2.03957e-09, -0.0093632, -0.491837, -9.27609e-09, 0.491837, -0.0093632, -1.11759e-08, 0.962217, -0.0115522)
+transform = Transform3D(0.491926, 9.31323e-09, 1.86264e-09, 1.89817e-09, -0.00187749, -0.491922, -9.30605e-09, 0.491922, -0.00187749, -1.11759e-08, 0.9619, -0.00236179)
 bone_name = "Cube_Cube.006"
 bone_idx = 7
 
@@ -1736,7 +1736,7 @@ mesh = SubResource("ArrayMesh_nefne")
 skin = SubResource("Skin_j73pm")
 
 [node name="BoneAttachment3D" type="BoneAttachment3D" parent="Placeholder/metarig/Skeleton3D"]
-transform = Transform3D(-0.999809, -0.0194376, 0.00193976, 0.0195339, -0.99513, 0.0966174, 5.22938e-05, 0.0966369, 0.99532, -0.25837, 1.04044, -0.0484946)
+transform = Transform3D(-0.998706, -0.0506012, 0.00503182, 0.0508507, -0.993764, 0.0992336, -2.10684e-05, 0.0993611, 0.995052, -0.275946, 1.04808, -0.0489786)
 bone_name = "hand.R"
 bone_idx = 15
 
@@ -1774,7 +1774,7 @@ parameters/slopping/add_amount = 0.0
 
 [node name="BeehaveTree" type="Node" parent="." node_paths=PackedStringArray("blackboard", "actor")]
 script = ExtResource("12_62nvv")
-blackboard = NodePath("@Node@78924")
+blackboard = NodePath("@Node@74950")
 actor = NodePath("..")
 
 [node name="SelectorReactiveComposite" type="Node" parent="BeehaveTree"]

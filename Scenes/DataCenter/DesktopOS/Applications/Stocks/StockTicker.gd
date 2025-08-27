@@ -14,6 +14,7 @@ const STEP_X := 10
 @export var max_price := 999.0
 @export var price_padding := 5.0
 
+@onready var stocks: Control = $"../.."
 @onready var line := $StockLine
 @onready var panel: Panel = $".."
 @onready var max_label: Label = $"../MaxMarker/MaxLabel"
@@ -41,6 +42,9 @@ func _ready():
 
 func _physics_process(delta):
 	adjust_horizontal_scale()
+	
+	player_holds = stocks.player.stock_balances[index_char]
+	
 	if panel.visible:
 		balance.text = "%.2f" % player_holds
 		stock_balance_title.text = " Bal. Index " + index_char + ":"
@@ -65,6 +69,15 @@ func _physics_process(delta):
 
 	_update_price_bounds()
 	_update_line_points()
+
+func add_player_holds(amount : float):
+	stocks.player.stock_balances[index_char] += amount
+
+func sub_player_holds(amount : float):
+	stocks.player.stock_balances[index_char] -= amount
+
+func set_player_holds(amount : float):
+	stocks.player.stock_balances[index_char] = amount
 
 func _add_new_point(x_position: float):
 	var delta := biased_randf_range(min_delta, max_delta)

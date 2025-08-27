@@ -46,15 +46,30 @@ gdscript/warnings/unused_signal=0
 [dialogic]
 
 directories/dch_directory={
+"LoganHoffman": "res://Models/Human/LoganHoffman/HomelessHoffman/LoganHoffman.dch",
 "barista": "res://Entities/Human/Barista/barista.dch",
 "unit_test_character": "res://Tests/Resources/unit_test_character.dch"
 }
 directories/dtl_directory={
+"barista_monday": "res://Models/Human/Barista/barista_monday.dtl",
+"barista_thursday": "res://Models/Human/Barista/barista_thursday.dtl",
+"barista_tuesday": "res://Models/Human/Barista/barista_tuesday.dtl",
+"barista_wednesday": "res://Models/Human/Barista/barista_wednesday.dtl",
 "baristagiveorder": "res://Entities/Human/Barista/baristagiveorder.dtl",
 "baristatakeorder": "res://Entities/Human/Barista/baristatakeorder.dtl",
 "check_in": "res://Entities/Human/Worker/check_in.dtl",
+"monday_crapshoot": "res://Models/Human/LoganHoffman/HomelessHoffman/monday_crapshoot.dtl",
+"monday_rant": "res://Models/Human/LoganHoffman/HomelessHoffman/monday_rant.dtl",
+"see_you_tomorrow": "res://Models/Human/LoganHoffman/HomelessHoffman/see_you_tomorrow.dtl",
 "share_id": "res://Entities/Human/Worker/share_id.dtl",
-"thanks": "res://Entities/Human/Worker/thanks.dtl"
+"thanks": "res://Entities/Human/Worker/thanks.dtl",
+"thursday_crapshoot": "res://Models/Human/LoganHoffman/HomelessHoffman/thursday_crapshoot.dtl",
+"thursday_questions": "res://Models/Human/LoganHoffman/HomelessHoffman/thursday_questions.dtl",
+"thursday_rant": "res://Models/Human/LoganHoffman/HomelessHoffman/thursday_rant.dtl",
+"tuesday_crapshoot": "res://Models/Human/LoganHoffman/HomelessHoffman/tuesday_crapshoot.dtl",
+"tuesday_rant": "res://Models/Human/LoganHoffman/HomelessHoffman/tuesday_rant.dtl",
+"wednesday_crapshoot": "res://Models/Human/LoganHoffman/HomelessHoffman/wednesday_crapshoot.dtl",
+"wednesday_rant": "res://Models/Human/LoganHoffman/HomelessHoffman/wednesday_rant.dtl"
 }
 extensions_folder="res://addons/dialogic_additions"
 text/letter_speed=0.01
@@ -80,13 +95,15 @@ variables={
 "name": "",
 "worker_id": ""
 }
-layout/style_list=[]
-layout/default_style=""
+layout/style_list=["res://Dialogue/PseudoStyle.tres"]
+layout/default_style="res://Dialogue/PseudoStyle.tres"
 glossary/default_case_sensitive=true
 
 [display]
 
+window/size/mode=4
 window/size/initial_screen=1
+window/stretch/mode="viewport"
 window/per_pixel_transparency/allowed=true
 window/vsync/vsync_mode=2
 

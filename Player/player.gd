@@ -25,7 +25,7 @@ extends CharacterBody3D
 @export var EYES_CLOSED : ColorRect
 @export var VIGNETTE: TextureRect
 @export var NOTIFICATION: Notification
-@export var FOOTSTEP_PLAYER : RaytracedAudioPlayer3D
+@export var FOOTSTEP_PLAYER : AudioStreamPlayer3D
 @export var SHARPEN: ColorRect
 @export var ANXIETY_METER: AnxietyMeter
 @export var JUMPSCARE_BLACKOUT: ColorRect
@@ -78,6 +78,11 @@ var curr_event : InputEvent
 var food_tween : Tween
 var anxiety : float = 0.0
 var vape_cloud_index : int = 0
+var stock_balances : Dictionary = {
+	"A" : 0.0,
+	"B" : 0.0,
+	"C" : 0.0
+}
 
 var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
 

@@ -8,6 +8,8 @@ extends Interactable
 @export var can_enter_menus : bool = false
 @export var can_use_items : bool = false
 
+@export var operating : bool = true
+
 signal entering
 signal entered
 signal exiting
@@ -15,7 +17,8 @@ signal exited
 
 func interact():
 	super.interact()
-	if !(PLAYER.STATE_MACHINE.CURRENT_STATE is CrouchingPlayerState) and \
+	if operating and \
+	!(PLAYER.STATE_MACHINE.CURRENT_STATE is CrouchingPlayerState) and \
 	!(PLAYER.STATE_MACHINE.CURRENT_STATE is ClimbingPlayerState) and \
 	!(PLAYER.STATE_MACHINE.CURRENT_STATE is JumpingPlayerState)  and \
 	!(PLAYER.STATE_MACHINE.CURRENT_STATE is OperatingPlayerState):

@@ -2,6 +2,7 @@ class_name Mess
 extends Node3D
 
 @export var current_floor : int = 0
+@export var worker_mess : bool = false
 
 func _ready():
 	for child in get_children():

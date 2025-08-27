@@ -20,6 +20,7 @@ var phone : Node3D
 @export var work_stations : Node3D
 
 var work_station : Node3D
+var will_be_slopping : bool = false
 
 func _ready() -> void:
 	super._ready()
@@ -33,6 +34,11 @@ func _ready() -> void:
 		animation_tree.anim_player = animation_tree.get_path_to(animation_player)
 		id_label.text = str(worker_identity.worker_id)
 	pick_random_work_station()
+	await get_tree().create_timer(5.0).timeout
+	if get_tree().current_scene.order_of_elimination.size() > 0:
+		will_be_slopping = get_tree().current_scene.order_of_elimination.pop_front()
+	else:
+		will_be_slopping = true
 
 func pick_random_work_station():
 	var in_view : bool = true
@@ -64,8 +70,6 @@ func _process(delta: float) -> void:
 		phone.hide()
 		
 func _physics_process(delta: float) -> void:
-	
-	
 	if worker_identity.clocked_in:
 		id_bubble.scale = lerp(id_bubble.scale, Vector3.ONE * 0.5, delta * 8)
 		id_bubble.modulate = lerp(id_bubble.modulate, Color(1.0, 1.0, 1.0, 0.0), delta * 10)

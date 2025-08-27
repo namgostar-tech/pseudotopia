@@ -10,6 +10,9 @@ enum state {CLOSED, MINIMIZED, MAXIMIZED}
 
 var current_state = state.CLOSED
 
+func _ready() -> void:
+	change_to_state(state.CLOSED)
+
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	var input_vector_2 : Vector2 = Input.get_vector("free_cam_left", "free_cam_right", "free_cam_forward", "free_cam_backward")
@@ -46,17 +49,14 @@ func change_to_state(new_state):
 			sub.hide()
 			sub.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 			sub.size = Vector2(300, 300)
-			print("CLOSED")
 		state.MINIMIZED:
 			sub.show()
 			sub.set_anchors_preset(Control.PRESET_BOTTOM_LEFT)
 			sub.size = Vector2(300, 300)
-			print("MINIMIZED")
 		state.MAXIMIZED:
 			sub.show()
 			sub.set_anchors_preset(Control.PRESET_FULL_RECT)
 			sub.size = DisplayServer.screen_get_size()
-			print("MAXIMIZED")
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and Input.get_mouse_mode() == Input.MOUSE_MODE_CAPTURED:

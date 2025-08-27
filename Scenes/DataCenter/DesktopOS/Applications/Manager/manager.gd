@@ -21,8 +21,6 @@ extends Application
 
 var currently_selected_index = -1
 
-var attempts_left : int = 2
-
 var possible_stations = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
 
 func _ready():
@@ -117,9 +115,13 @@ func _on_clock_in_pressed() -> void:
 	if currently_selected_index != -1:
 		identities[currently_selected_index].clocked_in = true
 		employee_id_lineedit.text = str(identities[currently_selected_index].worker_id)
+		var this_worker : Worker
+		for worker in get_tree().get_nodes_in_group("worker"):
+			if worker.worker_identity.worker_id == identities[currently_selected_index].worker_id:
+				this_worker = worker
 		populate_identity()
 		Dialogic.start("thanks")
-		get_tree().current_scene.employee_clocked_in()
+		get_tree().current_scene.employee_clocked_in(this_worker)
 
 func _on_employee_id_text_changed(new_text: String) -> void:
 	populate_identity()
@@ -161,19 +163,11 @@ func _on_off_task_pressed() -> void:
 		correct_choice_made(false)
 
 func incorrect_choice_made():
-	match attempts_left:
-		2:
-			desktop_os.warn("That's incorrect.\nTry again.")
-		1:
-			desktop_os.warn("That's still incorrect.\nTry one more time.")
-		0:
-			desktop_os.warn("Log out.")
-	attempts_left -= 1
+	desktop_os.warn("That's incorrect.")
 	get_tree().current_scene.player.add_anxiety(0.333)
 	populate_identity()
 
 func correct_choice_made(is_worker_on_task):
 	desktop_os.warn("That's correct.")
-	attempts_left = 2
 	get_tree().current_scene.worker_checked(is_worker_on_task)
 	populate_identity()

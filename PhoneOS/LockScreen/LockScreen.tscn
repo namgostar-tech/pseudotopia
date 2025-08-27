@@ -9,13 +9,13 @@ font_size = 42
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_3kha8"]
 
-[sub_resource type="FontVariation" id="FontVariation_madxs"]
+[sub_resource type="FontVariation" id="FontVariation_rouia"]
 base_font = ExtResource("3_rouia")
 variation_embolden = 0.68
 
 [sub_resource type="LabelSettings" id="LabelSettings_iisl7"]
 line_spacing = -2.469
-font = SubResource("FontVariation_madxs")
+font = SubResource("FontVariation_rouia")
 font_size = 12
 
 [sub_resource type="LabelSettings" id="LabelSettings_n0umv"]

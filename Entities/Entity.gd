@@ -21,7 +21,7 @@ var current_head_rotation: Quaternion
 var can_interact : bool = true
 var holding_out_hand : bool = false
 var current_path_offset : float = 0.0
-var slopping : bool = false
+var slopping = null
 
 func _ready():
 	Dialogic.signal_event.connect(_on_dialogue)

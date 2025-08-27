@@ -177,3 +177,32 @@ func give(item : Item, quantity : int):
 			if !container.slot:
 				container.put_slot(new_slot)
 				break
+
+func is_inventory_full() -> bool:
+	for container in PRIMARY_INVENTORY.item_containers:
+		if !container.slot:
+			return false
+	return true
+
+func drop_first_or_second_if_first_is_phone() -> bool:
+	if PRIMARY_INVENTORY.item_containers.size() == 0:
+		return false
+
+	var first_container : ItemContainer = PRIMARY_INVENTORY.item_containers[0]
+
+	# If first slot exists and is NOT a Phone -> drop it
+	if first_container.slot and first_container.slot.item and !(first_container.slot.item.title == "Phone"):
+		drop(first_container)
+		first_container.put_slot(null)
+		return true
+
+	# If first is a Phone, try to drop the second slot (if it exists and has a slot)
+	if first_container.slot and (first_container.slot.item.title == "Phone"):
+		if PRIMARY_INVENTORY.item_containers.size() > 1:
+			var second_container : ItemContainer = PRIMARY_INVENTORY.item_containers[1]
+			if second_container.slot:
+				drop(second_container)
+				second_container.put_slot(null)
+				return true
+
+	return false

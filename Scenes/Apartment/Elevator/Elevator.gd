@@ -98,6 +98,24 @@ func open_doors():
 	if area_3d.get_overlapping_bodies().has(player):
 		for light in get_tree().get_nodes_in_group("light"):
 			light.un_dim(2)
+		var current_scene = get_tree().current_scene
+		if current_scene is DataCenter:
+			var delay_effect = AudioServer.get_bus_effect(AudioServer.get_bus_index("Music"), 0)
+			match station_floor:
+				1:
+					current_scene.ground_floor_theme.play()
+					current_scene.basement_theme.stop()
+					current_scene.server_room_theme.stop()
+				0:
+					current_scene.ground_floor_theme.stop()
+					current_scene.basement_theme.play()
+					current_scene.server_room_theme.stop()
+				_:
+					current_scene.ground_floor_theme.stop()
+					current_scene.basement_theme.stop()
+					current_scene.server_room_theme.play()
+			var dry_tween = get_tree().create_tween()
+			dry_tween.tween_property(delay_effect, "dry", 1.0, 2.0)
 	var tween = create_tween().set_trans(Tween.TRANS_LINEAR).set_parallel(true)
 	tween.tween_property(elevator_door_left, "position:x", left_door_start_pos.x - 0.9, 2)
 	tween.tween_property(elevator_door_right, "position:x", right_door_start_pos.x + 0.9, 2)
@@ -108,6 +126,10 @@ func close_doors():
 	if area_3d.get_overlapping_bodies().has(player):
 		for light in get_tree().get_nodes_in_group("light"):
 			light.dim(2)
+		if get_tree().current_scene is DataCenter:
+			var delay_effect = AudioServer.get_bus_effect(AudioServer.get_bus_index("Music"), 0)
+			var dry_tween = get_tree().create_tween()
+			dry_tween.tween_property(delay_effect, "dry", 0.0, 2.0)
 	var tween = create_tween().set_trans(Tween.TRANS_LINEAR).set_parallel(true)
 	tween.tween_property(elevator_door_left, "position:x", left_door_start_pos.x, 2)
 	tween.tween_property(elevator_door_right, "position:x", right_door_start_pos.x, 2)

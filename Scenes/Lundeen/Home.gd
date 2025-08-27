@@ -8,6 +8,9 @@ extends Node3D
 @export var world_environment: WorldEnvironment
 @export var reflection_probes : ProbeCollection
 @export var time_scale : Curve
+@export var music_to_silence_curve : Curve
+@export var anxiety_to_silence_curve : Curve
+@export var anxiety_theme : AudioStreamPlayer
 
 var lights : Array[Lamp]
 var game_time := Vector2(30, 6)
@@ -23,11 +26,14 @@ var instances_between_tasks : int = 0
 var in_between_tasks : bool = false
 var passive_anxiety = 0.00001
 var floors_disabled : Array = [0]
+var employees_terminated : Dictionary = {}
 
 func _ready():
 	TaskManager.clear_tasks()
 	TaskManager.task_completed.connect(on_task_completed)
 	TaskManager.task_created.connect(on_task_created)
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Anxiety"), 0.0)
+	anxiety_theme.play()
 	if Global.night:
 		load_data(load_path_night)
 	else:
@@ -68,6 +74,8 @@ func _process(delta):
 	if game_time.y >= 24:
 		game_time.y -= 24
 	Global.save_global()
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Ambient"), music_to_silence_curve.sample(player.anxiety))
+	AudioServer.set_bus_volume_linear(AudioServer.get_bus_index("Anxiety"), anxiety_to_silence_curve.sample(player.anxiety))
 
 func set_pending_game_time():
 	var first_incomplete_task = TaskManager.get_first_incomplete_task()
@@ -114,7 +122,9 @@ func save_data(dict_arg : Dictionary = {}):
 		"game_time" : game_time,
 		#"player_global_transform" : player.global_transform,
 		"player_inventory" : player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.save_inv_array(),
-		"player_balance" : player.balance
+		"player_balance" : player.balance,
+		"player_stock_balances" : player.stock_balances,
+		"employees_terminated" : employees_terminated
 		#"player_camera_rotation" : player._camera_rotation,
 		#"player_camera_height" : player.camera_height,
 		#"player_rotation" : player._player_rotation,
@@ -128,7 +138,9 @@ func save_data(dict_arg : Dictionary = {}):
 	Global.carry_over_data = {
 		"game_time" : get_tree().current_scene.game_time,
 		"player_inventory" : player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.save_inv_array(),
-		"player_balance" : player.balance
+		"player_balance" : player.balance,
+		"player_stock_balances" : player.stock_balances,
+		"employees_terminated" : employees_terminated
 	}
 	print("I just saved the following save dictionary: " + str(save_dictionary))
 	file.store_var(save_dictionary)
@@ -163,6 +175,10 @@ func load_data(load_from_path):
 			player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.load_inv_array(load_dictionary["player_inventory"])
 		if load_dictionary.has("player_balance"):
 			player.balance = load_dictionary["player_balance"]
+		if load_dictionary.has("player_stock_balances"):
+			player.stock_balances = load_dictionary["player_stock_balances"]
+		if load_dictionary.has("employees_terminated"):
+			employees_terminated = load_dictionary["employees_terminated"]
 		print("I just tried loading the following dictionary: " + str(load_dictionary))
 		#if load_dictionary.has("player_global_transform"):
 		#	player.global_transform = load_dictionary["player_global_transform"]

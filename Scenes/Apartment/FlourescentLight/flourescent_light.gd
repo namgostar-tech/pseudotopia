@@ -28,13 +28,11 @@ func _ready() -> void:
 func dim(duration):
 	var tween = create_tween()
 	dimming = true
-	print("dimming")
 	tween.tween_property(self, "max_bright", 0.0, duration)
 
 func un_dim(duration):
 	var tween = create_tween()
 	dimming = true
-	print("undimming")
 	tween.tween_property(self, "max_bright", init_max_bright, duration)
 	tween.tween_callback(set_dimming_false)
 

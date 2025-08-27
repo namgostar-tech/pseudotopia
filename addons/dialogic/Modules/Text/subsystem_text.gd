@@ -18,6 +18,8 @@ signal meta_hover_ended(meta:Variant)
 signal meta_hover_started(meta:Variant)
 signal meta_clicked(meta:Variant)
 
+signal textbox_updated()
+
 #endregion
 
 
@@ -104,6 +106,8 @@ func parse_text(text:String, type:int=TextTypes.DIALOG_TEXT, variables := true, 
 ## the dialog text box.
 ## This method is async.
 func update_textbox(text: String, instant := false) -> void:
+	textbox_updated.emit()
+	
 	if text.is_empty():
 		await hide_textbox(instant)
 	else:

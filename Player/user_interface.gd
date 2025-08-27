@@ -1,6 +1,6 @@
 extends Control
 
-@onready var pause_menu: PanelContainer = $PauseMenu
+@export var pause_menu: PanelContainer
 
 var window_size
 

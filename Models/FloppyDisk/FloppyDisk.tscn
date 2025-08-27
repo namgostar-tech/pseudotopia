@@ -24,7 +24,7 @@ shader_parameter/uv2_offset = Vector3(0, 0, 0)
 shader_parameter/in_hand = false
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_doih3"]
-size = Vector3(0.468005, 0.148219, 0.471863)
+size = Vector3(0.299863, 0.148219, 0.321823)
 
 [sub_resource type="FontVariation" id="FontVariation_inwwv"]
 base_font = ExtResource("5_60k5d")
@@ -42,11 +42,11 @@ COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
 metadata/_custom_type_script = "uid://2qrvemawrc40"
 
 [node name="FloppyDisk" type="MeshInstance3D" parent="."]
+transform = Transform3D(0.440102, 0, 0, 0, 0.440102, 0, 0, 0, 0.440102, 0, 0, 0)
 material_override = SubResource("ShaderMaterial_vhbgw")
 mesh = ExtResource("4_3wa3f")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00330234, 0.00335389, -0.00234985)
 shape = SubResource("BoxShape3D_doih3")
 
 [node name="QuantityLabel" type="Label3D" parent="."]

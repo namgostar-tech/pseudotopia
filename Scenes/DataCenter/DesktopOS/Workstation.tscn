@@ -30,6 +30,7 @@ specular_mode = 2
 albedo_color = Color(0, 0, 0, 1)
 emission_enabled = true
 emission_texture = SubResource("ViewportTexture_n5ehe")
+texture_filter = 0
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_s3mig"]
 diffuse_mode = 2

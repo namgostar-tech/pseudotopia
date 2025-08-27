@@ -1,0 +1,39 @@
+LoganHoffman: Hey dude, I'm so happy you're here. You're not going to believe this.
+LoganHoffman: I got it all figured out.
+LoganHoffman: Keep your voice down, and listen closely. They can't catch on to this.
+LoganHoffman: I can tell a SENTINEL is close. The lights have been tweaking all night.
+LoganHoffman: Can you believe it, man? SENTINELs at Sairas. What has this world come to...
+LoganHoffman: How much more can they possibly push us? Dude, we need to act now. This can't go on.
+LoganHoffman: So, you know how I was working on the Sloppr algorithm before they canned me?
+LoganHoffman: Well, before I was working on the algorithm, they had me in the backroom.
+LoganHoffman: There's this old thing called the UNIVERSAL EXECUTION BUS.
+LoganHoffman: It's how they ran firmware updates back in the day, before the days of wireless networking.
+LoganHoffman: It's the stupidest thing, honestly. A complete cybersecurity nightmare.
+LoganHoffman: Basically, it runs whatever executable is loaded onto it, no questions asked. Like a boot drive.
+LoganHoffman: And the best part? It has admin access to every computer and stack in the entire building.
+LoganHoffman: I know, I couldn't believe it myself. Pick a struggle. Evil and stupid?
+LoganHoffman: Point being, I've created something I should have created a long time ago.
+[signal arg="give_disk"]
+LoganHoffman: This disk is the key to everything. Here you go.
+[signal arg="unhand_disk"]
+LoganHoffman: Keep it safe. Hold onto it for dear life.
+LoganHoffman: You need to go down to the basement and find the backroom.
+LoganHoffman: You may have not ever seen this room before. It hides in the shadows.
+LoganHoffman: But I don't think you'll miss it this time.
+LoganHoffman: You need to enter the room and load that disk onto the UEB.
+LoganHoffman: That disk contains an executable that, when loaded onto the UEB, will wipe the data center clean.
+LoganHoffman: No more Sloppr servers. No more engagement metrics. No more surviellance data. Nothing.
+LoganHoffman: At least not for METRO...
+LoganHoffman: But who knows. Maybe it'll inspire others to do the same.
+LoganHoffman: It will show that these... this... Utopi... is not invincible.
+LoganHoffman: It's run by people, just as dumb as you and I.
+LoganHoffman: Just as flawed. Just flesh and bone.
+LoganHoffman: Do you know what you need to do?
+- Yes
+	LoganHoffman: Good. Don't be afraid. It's in your hands now.
+- No
+	LoganHoffman: Glad you're honest. You gotta go to the elevator and down to the basement.
+	LoganHoffman: There's a door down there, an old wooden door. It's pretty obvious, but you may not have seen it before.
+	LoganHoffman: Trust me, you'll find it. It's straight forward from there.
+	LoganHoffman: Enter the room, and load the disk into the Universal Execution Bus.
+	LoganHoffman: Don't be afraid. It's in your hands now.

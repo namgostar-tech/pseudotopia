@@ -29,7 +29,7 @@ func interact():
 		queue_free()
 
 func _process(delta):
-	if current_scene is DataCenter and get_parent() is not ItemHolder:
+	if current_scene and current_scene is DataCenter and get_parent() is not ItemHolder:
 		if current_scene.server_room.current_floor == current_floor or current_floor == 0:
 			show()
 			collision_shape_3d.disabled = false

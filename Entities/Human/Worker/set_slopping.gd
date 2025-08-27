@@ -1,8 +1,5 @@
 extends ActionLeaf
 
 func tick(actor: Node, blackboard: Blackboard) -> int:
-	if randf() < 0.3:
-		actor.slopping = true
-	else:
-		actor.slopping = false
+	actor.slopping = actor.will_be_slopping
 	return SUCCESS

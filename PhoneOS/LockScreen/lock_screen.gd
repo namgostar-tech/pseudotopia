@@ -5,6 +5,7 @@ extends Control
 @onready var day: Label = $Time/Day
 @onready var title: Label = $Panel/VBoxContainer/Title
 @onready var body: Label = $Panel/VBoxContainer/Body
+@onready var panel: PanelContainer = $Panel
 
 var days = ["Monday", "Tuesday", "Wednesday", "Thursday", "FriYAY!"]
 
@@ -14,8 +15,9 @@ func _ready():
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	time.text = phone_os.time_string
-	var first_incomplete_task= TaskManager.get_first_incomplete_task()
+	var first_incomplete_task = TaskManager.get_first_incomplete_task()
 	if first_incomplete_task and first_incomplete_task is Dictionary:
+		panel.show()
 		if first_incomplete_task["name"] == "Check on Employee #":
 			var worker_id = first_incomplete_task["worker_to_check"].worker_identity.worker_id
 			title.text = first_incomplete_task["name"] + str(worker_id)
@@ -27,7 +29,8 @@ func _process(delta: float) -> void:
 		else:
 			title.text = first_incomplete_task["name"]
 			body.text = first_incomplete_task["description"]
-		
+	else:
+		panel.hide()
 
 func unlock():
 	var tween = create_tween().set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN_OUT)

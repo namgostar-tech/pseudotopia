@@ -1,6 +1,6 @@
-[gd_scene load_steps=75 format=3 uid="uid://llv5v7drgk8r"]
+[gd_scene load_steps=77 format=3 uid="uid://llv5v7drgk8r"]
 
-[ext_resource type="Script" uid="uid://dae0hb55gypmn" path="res://Models/Catwalk/catwalk_tuesday.gd" id="1_q7o43"]
+[ext_resource type="Script" uid="uid://b1wttiy3ydfge" path="res://Models/Catwalk/catwalk_friday.gd" id="1_gey7y"]
 [ext_resource type="PackedScene" uid="uid://b32u56wkcqspr" path="res://Entities/Sentinel/Sentinel.tscn" id="2_hj3k3"]
 [ext_resource type="PackedScene" uid="uid://dqq8b2digcyld" path="res://Models/Catwalk/2x2.tscn" id="3_ibq3o"]
 [ext_resource type="PackedScene" uid="uid://dxliosypxg2oa" path="res://Models/Catwalk/2x2empty.tscn" id="4_2l6vs"]
@@ -29,8 +29,10 @@
 [ext_resource type="ArrayMesh" uid="uid://hi4wbovo8qmj" path="res://Models/641A/HallwayFloor.obj" id="27_j2ltw"]
 [ext_resource type="Texture2D" uid="uid://bryr8d5j58j0g" path="res://Models/641A/WallpaperCeiling.png" id="28_8idb0"]
 [ext_resource type="ArrayMesh" uid="uid://cdlh8kyff8814" path="res://Models/641A/HallwayCeiling.obj" id="29_mybad"]
+[ext_resource type="Script" uid="uid://dkb8ltjc6067n" path="res://addons/raytraced_audio/raytraced_audio_player_3d.gd" id="30_1sra8"]
 [ext_resource type="PackedScene" uid="uid://l0mxe77xulmr" path="res://Scenes/Apartment/FlourescentLight/FlourescentLight.tscn" id="30_isbkj"]
 [ext_resource type="FontFile" uid="uid://c5duasyqwkjrb" path="res://Models/Abdul/JETBRAINSMONO[WGHT].TTF" id="30_mybad"]
+[ext_resource type="AudioStream" uid="uid://7bhlbsgg3s45" path="res://Music/end room.mp3" id="30_x8l0j"]
 [ext_resource type="Texture2D" uid="uid://dr7rafi3smo1b" path="res://Models/641A/New Project(10).png" id="31_isbkj"]
 [ext_resource type="ArrayMesh" uid="uid://b1tk0vyul4ic3" path="res://Models/641A/Window.obj" id="32_45fsm"]
 [ext_resource type="Script" uid="uid://di2k226sl1kag" path="res://Models/Catwalk/uep.gd" id="33_276bq"]
@@ -161,7 +163,7 @@ points = PackedVector3Array(-0.65, 0, -0.5, 0.65, 0, -0.5, -0.65, 0, 0.49991, -0
 size = Vector3(36.4435, 14.0552, 57.0773)
 
 [node name="CatwalkFriday" type="Node3D" node_paths=PackedStringArray("economy_lever")]
-script = ExtResource("1_q7o43")
+script = ExtResource("1_gey7y")
 economy_lever = NodePath("Lever")
 
 [node name="Sentinel2" parent="." instance=ExtResource("2_hj3k3")]
@@ -1277,6 +1279,13 @@ transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 6, 1.2
 material_override = SubResource("StandardMaterial3D_tlmhh")
 mesh = ExtResource("29_mybad")
 skeleton = NodePath("../../root/@EditorNode@21421/@Panel@14/@VBoxContainer@15/DockHSplitLeftL/DockHSplitLeftR/DockHSplitMain/@VBoxContainer@26/DockVSplitCenter/@VSplitContainer@54/@VBoxContainer@55/@EditorMainScreen@102/MainScreen/@CanvasItemEditor@11648/@VSplitContainer@11300/@HSplitContainer@11302/@HSplitContainer@11304/@Control@11305/@SubViewportContainer@11306/@SubViewport@11307/CatwalkFriday/641A/WoodenDoor")
+
+[node name="EndRoomTheme" type="AudioStreamPlayer3D" parent="641A/Hallway"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -59.4494, -8.74583, 101.861)
+stream = ExtResource("30_x8l0j")
+bus = &"RaytracedReverb"
+script = ExtResource("30_1sra8")
+metadata/_custom_type_script = "uid://dkb8ltjc6067n"
 
 [node name="WoodenDoor" parent="641A/Hallway" instance=ExtResource("23_e41y2")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -56.2675, -8.74583, 99.5652)

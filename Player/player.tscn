@@ -1,4 +1,4 @@
-[gd_scene load_steps=104 format=3 uid="uid://yyj8cyp2e5ay"]
+[gd_scene load_steps=102 format=3 uid="uid://yyj8cyp2e5ay"]
 
 [ext_resource type="Script" uid="uid://c114y7m4vlt70" path="res://Player/player.gd" id="1_wdnj8"]
 [ext_resource type="Script" uid="uid://cdj0vt1lr5ox" path="res://Player/hand.gd" id="2_6eb1q"]
@@ -25,7 +25,6 @@
 [ext_resource type="Script" uid="uid://cjlr8xi7gjtmo" path="res://Player/OperatingPlayerState.gd" id="15_8yb1g"]
 [ext_resource type="Theme" uid="uid://be13d1sh3oqtp" path="res://Themes/debug.tres" id="15_yyynn"]
 [ext_resource type="Script" uid="uid://u5bfw1vlv37q" path="res://Player/debug.gd" id="16_s62yi"]
-[ext_resource type="PackedScene" uid="uid://djpirppul2m27" path="res://Menus/PauseMenu.tscn" id="17_h78f1"]
 [ext_resource type="Script" uid="uid://co0ude7cxxin3" path="res://Player/InMenuPlayerState.gd" id="19_qd0hp"]
 [ext_resource type="PackedScene" uid="uid://buujr6ku4xd66" path="res://PhoneOS/PhoneOS.tscn" id="19_vl52e"]
 [ext_resource type="Script" uid="uid://bcbcaoemm620h" path="res://Player/PhoneContainer.gd" id="24_ld7lj"]
@@ -58,7 +57,6 @@
 [ext_resource type="Resource" uid="uid://pdoxfu63suh4" path="res://Inventory/Items/GoopBar.tres" id="41_1kmt7"]
 [ext_resource type="Resource" uid="uid://dghny2wcimesq" path="res://Inventory/Items/YumChips.tres" id="42_gxi5p"]
 [ext_resource type="Resource" uid="uid://dged06c8had4w" path="res://Inventory/Items/FloppyDisk.tres" id="43_c4i3b"]
-[ext_resource type="Script" uid="uid://dkb8ltjc6067n" path="res://addons/raytraced_audio/raytraced_audio_player_3d.gd" id="54_uvbbp"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_drjis"]
 radius = 0.25
@@ -481,7 +479,7 @@ variation_embolden = 0.74
 font = SubResource("FontVariation_3f030")
 font_size = 23
 
-[sub_resource type="Shader" id="Shader_b20w8"]
+[sub_resource type="Shader" id="Shader_ntwt4"]
 code = "shader_type canvas_item;
 
 uniform float radius : hint_range(0, 20) = 4.0;
@@ -520,7 +518,7 @@ void fragment() {
 }"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_manlf"]
-shader = SubResource("Shader_b20w8")
+shader = SubResource("Shader_ntwt4")
 shader_parameter/radius = 0.0
 shader_parameter/steps = 32
 shader_parameter/brightness = 1.0
@@ -562,7 +560,7 @@ CAMERA_CONTROLLER = NodePath("CameraController")
 CAMERA = NodePath("CameraController/Camera3D")
 ANIMATION_PLAYER = NodePath("AnimationPlayer")
 CROUCH_SHAPECAST = NodePath("ShapeCast3D")
-PAUSE_MENU = NodePath("UserInterface/PauseMenu")
+PAUSE_MENU = NodePath("")
 RETICLE = NodePath("UserInterface/Reticle")
 INTERACTION_RAY = NodePath("CameraController/InteractionRay")
 STATE_MACHINE = NodePath("PlayerStateMachine")
@@ -877,6 +875,7 @@ anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(0.7, 0.7)
+mouse_filter = 1
 script = ExtResource("5_btgku")
 PRIMARY_INVENTORY = NodePath("PrimaryInventory")
 SELECTOR = NodePath("Selector")
@@ -1015,7 +1014,7 @@ wait_time = 2.0
 one_shot = true
 
 [node name="AnxietyMeter" parent="UserInterface" instance=ExtResource("34_8ynux")]
-z_index = -1
+z_index = 1
 layout_mode = 1
 offset_left = -25.0
 offset_top = 9.00003
@@ -1072,17 +1071,6 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 
-[node name="PauseMenu" parent="UserInterface" node_paths=PackedStringArray("blur", "user_interface") instance=ExtResource("17_h78f1")]
-z_index = 101
-layout_mode = 1
-offset_left = -101.0
-offset_top = -189.0
-offset_right = 101.0
-offset_bottom = 190.0
-blur = NodePath("../Blur")
-user_interface = NodePath("..")
-in_game = true
-
 [node name="EyesClosed" type="ColorRect" parent="."]
 z_index = 1
 anchors_preset = 15
@@ -1108,8 +1096,6 @@ expand_mode = 1
 stream = SubResource("AudioStreamRandomizer_u7773")
 pitch_scale = 1.37
 bus = &"RaytracedReverb"
-script = ExtResource("54_uvbbp")
-metadata/_custom_type_script = "uid://dkb8ltjc6067n"
 
 [node name="VapeTimer" type="Timer" parent="."]
 wait_time = 3.0

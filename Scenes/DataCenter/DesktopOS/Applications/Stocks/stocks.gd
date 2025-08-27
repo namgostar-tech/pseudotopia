@@ -46,12 +46,12 @@ func _process(delta):
 func buy_stock():
 	player.balance -= int(spin_box.value)
 	current_index_displayed.last_bought_at = current_index_displayed.current_price
-	current_index_displayed.player_holds += float(spin_box.value) / current_index_displayed.current_price
+	current_index_displayed.add_player_holds(float(spin_box.value) / current_index_displayed.current_price)
 	
 func sell_stock():
 	player.balance += int(spin_box.value)
-	current_index_displayed.player_holds -= float(spin_box.value) / current_index_displayed.current_price
+	current_index_displayed.sub_player_holds(float(spin_box.value) / current_index_displayed.current_price)
 
 func sell_all_stock():
 	player.balance += int(current_index_displayed.player_holds * current_index_displayed.current_price)
-	current_index_displayed.player_holds = 0
+	current_index_displayed.set_player_holds(0)

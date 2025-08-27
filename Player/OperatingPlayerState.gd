@@ -59,7 +59,7 @@ func physics_update(delta):
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	PLAYER.velocity = Vector3.ZERO
 
-	if Input.is_action_just_pressed("jump") and entering and in_position:
+	if Input.is_action_just_pressed("jump") and entering and in_position and Dialogic.current_timeline == null:
 		begin_exit()
 	
 	if entering and in_position:
