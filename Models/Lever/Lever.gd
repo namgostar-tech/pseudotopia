@@ -7,6 +7,7 @@ extends Interactable
 @export var can_only_be_disabled : bool = false
 
 @onready var switch: MeshInstance3D = $Switch
+@onready var sound: AudioStreamPlayer3D = $Sound
 
 signal flipped_switch(enabled)
 
@@ -29,6 +30,7 @@ func interact():
 func flip_switch():
 	var tween = get_tree().create_tween()
 	flipped_switch.emit(enabled)
+	sound.play()
 	if enabled:
 		tween.tween_property(switch, "rotation_degrees:x", 0, 0.3)
 	else:

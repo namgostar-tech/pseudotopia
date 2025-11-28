@@ -1,4 +1,4 @@
-[gd_scene load_steps=102 format=3 uid="uid://yyj8cyp2e5ay"]
+[gd_scene load_steps=124 format=3 uid="uid://yyj8cyp2e5ay"]
 
 [ext_resource type="Script" uid="uid://c114y7m4vlt70" path="res://Player/player.gd" id="1_wdnj8"]
 [ext_resource type="Script" uid="uid://cdj0vt1lr5ox" path="res://Player/hand.gd" id="2_6eb1q"]
@@ -57,6 +57,24 @@
 [ext_resource type="Resource" uid="uid://pdoxfu63suh4" path="res://Inventory/Items/GoopBar.tres" id="41_1kmt7"]
 [ext_resource type="Resource" uid="uid://dghny2wcimesq" path="res://Inventory/Items/YumChips.tres" id="42_gxi5p"]
 [ext_resource type="Resource" uid="uid://dged06c8had4w" path="res://Inventory/Items/FloppyDisk.tres" id="43_c4i3b"]
+[ext_resource type="Script" uid="uid://dxc8wo4xgt6jw" path="res://Player/text_flashes.gd" id="52_ntwt4"]
+[ext_resource type="Script" uid="uid://bt0oa41xlo56j" path="res://Player/textflash.gd" id="53_kdg72"]
+[ext_resource type="Script" uid="uid://ecebk56jd83h" path="res://Player/tutorial.gd" id="54_kdg72"]
+[ext_resource type="AudioStream" uid="uid://txdhjv3uf4ml" path="res://Sounds/whispers.mp3" id="54_x0uyb"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="55_qpoj2"]
+[ext_resource type="AudioStream" uid="uid://n0wcdj2fy6ec" path="res://Sounds/coffee slurp.mp3" id="62_gxi5p"]
+[ext_resource type="AudioStream" uid="uid://csj4d82cvua5y" path="res://Sounds/coffee exhale.mp3" id="63_yxu6j"]
+[ext_resource type="AudioStream" uid="uid://dfu6e81kr7twf" path="res://Sounds/exhale.mp3" id="64_68syb"]
+[ext_resource type="AudioStream" uid="uid://cif8cyirkwa18" path="res://Sounds/jumpscare.wav" id="64_yxu6j"]
+[ext_resource type="AudioStream" uid="uid://fjrrosk7gaca" path="res://Sounds/Vaping.mp3" id="65_x0uyb"]
+[ext_resource type="AudioStream" uid="uid://teud3ythwq5o" path="res://Sounds/munching.mp3" id="67_pqfba"]
+[ext_resource type="AudioStream" uid="uid://dtq0tulono8pk" path="res://Sounds/thud.wav" id="68_f8nak"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="69_lgaa7"]
+
+[sub_resource type="Curve" id="Curve_ntwt4"]
+_limits = [0.0, 0.0298255, 0.0, 1.0]
+_data = [Vector2(0.393701, 0), 0.0, 0.0, 0, 0, Vector2(1, 0.0298255), 0.126997, 0.0, 0, 0]
+point_count = 2
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_drjis"]
 radius = 0.25
@@ -479,6 +497,60 @@ variation_embolden = 0.74
 font = SubResource("FontVariation_3f030")
 font_size = 23
 
+[sub_resource type="FontVariation" id="FontVariation_qpoj2"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_3e3ym"]
+font = SubResource("FontVariation_qpoj2")
+font_size = 24
+
+[sub_resource type="Gradient" id="Gradient_gxi5p"]
+interpolation_mode = 2
+colors = PackedColorArray(0, 0, 0, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_yxu6j"]
+gradient = SubResource("Gradient_gxi5p")
+width = 40
+height = 11
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+fill_to = Vector2(1, 0.588988)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_mdkl3"]
+blend_mode = 3
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_68syb"]
+frequency = 0.0838
+offset = Vector3(102.56, 0, 0)
+fractal_gain = 0.71
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_x0uyb"]
+width = 4
+height = 11
+noise = SubResource("FastNoiseLite_68syb")
+
+[sub_resource type="LabelSettings" id="LabelSettings_gxi5p"]
+font = ExtResource("55_qpoj2")
+shadow_size = 9
+shadow_color = Color(0, 0, 0, 0.0980392)
+shadow_offset = Vector2(-0.105, 2.22)
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_447ye"]
+blend_mode = 3
+light_mode = 1
+
+[sub_resource type="Gradient" id="Gradient_jrbss"]
+interpolation_mode = 2
+interpolation_color_space = 1
+offsets = PackedFloat32Array(0.762376, 1)
+colors = PackedColorArray(1, 1, 1, 1, 0.277528, 0.277528, 0.277528, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_fnrbv"]
+gradient = SubResource("Gradient_jrbss")
+width = 2048
+height = 2048
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
 [sub_resource type="Shader" id="Shader_ntwt4"]
 code = "shader_type canvas_item;
 
@@ -523,23 +595,6 @@ shader_parameter/radius = 0.0
 shader_parameter/steps = 32
 shader_parameter/brightness = 1.0
 
-[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_447ye"]
-blend_mode = 3
-light_mode = 1
-
-[sub_resource type="Gradient" id="Gradient_jrbss"]
-interpolation_mode = 2
-interpolation_color_space = 1
-offsets = PackedFloat32Array(0.762376, 1)
-colors = PackedColorArray(1, 1, 1, 1, 0.277528, 0.277528, 0.277528, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_fnrbv"]
-gradient = SubResource("Gradient_jrbss")
-width = 2048
-height = 2048
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_u7773"]
 random_pitch = 1.5
 streams_count = 6
@@ -550,7 +605,7 @@ stream_3/stream = ExtResource("35_4w5ii")
 stream_4/stream = ExtResource("36_vkyns")
 stream_5/stream = ExtResource("37_2fm0b")
 
-[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("CAMERA_CONTROLLER", "CAMERA", "ANIMATION_PLAYER", "CROUCH_SHAPECAST", "PAUSE_MENU", "RETICLE", "INTERACTION_RAY", "STATE_MACHINE", "INVENTORY_INTERFACE", "HAND", "HAND_REFERENCE", "PHONE_REFERENCE", "FOOD_REFERENCE", "VAPE_REFERENCE", "PHONE_VIEWPORT", "EYES_CLOSED", "VIGNETTE", "NOTIFICATION", "FOOTSTEP_PLAYER", "SHARPEN", "ANXIETY_METER", "JUMPSCARE_BLACKOUT", "JUMPSCARE_TIMER", "VAPE_TIMER", "VAPE_TIMEOUT", "VAPE_CLOUDS", "LOCAL_VAPE_CLOUD", "CAFFEINE_TIMER")]
+[node name="Player" type="CharacterBody3D" node_paths=PackedStringArray("CAMERA_CONTROLLER", "CAMERA", "ANIMATION_PLAYER", "CROUCH_SHAPECAST", "RETICLE", "INTERACTION_RAY", "STATE_MACHINE", "INVENTORY_INTERFACE", "HAND", "HAND_REFERENCE", "PHONE_REFERENCE", "FOOD_REFERENCE", "VAPE_REFERENCE", "PHONE_VIEWPORT", "PHONE_CONTAINER", "PHONE_OS", "EYES_CLOSED", "VIGNETTE", "NOTIFICATION", "FOOTSTEP_PLAYER", "SHARPEN", "ANXIETY_METER", "JUMPSCARE_BLACKOUT", "JUMPSCARE_TIMER", "VAPE_TIMER", "VAPE_TIMEOUT", "VAPE_CLOUDS", "LOCAL_VAPE_CLOUD", "CAFFEINE_TIMER")]
 collision_layer = 3
 collision_mask = 3
 floor_snap_length = 0.02
@@ -560,7 +615,6 @@ CAMERA_CONTROLLER = NodePath("CameraController")
 CAMERA = NodePath("CameraController/Camera3D")
 ANIMATION_PLAYER = NodePath("AnimationPlayer")
 CROUCH_SHAPECAST = NodePath("ShapeCast3D")
-PAUSE_MENU = NodePath("")
 RETICLE = NodePath("UserInterface/Reticle")
 INTERACTION_RAY = NodePath("CameraController/InteractionRay")
 STATE_MACHINE = NodePath("PlayerStateMachine")
@@ -571,20 +625,23 @@ PHONE_REFERENCE = NodePath("CameraController/PhoneReference")
 FOOD_REFERENCE = NodePath("CameraController/FoodReference")
 VAPE_REFERENCE = NodePath("CameraController/VapeReference")
 PHONE_VIEWPORT = NodePath("UserInterface/PhoneContainer/PhoneViewport")
+PHONE_CONTAINER = NodePath("UserInterface/PhoneContainer")
+PHONE_OS = NodePath("UserInterface/PhoneContainer/PhoneViewport/PhoneOS")
 EYES_CLOSED = NodePath("EyesClosed")
 VIGNETTE = NodePath("Vignette")
 NOTIFICATION = NodePath("UserInterface/Notification")
 FOOTSTEP_PLAYER = NodePath("AudioStreamPlayer3D")
 SHARPEN = NodePath("Sharpen")
 ANXIETY_METER = NodePath("UserInterface/AnxietyMeter")
-JUMPSCARE_BLACKOUT = NodePath("UserInterface/JumpscareBlackout")
-JUMPSCARE_TIMER = NodePath("UserInterface/JumpscareBlackout/JumpscareTimer")
+JUMPSCARE_BLACKOUT = NodePath("JumpscareBlackout")
+JUMPSCARE_TIMER = NodePath("JumpscareBlackout/JumpscareTimer")
 VAPE_TIMER = NodePath("VapeTimer")
 VAPE_TIMEOUT = NodePath("VapeTimeout")
 VAPE_CLOUDS = NodePath("CameraController/VapeClouds")
 LOCAL_VAPE_CLOUD = NodePath("CameraController/LocalVapeCloud")
 CAFFEINE_TIMER = NodePath("CaffeineTimer")
-caffeine_min_timescale = 0.6
+caffeine_min_timescale = 0.8
+flash_text_curve = SubResource("Curve_ntwt4")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
@@ -613,6 +670,7 @@ skeleton = NodePath("../..")
 
 [node name="InteractionRay" type="RayCast3D" parent="CameraController"]
 target_position = Vector3(0, 0, -2)
+collision_mask = 3
 script = ExtResource("2_q05cu")
 
 [node name="HandReference" type="Node3D" parent="CameraController"]
@@ -750,9 +808,6 @@ CALORIES_COST = 0.2
 
 [node name="InMenuPlayerState" type="Node" parent="PlayerStateMachine"]
 script = ExtResource("19_qd0hp")
-SPEED = null
-ACCELERATION = null
-DECELERATION = null
 CALORIES_COST = 0.2
 
 [node name="JumpscarePlayerState" type="Node" parent="PlayerStateMachine"]
@@ -862,6 +917,15 @@ size = Vector2i(200, 408)
 render_target_update_mode = 4
 
 [node name="PhoneOS" parent="UserInterface/PhoneContainer/PhoneViewport" instance=ExtResource("19_vl52e")]
+
+[node name="LookAtHomeButton" type="Node2D" parent="UserInterface/PhoneContainer"]
+position = Vector2(124, 387)
+
+[node name="LookAtLockButton" type="Node2D" parent="UserInterface/PhoneContainer"]
+position = Vector2(185, 37)
+
+[node name="LookAtApp" type="Node2D" parent="UserInterface/PhoneContainer"]
+position = Vector2(230, 21)
 
 [node name="InventoryInterface" type="Control" parent="UserInterface" node_paths=PackedStringArray("PRIMARY_INVENTORY", "SELECTOR", "PREV_SELECTOR")]
 process_mode = 3
@@ -980,6 +1044,9 @@ label_settings = SubResource("LabelSettings_1tl7f")
 horizontal_alignment = 2
 vertical_alignment = 2
 
+[node name="PointAt" type="Node2D" parent="UserInterface/InventoryInterface"]
+position = Vector2(-474.286, 207.143)
+
 [node name="cmd" type="LineEdit" parent="UserInterface"]
 process_mode = 3
 visible = false
@@ -997,21 +1064,6 @@ theme_override_styles/focus = SubResource("StyleBoxEmpty_2byo7")
 theme_override_styles/normal = SubResource("StyleBoxFlat_0uvpq")
 script = ExtResource("27_jeciu")
 items = Array[ExtResource("28_qgj1u")]([ExtResource("29_qoa65"), ExtResource("30_dsrbk"), ExtResource("32_ie76m"), ExtResource("33_1l10g"), ExtResource("34_6rl0i"), ExtResource("35_7x5p2"), ExtResource("36_7x5p2"), ExtResource("37_6eb1q"), ExtResource("39_gvnt1"), ExtResource("40_1kmt7"), ExtResource("41_1kmt7"), ExtResource("43_c4i3b")])
-
-[node name="JumpscareBlackout" type="ColorRect" parent="UserInterface"]
-visible = false
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-color = Color(0, 0, 0, 1)
-
-[node name="JumpscareTimer" type="Timer" parent="UserInterface/JumpscareBlackout"]
-wait_time = 2.0
-one_shot = true
 
 [node name="AnxietyMeter" parent="UserInterface" instance=ExtResource("34_8ynux")]
 z_index = 1
@@ -1060,19 +1112,9 @@ one_shot = true
 [node name="HideTimer" type="Timer" parent="UserInterface/Notification"]
 one_shot = true
 
-[node name="Blur" type="Panel" parent="UserInterface"]
-process_mode = 3
-material = SubResource("ShaderMaterial_manlf")
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-mouse_filter = 2
-
 [node name="EyesClosed" type="ColorRect" parent="."]
-z_index = 1
+visible = false
+z_index = 2
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -1080,6 +1122,415 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="JumpscareBlackout" type="ColorRect" parent="."]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)
+
+[node name="JumpscareTimer" type="Timer" parent="JumpscareBlackout"]
+wait_time = 2.0
+one_shot = true
+
+[node name="TextFlashes" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 0
+mouse_filter = 2
+script = ExtResource("52_ntwt4")
+phrases = "live laugh luv
+everything is funnyy
+thank god 4 utopi
+live laugh luv
+everything is funnyy
+thank god 4 utopi
+live laugh luv
+everything is funnyy
+thank god 4 utopi
+live laugh luv
+everything is funnyy
+thank god 4 utopi
+letz all get high asf n pretend
+luv one another
+lyfer
+fuck you
+eat shit and die
+keep scrolling
+sloppr lyfe
+goopy lyfe
+:D :D :D :D
+whore
+pseudoeat pseudoeat pseudoeat
+pseudosleep pseudosleep pseudosleep
+pseudoshit pseudoshit pseudoshit
+pseudofuck pseudofuck pseudofuck
+pseudoeat pseudosleep pseudoshit pseudofuck
+pseudoeat pseudosleep pseudoshit pseudofuck
+pseudoeat pseudosleep pseudoshit pseudofuck
+pseudoeat pseudosleep pseudoshit pseudofuck
+sleep sleep sleep
+relax relax relax
+conform
+cope
+another trillion gazillion dollars to ******
+there were no files
+forget
+forget everything
+where my twizzies @?
+we got g-wagonz.. big money... big ballz...
+i like bein #1 hypebeast
+u live and u dont learn
+plead da fifth
+u cant look back at ur lyfe n tell me 1 thing
+go2work
+go 2 work
+get2work
+get 2 work
+put it on da timeline
+put it on da instagram
+conscious on da bedside
+conscious on da bedside
+new world order
+new world order
+straight 2 ya screen
+straight2yascreen
+counter terrorists win
+pseudotopia is here
+utopia is now
+utopia is now
+on ur knees
+kneel
+bringing utopia straight 2 ya bedroom
+bringing utopia straight 2 ya screen
+bringig utopia straigght 2 ya bathroom
+bringing
+utopia
+straight
+to
+ya
+:D
+:D
+:P
+xD
+brooo"
+
+[node name="TextFlash" type="Label" parent="TextFlashes"]
+layout_mode = 0
+offset_left = 34.0
+offset_top = 27.0
+offset_right = 41.0
+offset_bottom = 61.0
+scale = Vector2(3.03, 3.03)
+size_flags_horizontal = 0
+label_settings = SubResource("LabelSettings_3e3ym")
+script = ExtResource("53_kdg72")
+
+[node name="clip" type="TextureRect" parent="TextFlashes/TextFlash"]
+clip_children = 1
+z_index = -1
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -10.0
+offset_top = -10.0
+offset_right = 10.0
+offset_bottom = 10.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_yxu6j")
+expand_mode = 1
+
+[node name="cloud" type="TextureRect" parent="TextFlashes/TextFlash/clip"]
+material = SubResource("CanvasItemMaterial_mdkl3")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("NoiseTexture2D_x0uyb")
+
+[node name="teleport" type="Timer" parent="TextFlashes/TextFlash"]
+wait_time = 0.05
+autostart = true
+
+[node name="die" type="Timer" parent="TextFlashes/TextFlash"]
+wait_time = 0.2
+autostart = true
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="TextFlashes"]
+stream = ExtResource("54_x0uyb")
+volume_db = -20.0
+autoplay = true
+
+[node name="Tutorial" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("54_kdg72")
+
+[node name="PressEToInteract" type="Label" parent="Tutorial"]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -77.0
+offset_top = 20.5
+offset_right = 77.0
+offset_bottom = 43.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "press 'E' to interact"
+label_settings = SubResource("LabelSettings_gxi5p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PressSpaceToExit" type="Label" parent="Tutorial"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -77.0
+offset_top = -47.0
+offset_right = 77.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -0.00377289
+text = "press 'SPACE' to get up"
+label_settings = SubResource("LabelSettings_gxi5p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="PressTabToExit" type="Label" parent="Tutorial"]
+visible = false
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -77.0
+offset_top = -47.0
+offset_right = 77.0
+offset_bottom = -24.0
+grow_horizontal = 2
+grow_vertical = 0
+rotation = -0.00377289
+text = "press 'TAB' to exit"
+label_settings = SubResource("LabelSettings_gxi5p")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RightClickToUse" type="Label" parent="Tutorial"]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -79.0
+offset_right = 208.0
+offset_bottom = -56.0
+grow_vertical = 0
+text = "'right click' to look at the phone"
+label_settings = SubResource("LabelSettings_gxi5p")
+vertical_alignment = 1
+
+[node name="PressTabToPutAway" type="Label" parent="Tutorial"]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_top = -47.0
+offset_right = 208.0
+offset_bottom = -24.0
+grow_vertical = 0
+text = "press 'tab' to put away & open inventory"
+label_settings = SubResource("LabelSettings_gxi5p")
+vertical_alignment = 1
+
+[node name="AnxietyMeterExplanation" type="Label" parent="Tutorial"]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 238.0
+offset_top = -412.0
+offset_right = 267.0
+offset_bottom = -390.0
+grow_vertical = 0
+rotation = 0.785398
+text = "<--"
+label_settings = SubResource("LabelSettings_gxi5p")
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Tutorial/AnxietyMeterExplanation"]
+layout_mode = 1
+offset_left = 13.7365
+offset_top = 10.7365
+offset_right = 340.737
+offset_bottom = 157.737
+rotation = -0.785398
+text = "   This is the anxiety meter.
+The higher your anxiety, the more
+agressive SENTINELS are. Stay calm
+by Slopping, vaping, or eating.
+
+Press 'X' to dismiss."
+label_settings = SubResource("LabelSettings_gxi5p")
+vertical_alignment = 1
+
+[node name="HomeButtonExplanation" type="Label" parent="Tutorial"]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 238.0
+offset_top = -412.0
+offset_right = 291.0
+offset_bottom = -390.0
+grow_vertical = 0
+rotation = -0.785398
+text = "<--"
+label_settings = SubResource("LabelSettings_gxi5p")
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Tutorial/HomeButtonExplanation"]
+layout_mode = 1
+offset_left = 67.1751
+offset_top = -37.4767
+offset_right = 394.175
+offset_bottom = 109.523
+rotation = 0.785398
+text = "This is your phone.
+  Tap the home button to unlock it.
+
+  Press 'X' to dismiss."
+label_settings = SubResource("LabelSettings_gxi5p")
+vertical_alignment = 1
+
+[node name="LockButtonExplanation" type="Label" parent="Tutorial"]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 238.0
+offset_top = -412.0
+offset_right = 267.0
+offset_bottom = -390.0
+grow_vertical = 0
+text = "<--"
+label_settings = SubResource("LabelSettings_gxi5p")
+vertical_alignment = 1
+
+[node name="Label" type="Label" parent="Tutorial/LockButtonExplanation"]
+layout_mode = 1
+offset_left = 35.0
+offset_top = -1.0
+offset_right = 438.0
+offset_bottom = 23.0
+text = "Tap the lock icon to show the lock screen.
+
+Press 'X' to dismiss."
+label_settings = SubResource("LabelSettings_gxi5p")
+vertical_alignment = 1
+
+[node name="InventoryExplanation" type="Label" parent="Tutorial"]
+visible = false
+layout_mode = 0
+offset_left = 243.0
+offset_top = 466.0
+offset_right = 704.0
+offset_bottom = 613.0
+text = "This is your inventory. 
+'Left click' on items to pick up and move items.
+'Right click' to equip an item.
+
+Press 'X' to dismiss.
+"
+label_settings = SubResource("LabelSettings_gxi5p")
+
+[node name="SlopprExplanation" type="Label" parent="Tutorial"]
+visible = false
+layout_mode = 0
+offset_left = 300.0
+offset_top = 210.0
+offset_right = 554.0
+offset_bottom = 582.0
+text = "This is Sloppr. You can scroll on Sloppr to lower your anxiety. Just tap anywhere on the screen to scroll. You can scroll even when your phone isn't in focus by left clicking. Use the rating buttons to help Sloppr's algorithm determine your favorite posts.
+
+Press 'X' to dismiss."
+label_settings = SubResource("LabelSettings_gxi5p")
+autowrap_mode = 3
+
+[node name="MapsExplanation" type="Label" parent="Tutorial"]
+visible = false
+layout_mode = 0
+offset_left = 300.0
+offset_top = 210.0
+offset_right = 554.0
+offset_bottom = 582.0
+text = "This is Maps. Use this app to travel to your desired location. You must be in the car to use this app.
+
+Press 'X' to dismiss."
+label_settings = SubResource("LabelSettings_gxi5p")
+autowrap_mode = 3
+
+[node name="WalletExplanation" type="Label" parent="Tutorial"]
+visible = false
+layout_mode = 0
+offset_left = 300.0
+offset_top = 210.0
+offset_right = 554.0
+offset_bottom = 582.0
+text = "This is your wallet. It shows your Utopicoin balance. Use the stock market application on your desktop to earn more Utopicoin.
+
+Press 'X' to dismiss."
+label_settings = SubResource("LabelSettings_gxi5p")
+autowrap_mode = 3
+
+[node name="TipsExplanation" type="Label" parent="Tutorial"]
+visible = false
+layout_mode = 0
+offset_left = 300.0
+offset_top = 210.0
+offset_right = 554.0
+offset_bottom = 357.0
+text = "<-- "
+label_settings = SubResource("LabelSettings_gxi5p")
+autowrap_mode = 3
+
+[node name="TipsExplanation2" type="Label" parent="Tutorial/TipsExplanation"]
+layout_mode = 0
+offset_left = 41.0
+offset_right = 295.0
+offset_bottom = 147.0
+text = "Use the tips app as a handbook. It will help you understand how desktop applications work, and how to complete your tasks.
+
+Press 'X' to dismiss."
+label_settings = SubResource("LabelSettings_gxi5p")
+autowrap_mode = 3
 
 [node name="Vignette" type="TextureRect" parent="."]
 material = SubResource("CanvasItemMaterial_447ye")
@@ -1092,10 +1543,21 @@ mouse_filter = 2
 texture = SubResource("GradientTexture2D_fnrbv")
 expand_mode = 1
 
+[node name="Blur" type="Panel" parent="."]
+process_mode = 3
+top_level = true
+material = SubResource("ShaderMaterial_manlf")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
 [node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
 stream = SubResource("AudioStreamRandomizer_u7773")
 pitch_scale = 1.37
-bus = &"RaytracedReverb"
+bus = &"SFX"
 
 [node name="VapeTimer" type="Timer" parent="."]
 wait_time = 3.0
@@ -1113,5 +1575,43 @@ one_shot = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
 light_energy = 0.078
 omni_attenuation = 2.0
+
+[node name="Sounds" type="Node3D" parent="."]
+
+[node name="CoffeeSlurp" type="AudioStreamPlayer3D" parent="Sounds"]
+stream = ExtResource("62_gxi5p")
+volume_db = -16.232
+bus = &"SFX"
+
+[node name="CoffeeExhale" type="AudioStreamPlayer3D" parent="Sounds"]
+stream = ExtResource("63_yxu6j")
+volume_db = -13.913
+bus = &"SFX"
+
+[node name="VapeExhale" type="AudioStreamPlayer3D" parent="Sounds"]
+stream = ExtResource("64_68syb")
+volume_db = -23.827
+bus = &"SFX"
+
+[node name="Vaping" type="AudioStreamPlayer3D" parent="Sounds"]
+stream = ExtResource("65_x0uyb")
+volume_db = -14.686
+bus = &"SFX"
+
+[node name="Munching" type="AudioStreamPlayer3D" parent="Sounds"]
+stream = ExtResource("67_pqfba")
+bus = &"SFX"
+
+[node name="Jumpscare" type="AudioStreamPlayer3D" parent="Sounds"]
+stream = ExtResource("64_yxu6j")
+volume_db = -9.275
+
+[node name="PickUpSound" type="AudioStreamPlayer3D" parent="Sounds"]
+stream = ExtResource("69_lgaa7")
+volume_db = -18.0
+
+[node name="BasementFallSound" type="AudioStreamPlayer3D" parent="Sounds"]
+stream = ExtResource("68_f8nak")
+volume_db = 9.275
 
 [connection signal="animation_started" from="AnimationPlayer" to="." method="_on_animation_player_animation_started"]

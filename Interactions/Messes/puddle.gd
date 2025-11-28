@@ -6,6 +6,7 @@ extends Interactable
 @onready var little_splash: GPUParticles3D = $LittleSplash
 @onready var medium_splash: GPUParticles3D = $MediumSplash
 @onready var big_splash: GPUParticles3D = $BigSplash
+@onready var sound: AudioStreamPlayer3D = $Sound
 
 @export var current_floor : int = 0
 
@@ -23,6 +24,7 @@ func interact():
 		little_splash.emitting = true
 		medium_splash.emitting = true
 		big_splash.emitting = true
+		sound.play()
 		var tween = get_tree().create_tween()
 		tween.tween_property(sprite_3d, "modulate:a", 0.0, 0.5)
 		await tween.finished

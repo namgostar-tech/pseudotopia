@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://n0wcdj2fy6ec"
+path="res://.godot/imported/coffee slurp.mp3-b7cbb93d25a50bbff3a94573e7f9128d.mp3str"
+
+[deps]
+
+source_file="res://Sounds/coffee slurp.mp3"
+dest_files=["res://.godot/imported/coffee slurp.mp3-b7cbb93d25a50bbff3a94573e7f9128d.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

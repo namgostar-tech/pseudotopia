@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://csj4d82cvua5y"
+path="res://.godot/imported/coffee exhale.mp3-fb9b0969f621183edd21857e85c3b15f.mp3str"
+
+[deps]
+
+source_file="res://Sounds/coffee exhale.mp3"
+dest_files=["res://.godot/imported/coffee exhale.mp3-fb9b0969f621183edd21857e85c3b15f.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

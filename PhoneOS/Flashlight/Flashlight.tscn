@@ -1,0 +1,39 @@
+[gd_scene load_steps=5 format=3 uid="uid://ce6f5ksn47trf"]
+
+[ext_resource type="Script" uid="uid://bv1xg15etw2qb" path="res://PhoneOS/Flashlight/flashlight.gd" id="1_os6xx"]
+[ext_resource type="Texture2D" uid="uid://b44cdga60r6vc" path="res://PhoneOS/Flashlight/BigFlashlight.png" id="1_rc7kr"]
+
+[sub_resource type="Gradient" id="Gradient_x1sgm"]
+colors = PackedColorArray(0.0234375, 0.0234375, 0.0234375, 1, 0.164706, 0.164706, 0.164706, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_wg8fx"]
+gradient = SubResource("Gradient_x1sgm")
+width = 192
+height = 336
+fill_from = Vector2(1, 1)
+
+[node name="Flashlight" type="Control"]
+custom_minimum_size = Vector2(192, 336)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_os6xx")
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_wg8fx")
+expand_mode = 1
+
+[node name="BigFlashlight" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_rc7kr")
+expand_mode = 1

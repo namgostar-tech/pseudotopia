@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://blohd5xvsnxgk"]
+[gd_scene load_steps=17 format=3 uid="uid://blohd5xvsnxgk"]
 
 [ext_resource type="Script" uid="uid://bqtfisolb6i1w" path="res://Models/GoopBar/goop_bar.gd" id="1_fcw4s"]
 [ext_resource type="Texture2D" uid="uid://c7vw7lnfs08yw" path="res://Models/GoopPro/GoopBar.png" id="2_2n3xk"]
@@ -12,6 +12,7 @@
 [ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="9_cx72c"]
 [ext_resource type="ArrayMesh" uid="uid://bdgguwdus6dcs" path="res://Models/GoopBar/GoopBar.obj" id="10_5heoj"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="11_5e2vc"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="13_ex6nr"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_jv0s0"]
 resource_local_to_scene = true
@@ -42,6 +43,8 @@ opentype_features = {
 }
 
 [node name="GoopPro" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "COLLISION_SHAPE_3D")]
+continuous_cd = true
+contact_monitor = true
 script = ExtResource("1_fcw4s")
 battery_level_textures = Array[Texture2D]([ExtResource("2_2n3xk"), ExtResource("3_3ba61"), ExtResource("4_4sffi"), ExtResource("5_u2yhd"), ExtResource("6_l4k1o"), ExtResource("7_cx72c"), ExtResource("8_5heoj"), ExtResource("9_5e2vc")])
 blinker_textures = Array[Texture2D]([ExtResource("2_2n3xk"), ExtResource("9_5e2vc")])
@@ -74,3 +77,6 @@ text = "0"
 font = SubResource("FontVariation_c6kia")
 font_size = 64
 outline_size = 16
+
+[node name="Misc" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("13_ex6nr")

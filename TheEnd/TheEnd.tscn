@@ -1,9 +1,10 @@
-[gd_scene load_steps=17 format=3 uid="uid://xb5bq8krk1m8"]
+[gd_scene load_steps=18 format=3 uid="uid://xb5bq8krk1m8"]
 
 [ext_resource type="Script" uid="uid://cx4hww6pyvgo7" path="res://TheEnd/the_end.gd" id="1_7d2ju"]
 [ext_resource type="FontFile" uid="uid://j3idhf5dr12r" path="res://PhoneOS/Sloppr/Font/Sublima-ExtraBold.otf" id="1_ebrs2"]
 [ext_resource type="Shader" uid="uid://bhvbeqwy76e4d" path="res://Player/CET.gdshader" id="1_h2fj1"]
 [ext_resource type="Texture2D" uid="uid://bfowv3ys5wuy4" path="res://Menus/pseudotopia.png" id="3_s8jo5"]
+[ext_resource type="AudioStream" uid="uid://psvmn16bvbvp" path="res://Music/credits.mp3" id="5_esyc8"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_7d2ju"]
 
@@ -133,40 +134,7 @@ text = "Avoid all travel to METRO. Emergency operations are ongoing. This is a d
 label_settings = SubResource("LabelSettings_xnist")
 autowrap_mode = 3
 
-[node name="Label7" type="Label" parent="Scroll/VBoxContainer"]
-visible = false
-layout_mode = 2
-text = "EMERGENCY ACTION NOTIFICATION"
-label_settings = SubResource("LabelSettings_esyc8")
-horizontal_alignment = 1
-
 [node name="Label9" type="Label" parent="Scroll/VBoxContainer"]
-layout_mode = 2
-text = "Shelter in place within five miles of the UTOPI Data Center. Hazardous conditions and active response operations continue."
-label_settings = SubResource("LabelSettings_80wye")
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Label8" type="Label" parent="Scroll/VBoxContainer"]
-layout_mode = 2
-text = "EMERGENCY ACTION NOTIFICATION"
-label_settings = SubResource("LabelSettings_esyc8")
-horizontal_alignment = 1
-
-[node name="Label10" type="Label" parent="Scroll/VBoxContainer"]
-layout_mode = 2
-text = "Shelter in place within five miles of the UTOPI Data Center. Hazardous conditions and active response operations continue."
-label_settings = SubResource("LabelSettings_80wye")
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="Label11" type="Label" parent="Scroll/VBoxContainer"]
-layout_mode = 2
-text = "EMERGENCY ACTION NOTIFICATION"
-label_settings = SubResource("LabelSettings_esyc8")
-horizontal_alignment = 1
-
-[node name="Label12" type="Label" parent="Scroll/VBoxContainer"]
 layout_mode = 2
 text = "Shelter in place within five miles of the UTOPI Data Center. Hazardous conditions and active response operations continue."
 label_settings = SubResource("LabelSettings_80wye")
@@ -189,7 +157,7 @@ autowrap_mode = 3
 [node name="Label14" type="Label" parent="Scroll/VBoxContainer"]
 layout_mode = 2
 text = "Sound Design and Music by
-Sean 'StuBaby' Stewart"
+Sean 'Stubaby' Stewart"
 label_settings = SubResource("LabelSettings_xnist")
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -206,8 +174,11 @@ autowrap_mode = 3
 layout_mode = 2
 text = "'Actors':
 Worker 12018 - Sean Stewart
-Worker 51985 - Logan Hoffman
-Worker 20449 - Wesley Shaw"
+Worker 51985 - Aymeric Darby
+Worker 20449 - Wesley Shaw
+Worker 95328 - Shane Magennis
+Logan - Logan Hoffman
+Daily Briefing Servant - Eric Shull"
 label_settings = SubResource("LabelSettings_xnist")
 horizontal_alignment = 1
 autowrap_mode = 3
@@ -218,10 +189,9 @@ text = "Special Thanks:
 
 Ginger Cordoba
 Mohammad Namgostar
-Shane Magennis
 The Cafe Mokka Crew
 The Stim House
-Noah Oliver Smith (Yeat)
+Noah Oliver Smith
 "
 label_settings = SubResource("LabelSettings_xnist")
 horizontal_alignment = 1
@@ -303,3 +273,25 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 1)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("5_esyc8")
+autoplay = true
+
+[node name="MainMenu" type="Button" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -48.0
+offset_top = -15.5
+offset_right = 48.0
+offset_bottom = 15.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Main Menu"
+
+[connection signal="pressed" from="MainMenu" to="." method="_on_main_menu_pressed"]

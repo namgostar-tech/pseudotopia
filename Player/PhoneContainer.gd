@@ -1,6 +1,9 @@
 extends SubViewportContainer
 
 @export_range(0.1, 1.0) var phone_view_scale : float
+@onready var look_at_home_button: Node2D = $LookAtHomeButton
+@onready var look_at_lock_button: Node2D = $LookAtLockButton
+@onready var look_at_app: Node2D = $LookAtApp
 
 var window_size : Vector2i
 var window_mode : int

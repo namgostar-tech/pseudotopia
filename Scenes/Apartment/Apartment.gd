@@ -37,6 +37,7 @@ func _ready():
 				game_time = Vector2(30, 7)
 				player.global_position = morning_start.global_position
 				player.STATE_MACHINE.on_child_transition("OperatingPlayerState", {"operable" : foldout, "enter_duration" : 0.01, "exit_duration" : 5})
+				player.balance += 50
 				TaskManager.create_task_instance("wake_up")
 				TaskManager.create_task_instance("go_to_lobby")
 				TaskManager.create_task_instance("go_to_cafe")
@@ -44,6 +45,7 @@ func _ready():
 				game_time = Vector2(30, 7)
 				player.global_position = morning_start.global_position
 				player.STATE_MACHINE.on_child_transition("OperatingPlayerState", {"operable" : foldout, "enter_duration" : 0.01, "exit_duration" : 5})
+				player.balance += 50
 				TaskManager.create_task_instance("wake_up")
 				TaskManager.create_task_instance("go_to_lobby")
 				TaskManager.create_task_instance("go_to_cafe")
@@ -51,6 +53,7 @@ func _ready():
 				game_time = Vector2(30, 7)
 				player.global_position = morning_start.global_position
 				player.STATE_MACHINE.on_child_transition("OperatingPlayerState", {"operable" : foldout, "enter_duration" : 0.01, "exit_duration" : 5})
+				player.balance += 50
 				TaskManager.create_task_instance("wake_up")
 				TaskManager.create_task_instance("go_to_lobby")
 				TaskManager.create_task_instance("go_to_cafe")
@@ -58,6 +61,7 @@ func _ready():
 				game_time = Vector2(30, 7)
 				player.global_position = morning_start.global_position
 				player.STATE_MACHINE.on_child_transition("OperatingPlayerState", {"operable" : foldout, "enter_duration" : 0.01, "exit_duration" : 5})
+				player.balance += 50
 				TaskManager.create_task_instance("wake_up")
 				TaskManager.create_task_instance("go_to_lobby")
 				TaskManager.create_task_instance("go_to_cafe")
@@ -76,6 +80,9 @@ func _ready():
 	
 func _process(delta: float) -> void:
 	super._process(delta)
+	if player.global_position.z > 200:
+		player.add_anxiety(0.4)
+		player.global_position.z -= 45
 	var building_fade_min_distance : float = 200
 	var building_fade_max_distance : float = 75
 	buildings.global_position = player.global_position

@@ -1,17 +1,19 @@
-[gd_scene load_steps=20 format=3 uid="uid://b830usu02dys1"]
+[gd_scene load_steps=22 format=3 uid="uid://b830usu02dys1"]
 
 [ext_resource type="Script" uid="uid://br6qcqqm5cvax" path="res://Scenes/DataCenter/DesktopOS/Applications/Manager/manager.gd" id="1_bg3vy"]
 [ext_resource type="Script" uid="uid://w4xov3e2ko5q" path="res://Entities/Human/Worker/Identities/WorkerIdentity.gd" id="2_32430"]
 [ext_resource type="Texture2D" uid="uid://df3kykuuysjv3" path="res://Entities/Human/Worker/Profiles/Empty.png" id="2_f0us6"]
 [ext_resource type="Resource" uid="uid://6vdv8wkbhmc8" path="res://Entities/Human/Worker/Identities/JakeMiller.tres" id="3_o2im1"]
 [ext_resource type="Resource" uid="uid://v5two1058idl" path="res://Entities/Human/Worker/Identities/SeanStewart.tres" id="4_pwqia"]
-[ext_resource type="Resource" uid="uid://orjanhyuuouu" path="res://Entities/Human/Worker/Identities/LoganHoffman.tres" id="5_4y357"]
+[ext_resource type="Resource" uid="uid://orjanhyuuouu" path="res://Entities/Human/Worker/Identities/AymericDarby.tres" id="5_4y357"]
 [ext_resource type="Resource" uid="uid://bnhpkq8w1vmq0" path="res://Entities/Human/Worker/Identities/WesleyShaw.tres" id="6_0ykbg"]
 [ext_resource type="Script" uid="uid://de24sd5364ukb" path="res://Scenes/DataCenter/DesktopOS/Applications/Manager/active_empl_button.gd" id="8_dcdeo"]
 [ext_resource type="Texture2D" uid="uid://c6vrbqiy5i700" path="res://Entities/Human/Worker/Profiles/JakeMiller.png" id="9_f7adg"]
-[ext_resource type="Texture2D" uid="uid://bfxqvay8rq7rl" path="res://Entities/Human/Worker/Profiles/LoganHoffman.png" id="10_phehd"]
+[ext_resource type="Texture2D" uid="uid://cl6pqpjknolqq" path="res://Entities/Human/Worker/Profiles/AymericDarby.png" id="10_phehd"]
 [ext_resource type="Texture2D" uid="uid://d1qxwf04mpbg" path="res://Entities/Human/Worker/Profiles/SeanStewart.png" id="11_yd4vf"]
 [ext_resource type="Texture2D" uid="uid://dqubx2hthygw7" path="res://Entities/Human/Worker/Profiles/WesleyShaw.png" id="12_q7ev8"]
+[ext_resource type="Resource" uid="uid://c15apmtgwnei1" path="res://Entities/Human/Worker/Identities/ShaneMagennis.tres" id="13_q7ev8"]
+[ext_resource type="Texture2D" uid="uid://8afbbaxdqpjg" path="res://Entities/Human/Worker/Profiles/ShaneMagennis.png" id="14_cj5er"]
 
 [sub_resource type="Gradient" id="Gradient_k78cw"]
 colors = PackedColorArray(0.733005, 0.733005, 0.733005, 1, 1, 1, 1, 1)
@@ -49,7 +51,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_bg3vy")
-identities = Array[ExtResource("2_32430")]([ExtResource("3_o2im1"), ExtResource("4_pwqia"), ExtResource("5_4y357"), ExtResource("6_0ykbg")])
+identities = Array[ExtResource("2_32430")]([ExtResource("3_o2im1"), ExtResource("4_pwqia"), ExtResource("5_4y357"), ExtResource("6_0ykbg"), ExtResource("13_q7ev8")])
 empty_profile = ExtResource("2_f0us6")
 default_size = Vector2(380, 275)
 default_pos = Vector2(205, 70)
@@ -202,6 +204,7 @@ layout_mode = 0
 offset_top = 154.0
 offset_right = 356.0
 offset_bottom = 185.0
+disabled = true
 text = "Clock Out"
 
 [node name="EmployeeID" type="LineEdit" parent="Container"]
@@ -211,6 +214,7 @@ offset_right = 173.0
 offset_bottom = -10.0
 placeholder_text = "Enter Employee ID"
 alignment = 1
+context_menu_enabled = false
 
 [node name="ActiveEmployeesButton" type="Button" parent="Container"]
 layout_mode = 0
@@ -221,7 +225,6 @@ offset_bottom = -10.0
 text = "Active Employees"
 
 [node name="ActiveEmployees" type="Panel" parent="Container"]
-visible = false
 layout_mode = 0
 offset_right = 356.0
 offset_bottom = 185.0
@@ -271,13 +274,13 @@ offset_bottom = 26.0
 text = "#74910"
 horizontal_alignment = 2
 
-[node name="LoganHoffman" type="Button" parent="Container/ActiveEmployees/VBoxContainer"]
+[node name="AymericDarby" type="Button" parent="Container/ActiveEmployees/VBoxContainer"]
 custom_minimum_size = Vector2(0, 30)
 layout_mode = 2
 script = ExtResource("8_dcdeo")
 worker_identity = ExtResource("5_4y357")
 
-[node name="TextureRect" type="TextureRect" parent="Container/ActiveEmployees/VBoxContainer/LoganHoffman"]
+[node name="TextureRect" type="TextureRect" parent="Container/ActiveEmployees/VBoxContainer/AymericDarby"]
 layout_mode = 0
 offset_top = -14.0
 offset_right = 44.0
@@ -286,15 +289,15 @@ mouse_filter = 2
 texture = ExtResource("10_phehd")
 expand_mode = 1
 
-[node name="Name" type="Label" parent="Container/ActiveEmployees/VBoxContainer/LoganHoffman"]
+[node name="Name" type="Label" parent="Container/ActiveEmployees/VBoxContainer/AymericDarby"]
 layout_mode = 0
 offset_left = 48.0
 offset_top = 3.0
 offset_right = 129.0
 offset_bottom = 26.0
-text = "Logan Hoffman"
+text = "Aymeric Darby"
 
-[node name="ID" type="Label" parent="Container/ActiveEmployees/VBoxContainer/LoganHoffman"]
+[node name="ID" type="Label" parent="Container/ActiveEmployees/VBoxContainer/AymericDarby"]
 layout_mode = 0
 offset_left = 252.0
 offset_top = 3.0
@@ -366,6 +369,41 @@ offset_right = 333.0
 offset_bottom = 26.0
 text = "#20449"
 horizontal_alignment = 2
+
+[node name="ShaneMagennis" type="Button" parent="Container/ActiveEmployees/VBoxContainer"]
+custom_minimum_size = Vector2(0, 30)
+layout_mode = 2
+script = ExtResource("8_dcdeo")
+worker_identity = ExtResource("13_q7ev8")
+
+[node name="TextureRect" type="TextureRect" parent="Container/ActiveEmployees/VBoxContainer/ShaneMagennis"]
+layout_mode = 0
+offset_top = -14.0
+offset_right = 44.0
+offset_bottom = 30.0
+mouse_filter = 2
+texture = ExtResource("14_cj5er")
+expand_mode = 1
+
+[node name="Name" type="Label" parent="Container/ActiveEmployees/VBoxContainer/ShaneMagennis"]
+layout_mode = 0
+offset_left = 48.0
+offset_top = 3.0
+offset_right = 129.0
+offset_bottom = 26.0
+text = "Shane Magennis"
+
+[node name="ID" type="Label" parent="Container/ActiveEmployees/VBoxContainer/ShaneMagennis"]
+layout_mode = 0
+offset_left = 252.0
+offset_top = 3.0
+offset_right = 333.0
+offset_bottom = 26.0
+text = "#95328"
+horizontal_alignment = 2
+
+[node name="Timer" type="Timer" parent="."]
+autostart = true
 
 [connection signal="pressed" from="Container/ClockIn" to="." method="_on_clock_in_pressed"]
 [connection signal="mouse_entered" from="Container/OnTask" to="." method="_on_on_task_mouse_entered"]

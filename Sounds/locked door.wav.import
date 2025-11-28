@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://bmhhu2ukvpjt4"
+path="res://.godot/imported/locked door.wav-27ce98d95462d73c89e2a2212ee5efc2.sample"
+
+[deps]
+
+source_file="res://Sounds/locked door.wav"
+dest_files=["res://.godot/imported/locked door.wav-27ce98d95462d73c89e2a2212ee5efc2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

@@ -1,0 +1,89 @@
+[gd_scene load_steps=16 format=3 uid="uid://bt8jri37suerd"]
+
+[ext_resource type="PackedScene" uid="uid://b03aex7dgo0lf" path="res://Models/Human/AymericDarby/AymericDarby.blend" id="1_7koxf"]
+[ext_resource type="Script" uid="uid://blyxaa6f746v5" path="res://Models/Human/worker_model_scene.gd" id="2_erhth"]
+[ext_resource type="Texture2D" uid="uid://bqci2p4m8p7xd" path="res://Models/Human/AymericDarby/Face.png" id="3_yqvj0"]
+[ext_resource type="Texture2D" uid="uid://c1hwag6f13paq" path="res://Models/Human/Albedo - Copy.png" id="4_yj7q6"]
+[ext_resource type="Texture2D" uid="uid://ur18dub2r0y5" path="res://Models/Human/AymericDarby/Overalls.png" id="5_j1kbc"]
+[ext_resource type="Texture2D" uid="uid://bcop7t2pa02ij" path="res://Models/Human/AymericDarby/Undershirt.png" id="6_vgdsw"]
+[ext_resource type="Texture2D" uid="uid://cc25ylx0ohttl" path="res://Models/Human/AymericDarby/Hair.png" id="7_x3pi5"]
+[ext_resource type="Texture2D" uid="uid://wiffiyy2iy8u" path="res://Models/Human/Barista/Boots.png" id="8_d6idv"]
+[ext_resource type="PackedScene" uid="uid://4knudugs2gg1" path="res://Models/Phone/DummyPhone.tscn" id="9_nt5s1"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_q32yi"]
+transparency = 4
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("3_yqvj0")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mlwta"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("4_yj7q6")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_6jm43"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("5_j1kbc")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_suxe8"]
+diffuse_mode = 2
+albedo_texture = ExtResource("6_vgdsw")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nxodf"]
+transparency = 2
+alpha_scissor_threshold = 0.5
+alpha_antialiasing_mode = 0
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("7_x3pi5")
+texture_filter = 0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_cltut"]
+diffuse_mode = 2
+specular_mode = 2
+albedo_texture = ExtResource("8_d6idv")
+texture_filter = 0
+
+[node name="AymericDarby" node_paths=PackedStringArray("skeleton", "phone", "animation_player") instance=ExtResource("1_7koxf")]
+script = ExtResource("2_erhth")
+skeleton = NodePath("metarig/Skeleton3D")
+phone = NodePath("metarig/Skeleton3D/BoneAttachment3D/Phone")
+animation_player = NodePath("AnimationPlayer")
+
+[node name="Cube_Cube_006" parent="metarig/Skeleton3D" index="0"]
+transform = Transform3D(0.491926, 0, 0, 0, -2.93211e-08, -0.491926, 0, 0.491925, -4.39816e-08, 0, 0.96184, -1.22935e-07)
+
+[node name="Cube_Cube_006" parent="metarig/Skeleton3D/Cube_Cube_006" index="0"]
+material_override = SubResource("StandardMaterial3D_q32yi")
+
+[node name="Cube_Cube_001" parent="metarig/Skeleton3D" index="1"]
+material_override = SubResource("StandardMaterial3D_mlwta")
+
+[node name="Cube_Cube_002" parent="metarig/Skeleton3D" index="2"]
+material_override = SubResource("StandardMaterial3D_6jm43")
+
+[node name="Cube_Cube_003" parent="metarig/Skeleton3D" index="3"]
+material_override = SubResource("StandardMaterial3D_suxe8")
+
+[node name="Cube_Cube_004" parent="metarig/Skeleton3D" index="4"]
+material_override = SubResource("StandardMaterial3D_nxodf")
+
+[node name="Cube_Cube_005" parent="metarig/Skeleton3D" index="5"]
+material_override = SubResource("StandardMaterial3D_cltut")
+
+[node name="BoneAttachment3D" type="BoneAttachment3D" parent="metarig/Skeleton3D" index="6"]
+transform = Transform3D(-0.998281, -0.0583162, 0.00586346, 0.0586101, -0.993297, 0.0996268, 1.42464e-05, 0.0997991, 0.995007, -0.280274, 1.05006, -0.0492002)
+bone_name = "hand.R"
+bone_idx = 15
+
+[node name="Phone" parent="metarig/Skeleton3D/BoneAttachment3D" index="0" instance=ExtResource("9_nt5s1")]
+transform = Transform3D(-0.0365398, 0.0372778, -0.593649, -0.57189, 0.16134, 0.0453317, 0.163556, 0.572471, 0.025881, -0.0224119, 0.11407, 0.0342251)
+visible = false

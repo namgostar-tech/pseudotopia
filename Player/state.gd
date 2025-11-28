@@ -2,14 +2,18 @@ class_name State
 extends Node
 
 signal transition(new_state_name: StringName)
+signal entered
+signal exited
 
 var state_args : Dictionary
 
 func enter(argument = null) -> void:
 	add_arg_to_dict(argument)
+	entered.emit()
 
 func exit(argument = null) -> void:
 	add_arg_to_dict(argument)
+	exited.emit()
 
 func add_arg_to_dict(argument) -> void:
 	if argument:

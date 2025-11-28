@@ -170,7 +170,8 @@ func load_data(load_from_path):
 		var load_dictionary : Dictionary = file.get_var()
 		var player_state_args : Dictionary = {}
 		if load_dictionary.has("game_time"):
-			game_time = load_dictionary["game_time"]
+			pass
+			#game_time = load_dictionary["game_time"]
 		if load_dictionary.has("player_inventory"):
 			player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.load_inv_array(load_dictionary["player_inventory"])
 		if load_dictionary.has("player_balance"):

@@ -54,6 +54,14 @@ func pick_random_work_station():
 func distance_to_work_station() -> float:
 	return global_position.distance_to(work_station.global_position)
 
+func work(delta):
+	super.work(delta)
+	global_position = work_station.global_position - Vector3(0.0, 0.225, 0.0)
+
+func slop(delta):
+	super.slop(delta)
+	global_position = work_station.global_position - Vector3(0.0, 0.225, 0.0)
+
 func is_work_station_in_view() -> bool:
 	return work_station and work_station.get_parent().name == "ServerWorkStationsInView"
 

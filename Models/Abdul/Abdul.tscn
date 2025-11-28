@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=4 uid="uid://bf4emnncmy6oq"]
+[gd_scene load_steps=40 format=4 uid="uid://bf4emnncmy6oq"]
 
 [ext_resource type="PackedScene" uid="uid://ld20sjvnpql2" path="res://Models/Abdul/Abdul.gltf" id="1_3k4xl"]
 [ext_resource type="Texture2D" uid="uid://c3exleo7wsqtm" path="res://Models/Abdul/Windows.png" id="2_4gbqe"]
@@ -15,6 +15,8 @@
 [ext_resource type="Texture2D" uid="uid://2ke5rletjo0f" path="res://Models/Abdul/TireRoughness.png" id="13_l41m8"]
 [ext_resource type="Texture2D" uid="uid://bfgcoaf4fnr4t" path="res://Models/Abdul/TireNormal.png" id="14_24etc"]
 [ext_resource type="Script" uid="uid://8dl5618maojd" path="res://Models/Abdul/abdul_operable.gd" id="15_d6703"]
+[ext_resource type="AudioStream" uid="uid://c6qaqpijeuruy" path="res://Sounds/car door open.wav" id="16_u8w65"]
+[ext_resource type="AudioStream" uid="uid://0htb2ootur23" path="res://Sounds/car door close.wav" id="17_gns3b"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_agn0h"]
 resource_name = "Windows"
@@ -465,6 +467,16 @@ transform = Transform3D(-0.958611, 0.284718, -8.38045e-08, 0.284718, 0.958611, 2
 [node name="CollisionShape3D" type="CollisionShape3D" parent="AbdulOperable" index="1"]
 transform = Transform3D(0.996035, 0.0889638, 0, -0.0889638, 0.996035, 0, 0, 0, 1, 0, 0, 0)
 shape = SubResource("BoxShape3D_lykeh")
+
+[node name="DoorOpen" type="AudioStreamPlayer3D" parent="AbdulOperable" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+stream = ExtResource("16_u8w65")
+bus = &"SFX"
+
+[node name="DoorClose" type="AudioStreamPlayer3D" parent="AbdulOperable" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+stream = ExtResource("17_gns3b")
+bus = &"SFX"
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." index="3"]
 libraries = {

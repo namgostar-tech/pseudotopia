@@ -1,0 +1,74 @@
+[gd_scene load_steps=3 format=3 uid="uid://blvcwy0lt6pgx"]
+
+[ext_resource type="Script" uid="uid://dghcllk05uv4r" path="res://Menus/disclaimer.gd" id="1_pifhc"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_2fj46"]
+font_size = 26
+
+[node name="Disclaimer" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_pifhc")
+
+[node name="disclaimer" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -401.5
+offset_top = -193.5
+offset_right = 401.5
+offset_bottom = 193.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Disclaimer:
+
+This game was created primarily by a single individual. Nearly all of the content is HUMAN-MADE, with the exception of a few elements (such as Sloppr posts and certain advertisements) generated using a locally run AI model (Stable Diffusion). These AI-generated assets are intentionally nonsensical, designed to represent meaningless media, and are clearly distinct from the rest of the work. In my view, AI output cannot be regarded as meaningful art, and its use should always be disclosed."
+label_settings = SubResource("LabelSettings_2fj46")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="godot" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -381.5
+offset_top = -174.0
+offset_right = 381.5
+offset_bottom = 174.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Made in Godot"
+label_settings = SubResource("LabelSettings_2fj46")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="roshan" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -381.5
+offset_top = -174.0
+offset_right = 381.5
+offset_bottom = 174.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "by Kyle Roshan Namgostar"
+label_settings = SubResource("LabelSettings_2fj46")
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3

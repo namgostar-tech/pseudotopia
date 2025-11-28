@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3 uid="uid://b4udhochkvctk"]
+[gd_scene load_steps=12 format=3 uid="uid://b4udhochkvctk"]
 
 [ext_resource type="Script" uid="uid://bh1xl7uh5rhgc" path="res://Models/Consumable.gd" id="1_5cjmf"]
 [ext_resource type="Texture2D" uid="uid://br4314mrtwwwc" path="res://Models/Apple/applealbedo.png" id="2_4w5d5"]
@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://d1onl62ivllo1" path="res://Models/Apple/appleroughness.png" id="4_a68np"]
 [ext_resource type="ArrayMesh" uid="uid://yxv24c7lt7ml" path="res://Models/Apple/apple.obj" id="5_5ruvl"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="7_co1fc"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="8_hcu31"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7nrv6"]
 render_priority = 0
@@ -39,10 +40,9 @@ opentype_features = {
 
 [node name="Apple" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "COLLISION_SHAPE_3D")]
 continuous_cd = true
+contact_monitor = true
 script = ExtResource("1_5cjmf")
-EATING_TIME = null
 CALORIES = 95.0
-quantity = null
 mesh = NodePath("MeshInstance3D")
 quantity_label = NodePath("QuantityLabel")
 COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
@@ -73,3 +73,6 @@ text = "0"
 font = SubResource("FontVariation_8hdqc")
 font_size = 64
 outline_size = 16
+
+[node name="Misc" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("8_hcu31")

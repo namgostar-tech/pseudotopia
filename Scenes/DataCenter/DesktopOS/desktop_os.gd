@@ -2,12 +2,15 @@ class_name DesktopOS
 extends Control
 
 @onready var home_screen: Control = $HomeScreen
-@onready var lock_screen: Control = $LockScreen
+#@onready var lock_screen: Control = $LockScreen
 @onready var application_button_container: GridContainer = $HomeScreen/ApplicationButtonContainer
 @onready var applications: Control = $Applications
 @onready var task_bar_container: HBoxContainer = $HomeScreen/TaskBar/TaskBarContainer
 @onready var warning: Label = $Warning
 @onready var workstation: OperableInterface = $"../../.."
+@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
+@onready var click_sound: AudioStreamPlayer = $ClickSound
+@onready var tips_look_at: Node2D = $"../../TipsLookAt"
 
 @export var application_container : PackedScene
 @export var clock_application : PackedScene
@@ -27,6 +30,7 @@ func _ready():
 		if child is ApplicationButton:
 			child.application_pressed.connect(open_application)
 	open_application_from_packed_scene(clock_application)
+	get_tree().current_scene.player.tutorial.tips_look_at = tips_look_at
 
 func warn(warning_text):
 	warning.show()
@@ -59,12 +63,19 @@ func open_application(application_button):
 func _process(delta: float) -> void:
 	update_time_string()
 
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.is_pressed():
+		click_sound.play()
+
 func update_time_string():
 	os_time = get_tree().current_scene.game_time
+	var display_hour = int(os_time.y) % 12
+	if display_hour == 0:
+		display_hour = 12
 	if os_time.x < 10:
-		time_string = str(int(os_time.y) % 12) + ":0" + str(int(os_time.x))
+		time_string = str(display_hour) + ":0" + str(int(os_time.x))
 	else:
-		time_string = str(int(os_time.y) % 12) + ":" + str(int(os_time.x))
+		time_string = str(display_hour) + ":" + str(int(os_time.x))
 	
 	if os_time.y > 11:
 		am_pm = "PM"

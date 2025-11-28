@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://cme71nx46q3wd"]
+[gd_scene load_steps=10 format=3 uid="uid://cme71nx46q3wd"]
 
 [ext_resource type="Script" uid="uid://bh1xl7uh5rhgc" path="res://Models/Consumable.gd" id="1_12svl"]
 [ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_llvqv"]
 [ext_resource type="Texture2D" uid="uid://bikl73qe2csvu" path="res://Models/YumChips/YumChips.png" id="3_35i7t"]
 [ext_resource type="ArrayMesh" uid="uid://cqthnyn2e0eqt" path="res://Models/YumChips/YumChips.obj" id="4_fih2b"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="5_35i7t"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="6_fih2b"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vrdx8"]
 render_priority = 0
@@ -34,6 +35,8 @@ opentype_features = {
 }
 
 [node name="YumChips" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "COLLISION_SHAPE_3D")]
+continuous_cd = true
+contact_monitor = true
 script = ExtResource("1_12svl")
 EATING_TIME = 3.0
 mesh = NodePath("YumChips")
@@ -65,3 +68,6 @@ text = "0"
 font = SubResource("FontVariation_vrdx8")
 font_size = 64
 outline_size = 16
+
+[node name="Misc" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("6_fih2b")

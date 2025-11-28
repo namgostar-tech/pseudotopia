@@ -12,7 +12,8 @@ extends Node3D
 @onready var area_3d: Area3D = $Area3D
 @onready var omni_light_3d: OmniLight3D = $Elevator/FlourescentLight/OmniLight3D
 @onready var keep_in: CollisionShape3D = $StaticBody3D/KeepIn
-
+@onready var elevator_door_open: AudioStreamPlayer3D = $ElevatorDoorOpen
+@onready var elevator_button: AudioStreamPlayer3D = $ElevatorButton
 @export var floors : Dictionary
 @export var station_floor : int
 @export var curr_floor : int
@@ -20,6 +21,7 @@ extends Node3D
 @export var door_to_lock : Door
 @export var floor_labels : FloorLabels
 @export var server_room : ServerRoom
+@onready var elevator_ride: AudioStreamPlayer3D = $ElevatorRide
 
 var in_transit : bool
 var shaking : bool = false
@@ -52,11 +54,14 @@ func call_elevator_to_floor(targ_floor):
 	if player.STATE_MACHINE.CURRENT_STATE is OperatingPlayerState:
 		player.STATE_MACHINE.CURRENT_STATE.begin_exit()
 	if !in_transit:
+		elevator_button.play()
 		in_transit = true
 		close_doors()
 		await get_tree().create_timer(3, false).timeout
 		if area_3d.get_overlapping_bodies().has(player):
 			shaking = true
+			if !elevator_ride.playing:
+				elevator_ride.play()
 		while curr_floor > targ_floor:
 			in_transit = true
 			await get_tree().create_timer(0.2, false).timeout
@@ -94,7 +99,9 @@ func transform_elevator_position():
 		server_room.to_floor(station_floor)
 
 func open_doors():
+	elevator_door_open.play()
 	keep_in.disabled = true
+	elevator_ride.stop()
 	if area_3d.get_overlapping_bodies().has(player):
 		for light in get_tree().get_nodes_in_group("light"):
 			light.un_dim(2)

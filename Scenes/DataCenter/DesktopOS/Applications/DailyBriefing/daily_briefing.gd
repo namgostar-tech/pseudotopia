@@ -5,13 +5,29 @@ extends Application
 @onready var skip_button: Button = $Background/Skip
 @onready var replay_button: Button = $Background/Replay
 
+const MONDAY = preload("res://Videos/monday.ogv")
+const TUESDAY = preload("res://Videos/tuesday.ogv")
+const WEDNESDAY = preload("res://Videos/wednesday.ogv")
+const THURSDAY = preload("res://Videos/thursday.ogv")
+const FRIDAY = preload("res://Videos/friday.ogv")
 
 func _ready():
 	video_stream_player.finished.connect(finished_briefing)
 	skip_button.pressed.connect(skipped)
 	replay_button.pressed.connect(replay)
+	match Global.day:
+		Global.DAYS.MONDAY:
+			video_stream_player.stream = MONDAY
+		Global.DAYS.TUESDAY:
+			video_stream_player.stream = TUESDAY
+		Global.DAYS.WEDNESDAY:
+			video_stream_player.stream = WEDNESDAY
+		Global.DAYS.THURSDAY:
+			video_stream_player.stream = THURSDAY
+		Global.DAYS.FRIDAY:
+			video_stream_player.stream = FRIDAY
 	video_stream_player.play()
-
+	
 func _process(delta):
 	var scale_x = background.size.x / video_stream_player.size.x
 	var scale_y = background.size.y / video_stream_player.size.y

@@ -2,6 +2,8 @@ extends Node3D
 
 @onready var abdul_operable: Operable = $AbdulOperable
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var door_close: AudioStreamPlayer3D = $AbdulOperable/DoorClose
+@onready var door_open: AudioStreamPlayer3D = $AbdulOperable/DoorOpen
 
 func _ready():
 	abdul_operable.entering.connect(open_door)
@@ -11,6 +13,9 @@ func _ready():
 
 func open_door():
 	animation_player.play("open_door", -1, 2.0)
+	door_open.play()
 
 func close_door():
 	animation_player.play("close_door", -1, 2.0)
+	await get_tree().create_timer(0.5)
+	door_close.play()

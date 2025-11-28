@@ -15,6 +15,7 @@ extends Application
 @onready var on_task: Button = $Container/OnTask
 @onready var off_task: Button = $Container/OffTask
 @onready var active_employees: Panel = $Container/ActiveEmployees
+@onready var timer: Timer = $Timer
 
 @export var identities : Array[WorkerIdentity]
 @export var empty_profile : Texture2D
@@ -25,6 +26,7 @@ var possible_stations = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17,
 
 func _ready():
 	get_tree().current_scene.worker_terminated.connect(on_worker_terminated)
+	timer.timeout.connect(populate_identity)
 
 func on_worker_terminated(worker_identity):
 	if employee_id_lineedit.text == str(worker_identity.worker_id) and employee_id_lineedit.visible:
@@ -74,6 +76,11 @@ func populate_identity():
 				clock_in.hide()
 				clock_out.show()
 			else:
+				var this_worker = get_worker_from_identity(identities[index])
+				if this_worker and this_worker.state == this_worker.STATE.WAITING_TO_CHECK_IN:
+					clock_in.disabled = false
+				else:
+					clock_in.disabled = true
 				clock_in.show()
 				clock_out.hide()
 		return update_workers_identity(index)
@@ -97,6 +104,11 @@ func update_workers_identity(index):
 				worker.worker_identity = identities[index]
 				print("Found match")
 				print(worker.worker_identity.stationed)
+				return worker
+
+func get_worker_from_identity(identity):
+	for worker in get_tree().get_nodes_in_group("worker"):
+			if worker.worker_identity.worker_id == identity.worker_id:
 				return worker
 
 func _process(delta: float) -> void:

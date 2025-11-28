@@ -9,6 +9,7 @@ extends Control
 @onready var elevator_button : ElevatorButton = $"ColorRect/GridContainer/1"
 @onready var grid_container: GridContainer = $ColorRect/GridContainer
 @onready var elevator: Elevator = $"../../../../.."
+@onready var elevator_button_sound: AudioStreamPlayer3D = $ElevatorButton
 
 var template_button : ElevatorButton
 

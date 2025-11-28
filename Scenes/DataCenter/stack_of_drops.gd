@@ -38,6 +38,7 @@ func interact():
 		update_visible_meshes()
 
 func update_visible_meshes():
+	PLAYER.pick_up_sound.play()
 	for mesh in meshes.get_children():
 		if mesh.get_index() < number_in_stack:
 			mesh.show()

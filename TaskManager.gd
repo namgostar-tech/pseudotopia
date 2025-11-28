@@ -24,7 +24,7 @@ var task_templates : Dictionary =  {
 	},
 	"go_to_cafe": {
 		"name": "Go to the Cafe",
-		"description": "Get in your car and set the destination to Cafe Sairas.",
+		"description": "Get in your car, open your inventory with 'tab', and equip your phone. Open the Maps app on your phone, and set the destination to Cafe Sairas.",
 		"scene": "apartment",
 		"dependencies": [],
 		"required_for_travel": false,
@@ -78,7 +78,7 @@ var task_templates : Dictionary =  {
 	},
 	"go_to_bed": {
 		"name": "Go to Bed",
-		"description": "It's time for bed. Take the elevator up to floor 33, south wing, room 07.",
+		"description": "It's time for bed. Take the elevator up to floor 33, south wing, room 07. You'll need to be completely calm to fall asleep. Use Sloppr to relax.",
 		"scene": "apartment",
 		"dependencies": [],
 		"required_for_travel": false,

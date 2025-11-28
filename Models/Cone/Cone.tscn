@@ -1,10 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://d1wjkqhobrs8k"]
+[gd_scene load_steps=12 format=3 uid="uid://d1wjkqhobrs8k"]
 
 [ext_resource type="Script" uid="uid://2qrvemawrc40" path="res://Scripts/Drop.gd" id="1_sowhn"]
 [ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_6dq55"]
 [ext_resource type="Texture2D" uid="uid://xo4f1rucqsal" path="res://Models/Cone/cone.png" id="3_bx1tn"]
 [ext_resource type="ArrayMesh" uid="uid://cv8n8603biry0" path="res://Models/Cone/cone.obj" id="4_k5chx"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="5_6xwku"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="6_bx1tn"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_px1lr"]
 render_priority = 0
@@ -46,6 +47,8 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.8, 0.2)
 
 [node name="Cone" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "shadow", "COLLISION_SHAPE_3D")]
+continuous_cd = true
+contact_monitor = true
 script = ExtResource("1_sowhn")
 quantity = 0
 mesh = NodePath("Cone")
@@ -86,3 +89,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.570685, 0)
 top_level = true
 size = Vector3(0.8, 0.8, 0.8)
 texture_albedo = SubResource("GradientTexture2D_6dq55")
+
+[node name="Misc" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("6_bx1tn")

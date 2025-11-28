@@ -19,6 +19,10 @@ var os_time : Vector2
 var time_string : String
 var am_pm : String = "AM"
 
+func _input(event: InputEvent) -> void:
+	if event.is_action_pressed("inventory"):
+		_on_lock_button_pressed()
+
 func _process(delta: float) -> void:
 	update_time_string()
 	if locked or (app_in_use and app_in_use.name == "Sloppr"):
@@ -28,10 +32,13 @@ func _process(delta: float) -> void:
 
 func update_time_string():
 	os_time = get_tree().current_scene.game_time
+	var display_hour = int(os_time.y) % 12
+	if display_hour == 0:
+		display_hour = 12
 	if os_time.x < 10:
-		time_string = str(int(os_time.y) % 12) + ":0" + str(int(os_time.x))
+		time_string = str(display_hour) + ":0" + str(int(os_time.x))
 	else:
-		time_string = str(int(os_time.y) % 12) + ":" + str(int(os_time.x))
+		time_string = str(display_hour) + ":" + str(int(os_time.x))
 	
 	if os_time.y > 11:
 		am_pm = "PM"

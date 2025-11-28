@@ -1,8 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://bv23s47auwton"]
+[gd_scene load_steps=12 format=3 uid="uid://bv23s47auwton"]
 
 [ext_resource type="Script" uid="uid://7o4pl0qvtggc" path="res://Menus/main_menu.gd" id="1_et3sl"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="1_ftnd6"]
 [ext_resource type="Texture2D" uid="uid://bfowv3ys5wuy4" path="res://Menus/pseudotopia.png" id="2_23l3p"]
+[ext_resource type="PackedScene" uid="uid://settingsmenu123" path="res://Menus/SettingsMenu.tscn" id="3_settings"]
+[ext_resource type="AudioStream" uid="uid://cuggalhvixn5v" path="res://Music/menu.wav" id="4_n6o36"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e7nmd"]
 bg_color = Color(0.0562916, 0.0562916, 0.0562916, 1)
@@ -12,7 +14,6 @@ bg_color = Color(0.0562916, 0.0562916, 0.0562916, 1)
 [sub_resource type="SystemFont" id="SystemFont_kskoe"]
 font_names = PackedStringArray("Sans-Serif")
 font_stretch = 75
-oversampling = 10.0
 
 [sub_resource type="Theme" id="Theme_fsme0"]
 default_font = SubResource("SystemFont_kskoe")
@@ -33,13 +34,9 @@ font_color = Color(0, 0, 0, 1)
 [node name="MainMenu" type="Control"]
 custom_minimum_size = Vector2(300, 0)
 layout_mode = 3
-anchors_preset = 8
-anchor_left = 0.5
-anchor_top = 0.5
-anchor_right = 0.5
-anchor_bottom = 0.5
-offset_left = -150.0
-offset_right = 150.0
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = SubResource("Theme_fsme0")
@@ -121,6 +118,25 @@ custom_minimum_size = Vector2(0, 32)
 layout_mode = 2
 text = "Pause Menu"
 
+[node name="SettingsPanel" type="PanelContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_e7nmd")
+
+[node name="SettingsMenu" parent="SettingsPanel" instance=ExtResource("3_settings")]
+layout_mode = 2
+
 [node name="EyesClosed" type="ColorRect" parent="."]
 visible = false
 modulate = Color(1, 1, 1, 0)
@@ -133,6 +149,38 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 color = Color(0, 0, 0, 1)
+
+[node name="Music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("4_n6o36")
+autoplay = true
+
+[node name="Version1" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 16.0
+offset_top = -35.0
+offset_right = 56.0
+offset_bottom = -16.0
+grow_vertical = 0
+text = "Version 1.0.0"
+
+[node name="Version2" type="Label" parent="."]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -93.0
+offset_top = -35.0
+offset_right = -16.0
+offset_bottom = -16.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "by Kyle Roshan Namgostar"
+horizontal_alignment = 2
 
 [connection signal="pressed" from="Main/EnterHome" to="." method="_on_enter_home_pressed"]
 [connection signal="pressed" from="Main/NewGame" to="." method="_on_new_game_pressed"]

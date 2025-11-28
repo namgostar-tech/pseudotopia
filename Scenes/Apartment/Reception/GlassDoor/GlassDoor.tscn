@@ -1,9 +1,12 @@
-[gd_scene load_steps=8 format=3 uid="uid://bpspuqhjjmrpr"]
+[gd_scene load_steps=11 format=3 uid="uid://bpspuqhjjmrpr"]
 
 [ext_resource type="Script" uid="uid://dfpkvwhameoab" path="res://Scenes/Apartment/Reception/GlassDoor/glass_door.gd" id="1_mqmnf"]
 [ext_resource type="Texture2D" uid="uid://ddbvpwxnywbk8" path="res://Scenes/Apartment/Reception/GlassDoor/GlassDoor.png" id="2_fbgm4"]
 [ext_resource type="ArrayMesh" uid="uid://cm1qfn5ofafgn" path="res://Scenes/Apartment/Reception/GlassDoor/GlassDoor.obj" id="3_0yx3q"]
 [ext_resource type="ArrayMesh" uid="uid://b3mejnoywt0so" path="res://Scenes/Apartment/Reception/GlassDoor/GlassWindow.obj" id="4_jtl26"]
+[ext_resource type="AudioStream" uid="uid://5scfsvvp73km" path="res://Sounds/glass door open.wav" id="5_41nn4"]
+[ext_resource type="AudioStream" uid="uid://bh52w01a2ed0v" path="res://Sounds/glass door close.wav" id="6_ssd4g"]
+[ext_resource type="AudioStream" uid="uid://bmhhu2ukvpjt4" path="res://Sounds/locked door.wav" id="7_ssd4g"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_nrku4"]
 transparency = 4
@@ -47,3 +50,18 @@ shape = SubResource("BoxShape3D_yhw8g")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 shape = SubResource("BoxShape3D_yhw8g")
+
+[node name="DoorOpen" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+stream = ExtResource("5_41nn4")
+bus = &"SFX"
+
+[node name="DoorClose" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+stream = ExtResource("6_ssd4g")
+bus = &"SFX"
+
+[node name="DoorLocked" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+stream = ExtResource("7_ssd4g")
+bus = &"SFX"

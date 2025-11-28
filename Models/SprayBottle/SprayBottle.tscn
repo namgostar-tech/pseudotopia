@@ -1,10 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://d2ibqcy2je3ba"]
+[gd_scene load_steps=12 format=3 uid="uid://d2ibqcy2je3ba"]
 
 [ext_resource type="Script" uid="uid://2qrvemawrc40" path="res://Scripts/Drop.gd" id="1_4hqxi"]
 [ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_cya8y"]
 [ext_resource type="Texture2D" uid="uid://cv0vkowkt2s68" path="res://Models/SprayBottle/SprayBottle.png" id="3_g2pqo"]
 [ext_resource type="ArrayMesh" uid="uid://cl20btatvsfh7" path="res://Models/SprayBottle/SprayBottle.obj" id="4_rlk2f"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="5_g2pqo"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="6_rlk2f"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5coav"]
 render_priority = 0
@@ -46,6 +47,8 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.8, 0.2)
 
 [node name="SprayBottle" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "shadow", "COLLISION_SHAPE_3D")]
+continuous_cd = true
+contact_monitor = true
 script = ExtResource("1_4hqxi")
 mesh = NodePath("SprayBottle")
 quantity_label = NodePath("QuantityLabel")
@@ -86,3 +89,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.309511, 0)
 top_level = true
 size = Vector3(0.4, 0.4, 0.4)
 texture_albedo = SubResource("GradientTexture2D_g2pqo")
+
+[node name="Misc" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("6_rlk2f")

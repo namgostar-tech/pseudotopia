@@ -1,7 +1,8 @@
-[gd_scene load_steps=16 format=3 uid="uid://cb5gltwe14x23"]
+[gd_scene load_steps=17 format=3 uid="uid://cb5gltwe14x23"]
 
 [ext_resource type="Script" uid="uid://cfr8vavkno8r2" path="res://Scenes/Apartment/Elevator/elevator_interface.gd" id="1_qdqj0"]
 [ext_resource type="Script" uid="uid://t1ne4pg4matt" path="res://Scenes/Apartment/Elevator/ElevatorButton.gd" id="2_f8gsx"]
+[ext_resource type="AudioStream" uid="uid://b8326rf17a4tc" path="res://Sounds/elevator button.wav" id="3_f4br4"]
 
 [sub_resource type="SystemFont" id="SystemFont_ycu1q"]
 font_names = PackedStringArray("Monospace")
@@ -156,6 +157,10 @@ offset_top = 165.0
 offset_right = 60.0
 offset_bottom = 180.0
 text = "▲"
+
+[node name="ElevatorButton" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("3_f4br4")
+volume_db = -7.729
 
 [connection signal="pressed" from="ColorRect/Down" to="." method="_on_down_pressed"]
 [connection signal="pressed" from="ColorRect/Up" to="." method="_on_up_pressed"]

@@ -167,7 +167,11 @@ func _physics_process(delta: float) -> void:
 			else:
 				_pause_ticking()
 				_walk_to_position(initial_position, true, retreat_speed, true) # back away; face opposite of motion
-			_show_attack_face(2)
+			if global_position.distance_to(player.global_position) < 0.7:
+				_show_attack_face(3)
+				player.jumpscare(jumpscare_reference.global_position, jumpscare_reference.global_rotation_degrees, delta)
+			else:
+				_show_attack_face(2)
 			_face_camera_with_spin(head, 0.0)
 			_face_camera_with_spin(hands, 180.0)
 

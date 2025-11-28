@@ -1,0 +1,87 @@
+[gd_scene load_steps=18 format=3 uid="uid://2motwv7cfsgi"]
+
+[ext_resource type="Script" uid="uid://bvm7aoq8u8j12" path="res://Entities/Shadow/shadow.gd" id="1_5fdd3"]
+[ext_resource type="Texture2D" uid="uid://b4dprj527k3n1" path="res://Entities/Shadow/0004.png" id="4_7x5qi"]
+[ext_resource type="Texture2D" uid="uid://dijusk57g5xf" path="res://Entities/Shadow/0006.png" id="6_v8ee7"]
+[ext_resource type="Texture2D" uid="uid://cj1j6dfmhtgkb" path="res://Entities/Shadow/0008.png" id="8_e6oe0"]
+[ext_resource type="Texture2D" uid="uid://b4lbjime6um1m" path="res://Entities/Shadow/0010.png" id="10_27uc8"]
+[ext_resource type="Texture2D" uid="uid://bqho36c01a8bu" path="res://Entities/Shadow/0012.png" id="12_8atdt"]
+[ext_resource type="Texture2D" uid="uid://dsxwx5dpelkhk" path="res://Entities/Shadow/0014.png" id="14_qvi53"]
+[ext_resource type="Texture2D" uid="uid://dxh4a3wtou824" path="res://Entities/Shadow/0016.png" id="16_ienb2"]
+[ext_resource type="Texture2D" uid="uid://dk6u0aluxnbwp" path="res://Entities/Shadow/0018.png" id="18_fo7qs"]
+[ext_resource type="Texture2D" uid="uid://c2fji6sb3538y" path="res://Entities/Shadow/0020.png" id="20_bvnu8"]
+[ext_resource type="Texture2D" uid="uid://bnrfq5i0myu4e" path="res://Entities/Shadow/0022.png" id="22_48wy6"]
+[ext_resource type="Texture2D" uid="uid://d0y2q68kn5x1c" path="res://Entities/Shadow/0024.png" id="24_gx5v2"]
+[ext_resource type="Texture2D" uid="uid://cdbkp56lhm36b" path="res://Entities/Shadow/0026.png" id="26_xb648"]
+[ext_resource type="Texture2D" uid="uid://b2o272h47s86c" path="res://Entities/Shadow/0028.png" id="28_d1go5"]
+[ext_resource type="Texture2D" uid="uid://cviqhcfi8cnae" path="res://Entities/Shadow/0030.png" id="30_m4ujh"]
+[ext_resource type="Texture2D" uid="uid://lk3ltswaqtu4" path="res://Entities/Shadow/0032.png" id="32_cpl6a"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_rbkar"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_7x5qi")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_v8ee7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_e6oe0")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_27uc8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_8atdt")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_qvi53")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_ienb2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("18_fo7qs")
+}, {
+"duration": 1.0,
+"texture": ExtResource("20_bvnu8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("22_48wy6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("24_gx5v2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("26_xb648")
+}, {
+"duration": 1.0,
+"texture": ExtResource("28_d1go5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("30_m4ujh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("32_cpl6a")
+}],
+"loop": false,
+"name": &"default",
+"speed": 16.0
+}]
+
+[node name="Shadow" type="Node3D"]
+script = ExtResource("1_5fdd3")
+
+[node name="AnimatedSprite3D" type="AnimatedSprite3D" parent="."]
+offset = Vector2(0, 42.53)
+pixel_size = 0.03
+billboard = 2
+alpha_antialiasing_mode = 1
+texture_filter = 0
+sprite_frames = SubResource("SpriteFrames_rbkar")
+frame = 5
+
+[node name="VisibleOnScreenNotifier3D" type="VisibleOnScreenNotifier3D" parent="."]
+layers = 16
+aabb = AABB(-0.495, -0.025, -0.495, 0.86, 2.325, 0.86)

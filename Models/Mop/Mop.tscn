@@ -1,10 +1,11 @@
-[gd_scene load_steps=12 format=3 uid="uid://dahvmt3mgvcs1"]
+[gd_scene load_steps=13 format=3 uid="uid://dahvmt3mgvcs1"]
 
 [ext_resource type="Script" uid="uid://dpn2di4jtlnwo" path="res://Models/Mop/Mop.gd" id="1_3hw88"]
 [ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_3hw88"]
 [ext_resource type="ArrayMesh" uid="uid://b4u7n8l8moeuo" path="res://Models/Mop/Mop.obj" id="2_ubvpu"]
 [ext_resource type="Texture2D" uid="uid://b8ef1u2kbk88y" path="res://Models/Mop/Mop.png" id="3_sw1l3"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="3_v5hd6"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="6_sw1l3"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_cit8i"]
 render_priority = 0
@@ -31,6 +32,42 @@ base_font = ExtResource("3_v5hd6")
 variation_embolden = 0.2
 opentype_features = {
 2053468783: 1
+}
+
+[sub_resource type="Animation" id="Animation_sw1l3"]
+length = 0.001
+tracks/0/type = "bezier"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Mop:rotation:x")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/1/type = "bezier"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Mop:rotation:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
+}
+tracks/2/type = "bezier"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Mop:rotation:z")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"handle_modes": PackedInt32Array(0),
+"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
+"times": PackedFloat32Array(0)
 }
 
 [sub_resource type="Animation" id="Animation_3hw88"]
@@ -71,42 +108,6 @@ tracks/2/keys = {
 "times": PackedFloat32Array(0, 0.133333, 0.5)
 }
 
-[sub_resource type="Animation" id="Animation_sw1l3"]
-length = 0.001
-tracks/0/type = "bezier"
-tracks/0/imported = false
-tracks/0/enabled = true
-tracks/0/path = NodePath("Mop:rotation:x")
-tracks/0/interp = 1
-tracks/0/loop_wrap = true
-tracks/0/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/1/type = "bezier"
-tracks/1/imported = false
-tracks/1/enabled = true
-tracks/1/path = NodePath("Mop:rotation:y")
-tracks/1/interp = 1
-tracks/1/loop_wrap = true
-tracks/1/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-tracks/2/type = "bezier"
-tracks/2/imported = false
-tracks/2/enabled = true
-tracks/2/path = NodePath("Mop:rotation:z")
-tracks/2/interp = 1
-tracks/2/loop_wrap = true
-tracks/2/keys = {
-"handle_modes": PackedInt32Array(0),
-"points": PackedFloat32Array(0, -0.25, 0, 0.25, 0),
-"times": PackedFloat32Array(0)
-}
-
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_cit8i"]
 _data = {
 &"RESET": SubResource("Animation_sw1l3"),
@@ -115,6 +116,8 @@ _data = {
 
 [node name="Mop" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "COLLISION_SHAPE_3D")]
 transform = Transform3D(0.866025, 0.5, 0, -0.5, 0.866025, 0, 0, 0, 1, 0, 0, 0)
+continuous_cd = true
+contact_monitor = true
 script = ExtResource("1_3hw88")
 mesh = NodePath("Mop")
 quantity_label = NodePath("QuantityLabel")
@@ -153,3 +156,6 @@ outline_size = 16
 libraries = {
 &"": SubResource("AnimationLibrary_cit8i")
 }
+
+[node name="Misc" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("6_sw1l3")

@@ -13,9 +13,9 @@ price = 50.0
 custom_position = Vector3(-0.026, 0.025, 0.075)
 custom_rotation_degrees = Vector3(9.915, 2.327, 11.965)
 custom_data = {
-"anxiety_deduction": -0.001,
-"duration": 3.0,
+"anxiety_deduction": -0.002,
+"duration": 2.0,
 "level": 1.0,
-"use_amount": 0.03
+"use_amount": 0.06
 }
 metadata/_custom_type_script = "uid://dhkwk4mddovli"

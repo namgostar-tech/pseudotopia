@@ -76,3 +76,6 @@ scale = Vector2(0.934376, 1)
 points = PackedVector2Array(0, 0, 21.815, 0)
 width = 6.0
 gradient = SubResource("Gradient_yrtex")
+
+[node name="PointAt" type="Node2D" parent="."]
+position = Vector2(104.021, 90.5318)

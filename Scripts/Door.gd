@@ -3,6 +3,9 @@ extends Interactable
 
 @onready var area_3d = $Area3D
 @onready var collision = $CollisionShape3D
+@onready var door_close: AudioStreamPlayer3D = $DoorClose
+@onready var door_open: AudioStreamPlayer3D = $DoorOpen
+@onready var door_locked: AudioStreamPlayer3D = $DoorLocked
 
 @export var opens_away : bool = true
 @export var locked : bool = false
@@ -25,6 +28,8 @@ func interact():
 	super.interact()
 	if !locked:
 		toggle_door()
+	else:
+		door_locked.play()
 
 func _physics_process(delta):
 	rotation_degrees.y = lerpf(rotation_degrees.y, target_rot, delta * 10)
@@ -43,6 +48,7 @@ func toggle_door():
 	if open:
 		target_rot = start_rot
 		open = false
+		door_close.play()
 	else:
 		var facing = global_basis.x.dot(get_tree().current_scene.player.global_position - global_position) >= 0
 		if facing and opens_away:
@@ -50,3 +56,4 @@ func toggle_door():
 		else:
 			target_rot = start_rot - (90 * (-1 + (2 * int(opens_opposite))))
 		open = true
+		door_open.play()

@@ -1,10 +1,11 @@
-[gd_scene load_steps=11 format=3 uid="uid://ctc2dnrdnlvuf"]
+[gd_scene load_steps=12 format=3 uid="uid://ctc2dnrdnlvuf"]
 
 [ext_resource type="Script" uid="uid://2qrvemawrc40" path="res://Scripts/Drop.gd" id="1_girxo"]
 [ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_mht3u"]
 [ext_resource type="Texture2D" uid="uid://eov1k6cglkj6" path="res://Models/PaperTowel/PaperTowel.png" id="3_q8xpq"]
 [ext_resource type="ArrayMesh" uid="uid://8kkduxne2kov" path="res://Models/PaperTowel/PaperTowel.obj" id="4_d6a80"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="5_q8xpq"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="6_d6a80"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_b5aew"]
 render_priority = 0
@@ -47,6 +48,8 @@ fill_from = Vector2(0.5, 0.5)
 fill_to = Vector2(0.8, 0.2)
 
 [node name="PaperTowel" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "shadow", "COLLISION_SHAPE_3D")]
+continuous_cd = true
+contact_monitor = true
 script = ExtResource("1_girxo")
 mesh = NodePath("PaperTowel")
 quantity_label = NodePath("QuantityLabel")
@@ -85,3 +88,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.373399, 0)
 top_level = true
 size = Vector3(0.4, 0.4, 0.4)
 texture_albedo = SubResource("GradientTexture2D_q8xpq")
+
+[node name="Misc" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("6_d6a80")

@@ -1,4 +1,4 @@
-[gd_scene load_steps=30 format=3 uid="uid://blbrespd80spf"]
+[gd_scene load_steps=31 format=3 uid="uid://blbrespd80spf"]
 
 [ext_resource type="PackedScene" uid="uid://b32u56wkcqspr" path="res://Entities/Sentinel/Sentinel.tscn" id="1_8318y"]
 [ext_resource type="PackedScene" uid="uid://dqq8b2digcyld" path="res://Models/Catwalk/2x2.tscn" id="1_agdk6"]
@@ -21,6 +21,7 @@
 [ext_resource type="Texture2D" uid="uid://ph41pqytdp34" path="res://Models/ConcretePillar/ConcretePillar.png" id="18_wm1in"]
 [ext_resource type="ArrayMesh" uid="uid://bv5py876u1nda" path="res://Models/ConcretePillar/ConcretePillar.obj" id="19_gvdfb"]
 [ext_resource type="PackedScene" uid="uid://dy3ot63vrbul5" path="res://Models/lever.tscn" id="20_gvdfb"]
+[ext_resource type="PackedScene" uid="uid://2motwv7cfsgi" path="res://Entities/Shadow/Shadow.tscn" id="22_5lumj"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_agdk6"]
 cull_mode = 1
@@ -1127,5 +1128,32 @@ LEVER"
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.9717, -11.1941, 0.0308228)
 shape = SubResource("BoxShape3D_deid3")
+
+[node name="Shadow" parent="." instance=ExtResource("22_5lumj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.300558, -0.0225271, 0)
+
+[node name="Shadow2" parent="." instance=ExtResource("22_5lumj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.30056, -0.0225271, 0)
+
+[node name="Shadow3" parent="." instance=ExtResource("22_5lumj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85471, -0.0225271, 6.61235)
+
+[node name="Shadow5" parent="." instance=ExtResource("22_5lumj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.81343, -0.0225271, 8.44121)
+
+[node name="Shadow6" parent="." instance=ExtResource("22_5lumj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2793, -0.0497527, 8.44121)
+
+[node name="Shadow7" parent="." instance=ExtResource("22_5lumj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.46489, -0.0497527, -10.0824)
+
+[node name="Shadow8" parent="." instance=ExtResource("22_5lumj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4021, -0.0497527, -10.0824)
+
+[node name="Shadow9" parent="." instance=ExtResource("22_5lumj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9096, -0.0497527, -13.6155)
+
+[node name="Shadow4" parent="." instance=ExtResource("22_5lumj")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.20294, 0.158364, -7.44649)
 
 [editable path="Lever2"]

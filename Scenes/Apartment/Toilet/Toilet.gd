@@ -13,6 +13,10 @@ var lid_open : bool = false
 @onready var little_splash: GPUParticles3D = $LittleSplash
 @onready var medium_splash: GPUParticles3D = $MediumSplash
 @onready var big_splash: GPUParticles3D = $BigSplash
+@onready var toilet_open: AudioStreamPlayer3D = $ToiletOpen
+@onready var toilet_close: AudioStreamPlayer3D = $ToiletClose
+@onready var plunge_sound: AudioStreamPlayer3D = $Plunge
+@onready var toilet_flush: AudioStreamPlayer3D = $ToiletFlush
 
 @export var clog_level : int = 0
 
@@ -36,11 +40,13 @@ func close_lid():
 	animation_player.play("close_lid")
 	lid_open = false
 	update_liquid_level()
+	toilet_close.play()
 
 func open_lid():
 	animation_player.play("open_lid")
 	lid_open = true
 	update_liquid_level()
+	toilet_open.play()
 
 func plunge():
 	clog_level = clampi(clog_level - 1, 0, 3)
@@ -49,10 +55,14 @@ func plunge():
 	big_splash.emitting = true
 	if clog_level == 0:
 		TaskManager.complete_task("plunge_toilet")
+		toilet_flush.play()
 	update_liquid_level()
+	plunge_sound.play()
 
 func clog_toilet():
 	clog_level = 3
+	lid_open = false
+	update_liquid_level()
 	TaskManager.create_task_instance("plunge_toilet")
 
 func update_liquid_level():

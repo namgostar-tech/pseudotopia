@@ -1,10 +1,11 @@
-[gd_scene load_steps=9 format=3 uid="uid://bfikjo5qtqo5m"]
+[gd_scene load_steps=10 format=3 uid="uid://bfikjo5qtqo5m"]
 
 [ext_resource type="Script" uid="uid://2qrvemawrc40" path="res://Scripts/Drop.gd" id="1_a5w3l"]
 [ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="3_wkeac"]
 [ext_resource type="Texture2D" uid="uid://dgdpa4helaf3f" path="res://Models/SillyDrink/SillyDrink.png" id="4_obrnh"]
 [ext_resource type="ArrayMesh" uid="uid://8ib1cp3fofso" path="res://Models/SillyDrink/Crushed.obj" id="5_hlk4x"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="6_7muog"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="6_hlk4x"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_15rlh"]
 render_priority = 0
@@ -35,6 +36,8 @@ opentype_features = {
 }
 
 [node name="CrushedCan" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "COLLISION_SHAPE_3D")]
+continuous_cd = true
+contact_monitor = true
 script = ExtResource("1_a5w3l")
 mesh = NodePath("SillyDrink")
 quantity_label = NodePath("QuantityLabel")
@@ -65,3 +68,6 @@ text = "0"
 font = SubResource("FontVariation_gtub1")
 font_size = 64
 outline_size = 16
+
+[node name="Misc" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("6_hlk4x")

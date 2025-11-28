@@ -157,7 +157,7 @@ func scroll_slop():
 	tween2.tween_callback(Callable(slop, "set_position").bind(next_slop.position - Vector2(0.0, 3.0)))
 	tween2.tween_callback(Callable(slop, "set_scale").bind(next_slop.scale))
 	tween2.tween_callback(Callable(self, "load_new_slop").bind(get_weighted_random_preference()))
-	tween2.tween_callback(Callable(player, "add_anxiety").bind(-0.05))
+	tween2.tween_callback(Callable(player, "add_anxiety").bind(-0.01))
 
 	# Animate slop back and fade in
 	tween2.tween_property(slop, "position:y", slop_resting_position.y, 0.1)

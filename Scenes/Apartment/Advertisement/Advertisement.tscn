@@ -1,8 +1,31 @@
-[gd_scene load_steps=7 format=3 uid="uid://djwc1rd2rewwe"]
+[gd_scene load_steps=28 format=3 uid="uid://djwc1rd2rewwe"]
 
+[ext_resource type="Script" uid="uid://c4cqurghjjac7" path="res://Scenes/Apartment/Advertisement/advertisement.gd" id="1_ulich"]
 [ext_resource type="Texture2D" uid="uid://ry26cnrn5sdk" path="res://Scenes/Apartment/Advertisement/Advertisement.png" id="1_wvo6o"]
 [ext_resource type="ArrayMesh" uid="uid://bmy4bgm66vvwi" path="res://Scenes/Apartment/Advertisement/Advertisement.obj" id="2_abdt1"]
+[ext_resource type="Texture2D" uid="uid://s87e0trtks62" path="res://Advertisements/better/findlove.png" id="2_qqu2v"]
 [ext_resource type="Texture2D" uid="uid://o1jcbqohem1k" path="res://Advertisements/comingsoon1.png" id="3_hb08y"]
+[ext_resource type="Texture2D" uid="uid://b704tyiouyh0m" path="res://Advertisements/better/goopy.png" id="3_js8p4"]
+[ext_resource type="Texture2D" uid="uid://box1dh1tjad3d" path="res://Advertisements/better/joy1.png" id="4_d4k1f"]
+[ext_resource type="Texture2D" uid="uid://csovalmgqfk2" path="res://Advertisements/better/joy2.png" id="5_f1k2v"]
+[ext_resource type="Texture2D" uid="uid://h4ndjaxcbdtt" path="res://Advertisements/better/joy3(1).png" id="6_2b6am"]
+[ext_resource type="Texture2D" uid="uid://c33lrysaroy6k" path="res://Advertisements/better/joy3.png" id="7_lcey0"]
+[ext_resource type="Texture2D" uid="uid://d0um0cbn6k2j5" path="res://Advertisements/better/love1.png" id="8_li072"]
+[ext_resource type="Texture2D" uid="uid://b5yhrm2stvkc1" path="res://Advertisements/better/love2.png" id="9_4uum1"]
+[ext_resource type="Texture2D" uid="uid://cmlg17cunimfl" path="res://Advertisements/better/love3.png" id="10_7ocmg"]
+[ext_resource type="Texture2D" uid="uid://chteedtdeiev7" path="res://Advertisements/better/max.png" id="11_povm2"]
+[ext_resource type="Texture2D" uid="uid://b1gy5g3u8xysg" path="res://Advertisements/better/pro.png" id="12_lqp18"]
+[ext_resource type="Texture2D" uid="uid://3bqp66cmrafn" path="res://Advertisements/better/silly.png" id="13_yp8qh"]
+[ext_resource type="Texture2D" uid="uid://byfcetpe1hdvq" path="res://Advertisements/better/style3.png" id="14_vm5w1"]
+[ext_resource type="Texture2D" uid="uid://clp2ho7jevwua" path="res://Advertisements/better/style5.png" id="15_a84sr"]
+[ext_resource type="Texture2D" uid="uid://bvod1wbnqhi3t" path="res://Advertisements/better/style(1).png" id="16_c3v3e"]
+[ext_resource type="Texture2D" uid="uid://ca22klxu4d84m" path="res://Advertisements/better/style.png" id="17_bgbmm"]
+[ext_resource type="Texture2D" uid="uid://nwjb664mrvw5" path="res://Advertisements/better/yummy.png" id="18_7vfo0"]
+[ext_resource type="Texture2D" uid="uid://vg1f6rsklxae" path="res://Advertisements/creepy/purchase.png" id="20_lcey0"]
+[ext_resource type="Texture2D" uid="uid://b581thvmv84b2" path="res://Advertisements/creepy/reproduce.png" id="21_li072"]
+[ext_resource type="Texture2D" uid="uid://bjde6tcng8j0d" path="res://Advertisements/creepy/sleep.png" id="22_4uum1"]
+[ext_resource type="Texture2D" uid="uid://dxssnthvnm5ju" path="res://Advertisements/creepy/consume.png" id="22_js8p4"]
+[ext_resource type="Texture2D" uid="uid://07xr58lwf6fd" path="res://Advertisements/creepy/submit.png" id="23_7ocmg"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_bs8f5"]
 diffuse_mode = 2
@@ -10,21 +33,28 @@ specular_mode = 2
 albedo_texture = ExtResource("1_wvo6o")
 texture_filter = 0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qa4lx"]
-albedo_texture = ExtResource("3_hb08y")
-texture_filter = 0
-
-[sub_resource type="PlaneMesh" id="PlaneMesh_lqu6t"]
-size = Vector2(4.4, 6.2)
-
 [node name="Advertisement" type="Node3D"]
+script = ExtResource("1_ulich")
+ad_array = Array[Texture2D]([ExtResource("2_qqu2v"), ExtResource("3_js8p4"), ExtResource("4_d4k1f"), ExtResource("5_f1k2v"), ExtResource("6_2b6am"), ExtResource("7_lcey0"), ExtResource("8_li072"), ExtResource("9_4uum1"), ExtResource("10_7ocmg"), ExtResource("11_povm2"), ExtResource("12_lqp18"), ExtResource("13_yp8qh"), ExtResource("14_vm5w1"), ExtResource("15_a84sr"), ExtResource("16_c3v3e"), ExtResource("17_bgbmm"), ExtResource("18_7vfo0"), ExtResource("11_povm2"), ExtResource("12_lqp18"), ExtResource("13_yp8qh"), ExtResource("11_povm2"), ExtResource("12_lqp18"), ExtResource("13_yp8qh"), ExtResource("18_7vfo0"), ExtResource("11_povm2"), ExtResource("12_lqp18"), ExtResource("13_yp8qh"), ExtResource("18_7vfo0"), ExtResource("11_povm2"), ExtResource("12_lqp18"), ExtResource("13_yp8qh"), ExtResource("3_js8p4"), ExtResource("3_js8p4"), ExtResource("3_js8p4"), ExtResource("3_js8p4"), ExtResource("3_js8p4")])
+creepy_ad_array = Array[Texture2D]([ExtResource("22_js8p4"), ExtResource("20_lcey0"), ExtResource("21_li072"), ExtResource("22_4uum1"), ExtResource("23_7ocmg")])
 
 [node name="Advertisement" type="MeshInstance3D" parent="."]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 0, 0, 0)
 material_override = SubResource("StandardMaterial3D_bs8f5")
 mesh = ExtResource("2_abdt1")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
-transform = Transform3D(0.272208, 0, 0, 0, -1.18986e-08, -0.272208, 0, 0.272208, -1.18986e-08, 0, 0.0104997, 0.0814664)
-material_override = SubResource("StandardMaterial3D_qa4lx")
-mesh = SubResource("PlaneMesh_lqu6t")
+[node name="Sprite3D" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0766882)
+pixel_size = 0.013
+texture_filter = 0
+texture = ExtResource("3_hb08y")
+
+[node name="Sprite3D2" type="Sprite3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.0881937)
+pixel_size = 0.013
+texture_filter = 0
+texture = ExtResource("22_js8p4")
+
+[node name="Timer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true

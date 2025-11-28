@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://dd1qjehnhc8v2"]
+[gd_scene load_steps=7 format=3 uid="uid://dd1qjehnhc8v2"]
 
 [ext_resource type="Script" uid="uid://bwdcw1g8fpxtl" path="res://Scenes/Apartment/Foldout/foldout.gd" id="1_gaanr"]
 [ext_resource type="Texture2D" uid="uid://cm6ni1l61orap" path="res://Scenes/Apartment/Foldout/Foldout.png" id="1_gt6sj"]
 [ext_resource type="ArrayMesh" uid="uid://b1wjxpdm2ja61" path="res://Scenes/Apartment/Foldout/Foldout.obj" id="2_5ouy2"]
+[ext_resource type="AudioStream" uid="uid://bht8q7o46nob6" path="res://Scenes/Apartment/Foldout/getting out of bed.wav" id="4_efwhq"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_c64od"]
 diffuse_mode = 2
@@ -29,3 +30,6 @@ shape = SubResource("ConvexPolygonShape3D_xy8a1")
 
 [node name="LookFrom" type="Node3D" parent="."]
 transform = Transform3D(-1, 0, 8.74228e-08, -8.74228e-08, -4.37114e-08, -1, 3.82137e-15, -1, 4.37114e-08, 0.543324, -0.136557, 0.827771)
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("4_efwhq")

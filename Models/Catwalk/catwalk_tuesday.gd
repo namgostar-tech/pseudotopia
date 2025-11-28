@@ -10,7 +10,7 @@ func _ready() -> void:
 
 func on_area_entered(body):
 	if body is Player:
-		body.end_jumpscare()
+		body.end_jumpscare(true)
 
 func enter_economy_mode(enabled):
 	get_tree().current_scene.enter_economy_mode(enabled)

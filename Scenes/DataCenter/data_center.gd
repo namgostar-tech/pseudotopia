@@ -12,6 +12,12 @@ extends GameScene
 @onready var navigation_region_3d: NavigationRegion3D = $NavigationRegion3D
 @onready var basement: Basement = $NavigationRegion3D/Basement
 @onready var workers: Node3D = $Workers
+@onready var outside_ambience: RaytracedAudioPlayer3D = $OutsideAmbience
+@onready var tuesday_sentinel: CharacterBody3D = $TuesdaySentinel
+@onready var wednesday_sentinel: CharacterBody3D = $WednesdaySentinel
+@onready var thursday_sentinel: CharacterBody3D = $ThursdaySentinel
+@onready var server_work_stations_in_view: Node3D = $ServerWorkStations/ServerWorkStationsInView
+@onready var server_work_stations_out_of_view: Node3D = $ServerWorkStations/ServerWorkStationsOutOfView
 
 const WORKER_MESS = preload("res://Interactions/Messes/WorkerMess.tscn")
 
@@ -22,8 +28,9 @@ const WORKER_MESS = preload("res://Interactions/Messes/WorkerMess.tscn")
 @export var ground_floor_theme : AudioStreamPlayer
 @export var server_room_theme : AudioStreamPlayer
 @export var basement_theme : AudioStreamPlayer
+@export var floppy_disk_item : Item
 
-var last_tas
+var possible_stations = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
 
 var clocked_in : bool = false
 var clocked_in_at : Vector2
@@ -36,7 +43,7 @@ var worker_to_check : Worker
 var has_checked_floor : bool = false
 var disabled_cameras : Array[int]
 var order_of_elimination : Array[bool] = [false, false, false]
-var new_worker_mess : Mess
+var worker_messes : Array
 var loop_passive_anxiety = 0.0001
 
 signal worker_terminated(worker_identity)
@@ -52,6 +59,9 @@ func _ready() -> void:
 				passive_anxiety = 0.00002
 				loop_passive_anxiety = 0.0001
 				game_time = Vector2(58, 7)
+				tuesday_sentinel.queue_free()
+				wednesday_sentinel.queue_free()
+				thursday_sentinel.queue_free()
 				TaskManager.create_task_instance("clock_in")
 				TaskManager.create_task_instance("daily_briefing")
 				TaskManager.create_task_instance("check_in_employees")
@@ -61,19 +71,22 @@ func _ready() -> void:
 					"check_on_employee",
 					"check_on_employee",
 					"clean_up_mess_bathroom"])
-				order_of_elimination = [false, false, false, false]
+				order_of_elimination = [false, false, false, false, false]
 				instances_between_tasks = rand_tasks_to_complete.size() + 1
-				play_time_between_tasks = 90.0
+				play_time_between_tasks = 180.0
 				game_time_between_tasks = find_game_time_between_tasks(60.0 * 9.0)
 			Global.DAYS.TUESDAY:
 				passive_anxiety = 0.00002
 				loop_passive_anxiety = 0.00015
 				game_time = Vector2(58, 7)
+				wednesday_sentinel.queue_free()
+				thursday_sentinel.queue_free()
 				TaskManager.create_task_instance("clock_in")
 				TaskManager.create_task_instance("daily_briefing")
 				TaskManager.create_task_instance("check_in_employees")
 				TaskManager.create_task_instance("wait_for_instruction")
 				rand_tasks_to_complete = shuffle_no_adjacent_duplicates([
+					"check_on_employee",
 					"check_on_employee",
 					"check_on_employee",
 					"check_on_employee",
@@ -82,14 +95,15 @@ func _ready() -> void:
 					"clean_up_mess_bathroom"
 					])
 				rand_tasks_to_complete.append("flip_economy_lever")
-				order_of_elimination = [false, true, false, false]
+				order_of_elimination = [false, true, false, false, false]
 				instances_between_tasks = rand_tasks_to_complete.size() + 1
-				play_time_between_tasks = 120.0
+				play_time_between_tasks = 240
 				game_time_between_tasks = find_game_time_between_tasks(60.0 * 9.0)
 			Global.DAYS.WEDNESDAY:
 				passive_anxiety = 0.00002
 				loop_passive_anxiety = 0.0002
 				game_time = Vector2(58, 7)
+				thursday_sentinel.queue_free()
 				TaskManager.create_task_instance("clock_in")
 				TaskManager.create_task_instance("daily_briefing")
 				TaskManager.create_task_instance("check_in_employees")
@@ -98,15 +112,16 @@ func _ready() -> void:
 					"check_on_employee",
 					"check_on_employee",
 					"check_on_employee",
+					"check_on_employee",
 					"clean_up_mess_server_room",
 					"clean_up_mess_bathroom",
 					"clean_up_mess_bathroom",
 					"plunge_toilet"])
-				order_of_elimination = [false, true, false]
+				order_of_elimination = [false, true, true, false]
 				rand_tasks_to_complete.append("flip_economy_lever")
 				rand_tasks_to_complete.push_front("clean_up_mess_worker")
 				instances_between_tasks = rand_tasks_to_complete.size() + 1
-				play_time_between_tasks = 120.0
+				play_time_between_tasks = 150
 				game_time_between_tasks = find_game_time_between_tasks(60.0 * 9.0)
 			Global.DAYS.THURSDAY:
 				passive_anxiety = 0.00002
@@ -127,8 +142,9 @@ func _ready() -> void:
 				order_of_elimination = [true, true]
 				rand_tasks_to_complete.append("flip_economy_lever")
 				rand_tasks_to_complete.push_front("clean_up_mess_worker")
+				rand_tasks_to_complete.push_front("clean_up_mess_worker")
 				instances_between_tasks = rand_tasks_to_complete.size() + 1
-				play_time_between_tasks = 80.0
+				play_time_between_tasks = 120.0
 				game_time_between_tasks = find_game_time_between_tasks(60.0 * 9.0)
 			Global.DAYS.FRIDAY:
 				passive_anxiety = 0.00002
@@ -136,8 +152,11 @@ func _ready() -> void:
 				game_time = Vector2(58, 7)
 				TaskManager.create_task_instance("clock_in")
 				TaskManager.create_task_instance("daily_briefing")
-				TaskManager.create_task_instance("check_in_employees")
 				TaskManager.create_task_instance("just_hang_out")
+				if !player.INVENTORY_INTERFACE.has_floppy_disk():
+					if player.INVENTORY_INTERFACE.is_inventory_full():
+						player.INVENTORY_INTERFACE.drop_first_or_second_if_first_is_phone()
+					player.INVENTORY_INTERFACE.give(floppy_disk_item, 1)
 				open_basement()
 	await get_tree().create_timer(0.4).timeout
 	for worker in get_tree().get_nodes_in_group("worker"):
@@ -145,13 +164,14 @@ func _ready() -> void:
 			if employees_terminated.keys().has(worker.worker_identity.worker_id):
 				worker.queue_free()
 				if employees_terminated[worker.worker_identity.worker_id][2] == Global.day:
-					new_worker_mess = WORKER_MESS.duplicate().instantiate()
+					var new_worker_mess = WORKER_MESS.duplicate().instantiate()
 					new_worker_mess.current_floor = employees_terminated[worker.worker_identity.worker_id][0]
 					close_floor(new_worker_mess.current_floor)
 					get_tree().root.add_child(new_worker_mess)
 					new_worker_mess.global_position = employees_terminated[worker.worker_identity.worker_id][1]
 					new_worker_mess.global_position.y = -13.485
 					new_worker_mess.global_position.z -= 1.1
+					worker_messes.append(new_worker_mess)
 					if utility_closet.stack_of_cones.number_in_stack > 3:
 						utility_closet.stack_of_cones.number_in_stack -= 3
 						utility_closet.stack_of_cones.update_visible_meshes()
@@ -222,9 +242,14 @@ func new_check_random_worker_task():
 
 func new_server_room_mess():
 	var new_mess = mess.duplicate().instantiate()
-	new_mess.current_floor = randi_range(2, 50)
+	new_mess.current_floor = possible_stations.pick_random()
 	get_tree().root.add_child(new_mess)
-	new_mess.global_position = Vector3(17.025, -13.485, -20.83)
+	var new_position := Vector3(17.025, -13.485, -20.83)
+	if randf() < 0.3:
+		new_position = server_work_stations_in_view.get_children().pick_random().global_position
+	else:
+		new_position = server_work_stations_out_of_view.get_children().pick_random().global_position
+	new_mess.global_position = new_position + Vector3(0.0, 0.055, -1.34)
 	new_mess.global_rotation_degrees.y = 11.6
 	
 	if utility_closet.stack_of_cones.number_in_stack > 3:
@@ -275,10 +300,11 @@ func new_work_task():
 			"clean_up_mess_server_room":
 				new_server_room_mess()
 			"clean_up_mess_worker":
+				var this_worker_mess = worker_messes.pop_front()
 				TaskManager.create_task_instance("clean_up_mess_worker", {
-					"current_floor" : new_worker_mess.current_floor
+					"current_floor" : this_worker_mess.current_floor
 				})
-				open_floor(new_worker_mess.current_floor)
+				open_floor(this_worker_mess.current_floor)
 			"plunge_toilet":
 				toilet.clog_toilet()
 			"flip_economy_lever":
@@ -298,7 +324,7 @@ func worker_checked(on_task : bool):
 	work_timer.start(play_time_between_tasks / instances_between_tasks)
 
 func cleaned_up_mess(this_mess : Mess):
-	if !utility_closet.check_stacks():
+	if !utility_closet.check_stacks() and !this_mess.worker_mess:
 		TaskManager.create_task_instance("return_utility_items")
 	else:
 		TaskManager.create_task_instance("wait_for_instruction")
@@ -327,9 +353,13 @@ func close_floor(this_floor):
 	floors_disabled.append(this_floor)
 	elevator.elevator_interface.clear_buttons()
 	elevator.elevator_interface.populate_buttons()
+	possible_stations.erase(this_floor)
 
 func _process(delta: float) -> void:
 	super._process(delta)
+	if player.global_position.z > 145:
+		player.add_anxiety(0.4)
+		player.global_position.z -= 45
 	buildings.global_position = player.global_position
 	if worker_to_check and server_room.current_floor == worker_to_check.worker_identity.stationed and worker_to_check.distance_to_work_station() < 4.0:
 		if worker_to_check.is_work_station_in_view() or server_room.player_on_floor:
@@ -357,9 +387,15 @@ func task_completed(task_instance_id, correctly = true):
 		player.add_anxiety(-player.anxiety / 3.0)
 		work_timer.start(play_time_between_tasks / instances_between_tasks)
 	if task_instance.name == "Plunge the Toilet":
-		TaskManager.create_task_instance("wait_for_instruction")
-		player.add_anxiety(-player.anxiety / 3.0)
-		work_timer.start(play_time_between_tasks / instances_between_tasks)
+		if !utility_closet.check_stacks():
+			TaskManager.create_task_instance("return_utility_items")
+		else:
+			TaskManager.create_task_instance("wait_for_instruction")
+			player.add_anxiety(-player.anxiety / 3.0)
+			work_timer.start(play_time_between_tasks / instances_between_tasks)
+	if task_instance.name == "Watch Daily Briefing" and Global.day == Global.DAYS.FRIDAY:
+		passive_anxiety = loop_passive_anxiety
+		office_door.locked = false
 
 func shuffle_no_adjacent_duplicates(input_array: Array) -> Array:
 	randomize()

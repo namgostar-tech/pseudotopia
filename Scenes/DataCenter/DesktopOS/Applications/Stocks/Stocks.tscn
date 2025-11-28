@@ -1,10 +1,11 @@
-[gd_scene load_steps=29 format=3 uid="uid://c1lifffi38531"]
+[gd_scene load_steps=30 format=3 uid="uid://c1lifffi38531"]
 
 [ext_resource type="Script" uid="uid://j8vukk2mlgue" path="res://Scenes/DataCenter/DesktopOS/Applications/Stocks/stocks.gd" id="1_at5yq"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="2_8ge1l"]
 [ext_resource type="Script" uid="uid://d1sy322y0efb" path="res://Scenes/DataCenter/DesktopOS/Applications/Stocks/StockTicker.gd" id="3_q2q8b"]
 [ext_resource type="FontFile" uid="uid://c5duasyqwkjrb" path="res://Models/Abdul/JETBRAINSMONO[WGHT].TTF" id="4_y8mg4"]
 [ext_resource type="Script" uid="uid://bstaam6fkugt6" path="res://Scenes/DataCenter/DesktopOS/Applications/Stocks/index_selector.gd" id="5_c641v"]
+[ext_resource type="AudioStream" uid="uid://k86qqdccgvc" path="res://Sounds/stock market chaching.wav" id="6_i8r33"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_y8mg4"]
 
@@ -718,3 +719,6 @@ theme = SubResource("Theme_c641v")
 text = "≈100 Units A"
 label_settings = SubResource("LabelSettings_w0nmu")
 horizontal_alignment = 1
+
+[node name="ChaChing" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("6_i8r33")

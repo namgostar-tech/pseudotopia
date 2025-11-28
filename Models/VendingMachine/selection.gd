@@ -5,6 +5,7 @@ extends Button
 @onready var item_holder: ItemHolder = $ItemViewer/SubViewport/ItemHolder
 @onready var label: Label = $Label
 @onready var vending_machine: VendingMachine = $"../../../../.."
+@onready var sound: AudioStreamPlayer = $"../../Sound"
 
 var mouse_over : bool
 
@@ -35,3 +36,4 @@ func pressed_buy_item():
 	if item.price <= get_tree().current_scene.player.balance:
 		get_tree().current_scene.player.balance -= item.price
 		vending_machine.buy_item(item)
+		sound.play()

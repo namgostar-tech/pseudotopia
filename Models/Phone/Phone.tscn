@@ -1,4 +1,4 @@
-[gd_scene load_steps=20 format=4 uid="uid://jgx0m150xdbr"]
+[gd_scene load_steps=21 format=4 uid="uid://jgx0m150xdbr"]
 
 [ext_resource type="Script" uid="uid://0qq27qw1ajct" path="res://Models/Phone/Phone.gd" id="1_ar57e"]
 [ext_resource type="Texture2D" uid="uid://bsj1iqppx8n7n" path="res://Models/Phone/Diffuse.png" id="2_5vv4h"]
@@ -9,6 +9,7 @@
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="7_no32h"]
 [ext_resource type="Texture2D" uid="uid://d3ue213b7r0m2" path="res://tinyutopi.png" id="8_oudsj"]
 [ext_resource type="Script" uid="uid://dkb8ltjc6067n" path="res://addons/raytraced_audio/raytraced_audio_player_3d.gd" id="9_noip2"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="10_e3s3w"]
 
 [sub_resource type="Shader" id="Shader_gqry4"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.2.1.stable's StandardMaterial3D.
@@ -153,14 +154,12 @@ loop = true
 [node name="Phone" type="RigidBody3D" node_paths=PackedStringArray("screen_mesh", "mesh", "quantity_label", "COLLISION_SHAPE_3D")]
 mass = 0.33
 continuous_cd = true
+contact_monitor = true
 script = ExtResource("1_ar57e")
 screen_mesh = NodePath("MeshInstance3D2")
-quantity = null
 mesh = NodePath("MeshInstance3D")
 quantity_label = NodePath("QuantityLabel")
-current_floor = null
 COLLISION_SHAPE_3D = NodePath("CollisionShape3D")
-can_interact = null
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, -1.74846e-07, 0, 1, 0, 1.74846e-07, 0, 1, 0, 0, 0)
@@ -212,3 +211,6 @@ autoplay = true
 bus = &"RaytracedReverb"
 script = ExtResource("9_noip2")
 metadata/_custom_type_script = "uid://dkb8ltjc6067n"
+
+[node name="Misc" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("10_e3s3w")

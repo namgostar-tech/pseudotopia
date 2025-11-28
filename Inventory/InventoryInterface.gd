@@ -4,6 +4,7 @@ extends Control
 @export var PRIMARY_INVENTORY : Inventory
 @export var SELECTOR : Selector
 @export var PREV_SELECTOR : Selector
+@onready var point_at: Node2D = $PointAt
 
 var selection : ItemContainer
 var prev_selection : ItemContainer
@@ -205,4 +206,10 @@ func drop_first_or_second_if_first_is_phone() -> bool:
 				second_container.put_slot(null)
 				return true
 
+	return false
+
+func has_floppy_disk() -> bool:
+	for container in PRIMARY_INVENTORY.item_containers:
+		if container.slot and container.slot.item and container.slot.item.title == "Floppy Disk":
+			return true
 	return false

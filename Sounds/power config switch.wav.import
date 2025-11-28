@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://dfvv772plupnf"
+path="res://.godot/imported/power config switch.wav-4f1dabeacf76404858519c046483abb2.sample"
+
+[deps]
+
+source_file="res://Sounds/power config switch.wav"
+dest_files=["res://.godot/imported/power config switch.wav-4f1dabeacf76404858519c046483abb2.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=0
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

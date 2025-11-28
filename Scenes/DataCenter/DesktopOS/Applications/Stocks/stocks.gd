@@ -11,6 +11,7 @@ extends Application
 @onready var approximately: Label = $Approximately
 @onready var coin_balance: Label = $StockBalanceTitle/CoinBalance
 @onready var sell_all_button: Button = $SellAllButton
+@onready var cha_ching: AudioStreamPlayer = $ChaChing
 
 var player : Player
 var current_index_displayed : StockIndex
@@ -51,7 +52,9 @@ func buy_stock():
 func sell_stock():
 	player.balance += int(spin_box.value)
 	current_index_displayed.sub_player_holds(float(spin_box.value) / current_index_displayed.current_price)
+	cha_ching.play()
 
 func sell_all_stock():
 	player.balance += int(current_index_displayed.player_holds * current_index_displayed.current_price)
 	current_index_displayed.set_player_holds(0)
+	cha_ching.play()

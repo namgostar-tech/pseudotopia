@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://buk1rx0kgvyf2"]
+[gd_scene load_steps=17 format=3 uid="uid://buk1rx0kgvyf2"]
 
 [ext_resource type="Script" uid="uid://bqtfisolb6i1w" path="res://Models/GoopBar/goop_bar.gd" id="1_qkbmy"]
 [ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_dbqav"]
@@ -11,6 +11,7 @@
 [ext_resource type="Texture2D" uid="uid://ctwgyhwwuwqkj" path="res://Models/GoopBar/6battery.png" id="8_x1vo8"]
 [ext_resource type="Texture2D" uid="uid://cpps3i3r5cvf2" path="res://Models/GoopBar/GoopBar1.png" id="10_agnru"]
 [ext_resource type="Texture2D" uid="uid://uw7640olteef" path="res://Models/GoopBar/GoopBar.png" id="10_x0yjn"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="12_agnru"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pt8kk"]
 load_path = "res://.godot/imported/5battery.png-a694b324e898646641d7b9b1eb8a776d.ctex"
@@ -44,6 +45,8 @@ opentype_features = {
 }
 
 [node name="GoopBar" type="RigidBody3D" node_paths=PackedStringArray("mesh", "quantity_label", "COLLISION_SHAPE_3D")]
+continuous_cd = true
+contact_monitor = true
 script = ExtResource("1_qkbmy")
 battery_level_textures = Array[Texture2D]([ExtResource("10_x0yjn"), ExtResource("3_x0yjn"), ExtResource("4_s47wl"), ExtResource("5_wve4p"), ExtResource("6_pt8kk"), SubResource("CompressedTexture2D_pt8kk"), ExtResource("8_x1vo8"), ExtResource("10_agnru")])
 blinker_textures = Array[Texture2D]([ExtResource("10_x0yjn"), ExtResource("10_agnru")])
@@ -76,3 +79,6 @@ text = "0"
 font = SubResource("FontVariation_c6kia")
 font_size = 64
 outline_size = 16
+
+[node name="Misc" type="AudioStreamPlayer3D" parent="."]
+stream = ExtResource("12_agnru")

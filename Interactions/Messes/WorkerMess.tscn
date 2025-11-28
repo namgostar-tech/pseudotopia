@@ -1,4 +1,4 @@
-[gd_scene load_steps=38 format=3 uid="uid://05nkltfg7ayb"]
+[gd_scene load_steps=39 format=3 uid="uid://05nkltfg7ayb"]
 
 [ext_resource type="Script" uid="uid://bnh0c2pe6eo6j" path="res://Interactions/Messes/Mess.gd" id="1_7ukkn"]
 [ext_resource type="PackedScene" uid="uid://d1wjkqhobrs8k" path="res://Models/Cone/Cone.tscn" id="2_spra0"]
@@ -20,6 +20,7 @@
 [ext_resource type="Texture2D" uid="uid://cgy7i14aeenl0" path="res://Particles/SmallBlob.png" id="18_rnacm"]
 [ext_resource type="Texture2D" uid="uid://ba0ypqn4fh18p" path="res://Particles/MediumBlob.png" id="19_eh808"]
 [ext_resource type="Texture2D" uid="uid://i7unckjq45c" path="res://Particles/LargeBlob.png" id="20_akotw"]
+[ext_resource type="AudioStream" uid="uid://ckx2o3x6hx2bc" path="res://Sounds/mop.wav" id="21_spra0"]
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_mhtq4"]
 animations = [{
@@ -289,3 +290,6 @@ local_coords = true
 transform_align = 3
 process_material = SubResource("ParticleProcessMaterial_mhtq4")
 draw_pass_1 = SubResource("QuadMesh_mhtq4")
+
+[node name="Sound" type="AudioStreamPlayer3D" parent="Puddle"]
+stream = ExtResource("21_spra0")

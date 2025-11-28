@@ -1,4 +1,4 @@
-[gd_scene load_steps=7 format=3 uid="uid://bym5yhshakugr"]
+[gd_scene load_steps=8 format=3 uid="uid://bym5yhshakugr"]
 
 [ext_resource type="Texture2D" uid="uid://djec27xwtjsn5" path="res://Scenes/Cafe/Sign/Sign.png" id="1_uduqw"]
 [ext_resource type="ArrayMesh" uid="uid://6es6mapsfhx" path="res://Scenes/Cafe/Sign/Sign.obj" id="2_fhnul"]
@@ -9,6 +9,9 @@ diffuse_mode = 2
 specular_mode = 2
 albedo_texture = ExtResource("1_uduqw")
 texture_filter = 0
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_uc0ua"]
+points = PackedVector3Array(-0.653421, -0.252598, -0.0272207, -0.558631, -0.814343, -0.131196, -0.653421, -0.252598, 0.10088, -0.653421, 0.553855, -0.0272207, -0.558631, -0.814343, -0.000437438, -0.558631, 0.362187, -0.131196, 0.558505, -0.814343, -0.131196, 0.653423, -0.252598, 0.10088, -0.653421, 0.553855, 0.10088, 0.653423, 0.553855, -0.0272207, 0.558505, -0.814343, -0.000437438, 0.558505, 0.362187, -0.131196, 0.653423, -0.252598, -0.0272207, 0.653423, 0.553855, 0.10088)
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ghu3l"]
 transparency = 4
@@ -24,6 +27,11 @@ texture_filter = 0
 [node name="Sign" type="MeshInstance3D" parent="."]
 material_override = SubResource("StandardMaterial3D_ggq6h")
 mesh = ExtResource("2_fhnul")
+
+[node name="StaticBody3D" type="StaticBody3D" parent="Sign"]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Sign/StaticBody3D"]
+shape = SubResource("ConvexPolygonShape3D_uc0ua")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="."]
 transform = Transform3D(0.655941, 0, 0, 0, -1.40396e-08, -0.321189, 0, 0.321189, -1.40396e-08, 0, 0.125193, 0.063194)

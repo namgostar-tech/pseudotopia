@@ -1,8 +1,11 @@
-[gd_scene load_steps=6 format=3 uid="uid://cdrp5jubrjeqh"]
+[gd_scene load_steps=9 format=3 uid="uid://cdrp5jubrjeqh"]
 
 [ext_resource type="Script" uid="uid://cydpwinxoig4x" path="res://Scripts/Door.gd" id="1_u0tdu"]
 [ext_resource type="Texture2D" uid="uid://6k31f500ydqv" path="res://Scenes/Cafe/WoodenDoor/WoodenDoor.png" id="2_8ldus"]
 [ext_resource type="ArrayMesh" uid="uid://ch7sexxs55pbk" path="res://Scenes/Cafe/WoodenDoor/WoodenDoor.obj" id="3_6b7rq"]
+[ext_resource type="AudioStream" uid="uid://cnduibkem2ma5" path="res://Sounds/cafe door open.wav" id="4_kjigw"]
+[ext_resource type="AudioStream" uid="uid://b466kb4lcxohy" path="res://Sounds/cafe door close.wav" id="5_fhrvk"]
+[ext_resource type="AudioStream" uid="uid://bmhhu2ukvpjt4" path="res://Sounds/locked door.wav" id="6_fhrvk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_0g51m"]
 diffuse_mode = 2
@@ -31,3 +34,18 @@ shape = SubResource("BoxShape3D_yhw8g")
 [node name="CollisionShape3D2" type="CollisionShape3D" parent="Area3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
 shape = SubResource("BoxShape3D_yhw8g")
+
+[node name="DoorOpen" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+stream = ExtResource("4_kjigw")
+bus = &"SFX"
+
+[node name="DoorClose" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+stream = ExtResource("5_fhrvk")
+bus = &"SFX"
+
+[node name="DoorLocked" type="AudioStreamPlayer3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+stream = ExtResource("6_fhrvk")
+bus = &"SFX"

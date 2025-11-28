@@ -9,5 +9,7 @@ title = "Coffee"
 description = "Hold right-click to drink while in hand."
 stackable = false
 drop = ExtResource("1_cfs8s")
+price = 0.0
 custom_position = Vector3(0, 0, 0)
 custom_rotation_degrees = Vector3(0, 0, 0)
+custom_data = {}

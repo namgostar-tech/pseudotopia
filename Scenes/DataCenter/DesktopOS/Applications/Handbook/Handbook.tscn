@@ -1,0 +1,209 @@
+[gd_scene load_steps=17 format=3 uid="uid://brvws4v31e4af"]
+
+[ext_resource type="Script" uid="uid://72pii18jiir1" path="res://Scenes/DataCenter/DesktopOS/Applications/Handbook/scroll_container.gd" id="1_fi485"]
+[ext_resource type="Script" uid="uid://6nds0ohcuoyn" path="res://Scenes/DataCenter/DesktopOS/Applications/Handbook/handbook.gd" id="1_g2ynf"]
+[ext_resource type="Texture2D" uid="uid://bhc6ebolue3gc" path="res://Scenes/DataCenter/DesktopOS/Applications/Handbook/Pages/Clock.png" id="2_rrnyf"]
+[ext_resource type="Texture2D" uid="uid://cco4u0vpc0wc2" path="res://Scenes/DataCenter/DesktopOS/Applications/Handbook/Pages/Manager.png" id="3_rrnyf"]
+[ext_resource type="Texture2D" uid="uid://driuqjulysg5r" path="res://Scenes/DataCenter/DesktopOS/Applications/Handbook/Pages/Security.png" id="4_ohh3n"]
+[ext_resource type="Texture2D" uid="uid://byatpuimgbcsg" path="res://Scenes/DataCenter/DesktopOS/Applications/Handbook/Pages/Sloppr.png" id="5_g15lv"]
+[ext_resource type="Texture2D" uid="uid://c83486ijdbl5q" path="res://Scenes/DataCenter/DesktopOS/Applications/Handbook/Pages/News.png" id="6_kv000"]
+[ext_resource type="Texture2D" uid="uid://s2vpvdhdupv1" path="res://Scenes/DataCenter/DesktopOS/Applications/Handbook/Pages/Stocks.png" id="7_mpot7"]
+[ext_resource type="Texture2D" uid="uid://ud7dfqgtoj5x" path="res://Scenes/DataCenter/DesktopOS/Applications/Handbook/Pages/Mess.png" id="8_oksow"]
+[ext_resource type="Texture2D" uid="uid://b0gahrumacn25" path="res://Scenes/DataCenter/DesktopOS/Applications/Handbook/Pages/CheckEmpl.png" id="9_yglxk"]
+[ext_resource type="Texture2D" uid="uid://103qc1vnsenq" path="res://Scenes/DataCenter/DesktopOS/Applications/Handbook/Pages/toilet.png" id="10_o52pa"]
+[ext_resource type="Texture2D" uid="uid://8ku13tbqp2a2" path="res://Scenes/DataCenter/DesktopOS/Applications/Handbook/Pages/eco_config.png" id="11_y15ig"]
+
+[sub_resource type="Gradient" id="Gradient_k78cw"]
+colors = PackedColorArray(0.733005, 0.733005, 0.733005, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_dxdd0"]
+gradient = SubResource("Gradient_k78cw")
+use_hdr = true
+fill_from = Vector2(1, 1)
+
+[sub_resource type="LabelSettings" id="LabelSettings_kycsb"]
+font_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_g2ynf"]
+
+[node name="Tips" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -784.0
+offset_bottom = -409.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_g2ynf")
+pages = {
+"check_empl": ExtResource("9_yglxk"),
+"clock": ExtResource("2_rrnyf"),
+"eco_config": ExtResource("11_y15ig"),
+"manager": ExtResource("3_rrnyf"),
+"mess": ExtResource("8_oksow"),
+"news": ExtResource("6_kv000"),
+"security": ExtResource("4_ohh3n"),
+"sloppr": ExtResource("5_g15lv"),
+"stocks": ExtResource("7_mpot7"),
+"toilet": ExtResource("10_o52pa")
+}
+default_size = Vector2(368, 256)
+min_size = Vector2(270, 220)
+
+[node name="Background" type="TextureRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = SubResource("GradientTexture2D_dxdd0")
+expand_mode = 1
+
+[node name="ScrollContainer" type="ScrollContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_fi485")
+
+[node name="TextureRect" type="TextureRect" parent="ScrollContainer"]
+visible = false
+show_behind_parent = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+texture = ExtResource("2_rrnyf")
+expand_mode = 5
+stretch_mode = 4
+
+[node name="Menu" type="VBoxContainer" parent="."]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_right = -10.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ApplicationsLabel" type="Label" parent="Menu"]
+custom_minimum_size = Vector2(0, 40.345)
+layout_mode = 2
+text = "Applications"
+label_settings = SubResource("LabelSettings_kycsb")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="ApplicationsContainer" type="GridContainer" parent="Menu"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 3
+
+[node name="Clock" type="Button" parent="Menu/ApplicationsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Clock"
+
+[node name="Manager" type="Button" parent="Menu/ApplicationsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Manager"
+
+[node name="Security" type="Button" parent="Menu/ApplicationsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Security"
+
+[node name="Sloppr" type="Button" parent="Menu/ApplicationsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Sloppr"
+
+[node name="News" type="Button" parent="Menu/ApplicationsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "News"
+
+[node name="Stocks" type="Button" parent="Menu/ApplicationsContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Stocks"
+
+[node name="TasksLabel" type="Label" parent="Menu"]
+custom_minimum_size = Vector2(0, 40.345)
+layout_mode = 2
+text = "Tasks"
+label_settings = SubResource("LabelSettings_kycsb")
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="TasksContainer" type="GridContainer" parent="Menu"]
+layout_mode = 2
+size_flags_vertical = 3
+columns = 3
+
+[node name="Mess" type="Button" parent="Menu/TasksContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Clean Up"
+
+[node name="CheckEmpl" type="Button" parent="Menu/TasksContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Check Employee"
+text_overrun_behavior = 3
+
+[node name="Toilet" type="Button" parent="Menu/TasksContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Toilet"
+
+[node name="EcoConfig" type="Button" parent="Menu/TasksContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+text = "Economic Configuration"
+text_overrun_behavior = 3
+
+[node name="HSeparator" type="HSeparator" parent="Menu"]
+layout_mode = 2
+theme_override_constants/separation = 10
+theme_override_styles/separator = SubResource("StyleBoxEmpty_g2ynf")
+
+[node name="Back" type="Button" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 10.0
+offset_top = -39.0
+offset_right = 55.0
+offset_bottom = -8.0
+grow_vertical = 0
+text = "Back"
+
+[connection signal="pressed" from="Menu/ApplicationsContainer/Clock" to="." method="_on_clock_pressed"]
+[connection signal="pressed" from="Menu/ApplicationsContainer/Manager" to="." method="_on_manager_pressed"]
+[connection signal="pressed" from="Menu/ApplicationsContainer/Security" to="." method="_on_security_pressed"]
+[connection signal="pressed" from="Menu/ApplicationsContainer/Sloppr" to="." method="_on_sloppr_pressed"]
+[connection signal="pressed" from="Menu/ApplicationsContainer/News" to="." method="_on_news_pressed"]
+[connection signal="pressed" from="Menu/ApplicationsContainer/Stocks" to="." method="_on_stocks_pressed"]
+[connection signal="pressed" from="Menu/TasksContainer/Mess" to="." method="_on_mess_pressed"]
+[connection signal="pressed" from="Menu/TasksContainer/CheckEmpl" to="." method="_on_check_empl_pressed"]
+[connection signal="pressed" from="Menu/TasksContainer/Toilet" to="." method="_on_toilet_pressed"]
+[connection signal="pressed" from="Menu/TasksContainer/EcoConfig" to="." method="_on_eco_config_pressed"]
+[connection signal="pressed" from="Back" to="." method="_on_back_pressed"]

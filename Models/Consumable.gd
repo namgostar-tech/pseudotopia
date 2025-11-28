@@ -6,6 +6,7 @@ extends Drop
 @export var anxiety_factor : float = 0.3
 @export var byproduct : Item
 
+
 func eat():
 	PLAYER.total_calories += CALORIES
 	if quantity > 1:

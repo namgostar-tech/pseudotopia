@@ -2,6 +2,7 @@ class_name ElevatorButton
 extends Button
 
 @onready var elevator_interface: Control = $"../../.."
+@onready var elevator_button: AudioStreamPlayer3D = $"../../../ElevatorButton"
 
 var floor : int
 var is_valid : bool = true
@@ -18,3 +19,4 @@ func _pressed() -> void:
 	elevator_interface.elevator.target_floor = floor
 	elevator_interface.new_job.emit(floor)
 	release_focus()
+	elevator_button.play()

@@ -1,4 +1,4 @@
-[gd_scene load_steps=34 format=3 uid="uid://cf8q0om58qakr"]
+[gd_scene load_steps=35 format=3 uid="uid://cf8q0om58qakr"]
 
 [ext_resource type="Script" uid="uid://dsu76mq0dkag7" path="res://Models/VendingMachine/vending_machine.gd" id="1_uy4xn"]
 [ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="2_3vb2g"]
@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://uw7640olteef" path="res://Models/GoopBar/GoopBar.png" id="12_e26qf"]
 [ext_resource type="ArrayMesh" uid="uid://bdgguwdus6dcs" path="res://Models/GoopBar/GoopBar.obj" id="13_7yagj"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="14_0r3kl"]
+[ext_resource type="AudioStream" uid="uid://c1dwuad81kyed" path="res://Sounds/vending machine.wav" id="19_4km8e"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e36dq"]
 transparency = 4
@@ -258,6 +259,9 @@ text = "Bal: 1000"
 label_settings = SubResource("LabelSettings_e26qf")
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="Sound" type="AudioStreamPlayer" parent="SubViewportContainer/SubViewport/Menu"]
+stream = ExtResource("19_4km8e")
 
 [node name="Shelves" type="Node3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.208891)

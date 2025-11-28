@@ -51,8 +51,8 @@
 [ext_resource type="Resource" uid="uid://dghny2wcimesq" path="res://Inventory/Items/YumChips.tres" id="45_nycj7"]
 [ext_resource type="PackedScene" uid="uid://bfikjo5qtqo5m" path="res://Models/SillyDrink/CrushedCan.tscn" id="46_64cga"]
 [ext_resource type="Resource" uid="uid://4j1iy1njh5xo" path="res://Inventory/Items/CrushedCan.tres" id="47_f7s4l"]
-[ext_resource type="PackedScene" uid="uid://dy76rjqb03jyx" path="res://Models/FloppyDisk/FloppyDisk.tscn" id="48_276bq"]
 [ext_resource type="Resource" uid="uid://dged06c8had4w" path="res://Inventory/Items/FloppyDisk.tres" id="49_k1kph"]
+[ext_resource type="PackedScene" uid="uid://2motwv7cfsgi" path="res://Entities/Shadow/Shadow.tscn" id="53_x8l0j"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_agdk6"]
 cull_mode = 1
@@ -237,9 +237,6 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6, 0, 
 [node name="2x9" parent="Catwalk" instance=ExtResource("3_ibq3o")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6, 0, -8)
 
-[node name="2x18" parent="Catwalk" instance=ExtResource("3_ibq3o")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6, 0, 6)
-
 [node name="2x19" parent="Catwalk" instance=ExtResource("3_ibq3o")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6, 0, 4)
 
@@ -255,20 +252,11 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 16, 0, 8)
 [node name="2x22" parent="Catwalk" instance=ExtResource("3_ibq3o")]
 transform = Transform3D(0.998014, 0, 0.0629995, 0.000768566, 0.999926, -0.0121753, -0.0629949, 0.0121995, 0.997939, 13, 0, 8)
 
-[node name="2x2corner5" parent="Catwalk" instance=ExtResource("5_7cs7b")]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 6, 0, -10)
-
 [node name="2x2corner7" parent="Catwalk" instance=ExtResource("5_7cs7b")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6, 0, 8)
+transform = Transform3D(0.99683, 0, -0.0795552, 0, 1, 0, 0.0795552, 0, 0.99683, 5.94601, 0, 7.38054)
 
 [node name="2x2corner6" parent="Catwalk" instance=ExtResource("5_7cs7b")]
 transform = Transform3D(-1, 0, -8.74228e-08, 0, 1, 0, 8.74228e-08, 0, -1, 12, 0, -18)
-
-[node name="2x10" parent="Catwalk" instance=ExtResource("3_ibq3o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -10)
-
-[node name="2x11" parent="Catwalk" instance=ExtResource("3_ibq3o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 0, -10)
 
 [node name="2x24" parent="Catwalk" instance=ExtResource("3_ibq3o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14, 0, -10)
@@ -299,9 +287,6 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 8, 0, -18)
 
 [node name="2x2single" parent="Catwalk" instance=ExtResource("7_wu2ry")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 10, 0, -18)
-
-[node name="2x2single2" parent="Catwalk" instance=ExtResource("7_wu2ry")]
-transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 12, 0, -10)
 
 [node name="2x2single3" parent="Catwalk" instance=ExtResource("7_wu2ry")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 22, 0, -10)
@@ -357,11 +342,8 @@ transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, 18, 0,
 [node name="2x35" parent="Catwalk" instance=ExtResource("3_ibq3o")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 18, 0, 10)
 
-[node name="2x36" parent="Catwalk" instance=ExtResource("3_ibq3o")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 18, 0, 12)
-
 [node name="2x37" parent="Catwalk" instance=ExtResource("3_ibq3o")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 18, 0, 14)
+transform = Transform3D(-0.0347426, 0, 0.999396, 0, 1, 0, -0.999396, 0, -0.0347426, 18, 0, 12.9218)
 
 [node name="2x45" parent="Catwalk" instance=ExtResource("3_ibq3o")]
 transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 6, 0, 20)
@@ -394,7 +376,7 @@ transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 22, 0,
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, 20)
 
 [node name="2x41" parent="Catwalk" instance=ExtResource("3_ibq3o")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 18, 0, 20)
+transform = Transform3D(0.998931, 0, 0.0462173, 0, 1, 0, -0.0462173, 0, 0.998931, 17.0293, 0, 20)
 
 [node name="2x42" parent="Catwalk" instance=ExtResource("3_ibq3o")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12, 0, 18)
@@ -1344,8 +1326,8 @@ shaded = true
 texture_filter = 0
 modulate = Color(0.222656, 0.193737, 0.125244, 1)
 outline_modulate = Color(0, 0, 0, 0.113725)
-text = "UNRESTRICTED
-EXECUTION PORT"
+text = "UNIVERSAL
+EXECUTION BUS"
 font = SubResource("FontVariation_bv2b3")
 font_size = 11
 outline_size = 7
@@ -1519,15 +1501,32 @@ item = ExtResource("45_nycj7")
 transform = Transform3D(0.883013, 0, 0.469348, 0, 1, 0, -0.469348, 0, 0.883013, -62.1498, -9.95648, 101.892)
 item = ExtResource("47_f7s4l")
 
-[node name="FloppyDisk" parent="." instance=ExtResource("48_276bq")]
-transform = Transform3D(1, 0, 0, 0, -1, 8.74228e-08, 0, -8.74228e-08, -1, -60.8389, -9.56503, 102.447)
-item = ExtResource("49_k1kph")
-
 [node name="Area3D" type="Area3D" parent="."]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.9717, -11.1941, 0.0308228)
 shape = SubResource("BoxShape3D_gey7y")
+
+[node name="Shadow" parent="." instance=ExtResource("53_x8l0j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.300558, -0.0225271, 0)
+
+[node name="Shadow2" parent="." instance=ExtResource("53_x8l0j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.30056, -0.0225271, 0)
+
+[node name="Shadow3" parent="." instance=ExtResource("53_x8l0j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.85471, -0.0225271, 3.24241)
+
+[node name="Shadow5" parent="." instance=ExtResource("53_x8l0j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.81343, -0.0225271, 8.44121)
+
+[node name="Shadow6" parent="." instance=ExtResource("53_x8l0j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15.2793, -0.0497527, 8.44121)
+
+[node name="Shadow8" parent="." instance=ExtResource("53_x8l0j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 14.4021, -0.0497527, -10.0824)
+
+[node name="Shadow9" parent="." instance=ExtResource("53_x8l0j")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 11.9096, -0.0497527, -13.6155)
 
 [editable path="Lever2"]
 [editable path="641A/Hallway/WoodenDoor"]
