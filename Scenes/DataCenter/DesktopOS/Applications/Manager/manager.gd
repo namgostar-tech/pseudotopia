@@ -102,8 +102,6 @@ func update_workers_identity(index):
 	for worker in get_tree().get_nodes_in_group("worker"):
 			if worker.worker_identity.worker_id == identities[index].worker_id:
 				worker.worker_identity = identities[index]
-				print("Found match")
-				print(worker.worker_identity.stationed)
 				return worker
 
 func get_worker_from_identity(identity):

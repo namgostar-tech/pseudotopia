@@ -45,5 +45,4 @@ func expand_view(cam_view : CameraView):
 				child.hide()
 			else:
 				child.show()
-				print("Showing" + str(child))
 		

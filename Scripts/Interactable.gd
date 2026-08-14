@@ -1,18 +1,33 @@
+## Base class for physical, raycast-targetable interactive world objects.
+##
+## Responds to player crosshair interactions and emits interacted signals.
 class_name Interactable
 extends RigidBody3D
 
-@export var COLLISION_SHAPE_3D : CollisionShape3D
-@export var can_interact : bool = true
+## Collision shape associated with interaction bounds.
+@export var COLLISION_SHAPE_3D: CollisionShape3D
 
-var PLAYER : Player
-var current_scene : GameScene
+## If false, interaction raycasts ignore this object.
+@export var can_interact: bool = true
 
+## Cached reference to active player controller.
+var PLAYER: Player
+
+## Cached reference to active GameScene root.
+var current_scene: GameScene
+
+## Emitted when player triggers an interaction with this object.
 signal interacted
 
-func _ready():
-	current_scene = get_tree().current_scene
-	PLAYER = get_tree().current_scene.player
+func _ready() -> void:
+	var cur = get_tree().current_scene
+	if cur is GameScene:
+		current_scene = cur
+	if cur and "player" in cur:
+		PLAYER = cur.player
 
-func interact():
+## Triggers the interaction behavior. Override in child classes or connect to signal.
+func interact() -> void:
 	interacted.emit()
+
 		

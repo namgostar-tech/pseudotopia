@@ -34,7 +34,6 @@ func _ready():
 func idle(delta):
 	# Default state where the entity is stationary
 	play_animation("idle", delta)
-	print(name + " idling")
 
 func work(delta):
 	play_animation("working", delta)

@@ -68,7 +68,6 @@ func open_app(app : PackedScene, app_name : StringName):
 		app_container.add_child(new_app_instance)
 		app_in_use = new_app_instance
 		new_app_instance.open()
-		print("I had to make a new instance.")
 	else:
 		app_in_use = existing_app_instance
 		existing_app_instance.open()

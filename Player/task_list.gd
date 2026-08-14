@@ -60,9 +60,6 @@ func notify(
 	await hide_timer.timeout
 	hide()
 
-	# Debug info
-	print("Notification hidden. Final position:", position, " Visible:", visible)
-
 func task_notify(task_instance_id: int = 0, correct: bool = true) -> void:
 	var first_incomplete = TaskManager.get_first_incomplete_task()
 	if first_incomplete and first_incomplete is Dictionary:

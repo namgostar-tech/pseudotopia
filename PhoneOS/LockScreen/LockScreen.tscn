@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://b2rmi3uwo172o"]
 
 [ext_resource type="Script" uid="uid://b65adfj6kd6hp" path="res://PhoneOS/LockScreen/lock_screen.gd" id="1_v3jum"]
-[ext_resource type="Texture2D" uid="uid://chcwxqqfghhoe" path="res://PhoneOSDeprecated/Wallpapers/desertnight.png" id="2_rlm2u"]
+[ext_resource type="Texture2D" uid="uid://chcwxqqfghhoe" path="res://PhoneOS/LockScreen/desertnight.png" id="2_rlm2u"]
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="3_rouia"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_0i6t2"]

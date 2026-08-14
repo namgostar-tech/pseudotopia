@@ -1,11 +1,22 @@
+## Display & Video Settings Manager Autoload for Pseudotopia.
+##
+## Manages window resolutions, vsync, max FPS, GUI scaling, and safe temporary
+## resolution applying with countdown revert timers.
 extends Node
 
-signal settings_changed(new_settings)
-signal revert_timer_started(time_left)
-signal revert_timer_updated(time_left)
+## Emitted when active video settings are modified.
+signal settings_changed(new_settings: Dictionary)
+
+## Emitted when a temporary video setting starts its confirmation countdown.
+signal revert_timer_started(time_left: float)
+
+## Emitted every frame while countdown timer is ticking.
+signal revert_timer_updated(time_left: float)
+
+## Emitted when user confirms settings and cancels revert countdown.
 signal revert_canceled
 
-const VIDEO_SETTINGS_PATH = "user://video_settings.tres"
+const VIDEO_SETTINGS_PATH: String = "user://video_settings.tres"
 
 var current_settings: Dictionary = {}
 var last_confirmed_settings: Dictionary = {}
@@ -15,16 +26,17 @@ var revert_duration: int = 9
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	
-	# Setup timer
+	# Setup countdown revert timer
 	revert_timer = Timer.new()
 	revert_timer.one_shot = true
-	revert_timer.connect("timeout", _on_revert_timer_timeout)
+	revert_timer.timeout.connect(_on_revert_timer_timeout)
 	add_child(revert_timer)
 	
 	# Load or default
 	load_settings()
 	apply_settings(current_settings)
 	last_confirmed_settings = current_settings.duplicate()
+
 
 func _process(_delta: float) -> void:
 	if not revert_timer.is_stopped():

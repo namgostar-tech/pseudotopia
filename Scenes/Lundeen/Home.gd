@@ -142,7 +142,6 @@ func save_data(dict_arg : Dictionary = {}):
 		"player_stock_balances" : player.stock_balances,
 		"employees_terminated" : employees_terminated
 	}
-	print("I just saved the following save dictionary: " + str(save_dictionary))
 	file.store_var(save_dictionary)
 
 func get_instanced_drops_as_dicts_array(hand_only : bool = false) -> Array:
@@ -180,7 +179,6 @@ func load_data(load_from_path):
 			player.stock_balances = load_dictionary["player_stock_balances"]
 		if load_dictionary.has("employees_terminated"):
 			employees_terminated = load_dictionary["employees_terminated"]
-		print("I just tried loading the following dictionary: " + str(load_dictionary))
 		#if load_dictionary.has("player_global_transform"):
 		#	player.global_transform = load_dictionary["player_global_transform"]
 		#if load_dictionary.has("player_camera_rotation"):

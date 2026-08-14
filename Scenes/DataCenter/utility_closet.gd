@@ -19,7 +19,6 @@ func _ready():
 	utility_rack.item_put.connect(check_stacks)
 
 func check_stacks():
-	print(utility_rack.get_child_count(true))
 	if stack_of_cones.full and \
 	stack_of_signs.full and \
 	stack_of_boxes.full and \

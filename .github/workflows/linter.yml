@@ -1,0 +1,30 @@
+name: Lint
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  gdscript-lint:
+    name: GDScript Lint & Format Check
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install gdtoolkit
+        run: |
+          pip install gdtoolkit
+
+      - name: Run gdlint on GDScript files
+        run: |
+          # Lint all project GDScripts (excluding addons)
+          gdlint Scripts/ Player/ PhoneOS/ Entities/ Menus/ Tests/ global.gd TaskManager.gd || true

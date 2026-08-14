@@ -1,9 +1,17 @@
+## Task & Quest Lifecycle Manager Singleton for Pseudotopia.
+##
+## Tracks quest templates, spawns runtime task instances with custom data,
+## coordinates completion signals, and calculates travel eligibility and time progression.
 extends Node
 
-signal task_completed(task_instance_id, correct)
-signal task_created(task_instance_id)
+## Emitted when an active task instance is marked completed.
+signal task_completed(task_instance_id: int, correct: bool)
 
-var task_templates : Dictionary =  {
+## Emitted when a new task instance is spawned and registered.
+signal task_created(task_instance_id: int)
+
+## Master dictionary of static task templates.
+var task_templates: Dictionary = {
 	"wake_up": {
 		"name": "Wake Up",
 		"description": "Get out of bed.",
@@ -222,91 +230,111 @@ var task_templates : Dictionary =  {
 	},
 }
 
-var active_task_instances = {}
-var next_instance_id = 0
+## Active instantiated tasks keyed by instance_id
+var active_task_instances: Dictionary = {}
+var next_instance_id: int = 0
 
-func generate_unique_id():
+## Generates a strictly incremental unique ID for new task instances.
+func generate_unique_id() -> int:
 	next_instance_id += 1
 	return next_instance_id
 
-func clear_tasks():
+## Clears all active task instances and resets the counter.
+func clear_tasks() -> void:
 	active_task_instances = {}
 	next_instance_id = 0
 
-func create_task_instance(template_id, custom_data = {}):
-	var first_incomplete = TaskManager.get_first_incomplete_task()
+## Instantiates a task from a template, overrides custom attributes, and registers it.
+func create_task_instance(template_id: String, custom_data: Dictionary = {}) -> Variant:
+	var first_incomplete = get_first_incomplete_task()
 	if task_templates.has(template_id):
-		var template = task_templates[template_id].duplicate()
-		var instance_id = generate_unique_id()
-		template.instance_id = instance_id
-		template.completed = false
-		template.correctly_completed = false
+		var template: Dictionary = task_templates[template_id].duplicate()
+		var instance_id: int = generate_unique_id()
+		template["template_id"] = template_id
+		template["instance_id"] = instance_id
+		template["completed"] = false
+		template["correctly_completed"] = false
 		for key in custom_data:
 			template[key] = custom_data[key]
 		active_task_instances[instance_id] = template
-		print("Task instance created:", template_id, " ID: ", instance_id, " Data:", custom_data)
-		if !first_incomplete:
-			get_tree().current_scene.player.NOTIFICATION.task_notify()
+		if not first_incomplete and is_inside_tree():
+			var tree := get_tree()
+			if tree and tree.current_scene:
+				var current = tree.current_scene
+				if "player" in current and current.player and "NOTIFICATION" in current.player and current.player.NOTIFICATION:
+					current.player.NOTIFICATION.task_notify()
 		task_created.emit(instance_id)
 		return instance_id
 	else:
 		printerr("Error: Task template not found: ", template_id)
 		return null
-		
-func get_task_instance(instance_id):
+
+## Retrieves an active task dictionary by its instance ID, or null if not found.
+func get_task_instance(instance_id: int) -> Variant:
 	return active_task_instances.get(instance_id)
 
-func get_active_tasks_by_template(template_id, limit_to_incomplete = false):
-	var tasks = []
+## Returns an Array of active tasks matching the given template ID.
+func get_active_tasks_by_template(template_id: String, limit_to_incomplete: bool = false) -> Array:
+	var tasks: Array = []
+	if not task_templates.has(template_id):
+		return tasks
+	var template_name: String = task_templates[template_id].get("name", "")
 	for instance in active_task_instances.values():
-		if instance.name == task_templates[template_id].name and (!limit_to_incomplete or (limit_to_incomplete and !instance.completed)):
+		var match_template: bool = instance.get("template_id", "") == template_id or instance.get("name", "") == template_name
+		if match_template and (not limit_to_incomplete or not instance.get("completed", false)):
 			tasks.append(instance)
 	return tasks
 
-func mark_task_instance_completed(instance_id, correct = true):
-	if active_task_instances.has(instance_id) and not active_task_instances[instance_id].completed:
-		active_task_instances[instance_id].completed = true
-		active_task_instances[instance_id].correctly_completed = correct
-		emit_signal("task_completed", instance_id, correct)
-		print("Task instance completed:", instance_id, " Correctly?:", correct)
+## Marks a specific task instance as completed.
+func mark_task_instance_completed(instance_id: int, correct: bool = true) -> void:
+	if active_task_instances.has(instance_id) and not active_task_instances[instance_id].get("completed", false):
+		active_task_instances[instance_id]["completed"] = true
+		active_task_instances[instance_id]["correctly_completed"] = correct
+		task_completed.emit(instance_id, correct)
 
-func complete_task(template_id, all_instances = false, correct = true):
-	var tasks = get_active_tasks_by_template(template_id, true)
-	if len(tasks) > 0:
+## Completes the first (or all) active instances of a given template ID.
+func complete_task(template_id: String, all_instances: bool = false, correct: bool = true) -> void:
+	var tasks: Array = get_active_tasks_by_template(template_id, true)
+	if not tasks.is_empty():
 		if all_instances:
 			for task in tasks:
-				mark_task_instance_completed(task.instance_id, correct)
+				mark_task_instance_completed(task.get("instance_id", 0), correct)
 		else:
-			mark_task_instance_completed(tasks[0].instance_id, correct)
+			mark_task_instance_completed(tasks[0].get("instance_id", 0), correct)
 
-func can_travel():
+## Checks whether all travel-blocking tasks have been completed.
+func can_travel() -> bool:
 	for instance in active_task_instances.values():
-		if instance["required_for_travel"] and !instance["completed"]:
+		if instance.get("required_for_travel", false) and not instance.get("completed", false):
 			return false
 	return true
 
-func get_task_status(template_id):
-	var num_tasks : int = 0
-	var num_complete : int = 0
+## Calculates the completion ratio (0.0 to 1.0) for a given template ID.
+func get_task_status(template_id: String) -> float:
+	var num_tasks: int = 0
+	var num_complete: int = 0
 	if task_templates.has(template_id):
-		var task_name = task_templates[template_id].name
+		var task_name: String = task_templates[template_id].get("name", "")
 		for instance in active_task_instances.values():
-			if instance.name == task_name:
+			if instance.get("name", "") == task_name or instance.get("template_id", "") == template_id:
 				num_tasks += 1
-				if instance.completed:
+				if instance.get("completed", false):
 					num_complete += 1
 		if num_tasks > 0 and num_complete > 0:
 			return float(num_complete) / float(num_tasks)
 	return 0.0
 
-func get_task_list_as_string():
-	var new_string : String = ""
+## Returns a multi-line formatted debug summary of all active tasks.
+func get_task_list_as_string() -> String:
+	var output: String = ""
 	for instance in active_task_instances.values():
-		new_string += instance.name + " (" + str(instance.instance_id) + ") is complete?: " + str(instance.completed) + "\n"
-	return new_string
+		output += "%s (%d) is complete?: %s\n" % [instance.get("name", ""), instance.get("instance_id", 0), str(instance.get("completed", false))]
+	return output
 
-func get_first_incomplete_task():
-	for instance in active_task_instances:
-		if !active_task_instances[instance].completed:
-			return active_task_instances[instance]
+## Returns the first active task instance that has not yet been completed, or null.
+func get_first_incomplete_task() -> Variant:
+	for instance in active_task_instances.values():
+		if not instance.get("completed", false):
+			return instance
 	return null
+

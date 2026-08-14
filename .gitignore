@@ -1,7 +1,5 @@
-# Godot 4+ specific ignores
+# Godot 4.x specific ignores
 .godot/
-
-# Godot-specific ignores
 .import/
 export.cfg
 export_presets.cfg
@@ -9,12 +7,52 @@ export_presets.cfg
 # Imported translations (automatically generated from CSV files)
 *.translation
 
-# Mono-specific ignores
+# Mono / C# specific ignores
 .mono/
 data_*/
 mono_crash.*.json
 
-# Video files
+# Temporary, scratch and swap files
+*.tmp
+*.swp
+*~
+*.bak
+
+# Blender backup files
+*.blend1
+*.blend2
+*.blend3
+*.blend4
+*.blend5
+*.blend@
+
+# Operating system artifacts
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# IDE and Editor configurations
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
+
+# Logs and crashes
+*.log
+godot.log
+crash*.log
+
+# Large / binary video files
 *.mp4
 *.mov
 *.avi
@@ -22,3 +60,4 @@ mono_crash.*.json
 *.webm
 *.ogv
 Videos/
+
