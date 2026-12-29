@@ -135,10 +135,12 @@ func _physics_process(delta: float) -> void:
 	previous_position = global_position
 
 	# --- Particles glow intensity by distance ---
+	var player_dist_sq: float = INF
 	if is_instance_valid(player):
+		player_dist_sq = global_position.distance_squared_to(player.global_position)
 		gpu_particles_3d.draw_pass_1.material.set_shader_parameter(
 			"distance_fade",
-			global_position.distance_to(player.global_position)
+			sqrt(player_dist_sq)
 		)
 
 	# --- Behavior tree ---
@@ -154,7 +156,7 @@ func _physics_process(delta: float) -> void:
 				_start_ticking()
 			else:
 				_pause_ticking()
-			if global_position.distance_to(player.global_position) < 0.7:
+			if player_dist_sq < 0.49:
 				player.jumpscare(jumpscare_reference.global_position, jumpscare_reference.global_rotation_degrees, delta)
 			_show_attack_face(3)
 			_face_camera_with_spin(head, 0.0)
@@ -167,7 +169,7 @@ func _physics_process(delta: float) -> void:
 			else:
 				_pause_ticking()
 				_walk_to_position(initial_position, true, retreat_speed, true) # back away; face opposite of motion
-			if global_position.distance_to(player.global_position) < 0.7:
+			if player_dist_sq < 0.49:
 				_show_attack_face(3)
 				player.jumpscare(jumpscare_reference.global_position, jumpscare_reference.global_rotation_degrees, delta)
 			else:
@@ -188,7 +190,7 @@ func _physics_process(delta: float) -> void:
 			_lerp_head_to_default(delta)
 
 	# Jumpscare proximity while player is already in JUMPSCARE
-	if player.current_state == player.JUMPSCARE and global_position.distance_to(player.global_position) < 0.8:
+	if player.current_state == player.JUMPSCARE and player_dist_sq < 0.64:
 		player.jumpscare(jumpscare_reference.global_position, jumpscare_reference.global_rotation_degrees, delta)
 
 # --- Behavior helpers ---------------------------------------------------------
@@ -219,7 +221,7 @@ func _handle_employee_pursuit(delta: float) -> void:
 	_show_attack_face(3)
 
 	_walk_to_position(pursuing_employee.global_position, true, pursuit_speed_3, false)
-	if global_position.distance_to(pursuing_employee.global_position) < 3.0:
+	if global_position.distance_squared_to(pursuing_employee.global_position) < 9.0:
 		pursuing_employee.global_position.y -= 100.0
 		pursuing_employee.worker_identity.status = 1
 		var data_center := Global.level as DataCenter
@@ -264,13 +266,13 @@ func _pause_ticking() -> void:
 
 func _walk_to_position(target_position : Vector3, snap_at_end : bool, speed : float = 3.0, walk_backwards : bool = false, min_distance : float = 0.06) -> bool:
 	# Retarget nav only when it changes significantly (reduces path flapping)
-	if last_nav_target == Vector3.INF or last_nav_target.distance_to(target_position) > NAV_RETARGET_EPS:
+	if last_nav_target == Vector3.INF or last_nav_target.distance_squared_to(target_position) > NAV_RETARGET_EPS * NAV_RETARGET_EPS:
 		navigation.target_position = target_position
 		last_nav_target = target_position
 
-	var dist = global_position.distance_to(target_position)
+	var dist_sq := global_position.distance_squared_to(target_position)
 
-	if dist > min_distance or snap_at_end == false:
+	if dist_sq > min_distance * min_distance or snap_at_end == false:
 		var next = navigation.get_next_path_position()
 		var dir = (next - global_position)
 		if dir.length() > 0.001:

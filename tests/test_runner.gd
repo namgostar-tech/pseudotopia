@@ -261,8 +261,9 @@ func test_decouple_level_registry_and_global_level() -> void:
 	assert_test(not LevelRegistry.is_playable_level(LevelRegistry.THE_END), "TheEnd is not playable")
 	assert_test(not LevelRegistry.is_playable_level(LevelRegistry.DATE_TIME), "DateTime is not playable")
 
-	var level_a := GameScene.new()
-	var level_b := GameScene.new()
+	var gs_script := load("res://core/game_scene.gd") as Script
+	var level_a: Node = gs_script.new()
+	var level_b: Node = gs_script.new()
 	global_inst.level = null
 	level_a._enter_tree()
 	assert_test(global_inst.level == level_a, "GameScene._enter_tree sets Global.level to level_a")
@@ -285,7 +286,7 @@ func test_decouple_elevator_signals() -> void:
 	assert_test(elevator_scene != null, "Elevator scene loads")
 	if elevator_scene == null:
 		return
-	var elev := elevator_scene.instantiate() as Elevator
+	var elev: Node = elevator_scene.instantiate()
 	assert_test(elev.has_signal("player_arrived"), "Elevator defines player_arrived signal")
 	assert_test(elev.has_signal("player_departed"), "Elevator defines player_departed signal")
 	var arrived_floors: Array[int] = []
@@ -311,18 +312,20 @@ func test_decouple_maps_and_date_time() -> void:
 	var maps_scene := load("res://phone_os/apps/maps/maps.tscn") as PackedScene
 	assert_test(maps_scene != null, "Maps scene loads")
 	if maps_scene != null:
-		var maps := maps_scene.instantiate()
+		var maps: Control = maps_scene.instantiate()
 		maps.utopi_apartments = maps.get_node("Destinations/UtopiApartments")
 		maps.utopi_data_center = maps.get_node("Destinations/UtopiDataCenter")
 		maps.cafe_sairas = maps.get_node("Destinations/CafeSairas")
 		maps.destinations = maps.get_node("Destinations")
 		maps.disclaimer = maps.get_node("Disclaimer")
-		maps.player = Player.new()
+		var player_script := load("res://player/player.gd") as Script
+		var dummy_player: Node = player_script.new()
+		maps.player = dummy_player
 		global_inst.level = null
 		maps.visible = true
 		maps._process(0.016)
 		assert_test(maps.utopi_apartments.disabled and maps.utopi_data_center.disabled and maps.cafe_sairas.disabled, "Maps disables all buttons when Global.level is null")
-		maps.player.free()
+		dummy_player.free()
 		maps.free()
 
 func test_decouple_null_level_safety() -> void:
@@ -335,11 +338,13 @@ func test_decouple_null_level_safety() -> void:
 	assert_test(true, "close_out_inventory is safe when Global.level is null")
 	var tid = task_manager_inst.create_task_instance("clock_in")
 	assert_test(tid != null, "TaskManager.create_task_instance is safe when Global.level is null")
-	var door := Door.new()
+	var door_script := load("res://core/door.gd") as Script
+	var door: Node = door_script.new()
 	door.toggle_door()
 	assert_test(door.open, "Door.toggle_door is safe when Global.level is null")
 	door.free()
-	var interactable := Interactable.new()
+	var interact_script := load("res://core/interactable.gd") as Script
+	var interactable: Node = interact_script.new()
 	interactable._ready()
 	assert_test(interactable.current_scene == null and interactable.PLAYER == null, "Interactable._ready leaves refs null when Global.level is null")
 	interactable.free()
@@ -347,40 +352,54 @@ func test_decouple_null_level_safety() -> void:
 func test_decouple_wired_exports() -> void:
 	print("\nRunning Decouple Wired Exports Suite...")
 	var stocks_ps := load("res://desktop_os/applications/stocks/stocks.tscn") as PackedScene
-	var stocks := stocks_ps.instantiate()
-	var idx_a := stocks.get_node("IndexAContainer/IndexA") as StockIndex
+	var stocks: Node = stocks_ps.instantiate()
+	var idx_a: Node = stocks.get_node("IndexAContainer/IndexA")
 	assert_test(idx_a.stocks != null and idx_a.panel != null and idx_a.max_label != null and idx_a.value_label != null, "Stocks IndexA exports are wired")
-	var idx_sel := stocks.get_node("InvisibleContainer/IndexSelector")
+	var idx_sel: Node = stocks.get_node("InvisibleContainer/IndexSelector")
 	assert_test(idx_sel.index_a != null and idx_sel.index_b != null and idx_sel.index_c != null and idx_sel.stocks != null, "Stocks IndexSelector exports are wired")
 	stocks.free()
 
 	var hoff_ps := load("res://entities/human/logan_hoffman/homeless_hoffman/homeless_hoffman.tscn") as PackedScene
-	var hoff := hoff_ps.instantiate()
-	var hoff_rb := hoff.get_node("HomelessHoffman")
+	var hoff: Node = hoff_ps.instantiate()
+	var hoff_rb: Node = hoff.get_node("HomelessHoffman")
 	assert_test(hoff_rb.animation_player != null and hoff_rb.animation_tree != null and hoff_rb.floppy_disk != null, "HomelessHoffman exports are wired")
 	hoff.free()
 
 	var player_ps := load("res://player/player.tscn") as PackedScene
-	var player := player_ps.instantiate() as Player
-	var js := player.get_node("PlayerStateMachine/JumpscarePlayerState")
+	var player: Node = player_ps.instantiate()
+	var js: Node = player.get_node("PlayerStateMachine/JumpscarePlayerState")
 	assert_test(js.jumpscare != null and js.basement_fall_sound != null, "JumpscarePlayerState exports are wired")
-	var sel := player.get_node("UserInterface/InventoryInterface/Selector")
-	var psel := player.get_node("UserInterface/InventoryInterface/PrevSelector")
+	var sel: Node = player.get_node("UserInterface/InventoryInterface/Selector")
+	var psel: Node = player.get_node("UserInterface/InventoryInterface/PrevSelector")
 	assert_test(sel.label != null and sel.item_viewer != null and sel.inventory_interface != null, "Selector exports are wired")
 	assert_test(psel.label != null and psel.item_viewer != null and psel.inventory_interface != null, "PrevSelector exports are wired")
-	var cmd := player.get_node("UserInterface/Cmd")
+	var cmd: Node = player.get_node("UserInterface/Cmd")
 	assert_test(cmd.player != null and cmd.primary_inventory != null, "Cmd exports are wired")
-	var tf := player.get_node("TextFlashes")
-	var tf_child := player.get_node("TextFlashes/TextFlash")
+	var tf: Node = player.get_node("TextFlashes")
+	var tf_child: Node = player.get_node("TextFlashes/TextFlash")
 	assert_test(tf.user_interface != null and tf_child.user_interface != null, "TextFlashes/TextFlash exports are wired")
-	var tut := player.get_node("Tutorial")
+	var tut: Node = player.get_node("Tutorial")
 	assert_test(tut.reticle != null and tut.operating_player_state != null and tut.player != null, "Tutorial exports are wired")
 	player.free()
 
 	var dc_ps := load("res://levels/data_center/data_center.tscn") as PackedScene
-	var dc := dc_ps.instantiate()
+	var dc: Node = dc_ps.instantiate()
 	assert_test(dc.get_node("NavigationRegion3D/ServerRoom").data_center == dc, "ServerRoom.data_center export wired")
 	assert_test(dc.get_node("NavigationRegion3D/UtilityCloset").data_center == dc, "UtilityCloset.data_center export wired")
 	assert_test(dc.get_node("NavigationRegion3D/ServerRoom/VendingMachine2").server_room == dc.get_node("NavigationRegion3D/ServerRoom"), "VendingMachine2.server_room export wired")
 	dc.free()
+
+	# Verify VendingMachine does not leak temporary drop nodes when stocking shelves/menu
+	var orphans_before := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	var vm_ps := load("res://props/vending_machine/vending_machine.tscn") as PackedScene
+	var vm: Node = vm_ps.instantiate()
+	var apple_item: Resource = load("res://inventory/items/apple.tres")
+	var items_arr: Array[Resource] = []
+	for _i in range(6):
+		items_arr.append(apple_item)
+	vm.available_items.assign(items_arr)
+	root.add_child(vm)
+	vm.free()
+	var orphans_after := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
+	assert_test(orphans_after - orphans_before == 0, "VendingMachine stocking shelves/menu leaks 0 nodes (delta=%d)" % (orphans_after - orphans_before))
 

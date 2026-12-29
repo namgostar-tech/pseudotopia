@@ -75,25 +75,6 @@ func walk_to(target, delta):
 		move_and_slide()
 		rotation.y = lerp_angle(rotation.y, atan2(velocity.x,velocity.z), .1)
 		
-func get_nav_path_colliders(delta : float):
-	var nav_path_array : PackedVector3Array = navigation.get_current_navigation_path()
-	if nav_path_array:
-		var bullet : NavPathBullet
-		var scene_root := Global.level
-		if scene_root == null:
-			return
-		if !scene_root.has_node("NavPathBullet"):
-			bullet = NavPathBullet.new()
-			bullet.radius = COLLISION_SHAPE_3D.shape.radius
-			scene_root.add_child(bullet)
-		else:
-			bullet = scene_root.get_node("NavPathBullet")
-		bullet.increment_step(nav_path_array, delta)
-		label.text = str("Current Colliders: " + str(bullet.current_colliders) + "\nTesting Colliders: " + str(bullet.testing_colliders))
-
-func _process(delta: float) -> void:
-	get_nav_path_colliders(delta)
-
 func _physics_process(delta: float) -> void:
 	animation_tree["parameters/hold_out_hand/add_amount"] = lerpf(animation_tree["parameters/hold_out_hand/add_amount"], int(holding_out_hand), delta * 5)
 

@@ -19,6 +19,9 @@ var collision_shape_prev_disabled : bool
 var shadow_offset : Vector3
 
 var previous_applied : bool = false
+var _is_data_center : bool = false
+var _is_world_drop : bool = true
+var _last_server_floor : int = -2147483648
 
 # --- THUD / IMPACT SETTINGS ---
 var _thud_cooldown := 0.0
@@ -59,6 +62,17 @@ func _ready() -> void:
 		shadow_offset = shadow.position
 	if current_scene is DataCenter and current_scene.server_room.player_on_floor:
 		current_floor = current_scene.server_room.current_floor
+	_is_data_center = current_scene is DataCenter
+	_refresh_world_drop_flag()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_PARENTED:
+		_refresh_world_drop_flag()
+
+func _refresh_world_drop_flag() -> void:
+	var parent := get_parent()
+	_is_world_drop = parent != null and (parent is not ItemHolder) and (parent is not Hand)
+	_last_server_floor = -2147483648
 
 func _integrate_forces(state: PhysicsDirectBodyState3D) -> void:
 	_thud_cooldown = max(_thud_cooldown - state.step, 0.0)
@@ -139,19 +153,24 @@ func update_quantity_label():
 func _process(_delta):
 	if shadow:
 		shadow.global_position = global_position + shadow_offset
-	if current_scene and current_scene is DataCenter and get_parent() is not ItemHolder and get_parent() is not Hand:
-		if current_scene.server_room.current_floor == current_floor or current_floor == 0:
-			if not previous_applied:
-				visible = previous_visibility
-				freeze = previous_freeze
-				COLLISION_SHAPE_3D.disabled = collision_shape_prev_disabled
-				previous_applied = true
-		else:
-			if previous_applied:
-				previous_visibility = visible
-				previous_freeze = freeze
-				collision_shape_prev_disabled = COLLISION_SHAPE_3D.disabled
-				previous_applied = false
-			visible = false
-			freeze = true
-			COLLISION_SHAPE_3D.disabled = true
+	if not (_is_data_center and _is_world_drop):
+		return
+	var sf: int = (current_scene as DataCenter).server_room.current_floor
+	if sf == _last_server_floor:
+		return
+	_last_server_floor = sf
+	if sf == current_floor or current_floor == 0:
+		if not previous_applied:
+			visible = previous_visibility
+			freeze = previous_freeze
+			COLLISION_SHAPE_3D.disabled = collision_shape_prev_disabled
+			previous_applied = true
+	else:
+		if previous_applied:
+			previous_visibility = visible
+			previous_freeze = freeze
+			collision_shape_prev_disabled = COLLISION_SHAPE_3D.disabled
+			previous_applied = false
+		visible = false
+		freeze = true
+		COLLISION_SHAPE_3D.disabled = true

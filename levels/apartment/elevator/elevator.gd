@@ -31,6 +31,8 @@ var shaking : bool = false
 var player : Player
 var left_door_start_pos : Vector3
 var right_door_start_pos : Vector3
+var _player_inside : bool = false
+var _last_label_key : Vector3i = Vector3i(-1, -1, -1)
 
 func _ready() -> void:
 	if Global.level and is_instance_valid(Global.level):
@@ -42,6 +44,20 @@ func _ready() -> void:
 	buttons.elevator = self
 	elevator_interface.elevator = self
 	elevator_interface.new_job.connect(call_elevator_to_floor)
+	area_3d.body_entered.connect(_on_area_body_entered)
+	area_3d.body_exited.connect(_on_area_body_exited)
+	_player_inside = player != null and area_3d.get_overlapping_bodies().has(player)
+	omni_light_3d.visible = _player_inside
+
+func _on_area_body_entered(body: Node3D) -> void:
+	if body == player:
+		_player_inside = true
+		omni_light_3d.show()
+
+func _on_area_body_exited(body: Node3D) -> void:
+	if body == player:
+		_player_inside = false
+		omni_light_3d.hide()
 
 func initialize(sf):
 	station_floor = sf
@@ -129,11 +145,12 @@ func close_doors():
 	tween.tween_property(elevator_door_right, "position:x", right_door_start_pos.x, 2)
 	
 func _process(delta: float) -> void:
-	set_label_string()
-	if area_3d.get_overlapping_bodies().has(player):
-		omni_light_3d.show()
-	else:
-		omni_light_3d.hide()
+	var key := Vector3i(1 if in_transit else 0, curr_floor, target_floor)
+	if key != _last_label_key:
+		_last_label_key = key
+		set_label_string()
+	if omni_light_3d.visible != _player_inside:
+		omni_light_3d.visible = _player_inside
 
 func _physics_process(delta: float) -> void:
 	if shaking:

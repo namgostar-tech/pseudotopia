@@ -13,6 +13,7 @@ var area : Area3D
 var dimming : bool = false
 var init_max_bright : float = 0.0
 var init_min_bright : float = 0.0 
+var _is_enabled : bool = false
 	
 
 # Called when the node enters the scene tree for the first time.
@@ -47,23 +48,36 @@ func _process(delta: float) -> void:
 func proximity_light():
 	if not (Global.level and Global.level.player):
 		return
-	var player_distance = Global.level.player.global_position.distance_to(global_position)
-	var target_light_energy = clamp(remap(player_distance, 0, range, max_bright, min_bright), min_bright, max_bright)
+	var player_pos: Vector3 = Global.level.player.global_position
+	var dist_sq: float = player_pos.distance_squared_to(global_position)
+	var range_sq: float = range * range
+	var target_light_energy: float
+	if dist_sq >= range_sq:
+		target_light_energy = clamp(min_bright, min_bright, max_bright)
+	else:
+		var player_distance: float = sqrt(dist_sq)
+		target_light_energy = clamp(remap(player_distance, 0, range, max_bright, min_bright), min_bright, max_bright)
 	omni_light_3d.light_energy = target_light_energy + (randf_range(-0.1, 0.1) * flicker_factor)
 	if target_light_energy < 0.2 and !dimming:
-		disable_light()
+		if _is_enabled or area != null:
+			disable_light()
 	else:
-		enable_light()
+		if not _is_enabled or area != null:
+			enable_light()
 
 func area_light():
 	omni_light_3d.light_energy = max_bright + randf_range(-0.1, 0.1)
 
 func enable_light(body = null):
 	if (body and body is Player) or area == null:
-		omni_light_3d.show()
-		flourescent_light.material_override.backlight_enabled = true
+		if not _is_enabled:
+			_is_enabled = true
+			omni_light_3d.show()
+			flourescent_light.material_override.backlight_enabled = true
 		
 func disable_light(body = null):
 	if (body and body is Player)  or area == null:
-		omni_light_3d.hide()
-		flourescent_light.material_override.backlight_enabled = false
+		if _is_enabled or not omni_light_3d.visible:
+			_is_enabled = false
+			omni_light_3d.hide()
+			flourescent_light.material_override.backlight_enabled = false

@@ -25,6 +25,11 @@ func _ready():
 	stock_shelves()
 	stock_menu()
 
+func _exit_tree() -> void:
+	if is_instance_valid(selection) and not selection.is_inside_tree():
+		selection.free()
+		selection = null
+
 func _process(delta: float) -> void:
 	super._process(delta)
 	if PLAYER:
