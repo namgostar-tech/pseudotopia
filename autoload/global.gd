@@ -114,16 +114,18 @@ func save_global() -> void:
 	global_save_dict = global_dict_to_save
 
 ## Old level scene paths stored in pre-reorganize global saves.
+## Keys omit the res:// prefix; translate_saved_res_path strips that prefix before lookup.
 const OLD_LEVEL_SCENE_PATHS := {
-	"res://Scenes/Apartment/Apartment.tscn": "res://levels/apartment/apartment.tscn",
-	"res://Scenes/Cafe/Cafe.tscn": "res://levels/cafe/cafe.tscn",
-	"res://Scenes/DataCenter/DataCenter.tscn": "res://levels/data_center/data_center.tscn",
+	"Scenes/Apartment/Apartment.tscn": "res://levels/apartment/apartment.tscn",
+	"Scenes/Cafe/Cafe.tscn": "res://levels/cafe/cafe.tscn",
+	"Scenes/DataCenter/DataCenter.tscn": "res://levels/data_center/data_center.tscn",
 }
 
 ## Maps a saved res:// path from the old layout to the current layout.
 func translate_saved_res_path(path: String) -> String:
-	if OLD_LEVEL_SCENE_PATHS.has(path):
-		return OLD_LEVEL_SCENE_PATHS[path]
+	var key := path.trim_prefix("res://")
+	if OLD_LEVEL_SCENE_PATHS.has(key):
+		return OLD_LEVEL_SCENE_PATHS[key]
 	return path
 
 ## Recursively rewrite old res:// paths inside a loaded save value.
