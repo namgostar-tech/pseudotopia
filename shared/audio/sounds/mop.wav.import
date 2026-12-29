@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://ckx2o3x6hx2bc"
-path="res://.godot/imported/mop.wav-e7c5cdcb764ab4f44e79a98d0b46a2d2.sample"
+path="res://.godot/imported/mop.wav-c7fa618c9c9e8e9caed6922b25eaedfc.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/mop.wav"
-dest_files=["res://.godot/imported/mop.wav-e7c5cdcb764ab4f44e79a98d0b46a2d2.sample"]
+dest_files=["res://.godot/imported/mop.wav-c7fa618c9c9e8e9caed6922b25eaedfc.sample"]
 
 [params]
 

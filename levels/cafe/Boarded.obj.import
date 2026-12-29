@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dt8np0vr0rjg5"
-path="res://.godot/imported/Boarded.obj-0fb4c5c5b1d0d187e2f707d7efae846c.mesh"
+path="res://.godot/imported/Boarded.obj-476abd3e7ef1447a9521883bad657088.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Boarded.obj-0fb4c5c5b1d0d187e2f707d7efae846c.mesh"]
+files=["res://.godot/imported/Boarded.obj-476abd3e7ef1447a9521883bad657088.mesh"]
 
 source_file="res://levels/cafe/Boarded.obj"
-dest_files=["res://.godot/imported/Boarded.obj-0fb4c5c5b1d0d187e2f707d7efae846c.mesh", "res://.godot/imported/Boarded.obj-0fb4c5c5b1d0d187e2f707d7efae846c.mesh"]
+dest_files=["res://.godot/imported/Boarded.obj-476abd3e7ef1447a9521883bad657088.mesh", "res://.godot/imported/Boarded.obj-476abd3e7ef1447a9521883bad657088.mesh"]
 
 [params]
 

@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://b3mejnoywt0so"
-path="res://.godot/imported/GlassWindow.obj-229d7a63a49301e9dddca15e0216d193.mesh"
+path="res://.godot/imported/GlassWindow.obj-48cf12f648fff31c2d1e8d5f9d547240.mesh"
 
 [deps]
 
-files=["res://.godot/imported/GlassWindow.obj-229d7a63a49301e9dddca15e0216d193.mesh"]
+files=["res://.godot/imported/GlassWindow.obj-48cf12f648fff31c2d1e8d5f9d547240.mesh"]
 
 source_file="res://levels/apartment/reception/glass_door/GlassWindow.obj"
-dest_files=["res://.godot/imported/GlassWindow.obj-229d7a63a49301e9dddca15e0216d193.mesh", "res://.godot/imported/GlassWindow.obj-229d7a63a49301e9dddca15e0216d193.mesh"]
+dest_files=["res://.godot/imported/GlassWindow.obj-48cf12f648fff31c2d1e8d5f9d547240.mesh", "res://.godot/imported/GlassWindow.obj-48cf12f648fff31c2d1e8d5f9d547240.mesh"]
 
 [params]
 

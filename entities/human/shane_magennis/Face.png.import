@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dj61yrjpk3xci"
-path="res://.godot/imported/Face.png-00e27e91fb0a3c48900fbe379d62696a.ctex"
+path="res://.godot/imported/Face.png-a07e4ae6cd6d7dacb803700058c78ab8.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/human/shane_magennis/Face.png"
-dest_files=["res://.godot/imported/Face.png-00e27e91fb0a3c48900fbe379d62696a.ctex"]
+dest_files=["res://.godot/imported/Face.png-a07e4ae6cd6d7dacb803700058c78ab8.ctex"]
 
 [params]
 

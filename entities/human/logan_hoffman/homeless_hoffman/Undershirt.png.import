@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c53vyb8urx5s0"
-path="res://.godot/imported/Undershirt.png-08f02484cf4e4d843f3f6f677428eb80.ctex"
+path="res://.godot/imported/Undershirt.png-1c9a51e325c8b20aca076331dcf0af8e.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/human/logan_hoffman/homeless_hoffman/Undershirt.png"
-dest_files=["res://.godot/imported/Undershirt.png-08f02484cf4e4d843f3f6f677428eb80.ctex"]
+dest_files=["res://.godot/imported/Undershirt.png-1c9a51e325c8b20aca076331dcf0af8e.ctex"]
 
 [params]
 

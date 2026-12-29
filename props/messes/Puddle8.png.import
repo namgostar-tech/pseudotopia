@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cmghdonhebehw"
-path="res://.godot/imported/Puddle8.png-c43ed0c955da8cae065dcf8121e4ba54.ctex"
+path="res://.godot/imported/Puddle8.png-fa785bbf51a2a2f33bc3cd8440fb74e4.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/messes/Puddle8.png"
-dest_files=["res://.godot/imported/Puddle8.png-c43ed0c955da8cae065dcf8121e4ba54.ctex"]
+dest_files=["res://.godot/imported/Puddle8.png-fa785bbf51a2a2f33bc3cd8440fb74e4.ctex"]
 
 [params]
 

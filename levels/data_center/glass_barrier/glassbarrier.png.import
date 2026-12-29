@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://na2olmdmbpiv"
-path="res://.godot/imported/glassbarrier.png-0cde0af4f3e514dc34ce671b0cfb41ab.ctex"
+path="res://.godot/imported/glassbarrier.png-d987e7e83da91feb3a7b0c1d634d8f8c.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/data_center/glass_barrier/glassbarrier.png"
-dest_files=["res://.godot/imported/glassbarrier.png-0cde0af4f3e514dc34ce671b0cfb41ab.ctex"]
+dest_files=["res://.godot/imported/glassbarrier.png-d987e7e83da91feb3a7b0c1d634d8f8c.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://btgb8fwj0r33k"
-path="res://.godot/imported/2battery.png-e8329245216cbf64c2efd1b555ff431a.ctex"
+path="res://.godot/imported/2battery.png-0a4d63dad14df452d8ed3d3999704702.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/goop_bar/2battery.png"
-dest_files=["res://.godot/imported/2battery.png-e8329245216cbf64c2efd1b555ff431a.ctex"]
+dest_files=["res://.godot/imported/2battery.png-0a4d63dad14df452d8ed3d3999704702.ctex"]
 
 [params]
 

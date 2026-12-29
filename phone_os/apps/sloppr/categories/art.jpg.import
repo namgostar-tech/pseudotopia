@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dulgydieeygfl"
-path="res://.godot/imported/art.jpg-ca69d92557a92262a122927066219ab8.ctex"
+path="res://.godot/imported/art.jpg-11ae8f1548ed00dbeb50825094d96538.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://phone_os/apps/sloppr/categories/art.jpg"
-dest_files=["res://.godot/imported/art.jpg-ca69d92557a92262a122927066219ab8.ctex"]
+dest_files=["res://.godot/imported/art.jpg-11ae8f1548ed00dbeb50825094d96538.ctex"]
 
 [params]
 

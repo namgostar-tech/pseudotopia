@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://yukgs3v6d37i"
-path="res://.godot/imported/HomelessHoffman.blend-21698b5b33b697492c12268252153107.scn"
+path="res://.godot/imported/HomelessHoffman.blend-5ec8f6fa7fe38c660f68c25e7d8fb374.scn"
 
 [deps]
 
 source_file="res://entities/human/logan_hoffman/homeless_hoffman/HomelessHoffman.blend"
-dest_files=["res://.godot/imported/HomelessHoffman.blend-21698b5b33b697492c12268252153107.scn"]
+dest_files=["res://.godot/imported/HomelessHoffman.blend-5ec8f6fa7fe38c660f68c25e7d8fb374.scn"]
 
 [params]
 

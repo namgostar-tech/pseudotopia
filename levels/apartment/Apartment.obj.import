@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://c50vaumdeen7d"
-path="res://.godot/imported/Apartment.obj-a07bbc373301be7295cfac1bf05735af.mesh"
+path="res://.godot/imported/Apartment.obj-cbeaed52c9ec7371aa1c1d48f17b01cc.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Apartment.obj-a07bbc373301be7295cfac1bf05735af.mesh"]
+files=["res://.godot/imported/Apartment.obj-cbeaed52c9ec7371aa1c1d48f17b01cc.mesh"]
 
 source_file="res://levels/apartment/Apartment.obj"
-dest_files=["res://.godot/imported/Apartment.obj-a07bbc373301be7295cfac1bf05735af.mesh", "res://.godot/imported/Apartment.obj-a07bbc373301be7295cfac1bf05735af.mesh"]
+dest_files=["res://.godot/imported/Apartment.obj-cbeaed52c9ec7371aa1c1d48f17b01cc.mesh", "res://.godot/imported/Apartment.obj-cbeaed52c9ec7371aa1c1d48f17b01cc.mesh"]
 
 [params]
 

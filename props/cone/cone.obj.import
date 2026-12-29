@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://cv8n8603biry0"
-path="res://.godot/imported/cone.obj-0e5c31faa31ba1effdc4c737ffcaa2cd.mesh"
+path="res://.godot/imported/cone.obj-efa9425ca134490c37bc44e698df1427.mesh"
 
 [deps]
 
-files=["res://.godot/imported/cone.obj-0e5c31faa31ba1effdc4c737ffcaa2cd.mesh"]
+files=["res://.godot/imported/cone.obj-efa9425ca134490c37bc44e698df1427.mesh"]
 
 source_file="res://props/cone/cone.obj"
-dest_files=["res://.godot/imported/cone.obj-0e5c31faa31ba1effdc4c737ffcaa2cd.mesh", "res://.godot/imported/cone.obj-0e5c31faa31ba1effdc4c737ffcaa2cd.mesh"]
+dest_files=["res://.godot/imported/cone.obj-efa9425ca134490c37bc44e698df1427.mesh", "res://.godot/imported/cone.obj-efa9425ca134490c37bc44e698df1427.mesh"]
 
 [params]
 

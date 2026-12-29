@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://crkccjuifk0g4"
-path="res://.godot/imported/Fireplace.png-7ed5722eee3c12d2a580135e144b6b75.ctex"
+path="res://.godot/imported/Fireplace.png-56cc8798027a2b35b5e065894c758c3b.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/cafe/fireplace/Fireplace.png"
-dest_files=["res://.godot/imported/Fireplace.png-7ed5722eee3c12d2a580135e144b6b75.ctex"]
+dest_files=["res://.godot/imported/Fireplace.png-56cc8798027a2b35b5e065894c758c3b.ctex"]
 
 [params]
 

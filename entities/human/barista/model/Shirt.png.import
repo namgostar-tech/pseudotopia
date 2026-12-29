@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bshyyyp0xpij1"
-path="res://.godot/imported/Shirt.png-d3ba723b09f48582dcb09b0b3bdeb8a5.ctex"
+path="res://.godot/imported/Shirt.png-b82493b7432ee325f21827fc81799a17.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/human/barista/model/Shirt.png"
-dest_files=["res://.godot/imported/Shirt.png-d3ba723b09f48582dcb09b0b3bdeb8a5.ctex"]
+dest_files=["res://.godot/imported/Shirt.png-b82493b7432ee325f21827fc81799a17.ctex"]
 
 [params]
 

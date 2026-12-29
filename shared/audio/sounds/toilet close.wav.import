@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bxol5gpchs47l"
-path="res://.godot/imported/toilet close.wav-fa2f68e379dc6ba54dd04543e75f8b00.sample"
+path="res://.godot/imported/toilet close.wav-20e601f70f3dda8a59fb00e59fff9390.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/toilet close.wav"
-dest_files=["res://.godot/imported/toilet close.wav-fa2f68e379dc6ba54dd04543e75f8b00.sample"]
+dest_files=["res://.godot/imported/toilet close.wav-20e601f70f3dda8a59fb00e59fff9390.sample"]
 
 [params]
 

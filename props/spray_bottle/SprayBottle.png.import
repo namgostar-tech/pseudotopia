@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cv0vkowkt2s68"
-path="res://.godot/imported/SprayBottle.png-9746b18b2eb193b75e714aa21e7c3b29.ctex"
+path="res://.godot/imported/SprayBottle.png-8d8b3d66e66e9bddff7f606861853ca1.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/spray_bottle/SprayBottle.png"
-dest_files=["res://.godot/imported/SprayBottle.png-9746b18b2eb193b75e714aa21e7c3b29.ctex"]
+dest_files=["res://.godot/imported/SprayBottle.png-8d8b3d66e66e9bddff7f606861853ca1.ctex"]
 
 [params]
 

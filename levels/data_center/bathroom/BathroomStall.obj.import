@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://b27jpef275ce1"
-path="res://.godot/imported/BathroomStall.obj-7e5c9529d7e1b5d57cd0f8b9715b8991.mesh"
+path="res://.godot/imported/BathroomStall.obj-f695cb65747a192f5529aa03fdbf33e8.mesh"
 
 [deps]
 
-files=["res://.godot/imported/BathroomStall.obj-7e5c9529d7e1b5d57cd0f8b9715b8991.mesh"]
+files=["res://.godot/imported/BathroomStall.obj-f695cb65747a192f5529aa03fdbf33e8.mesh"]
 
 source_file="res://levels/data_center/bathroom/BathroomStall.obj"
-dest_files=["res://.godot/imported/BathroomStall.obj-7e5c9529d7e1b5d57cd0f8b9715b8991.mesh", "res://.godot/imported/BathroomStall.obj-7e5c9529d7e1b5d57cd0f8b9715b8991.mesh"]
+dest_files=["res://.godot/imported/BathroomStall.obj-f695cb65747a192f5529aa03fdbf33e8.mesh", "res://.godot/imported/BathroomStall.obj-f695cb65747a192f5529aa03fdbf33e8.mesh"]
 
 [params]
 

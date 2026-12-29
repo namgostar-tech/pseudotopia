@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://qivdc76xqeud"
-path="res://.godot/imported/Mirror.obj-00fd64746be64718e3d03cdbead68239.mesh"
+path="res://.godot/imported/Mirror.obj-765d363a583242b619c57847d55a885c.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Mirror.obj-00fd64746be64718e3d03cdbead68239.mesh"]
+files=["res://.godot/imported/Mirror.obj-765d363a583242b619c57847d55a885c.mesh"]
 
 source_file="res://levels/apartment/mirror/Mirror.obj"
-dest_files=["res://.godot/imported/Mirror.obj-00fd64746be64718e3d03cdbead68239.mesh", "res://.godot/imported/Mirror.obj-00fd64746be64718e3d03cdbead68239.mesh"]
+dest_files=["res://.godot/imported/Mirror.obj-765d363a583242b619c57847d55a885c.mesh", "res://.godot/imported/Mirror.obj-765d363a583242b619c57847d55a885c.mesh"]
 
 [params]
 

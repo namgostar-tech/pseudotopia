@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dfjgqe71dcjvx"
-path="res://.godot/imported/Camera.obj-56907f14068dfc00d671892bdab05485.mesh"
+path="res://.godot/imported/Camera.obj-314cf7771ad850f3f87f29a43479a194.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Camera.obj-56907f14068dfc00d671892bdab05485.mesh"]
+files=["res://.godot/imported/Camera.obj-314cf7771ad850f3f87f29a43479a194.mesh"]
 
 source_file="res://levels/data_center/camera/Camera.obj"
-dest_files=["res://.godot/imported/Camera.obj-56907f14068dfc00d671892bdab05485.mesh", "res://.godot/imported/Camera.obj-56907f14068dfc00d671892bdab05485.mesh"]
+dest_files=["res://.godot/imported/Camera.obj-314cf7771ad850f3f87f29a43479a194.mesh", "res://.godot/imported/Camera.obj-314cf7771ad850f3f87f29a43479a194.mesh"]
 
 [params]
 

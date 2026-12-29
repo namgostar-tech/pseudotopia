@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://cqywqqbsrsp24"
-path="res://.godot/imported/computer click.wav-b040333909110412a2ab97bb8accce64.sample"
+path="res://.godot/imported/computer click.wav-1affc674bdc7a93d0960f97ff173619b.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/computer click.wav"
-dest_files=["res://.godot/imported/computer click.wav-b040333909110412a2ab97bb8accce64.sample"]
+dest_files=["res://.godot/imported/computer click.wav-1affc674bdc7a93d0960f97ff173619b.sample"]
 
 [params]
 

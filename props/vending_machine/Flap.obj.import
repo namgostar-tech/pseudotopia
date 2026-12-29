@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dnt6eqeiic8sq"
-path="res://.godot/imported/Flap.obj-3a29c2b7bc5589753a61f2bba253790d.mesh"
+path="res://.godot/imported/Flap.obj-484f34a5fa5f792f99a5aa483ccdfbe8.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Flap.obj-3a29c2b7bc5589753a61f2bba253790d.mesh"]
+files=["res://.godot/imported/Flap.obj-484f34a5fa5f792f99a5aa483ccdfbe8.mesh"]
 
 source_file="res://props/vending_machine/Flap.obj"
-dest_files=["res://.godot/imported/Flap.obj-3a29c2b7bc5589753a61f2bba253790d.mesh", "res://.godot/imported/Flap.obj-3a29c2b7bc5589753a61f2bba253790d.mesh"]
+dest_files=["res://.godot/imported/Flap.obj-484f34a5fa5f792f99a5aa483ccdfbe8.mesh", "res://.godot/imported/Flap.obj-484f34a5fa5f792f99a5aa483ccdfbe8.mesh"]
 
 [params]
 

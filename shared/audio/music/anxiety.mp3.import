@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://1ogwhj1pxbhr"
-path="res://.godot/imported/anxiety.mp3-f86030f859c20c0d5ff38de3669c76cc.mp3str"
+path="res://.godot/imported/anxiety.mp3-aa1eee71220674307b89d542bcb54cd0.mp3str"
 
 [deps]
 
 source_file="res://shared/audio/music/anxiety.mp3"
-dest_files=["res://.godot/imported/anxiety.mp3-f86030f859c20c0d5ff38de3669c76cc.mp3str"]
+dest_files=["res://.godot/imported/anxiety.mp3-aa1eee71220674307b89d542bcb54cd0.mp3str"]
 
 [params]
 

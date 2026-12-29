@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://txdhjv3uf4ml"
-path="res://.godot/imported/whispers.mp3-5f34f454422343dd650a04b42c7f9d6c.mp3str"
+path="res://.godot/imported/whispers.mp3-d8b6314185576339115e216ec03a80df.mp3str"
 
 [deps]
 
 source_file="res://shared/audio/sounds/whispers.mp3"
-dest_files=["res://.godot/imported/whispers.mp3-5f34f454422343dd650a04b42c7f9d6c.mp3str"]
+dest_files=["res://.godot/imported/whispers.mp3-d8b6314185576339115e216ec03a80df.mp3str"]
 
 [params]
 

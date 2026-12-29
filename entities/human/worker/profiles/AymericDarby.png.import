@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cl6pqpjknolqq"
-path="res://.godot/imported/AymericDarby.png-e4175b79d4171e403a66883939f322bc.ctex"
+path="res://.godot/imported/AymericDarby.png-4bf7e63a6521f559dd2a2d48369194ad.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/human/worker/profiles/AymericDarby.png"
-dest_files=["res://.godot/imported/AymericDarby.png-e4175b79d4171e403a66883939f322bc.ctex"]
+dest_files=["res://.godot/imported/AymericDarby.png-4bf7e63a6521f559dd2a2d48369194ad.ctex"]
 
 [params]
 

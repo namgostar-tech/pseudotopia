@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dttro7jel48sw"
-path="res://.godot/imported/ArcWindow.obj-f11d4ce769683e59d19ca763642267fc.mesh"
+path="res://.godot/imported/ArcWindow.obj-38f959a6cd8761b66355f363179d43e8.mesh"
 
 [deps]
 
-files=["res://.godot/imported/ArcWindow.obj-f11d4ce769683e59d19ca763642267fc.mesh"]
+files=["res://.godot/imported/ArcWindow.obj-38f959a6cd8761b66355f363179d43e8.mesh"]
 
 source_file="res://levels/cafe/window/ArcWindow.obj"
-dest_files=["res://.godot/imported/ArcWindow.obj-f11d4ce769683e59d19ca763642267fc.mesh", "res://.godot/imported/ArcWindow.obj-f11d4ce769683e59d19ca763642267fc.mesh"]
+dest_files=["res://.godot/imported/ArcWindow.obj-38f959a6cd8761b66355f363179d43e8.mesh", "res://.godot/imported/ArcWindow.obj-38f959a6cd8761b66355f363179d43e8.mesh"]
 
 [params]
 

@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://c3jbikb5rhuf3"
-path="res://.godot/imported/FloppyDisk.obj-71128d30beaa1fa56a52e5d245831643.mesh"
+path="res://.godot/imported/FloppyDisk.obj-da34204540caf4172ec53400f9e247b5.mesh"
 
 [deps]
 
-files=["res://.godot/imported/FloppyDisk.obj-71128d30beaa1fa56a52e5d245831643.mesh"]
+files=["res://.godot/imported/FloppyDisk.obj-da34204540caf4172ec53400f9e247b5.mesh"]
 
 source_file="res://props/floppy_disk/FloppyDisk.obj"
-dest_files=["res://.godot/imported/FloppyDisk.obj-71128d30beaa1fa56a52e5d245831643.mesh", "res://.godot/imported/FloppyDisk.obj-71128d30beaa1fa56a52e5d245831643.mesh"]
+dest_files=["res://.godot/imported/FloppyDisk.obj-da34204540caf4172ec53400f9e247b5.mesh", "res://.godot/imported/FloppyDisk.obj-da34204540caf4172ec53400f9e247b5.mesh"]
 
 [params]
 

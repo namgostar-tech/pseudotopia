@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://3cko1m1tokv0"
-path="res://.godot/imported/Grating.obj-31433aa65a6f61b8f75a8d910a817bbe.mesh"
+path="res://.godot/imported/Grating.obj-6823e598cff51d455bc4ac3453637ffe.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Grating.obj-31433aa65a6f61b8f75a8d910a817bbe.mesh"]
+files=["res://.godot/imported/Grating.obj-6823e598cff51d455bc4ac3453637ffe.mesh"]
 
 source_file="res://props/catwalk/Grating.obj"
-dest_files=["res://.godot/imported/Grating.obj-31433aa65a6f61b8f75a8d910a817bbe.mesh", "res://.godot/imported/Grating.obj-31433aa65a6f61b8f75a8d910a817bbe.mesh"]
+dest_files=["res://.godot/imported/Grating.obj-6823e598cff51d455bc4ac3453637ffe.mesh", "res://.godot/imported/Grating.obj-6823e598cff51d455bc4ac3453637ffe.mesh"]
 
 [params]
 

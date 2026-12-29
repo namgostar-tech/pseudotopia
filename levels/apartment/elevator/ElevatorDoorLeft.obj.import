@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dodbfg0o87yc5"
-path="res://.godot/imported/ElevatorDoorLeft.obj-6ad121f281e63595dfdb9b4109fb781a.mesh"
+path="res://.godot/imported/ElevatorDoorLeft.obj-83834c05acf07ca71c7cde5b96d8fb04.mesh"
 
 [deps]
 
-files=["res://.godot/imported/ElevatorDoorLeft.obj-6ad121f281e63595dfdb9b4109fb781a.mesh"]
+files=["res://.godot/imported/ElevatorDoorLeft.obj-83834c05acf07ca71c7cde5b96d8fb04.mesh"]
 
 source_file="res://levels/apartment/elevator/ElevatorDoorLeft.obj"
-dest_files=["res://.godot/imported/ElevatorDoorLeft.obj-6ad121f281e63595dfdb9b4109fb781a.mesh", "res://.godot/imported/ElevatorDoorLeft.obj-6ad121f281e63595dfdb9b4109fb781a.mesh"]
+dest_files=["res://.godot/imported/ElevatorDoorLeft.obj-83834c05acf07ca71c7cde5b96d8fb04.mesh", "res://.godot/imported/ElevatorDoorLeft.obj-83834c05acf07ca71c7cde5b96d8fb04.mesh"]
 
 [params]
 

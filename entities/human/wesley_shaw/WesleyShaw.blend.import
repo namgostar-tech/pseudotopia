@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://cy3jn33c1onib"
-path="res://.godot/imported/WesleyShaw.blend-e6bff2596f7e39ab171de138e5c5c4a6.scn"
+path="res://.godot/imported/WesleyShaw.blend-06ce8ce608766af2070296e48cb37fed.scn"
 
 [deps]
 
 source_file="res://entities/human/wesley_shaw/WesleyShaw.blend"
-dest_files=["res://.godot/imported/WesleyShaw.blend-e6bff2596f7e39ab171de138e5c5c4a6.scn"]
+dest_files=["res://.godot/imported/WesleyShaw.blend-06ce8ce608766af2070296e48cb37fed.scn"]
 
 [params]
 

@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://teud3ythwq5o"
-path="res://.godot/imported/munching.mp3-ae3fa8cb0fd11fe272f33dcaf81304f2.mp3str"
+path="res://.godot/imported/munching.mp3-0b5b42290a50037623160bdbb9da4562.mp3str"
 
 [deps]
 
 source_file="res://shared/audio/sounds/munching.mp3"
-dest_files=["res://.godot/imported/munching.mp3-ae3fa8cb0fd11fe272f33dcaf81304f2.mp3str"]
+dest_files=["res://.godot/imported/munching.mp3-0b5b42290a50037623160bdbb9da4562.mp3str"]
 
 [params]
 

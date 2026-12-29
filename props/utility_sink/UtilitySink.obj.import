@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dyj7b6lwnt453"
-path="res://.godot/imported/UtilitySink.obj-d6445f86388745e81a7a37debd2e0d2c.mesh"
+path="res://.godot/imported/UtilitySink.obj-e10bc11d90c7b2a40149e52486eef6f7.mesh"
 
 [deps]
 
-files=["res://.godot/imported/UtilitySink.obj-d6445f86388745e81a7a37debd2e0d2c.mesh"]
+files=["res://.godot/imported/UtilitySink.obj-e10bc11d90c7b2a40149e52486eef6f7.mesh"]
 
 source_file="res://props/utility_sink/UtilitySink.obj"
-dest_files=["res://.godot/imported/UtilitySink.obj-d6445f86388745e81a7a37debd2e0d2c.mesh", "res://.godot/imported/UtilitySink.obj-d6445f86388745e81a7a37debd2e0d2c.mesh"]
+dest_files=["res://.godot/imported/UtilitySink.obj-e10bc11d90c7b2a40149e52486eef6f7.mesh", "res://.godot/imported/UtilitySink.obj-e10bc11d90c7b2a40149e52486eef6f7.mesh"]
 
 [params]
 

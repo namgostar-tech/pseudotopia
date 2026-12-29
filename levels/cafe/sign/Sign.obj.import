@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://6es6mapsfhx"
-path="res://.godot/imported/Sign.obj-98edf263897d601d2dcb673433012acb.mesh"
+path="res://.godot/imported/Sign.obj-ab8d34544e078da191da37cd88290eb3.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Sign.obj-98edf263897d601d2dcb673433012acb.mesh"]
+files=["res://.godot/imported/Sign.obj-ab8d34544e078da191da37cd88290eb3.mesh"]
 
 source_file="res://levels/cafe/sign/Sign.obj"
-dest_files=["res://.godot/imported/Sign.obj-98edf263897d601d2dcb673433012acb.mesh", "res://.godot/imported/Sign.obj-98edf263897d601d2dcb673433012acb.mesh"]
+dest_files=["res://.godot/imported/Sign.obj-ab8d34544e078da191da37cd88290eb3.mesh", "res://.godot/imported/Sign.obj-ab8d34544e078da191da37cd88290eb3.mesh"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b3j6ow8snn2st"
-path="res://.godot/imported/thumbsup.png-52982c5d67494dbc62f12e5922988085.ctex"
+path="res://.godot/imported/thumbsup.png-a9707d8bda0d973e0ae7e3e183e70c01.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://phone_os/apps/sloppr/thumbsup.png"
-dest_files=["res://.godot/imported/thumbsup.png-52982c5d67494dbc62f12e5922988085.ctex"]
+dest_files=["res://.godot/imported/thumbsup.png-a9707d8bda0d973e0ae7e3e183e70c01.ctex"]
 
 [params]
 

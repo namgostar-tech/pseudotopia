@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ccp7804gupu8c"
-path="res://.godot/imported/Leaves1.png-d62271dbb0094c9d59c309c24d778428.ctex"
+path="res://.godot/imported/Leaves1.png-290c0fe42927964547132eed8edb411d.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/fir/Leaves1.png"
-dest_files=["res://.godot/imported/Leaves1.png-d62271dbb0094c9d59c309c24d778428.ctex"]
+dest_files=["res://.godot/imported/Leaves1.png-290c0fe42927964547132eed8edb411d.ctex"]
 
 [params]
 

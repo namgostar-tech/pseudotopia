@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://2ke5rletjo0f"
-path="res://.godot/imported/TireRoughness.png-3a113c0b7b35014ed5259b0d0e5d4009.ctex"
+path="res://.godot/imported/TireRoughness.png-c3b00a0a35918637d5b3394f1a402362.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/abdul/TireRoughness.png"
-dest_files=["res://.godot/imported/TireRoughness.png-3a113c0b7b35014ed5259b0d0e5d4009.ctex"]
+dest_files=["res://.godot/imported/TireRoughness.png-c3b00a0a35918637d5b3394f1a402362.ctex"]
 
 [params]
 

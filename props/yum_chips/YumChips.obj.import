@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://cqthnyn2e0eqt"
-path="res://.godot/imported/YumChips.obj-0d81c9caf080ccfa55735dd901fec79e.mesh"
+path="res://.godot/imported/YumChips.obj-cc102c9829f342c5dd9631b4104bee33.mesh"
 
 [deps]
 
-files=["res://.godot/imported/YumChips.obj-0d81c9caf080ccfa55735dd901fec79e.mesh"]
+files=["res://.godot/imported/YumChips.obj-cc102c9829f342c5dd9631b4104bee33.mesh"]
 
 source_file="res://props/yum_chips/YumChips.obj"
-dest_files=["res://.godot/imported/YumChips.obj-0d81c9caf080ccfa55735dd901fec79e.mesh", "res://.godot/imported/YumChips.obj-0d81c9caf080ccfa55735dd901fec79e.mesh"]
+dest_files=["res://.godot/imported/YumChips.obj-cc102c9829f342c5dd9631b4104bee33.mesh", "res://.godot/imported/YumChips.obj-cc102c9829f342c5dd9631b4104bee33.mesh"]
 
 [params]
 

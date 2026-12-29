@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://7bhlbsgg3s45"
-path="res://.godot/imported/end room.mp3-a046a1b6738c7875b418f97db7697645.mp3str"
+path="res://.godot/imported/end room.mp3-c3389587587624c12829a114c551f4ca.mp3str"
 
 [deps]
 
 source_file="res://shared/audio/music/end room.mp3"
-dest_files=["res://.godot/imported/end room.mp3-a046a1b6738c7875b418f97db7697645.mp3str"]
+dest_files=["res://.godot/imported/end room.mp3-c3389587587624c12829a114c551f4ca.mp3str"]
 
 [params]
 

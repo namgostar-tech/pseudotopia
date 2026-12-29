@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://b5apfq7bdr5se"
-path="res://.godot/imported/UtilityRack.obj-6da5cabd11eeb082def8fca47e405c6f.mesh"
+path="res://.godot/imported/UtilityRack.obj-eb73f1b2d8c30bd4827e244ccde564dc.mesh"
 
 [deps]
 
-files=["res://.godot/imported/UtilityRack.obj-6da5cabd11eeb082def8fca47e405c6f.mesh"]
+files=["res://.godot/imported/UtilityRack.obj-eb73f1b2d8c30bd4827e244ccde564dc.mesh"]
 
 source_file="res://props/utility_rack/UtilityRack.obj"
-dest_files=["res://.godot/imported/UtilityRack.obj-6da5cabd11eeb082def8fca47e405c6f.mesh", "res://.godot/imported/UtilityRack.obj-6da5cabd11eeb082def8fca47e405c6f.mesh"]
+dest_files=["res://.godot/imported/UtilityRack.obj-eb73f1b2d8c30bd4827e244ccde564dc.mesh", "res://.godot/imported/UtilityRack.obj-eb73f1b2d8c30bd4827e244ccde564dc.mesh"]
 
 [params]
 

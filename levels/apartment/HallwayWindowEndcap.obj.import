@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bvpda8lqlk6lm"
-path="res://.godot/imported/HallwayWindowEndcap.obj-d15c5adc9f453d81db56ca5b2424aa0d.mesh"
+path="res://.godot/imported/HallwayWindowEndcap.obj-d9e4feed2b51744b81cc50ef1e8fc4ae.mesh"
 
 [deps]
 
-files=["res://.godot/imported/HallwayWindowEndcap.obj-d15c5adc9f453d81db56ca5b2424aa0d.mesh"]
+files=["res://.godot/imported/HallwayWindowEndcap.obj-d9e4feed2b51744b81cc50ef1e8fc4ae.mesh"]
 
 source_file="res://levels/apartment/HallwayWindowEndcap.obj"
-dest_files=["res://.godot/imported/HallwayWindowEndcap.obj-d15c5adc9f453d81db56ca5b2424aa0d.mesh", "res://.godot/imported/HallwayWindowEndcap.obj-d15c5adc9f453d81db56ca5b2424aa0d.mesh"]
+dest_files=["res://.godot/imported/HallwayWindowEndcap.obj-d9e4feed2b51744b81cc50ef1e8fc4ae.mesh", "res://.godot/imported/HallwayWindowEndcap.obj-d9e4feed2b51744b81cc50ef1e8fc4ae.mesh"]
 
 [params]
 

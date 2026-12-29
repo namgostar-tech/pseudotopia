@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dtq0tulono8pk"
-path="res://.godot/imported/thud.wav-11488592ff2c45b19347aa9de4a0db43.sample"
+path="res://.godot/imported/thud.wav-81446965bbc98fc43103a002b7affb06.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/thud.wav"
-dest_files=["res://.godot/imported/thud.wav-11488592ff2c45b19347aa9de4a0db43.sample"]
+dest_files=["res://.godot/imported/thud.wav-81446965bbc98fc43103a002b7affb06.sample"]
 
 [params]
 

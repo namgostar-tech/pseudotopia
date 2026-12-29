@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ckkbh1xoa4fvq"
-path="res://.godot/imported/InteriorNormal.png-85557e38e7e005c600fffa6a8b17dfb9.ctex"
+path="res://.godot/imported/InteriorNormal.png-81eee7bbf7b77eab9c7d4c752ba63b94.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/abdul/InteriorNormal.png"
-dest_files=["res://.godot/imported/InteriorNormal.png-85557e38e7e005c600fffa6a8b17dfb9.ctex"]
+dest_files=["res://.godot/imported/InteriorNormal.png-81eee7bbf7b77eab9c7d4c752ba63b94.ctex"]
 
 [params]
 

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://b4rbich2ys1tp"
-path="res://.godot/imported/concrete3.wav-0d49a4dcaba0dc27bfe823ae19039273.sample"
+path="res://.godot/imported/concrete3.wav-4dad2e1f70ddf24a38ecb2ff9fd92563.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/footsteps/concrete3.wav"
-dest_files=["res://.godot/imported/concrete3.wav-0d49a4dcaba0dc27bfe823ae19039273.sample"]
+dest_files=["res://.godot/imported/concrete3.wav-4dad2e1f70ddf24a38ecb2ff9fd92563.sample"]
 
 [params]
 

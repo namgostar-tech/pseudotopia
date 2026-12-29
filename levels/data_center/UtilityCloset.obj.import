@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bnnbgav6md4bt"
-path="res://.godot/imported/UtilityCloset.obj-edb3cfe5001ef08d65b4641039f6ddc6.mesh"
+path="res://.godot/imported/UtilityCloset.obj-351270e71c8295497c05e8f5f17dae2d.mesh"
 
 [deps]
 
-files=["res://.godot/imported/UtilityCloset.obj-edb3cfe5001ef08d65b4641039f6ddc6.mesh"]
+files=["res://.godot/imported/UtilityCloset.obj-351270e71c8295497c05e8f5f17dae2d.mesh"]
 
 source_file="res://levels/data_center/UtilityCloset.obj"
-dest_files=["res://.godot/imported/UtilityCloset.obj-edb3cfe5001ef08d65b4641039f6ddc6.mesh", "res://.godot/imported/UtilityCloset.obj-edb3cfe5001ef08d65b4641039f6ddc6.mesh"]
+dest_files=["res://.godot/imported/UtilityCloset.obj-351270e71c8295497c05e8f5f17dae2d.mesh", "res://.godot/imported/UtilityCloset.obj-351270e71c8295497c05e8f5f17dae2d.mesh"]
 
 [params]
 

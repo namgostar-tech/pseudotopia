@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bbyytvg03hjtt"
-path="res://.godot/imported/Counter.obj-5589445b5dee8f0bd19a2ed956ea8ab9.mesh"
+path="res://.godot/imported/Counter.obj-fd3d86fd41760ac5e47001b0c0ab1a2d.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Counter.obj-5589445b5dee8f0bd19a2ed956ea8ab9.mesh"]
+files=["res://.godot/imported/Counter.obj-fd3d86fd41760ac5e47001b0c0ab1a2d.mesh"]
 
 source_file="res://levels/cafe/counter/Counter.obj"
-dest_files=["res://.godot/imported/Counter.obj-5589445b5dee8f0bd19a2ed956ea8ab9.mesh", "res://.godot/imported/Counter.obj-5589445b5dee8f0bd19a2ed956ea8ab9.mesh"]
+dest_files=["res://.godot/imported/Counter.obj-fd3d86fd41760ac5e47001b0c0ab1a2d.mesh", "res://.godot/imported/Counter.obj-fd3d86fd41760ac5e47001b0c0ab1a2d.mesh"]
 
 [params]
 

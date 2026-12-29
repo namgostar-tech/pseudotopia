@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://b7uraeppngmj6"
-path="res://.godot/imported/FloorMat.obj-d9a9867b16c1c2e6b6ace277d68ec0b4.mesh"
+path="res://.godot/imported/FloorMat.obj-3c64d7ea68a8dc842dc74b41b8cf8e73.mesh"
 
 [deps]
 
-files=["res://.godot/imported/FloorMat.obj-d9a9867b16c1c2e6b6ace277d68ec0b4.mesh"]
+files=["res://.godot/imported/FloorMat.obj-3c64d7ea68a8dc842dc74b41b8cf8e73.mesh"]
 
 source_file="res://levels/cafe/floor_mat/FloorMat.obj"
-dest_files=["res://.godot/imported/FloorMat.obj-d9a9867b16c1c2e6b6ace277d68ec0b4.mesh", "res://.godot/imported/FloorMat.obj-d9a9867b16c1c2e6b6ace277d68ec0b4.mesh"]
+dest_files=["res://.godot/imported/FloorMat.obj-3c64d7ea68a8dc842dc74b41b8cf8e73.mesh", "res://.godot/imported/FloorMat.obj-3c64d7ea68a8dc842dc74b41b8cf8e73.mesh"]
 
 [params]
 

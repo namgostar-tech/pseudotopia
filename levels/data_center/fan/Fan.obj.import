@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dohh8dmprecld"
-path="res://.godot/imported/Fan.obj-ade4b7cd9a7158fdc5faed556e50d031.mesh"
+path="res://.godot/imported/Fan.obj-ebd873c643d999288e321245d980e881.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Fan.obj-ade4b7cd9a7158fdc5faed556e50d031.mesh"]
+files=["res://.godot/imported/Fan.obj-ebd873c643d999288e321245d980e881.mesh"]
 
 source_file="res://levels/data_center/fan/Fan.obj"
-dest_files=["res://.godot/imported/Fan.obj-ade4b7cd9a7158fdc5faed556e50d031.mesh", "res://.godot/imported/Fan.obj-ade4b7cd9a7158fdc5faed556e50d031.mesh"]
+dest_files=["res://.godot/imported/Fan.obj-ebd873c643d999288e321245d980e881.mesh", "res://.godot/imported/Fan.obj-ebd873c643d999288e321245d980e881.mesh"]
 
 [params]
 

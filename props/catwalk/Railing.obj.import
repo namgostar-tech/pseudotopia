@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://d3us5m4rw60mh"
-path="res://.godot/imported/Railing.obj-a262d9aaea7fcba9cfce7092b7893c38.mesh"
+path="res://.godot/imported/Railing.obj-d707c716c5a6e95e2aa343c4f95c4cff.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Railing.obj-a262d9aaea7fcba9cfce7092b7893c38.mesh"]
+files=["res://.godot/imported/Railing.obj-d707c716c5a6e95e2aa343c4f95c4cff.mesh"]
 
 source_file="res://props/catwalk/Railing.obj"
-dest_files=["res://.godot/imported/Railing.obj-a262d9aaea7fcba9cfce7092b7893c38.mesh", "res://.godot/imported/Railing.obj-a262d9aaea7fcba9cfce7092b7893c38.mesh"]
+dest_files=["res://.godot/imported/Railing.obj-d707c716c5a6e95e2aa343c4f95c4cff.mesh", "res://.godot/imported/Railing.obj-d707c716c5a6e95e2aa343c4f95c4cff.mesh"]
 
 [params]
 

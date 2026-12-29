@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bvxr1wte1jqkk"
-path="res://.godot/imported/MediumCloud.png-1d4387385daf755ea03e899067a7f9e9.ctex"
+path="res://.godot/imported/MediumCloud.png-3d36dd811587898653dd57552dcaff8f.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://shared/particles/MediumCloud.png"
-dest_files=["res://.godot/imported/MediumCloud.png-1d4387385daf755ea03e899067a7f9e9.ctex"]
+dest_files=["res://.godot/imported/MediumCloud.png-3d36dd811587898653dd57552dcaff8f.ctex"]
 
 [params]
 

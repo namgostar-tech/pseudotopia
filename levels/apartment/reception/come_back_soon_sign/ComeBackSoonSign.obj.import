@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://v8rt5j1lx1f3"
-path="res://.godot/imported/ComeBackSoonSign.obj-add1e6c16f20a433d37f762a19dc6e45.mesh"
+path="res://.godot/imported/ComeBackSoonSign.obj-bd13abfb8c172c813b70cb8b3064f718.mesh"
 
 [deps]
 
-files=["res://.godot/imported/ComeBackSoonSign.obj-add1e6c16f20a433d37f762a19dc6e45.mesh"]
+files=["res://.godot/imported/ComeBackSoonSign.obj-bd13abfb8c172c813b70cb8b3064f718.mesh"]
 
 source_file="res://levels/apartment/reception/come_back_soon_sign/ComeBackSoonSign.obj"
-dest_files=["res://.godot/imported/ComeBackSoonSign.obj-add1e6c16f20a433d37f762a19dc6e45.mesh", "res://.godot/imported/ComeBackSoonSign.obj-add1e6c16f20a433d37f762a19dc6e45.mesh"]
+dest_files=["res://.godot/imported/ComeBackSoonSign.obj-bd13abfb8c172c813b70cb8b3064f718.mesh", "res://.godot/imported/ComeBackSoonSign.obj-bd13abfb8c172c813b70cb8b3064f718.mesh"]
 
 [params]
 

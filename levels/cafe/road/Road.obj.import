@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://b6lxdt1y22whm"
-path="res://.godot/imported/Road.obj-f924cc79dadb79606bf8ed5a35df44b6.mesh"
+path="res://.godot/imported/Road.obj-618f2f379f48a94deb29647ac66fb4fc.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Road.obj-f924cc79dadb79606bf8ed5a35df44b6.mesh"]
+files=["res://.godot/imported/Road.obj-618f2f379f48a94deb29647ac66fb4fc.mesh"]
 
 source_file="res://levels/cafe/road/Road.obj"
-dest_files=["res://.godot/imported/Road.obj-f924cc79dadb79606bf8ed5a35df44b6.mesh", "res://.godot/imported/Road.obj-f924cc79dadb79606bf8ed5a35df44b6.mesh"]
+dest_files=["res://.godot/imported/Road.obj-618f2f379f48a94deb29647ac66fb4fc.mesh", "res://.godot/imported/Road.obj-618f2f379f48a94deb29647ac66fb4fc.mesh"]
 
 [params]
 

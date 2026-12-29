@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bikl73qe2csvu"
-path="res://.godot/imported/YumChips.png-bdad98e65c792a63daee8fa3d698f151.ctex"
+path="res://.godot/imported/YumChips.png-5807a81876afd2bac67a6a3ccc0c4409.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/yum_chips/YumChips.png"
-dest_files=["res://.godot/imported/YumChips.png-bdad98e65c792a63daee8fa3d698f151.ctex"]
+dest_files=["res://.godot/imported/YumChips.png-5807a81876afd2bac67a6a3ccc0c4409.ctex"]
 
 [params]
 

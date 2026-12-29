@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://cjwn6c8lyxqrx"
-path="res://.godot/imported/VanagonWheels.obj-4a0ab288fbb4b1300a05b4d199ad6da3.mesh"
+path="res://.godot/imported/VanagonWheels.obj-af7452f7db2cb47b73e5598c8641321d.mesh"
 
 [deps]
 
-files=["res://.godot/imported/VanagonWheels.obj-4a0ab288fbb4b1300a05b4d199ad6da3.mesh"]
+files=["res://.godot/imported/VanagonWheels.obj-af7452f7db2cb47b73e5598c8641321d.mesh"]
 
 source_file="res://props/vanagon/VanagonWheels.obj"
-dest_files=["res://.godot/imported/VanagonWheels.obj-4a0ab288fbb4b1300a05b4d199ad6da3.mesh", "res://.godot/imported/VanagonWheels.obj-4a0ab288fbb4b1300a05b4d199ad6da3.mesh"]
+dest_files=["res://.godot/imported/VanagonWheels.obj-af7452f7db2cb47b73e5598c8641321d.mesh", "res://.godot/imported/VanagonWheels.obj-af7452f7db2cb47b73e5598c8641321d.mesh"]
 
 [params]
 

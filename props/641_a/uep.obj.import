@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://gshoueaxmplc"
-path="res://.godot/imported/uep.obj-7c727e4256381ca6d8bb3fbe5a13080f.mesh"
+path="res://.godot/imported/uep.obj-1a9145010157074b080321e2b1703139.mesh"
 
 [deps]
 
-files=["res://.godot/imported/uep.obj-7c727e4256381ca6d8bb3fbe5a13080f.mesh"]
+files=["res://.godot/imported/uep.obj-1a9145010157074b080321e2b1703139.mesh"]
 
 source_file="res://props/641_a/uep.obj"
-dest_files=["res://.godot/imported/uep.obj-7c727e4256381ca6d8bb3fbe5a13080f.mesh", "res://.godot/imported/uep.obj-7c727e4256381ca6d8bb3fbe5a13080f.mesh"]
+dest_files=["res://.godot/imported/uep.obj-1a9145010157074b080321e2b1703139.mesh", "res://.godot/imported/uep.obj-1a9145010157074b080321e2b1703139.mesh"]
 
 [params]
 

@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://df1vxqd1tdvr1"
-path="res://.godot/imported/Lever.obj-51d523857fbdb79f06c95b674ce529de.mesh"
+path="res://.godot/imported/Lever.obj-1eeb9efde18eba44ec00ad4c1fe080fc.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Lever.obj-51d523857fbdb79f06c95b674ce529de.mesh"]
+files=["res://.godot/imported/Lever.obj-1eeb9efde18eba44ec00ad4c1fe080fc.mesh"]
 
 source_file="res://props/lever/Lever.obj"
-dest_files=["res://.godot/imported/Lever.obj-51d523857fbdb79f06c95b674ce529de.mesh", "res://.godot/imported/Lever.obj-51d523857fbdb79f06c95b674ce529de.mesh"]
+dest_files=["res://.godot/imported/Lever.obj-1eeb9efde18eba44ec00ad4c1fe080fc.mesh", "res://.godot/imported/Lever.obj-1eeb9efde18eba44ec00ad4c1fe080fc.mesh"]
 
 [params]
 

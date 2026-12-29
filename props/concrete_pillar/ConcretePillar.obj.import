@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bv5py876u1nda"
-path="res://.godot/imported/ConcretePillar.obj-d9cafeab0093b9db26f6b4b929b1eb1e.mesh"
+path="res://.godot/imported/ConcretePillar.obj-b5fa2e8231f6d7b94d45f3d86cdf84c5.mesh"
 
 [deps]
 
-files=["res://.godot/imported/ConcretePillar.obj-d9cafeab0093b9db26f6b4b929b1eb1e.mesh"]
+files=["res://.godot/imported/ConcretePillar.obj-b5fa2e8231f6d7b94d45f3d86cdf84c5.mesh"]
 
 source_file="res://props/concrete_pillar/ConcretePillar.obj"
-dest_files=["res://.godot/imported/ConcretePillar.obj-d9cafeab0093b9db26f6b4b929b1eb1e.mesh", "res://.godot/imported/ConcretePillar.obj-d9cafeab0093b9db26f6b4b929b1eb1e.mesh"]
+dest_files=["res://.godot/imported/ConcretePillar.obj-b5fa2e8231f6d7b94d45f3d86cdf84c5.mesh", "res://.godot/imported/ConcretePillar.obj-b5fa2e8231f6d7b94d45f3d86cdf84c5.mesh"]
 
 [params]
 

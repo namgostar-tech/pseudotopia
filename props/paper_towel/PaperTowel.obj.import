@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://8kkduxne2kov"
-path="res://.godot/imported/PaperTowel.obj-811459476f43645e4256c9e461b8fb8d.mesh"
+path="res://.godot/imported/PaperTowel.obj-ec59f1e9f967b05910cb97c1ed1088db.mesh"
 
 [deps]
 
-files=["res://.godot/imported/PaperTowel.obj-811459476f43645e4256c9e461b8fb8d.mesh"]
+files=["res://.godot/imported/PaperTowel.obj-ec59f1e9f967b05910cb97c1ed1088db.mesh"]
 
 source_file="res://props/paper_towel/PaperTowel.obj"
-dest_files=["res://.godot/imported/PaperTowel.obj-811459476f43645e4256c9e461b8fb8d.mesh", "res://.godot/imported/PaperTowel.obj-811459476f43645e4256c9e461b8fb8d.mesh"]
+dest_files=["res://.godot/imported/PaperTowel.obj-ec59f1e9f967b05910cb97c1ed1088db.mesh", "res://.godot/imported/PaperTowel.obj-ec59f1e9f967b05910cb97c1ed1088db.mesh"]
 
 [params]
 

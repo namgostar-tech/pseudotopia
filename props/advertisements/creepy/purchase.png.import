@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://vg1f6rsklxae"
-path="res://.godot/imported/purchase.png-f9e8ad58137fc801440e92b52011c6f0.ctex"
+path="res://.godot/imported/purchase.png-4387bbf82eeb822393e9457cc643bd31.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/advertisements/creepy/purchase.png"
-dest_files=["res://.godot/imported/purchase.png-f9e8ad58137fc801440e92b52011c6f0.ctex"]
+dest_files=["res://.godot/imported/purchase.png-4387bbf82eeb822393e9457cc643bd31.ctex"]
 
 [params]
 

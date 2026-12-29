@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b6ko5rptw0a8"
-path="res://.godot/imported/Roughness.png-6310719fcebc189788f8752579396d5a.ctex"
+path="res://.godot/imported/Roughness.png-65a5d4247d5f70c436d7e609634daee6.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/phone/Roughness.png"
-dest_files=["res://.godot/imported/Roughness.png-6310719fcebc189788f8752579396d5a.ctex"]
+dest_files=["res://.godot/imported/Roughness.png-65a5d4247d5f70c436d7e609634daee6.ctex"]
 
 [params]
 

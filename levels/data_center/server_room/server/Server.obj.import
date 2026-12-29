@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bbovcwyrt6j8j"
-path="res://.godot/imported/Server.obj-7b1f5e2d6744c7a0dd5be63e169db1dd.mesh"
+path="res://.godot/imported/Server.obj-bbacbc12efe6c933bd7603b33f455051.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Server.obj-7b1f5e2d6744c7a0dd5be63e169db1dd.mesh"]
+files=["res://.godot/imported/Server.obj-bbacbc12efe6c933bd7603b33f455051.mesh"]
 
 source_file="res://levels/data_center/server_room/server/Server.obj"
-dest_files=["res://.godot/imported/Server.obj-7b1f5e2d6744c7a0dd5be63e169db1dd.mesh", "res://.godot/imported/Server.obj-7b1f5e2d6744c7a0dd5be63e169db1dd.mesh"]
+dest_files=["res://.godot/imported/Server.obj-bbacbc12efe6c933bd7603b33f455051.mesh", "res://.godot/imported/Server.obj-bbacbc12efe6c933bd7603b33f455051.mesh"]
 
 [params]
 

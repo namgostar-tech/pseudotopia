@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://28dqbvr244np"
-path="res://.godot/imported/Half1.png-c19948ea99ef57069692875e6e95df24.ctex"
+path="res://.godot/imported/Half1.png-f9f2562bd811aeffb2932023c61ed04c.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/apartment/toilet/Half1.png"
-dest_files=["res://.godot/imported/Half1.png-c19948ea99ef57069692875e6e95df24.ctex"]
+dest_files=["res://.godot/imported/Half1.png-f9f2562bd811aeffb2932023c61ed04c.ctex"]
 
 [params]
 

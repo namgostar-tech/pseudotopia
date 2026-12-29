@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://g3p6tpld50j8"
-path="res://.godot/imported/Shelf.png-ca4e986721e7deab24276f4e68ba5347.ctex"
+path="res://.godot/imported/Shelf.png-e1eab53cb4224b9875d7d5a12675ce2e.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/cafe/shelf/Shelf.png"
-dest_files=["res://.godot/imported/Shelf.png-ca4e986721e7deab24276f4e68ba5347.ctex"]
+dest_files=["res://.godot/imported/Shelf.png-e1eab53cb4224b9875d7d5a12675ce2e.ctex"]
 
 [params]
 

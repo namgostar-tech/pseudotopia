@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://cif8cyirkwa18"
-path="res://.godot/imported/jumpscare.wav-a4600c3dee818da4e073a7c3ea6d69be.sample"
+path="res://.godot/imported/jumpscare.wav-f0dc577d7fef6001c83c25632b0e809c.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/jumpscare.wav"
-dest_files=["res://.godot/imported/jumpscare.wav-a4600c3dee818da4e073a7c3ea6d69be.sample"]
+dest_files=["res://.godot/imported/jumpscare.wav-f0dc577d7fef6001c83c25632b0e809c.sample"]
 
 [params]
 

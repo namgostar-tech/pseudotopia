@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://xx8vunpnldxp"
-path="res://.godot/imported/ShaneMagennis.blend-b08cfbbd18c20fe2a37c8a23851487ac.scn"
+path="res://.godot/imported/ShaneMagennis.blend-4b347f9accbebc3c8c337b04d33e11b2.scn"
 
 [deps]
 
 source_file="res://entities/human/shane_magennis/ShaneMagennis.blend"
-dest_files=["res://.godot/imported/ShaneMagennis.blend-b08cfbbd18c20fe2a37c8a23851487ac.scn"]
+dest_files=["res://.godot/imported/ShaneMagennis.blend-4b347f9accbebc3c8c337b04d33e11b2.scn"]
 
 [params]
 

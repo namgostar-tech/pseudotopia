@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dhphcnrid35f5"
-path="res://.godot/imported/Pipe.obj-edd44168d910d779b8a4e8bfac3dd414.mesh"
+path="res://.godot/imported/Pipe.obj-65d95522b2af8f62a9fec2fb7ef8cca8.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Pipe.obj-edd44168d910d779b8a4e8bfac3dd414.mesh"]
+files=["res://.godot/imported/Pipe.obj-65d95522b2af8f62a9fec2fb7ef8cca8.mesh"]
 
 source_file="res://props/pipes/Pipe.obj"
-dest_files=["res://.godot/imported/Pipe.obj-edd44168d910d779b8a4e8bfac3dd414.mesh", "res://.godot/imported/Pipe.obj-edd44168d910d779b8a4e8bfac3dd414.mesh"]
+dest_files=["res://.godot/imported/Pipe.obj-65d95522b2af8f62a9fec2fb7ef8cca8.mesh", "res://.godot/imported/Pipe.obj-65d95522b2af8f62a9fec2fb7ef8cca8.mesh"]
 
 [params]
 

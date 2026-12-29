@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://cd2qm0t5qc22i"
-path="res://.godot/imported/Desk.obj-33fb7c0476dcdee8ee92160ec0d9b190.mesh"
+path="res://.godot/imported/Desk.obj-a487bf5cc1043899239d2cf66785b2ab.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Desk.obj-33fb7c0476dcdee8ee92160ec0d9b190.mesh"]
+files=["res://.godot/imported/Desk.obj-a487bf5cc1043899239d2cf66785b2ab.mesh"]
 
 source_file="res://levels/data_center/desk/Desk.obj"
-dest_files=["res://.godot/imported/Desk.obj-33fb7c0476dcdee8ee92160ec0d9b190.mesh", "res://.godot/imported/Desk.obj-33fb7c0476dcdee8ee92160ec0d9b190.mesh"]
+dest_files=["res://.godot/imported/Desk.obj-a487bf5cc1043899239d2cf66785b2ab.mesh", "res://.godot/imported/Desk.obj-a487bf5cc1043899239d2cf66785b2ab.mesh"]
 
 [params]
 

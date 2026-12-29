@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://deh1mkxe5coc6"
-path="res://.godot/imported/VanagonWheels.png-e4cf877e7ddc517b5e5584b67fa6752d.ctex"
+path="res://.godot/imported/VanagonWheels.png-9ede3d78e123861dc3072c4317c4c38e.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/vanagon/VanagonWheels.png"
-dest_files=["res://.godot/imported/VanagonWheels.png-e4cf877e7ddc517b5e5584b67fa6752d.ctex"]
+dest_files=["res://.godot/imported/VanagonWheels.png-9ede3d78e123861dc3072c4317c4c38e.ctex"]
 
 [params]
 

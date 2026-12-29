@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://6b64vhp447tn"
-path="res://.godot/imported/fashion.jpg-2173dcf7010c4a0612f4285ab38f3899.ctex"
+path="res://.godot/imported/fashion.jpg-f2635391b2d89ffd8496c74a148b7022.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://phone_os/apps/sloppr/categories/fashion.jpg"
-dest_files=["res://.godot/imported/fashion.jpg-2173dcf7010c4a0612f4285ab38f3899.ctex"]
+dest_files=["res://.godot/imported/fashion.jpg-f2635391b2d89ffd8496c74a148b7022.ctex"]
 
 [params]
 

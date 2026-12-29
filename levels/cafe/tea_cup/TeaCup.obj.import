@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://civq4agqtipq"
-path="res://.godot/imported/TeaCup.obj-6c7840bd2730185b724ed839b311e132.mesh"
+path="res://.godot/imported/TeaCup.obj-9141b0c6446310f6f1255ef562cf8928.mesh"
 
 [deps]
 
-files=["res://.godot/imported/TeaCup.obj-6c7840bd2730185b724ed839b311e132.mesh"]
+files=["res://.godot/imported/TeaCup.obj-9141b0c6446310f6f1255ef562cf8928.mesh"]
 
 source_file="res://levels/cafe/tea_cup/TeaCup.obj"
-dest_files=["res://.godot/imported/TeaCup.obj-6c7840bd2730185b724ed839b311e132.mesh", "res://.godot/imported/TeaCup.obj-6c7840bd2730185b724ed839b311e132.mesh"]
+dest_files=["res://.godot/imported/TeaCup.obj-9141b0c6446310f6f1255ef562cf8928.mesh", "res://.godot/imported/TeaCup.obj-9141b0c6446310f6f1255ef562cf8928.mesh"]
 
 [params]
 

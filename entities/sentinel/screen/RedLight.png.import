@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://uiwsa5l2sig"
-path="res://.godot/imported/RedLight.png-7002dde9d5924244637eb2c5fe41540e.ctex"
+path="res://.godot/imported/RedLight.png-eb1d768d4b3ca267f27faa966a34409e.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/sentinel/screen/RedLight.png"
-dest_files=["res://.godot/imported/RedLight.png-7002dde9d5924244637eb2c5fe41540e.ctex"]
+dest_files=["res://.godot/imported/RedLight.png-eb1d768d4b3ca267f27faa966a34409e.ctex"]
 
 [params]
 

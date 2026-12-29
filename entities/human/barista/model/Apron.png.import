@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://tfvymx8m1qwl"
-path="res://.godot/imported/Apron.png-6c8a2720eebad5e6248e3e17ac86a1e2.ctex"
+path="res://.godot/imported/Apron.png-fac7ef6609d088cd15883d1d2e97a5b7.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/human/barista/model/Apron.png"
-dest_files=["res://.godot/imported/Apron.png-6c8a2720eebad5e6248e3e17ac86a1e2.ctex"]
+dest_files=["res://.godot/imported/Apron.png-fac7ef6609d088cd15883d1d2e97a5b7.ctex"]
 
 [params]
 

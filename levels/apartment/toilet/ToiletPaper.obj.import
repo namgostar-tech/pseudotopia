@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://cymvvhfp3pr2y"
-path="res://.godot/imported/ToiletPaper.obj-57e80772ee73d55fd1d4767134494772.mesh"
+path="res://.godot/imported/ToiletPaper.obj-8ba5882424d2c56f4ccd55eadb6b5708.mesh"
 
 [deps]
 
-files=["res://.godot/imported/ToiletPaper.obj-57e80772ee73d55fd1d4767134494772.mesh"]
+files=["res://.godot/imported/ToiletPaper.obj-8ba5882424d2c56f4ccd55eadb6b5708.mesh"]
 
 source_file="res://levels/apartment/toilet/ToiletPaper.obj"
-dest_files=["res://.godot/imported/ToiletPaper.obj-57e80772ee73d55fd1d4767134494772.mesh", "res://.godot/imported/ToiletPaper.obj-57e80772ee73d55fd1d4767134494772.mesh"]
+dest_files=["res://.godot/imported/ToiletPaper.obj-8ba5882424d2c56f4ccd55eadb6b5708.mesh", "res://.godot/imported/ToiletPaper.obj-8ba5882424d2c56f4ccd55eadb6b5708.mesh"]
 
 [params]
 

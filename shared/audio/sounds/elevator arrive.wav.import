@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bk8ti1bhovmor"
-path="res://.godot/imported/elevator arrive.wav-ac5aef637d2819a82bb055d9e57f30c2.sample"
+path="res://.godot/imported/elevator arrive.wav-d3f77e019eb453650b4fae8ce0532f42.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/elevator arrive.wav"
-dest_files=["res://.godot/imported/elevator arrive.wav-ac5aef637d2819a82bb055d9e57f30c2.sample"]
+dest_files=["res://.godot/imported/elevator arrive.wav-d3f77e019eb453650b4fae8ce0532f42.sample"]
 
 [params]
 

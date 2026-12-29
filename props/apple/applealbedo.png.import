@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://br4314mrtwwwc"
-path="res://.godot/imported/applealbedo.png-f886db96a698cac747cd8f61df9634a6.ctex"
+path="res://.godot/imported/applealbedo.png-9b89903b4a21d9c7e54b41907ca0ceb9.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/apple/applealbedo.png"
-dest_files=["res://.godot/imported/applealbedo.png-f886db96a698cac747cd8f61df9634a6.ctex"]
+dest_files=["res://.godot/imported/applealbedo.png-9b89903b4a21d9c7e54b41907ca0ceb9.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cqradw3tscmha"
-path="res://.godot/imported/Face.png-f642b9591ecba11dceb626b719678a09.ctex"
+path="res://.godot/imported/Face.png-9fb8242bfb19ae056168f6525365424b.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/human/jake_miller/Face.png"
-dest_files=["res://.godot/imported/Face.png-f642b9591ecba11dceb626b719678a09.ctex"]
+dest_files=["res://.godot/imported/Face.png-9fb8242bfb19ae056168f6525365424b.ctex"]
 
 [params]
 

@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://kyqsd4f4uely"
-path="res://.godot/imported/DesktopScreen.obj-296381bae5d58d97045984daa2296bb2.mesh"
+path="res://.godot/imported/DesktopScreen.obj-2eb7593de67530dc8f79068d39073471.mesh"
 
 [deps]
 
-files=["res://.godot/imported/DesktopScreen.obj-296381bae5d58d97045984daa2296bb2.mesh"]
+files=["res://.godot/imported/DesktopScreen.obj-2eb7593de67530dc8f79068d39073471.mesh"]
 
 source_file="res://levels/apartment/desk/desktop/DesktopScreen.obj"
-dest_files=["res://.godot/imported/DesktopScreen.obj-296381bae5d58d97045984daa2296bb2.mesh", "res://.godot/imported/DesktopScreen.obj-296381bae5d58d97045984daa2296bb2.mesh"]
+dest_files=["res://.godot/imported/DesktopScreen.obj-2eb7593de67530dc8f79068d39073471.mesh", "res://.godot/imported/DesktopScreen.obj-2eb7593de67530dc8f79068d39073471.mesh"]
 
 [params]
 

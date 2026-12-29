@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bfwnxpbhl3ju6"
-path="res://.godot/imported/ElevatorCollision.obj-6a44dc2fb0742ad8bd62b84780465932.mesh"
+path="res://.godot/imported/ElevatorCollision.obj-33e6756666071f7b3cbe58b13c6b5aad.mesh"
 
 [deps]
 
-files=["res://.godot/imported/ElevatorCollision.obj-6a44dc2fb0742ad8bd62b84780465932.mesh"]
+files=["res://.godot/imported/ElevatorCollision.obj-33e6756666071f7b3cbe58b13c6b5aad.mesh"]
 
 source_file="res://levels/apartment/elevator/ElevatorCollision.obj"
-dest_files=["res://.godot/imported/ElevatorCollision.obj-6a44dc2fb0742ad8bd62b84780465932.mesh", "res://.godot/imported/ElevatorCollision.obj-6a44dc2fb0742ad8bd62b84780465932.mesh"]
+dest_files=["res://.godot/imported/ElevatorCollision.obj-33e6756666071f7b3cbe58b13c6b5aad.mesh", "res://.godot/imported/ElevatorCollision.obj-33e6756666071f7b3cbe58b13c6b5aad.mesh"]
 
 [params]
 

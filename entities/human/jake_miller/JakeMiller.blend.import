@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://bnrce8440hvvl"
-path="res://.godot/imported/JakeMiller.blend-20270ccf20039a9ba581db8064099733.scn"
+path="res://.godot/imported/JakeMiller.blend-18993ec9d862efc820622f9f5a0fdf52.scn"
 
 [deps]
 
 source_file="res://entities/human/jake_miller/JakeMiller.blend"
-dest_files=["res://.godot/imported/JakeMiller.blend-20270ccf20039a9ba581db8064099733.scn"]
+dest_files=["res://.godot/imported/JakeMiller.blend-18993ec9d862efc820622f9f5a0fdf52.scn"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cc25ylx0ohttl"
-path="res://.godot/imported/Hair.png-b088a9bafed0f0d29ffc225f72c0e4e5.ctex"
+path="res://.godot/imported/Hair.png-00aac7d6da01f3c706279949417b64bb.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/human/aymeric_darby/Hair.png"
-dest_files=["res://.godot/imported/Hair.png-b088a9bafed0f0d29ffc225f72c0e4e5.ctex"]
+dest_files=["res://.godot/imported/Hair.png-00aac7d6da01f3c706279949417b64bb.ctex"]
 
 [params]
 

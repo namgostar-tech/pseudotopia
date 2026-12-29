@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b1vkvofbcmqgj"
-path="res://.godot/imported/BottleMask.png-50e8d05cd30c679b9eb9c523c81fe237.ctex"
+path="res://.godot/imported/BottleMask.png-241406f61172f5bd0dc9d04259316652.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/cafe/bottle/BottleMask.png"
-dest_files=["res://.godot/imported/BottleMask.png-50e8d05cd30c679b9eb9c523c81fe237.ctex"]
+dest_files=["res://.godot/imported/BottleMask.png-241406f61172f5bd0dc9d04259316652.ctex"]
 
 [params]
 

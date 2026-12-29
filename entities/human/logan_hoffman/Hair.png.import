@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ce3sn4wu1un43"
-path="res://.godot/imported/Hair.png-26696b6f4920f2b430a506566cdf1478.ctex"
+path="res://.godot/imported/Hair.png-502303fbcc6701c45776595cd82481ef.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/human/logan_hoffman/Hair.png"
-dest_files=["res://.godot/imported/Hair.png-26696b6f4920f2b430a506566cdf1478.ctex"]
+dest_files=["res://.godot/imported/Hair.png-502303fbcc6701c45776595cd82481ef.ctex"]
 
 [params]
 

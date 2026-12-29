@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://4qsnte3neuff"
-path="res://.godot/imported/flush.wav-ee133341b55954754d5796d980d4d7bf.sample"
+path="res://.godot/imported/flush.wav-a6866d40b2e5e2df02224e8aae00baed.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/flush.wav"
-dest_files=["res://.godot/imported/flush.wav-ee133341b55954754d5796d980d4d7bf.sample"]
+dest_files=["res://.godot/imported/flush.wav-a6866d40b2e5e2df02224e8aae00baed.sample"]
 
 [params]
 

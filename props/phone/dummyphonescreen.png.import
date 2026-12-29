@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://g7f4b1sblc0"
-path="res://.godot/imported/dummyphonescreen.png-4e093f4d346e88f327ed14586f896c60.ctex"
+path="res://.godot/imported/dummyphonescreen.png-0d610bd9e5c41bbb0a49db0aef64d881.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/phone/dummyphonescreen.png"
-dest_files=["res://.godot/imported/dummyphonescreen.png-4e093f4d346e88f327ed14586f896c60.ctex"]
+dest_files=["res://.godot/imported/dummyphonescreen.png-0d610bd9e5c41bbb0a49db0aef64d881.ctex"]
 
 [params]
 

@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bphrkel10qk53"
-path="res://.godot/imported/Bathtub.obj-e8f95b536f158d4ccc05d7544bb3e2cc.mesh"
+path="res://.godot/imported/Bathtub.obj-9d101cac8e1529369d9dbafe60b65048.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Bathtub.obj-e8f95b536f158d4ccc05d7544bb3e2cc.mesh"]
+files=["res://.godot/imported/Bathtub.obj-9d101cac8e1529369d9dbafe60b65048.mesh"]
 
 source_file="res://levels/apartment/bathtub/Bathtub.obj"
-dest_files=["res://.godot/imported/Bathtub.obj-e8f95b536f158d4ccc05d7544bb3e2cc.mesh", "res://.godot/imported/Bathtub.obj-e8f95b536f158d4ccc05d7544bb3e2cc.mesh"]
+dest_files=["res://.godot/imported/Bathtub.obj-9d101cac8e1529369d9dbafe60b65048.mesh", "res://.godot/imported/Bathtub.obj-9d101cac8e1529369d9dbafe60b65048.mesh"]
 
 [params]
 

@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bued6grahpupd"
-path="res://.godot/imported/Grinder.obj-b3cb279f2c8597e762c5738718203ce9.mesh"
+path="res://.godot/imported/Grinder.obj-6ba50a429009407cbfdbd50e838092a7.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Grinder.obj-b3cb279f2c8597e762c5738718203ce9.mesh"]
+files=["res://.godot/imported/Grinder.obj-6ba50a429009407cbfdbd50e838092a7.mesh"]
 
 source_file="res://levels/cafe/grinder/Grinder.obj"
-dest_files=["res://.godot/imported/Grinder.obj-b3cb279f2c8597e762c5738718203ce9.mesh", "res://.godot/imported/Grinder.obj-b3cb279f2c8597e762c5738718203ce9.mesh"]
+dest_files=["res://.godot/imported/Grinder.obj-6ba50a429009407cbfdbd50e838092a7.mesh", "res://.godot/imported/Grinder.obj-6ba50a429009407cbfdbd50e838092a7.mesh"]
 
 [params]
 

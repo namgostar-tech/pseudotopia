@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b2o3sppukkbaq"
-path="res://.godot/imported/WetFloorSign.png-cfcfb853f4a4660efe447037c045fa9c.ctex"
+path="res://.godot/imported/WetFloorSign.png-11ebf0b8395e4c0824e1c83bcad5b3c7.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/wet_floor_sign/WetFloorSign.png"
-dest_files=["res://.godot/imported/WetFloorSign.png-cfcfb853f4a4660efe447037c045fa9c.ctex"]
+dest_files=["res://.godot/imported/WetFloorSign.png-11ebf0b8395e4c0824e1c83bcad5b3c7.ctex"]
 
 [params]
 

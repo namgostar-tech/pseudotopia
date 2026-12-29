@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://h6di7wr25tp4"
-path="res://.godot/imported/DiningTable.obj-389a0d46db87fa3d8d1a20b92f66d8c5.mesh"
+path="res://.godot/imported/DiningTable.obj-c56e4da8b28bdc89a04894f2864a7c03.mesh"
 
 [deps]
 
-files=["res://.godot/imported/DiningTable.obj-389a0d46db87fa3d8d1a20b92f66d8c5.mesh"]
+files=["res://.godot/imported/DiningTable.obj-c56e4da8b28bdc89a04894f2864a7c03.mesh"]
 
 source_file="res://levels/apartment/dining_table/DiningTable.obj"
-dest_files=["res://.godot/imported/DiningTable.obj-389a0d46db87fa3d8d1a20b92f66d8c5.mesh", "res://.godot/imported/DiningTable.obj-389a0d46db87fa3d8d1a20b92f66d8c5.mesh"]
+dest_files=["res://.godot/imported/DiningTable.obj-c56e4da8b28bdc89a04894f2864a7c03.mesh", "res://.godot/imported/DiningTable.obj-c56e4da8b28bdc89a04894f2864a7c03.mesh"]
 
 [params]
 

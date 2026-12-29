@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://rf18x7qd8a6p"
-path="res://.godot/imported/MetalDoor.png-75306cad40558fd8910b0948a67905fd.ctex"
+path="res://.godot/imported/MetalDoor.png-9a0779a2e5c0904cd6b207b7bc194329.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/apartment/metal_door/MetalDoor.png"
-dest_files=["res://.godot/imported/MetalDoor.png-75306cad40558fd8910b0948a67905fd.ctex"]
+dest_files=["res://.godot/imported/MetalDoor.png-9a0779a2e5c0904cd6b207b7bc194329.ctex"]
 
 [params]
 

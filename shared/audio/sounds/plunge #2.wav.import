@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://b6ktlax0abnlr"
-path="res://.godot/imported/plunge #2.wav-65fabc25061d77afb1d4f04afdb7a0ab.sample"
+path="res://.godot/imported/plunge #2.wav-47299562dd118256e877409947ec90c4.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/plunge #2.wav"
-dest_files=["res://.godot/imported/plunge #2.wav-65fabc25061d77afb1d4f04afdb7a0ab.sample"]
+dest_files=["res://.godot/imported/plunge #2.wav-47299562dd118256e877409947ec90c4.sample"]
 
 [params]
 

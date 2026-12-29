@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cs285pll3827d"
-path="res://.godot/imported/Plunger.png-812244d892c2ec274a33c3d6599b5fde.ctex"
+path="res://.godot/imported/Plunger.png-e63afa02f66dad2ef4c1e5233e998d40.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/plunger/Plunger.png"
-dest_files=["res://.godot/imported/Plunger.png-812244d892c2ec274a33c3d6599b5fde.ctex"]
+dest_files=["res://.godot/imported/Plunger.png-e63afa02f66dad2ef4c1e5233e998d40.ctex"]
 
 [params]
 

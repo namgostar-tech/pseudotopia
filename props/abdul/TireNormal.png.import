@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bfgcoaf4fnr4t"
-path="res://.godot/imported/TireNormal.png-7941ffc60c5f0ddbb175d4b692f2a2ff.ctex"
+path="res://.godot/imported/TireNormal.png-d2d29e507a8f3f230133c4b1fb2f6ecc.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/abdul/TireNormal.png"
-dest_files=["res://.godot/imported/TireNormal.png-7941ffc60c5f0ddbb175d4b692f2a2ff.ctex"]
+dest_files=["res://.godot/imported/TireNormal.png-d2d29e507a8f3f230133c4b1fb2f6ecc.ctex"]
 
 [params]
 

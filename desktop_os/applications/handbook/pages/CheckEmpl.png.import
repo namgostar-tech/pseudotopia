@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://b0gahrumacn25"
-path="res://.godot/imported/CheckEmpl.png-8ccdbe08c6a28a8adeb878ad3574ce3a.ctex"
+path="res://.godot/imported/CheckEmpl.png-c6ead7fb422b29a70b43014c0fc03689.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://desktop_os/applications/handbook/pages/CheckEmpl.png"
-dest_files=["res://.godot/imported/CheckEmpl.png-8ccdbe08c6a28a8adeb878ad3574ce3a.ctex"]
+dest_files=["res://.godot/imported/CheckEmpl.png-c6ead7fb422b29a70b43014c0fc03689.ctex"]
 
 [params]
 

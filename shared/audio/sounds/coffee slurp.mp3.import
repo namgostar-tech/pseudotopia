@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://n0wcdj2fy6ec"
-path="res://.godot/imported/coffee slurp.mp3-b7cbb93d25a50bbff3a94573e7f9128d.mp3str"
+path="res://.godot/imported/coffee slurp.mp3-6a15649ca425388288571fdf502e9d01.mp3str"
 
 [deps]
 
 source_file="res://shared/audio/sounds/coffee slurp.mp3"
-dest_files=["res://.godot/imported/coffee slurp.mp3-b7cbb93d25a50bbff3a94573e7f9128d.mp3str"]
+dest_files=["res://.godot/imported/coffee slurp.mp3-6a15649ca425388288571fdf502e9d01.mp3str"]
 
 [params]
 

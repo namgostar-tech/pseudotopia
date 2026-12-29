@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bp01xt1ksywe2"
-path="res://.godot/imported/Switch.obj-f0525f02472e637663bd9b0198d1db4b.mesh"
+path="res://.godot/imported/Switch.obj-1e1fbb934632e65a7e51e7836b0b37fa.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Switch.obj-f0525f02472e637663bd9b0198d1db4b.mesh"]
+files=["res://.godot/imported/Switch.obj-1e1fbb934632e65a7e51e7836b0b37fa.mesh"]
 
 source_file="res://props/lever/Switch.obj"
-dest_files=["res://.godot/imported/Switch.obj-f0525f02472e637663bd9b0198d1db4b.mesh", "res://.godot/imported/Switch.obj-f0525f02472e637663bd9b0198d1db4b.mesh"]
+dest_files=["res://.godot/imported/Switch.obj-1e1fbb934632e65a7e51e7836b0b37fa.mesh", "res://.godot/imported/Switch.obj-1e1fbb934632e65a7e51e7836b0b37fa.mesh"]
 
 [params]
 

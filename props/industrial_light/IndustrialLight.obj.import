@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bxu3ok5wrjl0r"
-path="res://.godot/imported/IndustrialLight.obj-e93d3183aeabd40339a75f33a5f85abf.mesh"
+path="res://.godot/imported/IndustrialLight.obj-7106c754f98c3257661a469b43f5fdea.mesh"
 
 [deps]
 
-files=["res://.godot/imported/IndustrialLight.obj-e93d3183aeabd40339a75f33a5f85abf.mesh"]
+files=["res://.godot/imported/IndustrialLight.obj-7106c754f98c3257661a469b43f5fdea.mesh"]
 
 source_file="res://props/industrial_light/IndustrialLight.obj"
-dest_files=["res://.godot/imported/IndustrialLight.obj-e93d3183aeabd40339a75f33a5f85abf.mesh", "res://.godot/imported/IndustrialLight.obj-e93d3183aeabd40339a75f33a5f85abf.mesh"]
+dest_files=["res://.godot/imported/IndustrialLight.obj-7106c754f98c3257661a469b43f5fdea.mesh", "res://.godot/imported/IndustrialLight.obj-7106c754f98c3257661a469b43f5fdea.mesh"]
 
 [params]
 

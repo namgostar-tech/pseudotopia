@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://p2tfdgm57ulf"
-path="res://.godot/imported/Sinks.obj-28adb553aca58eb0a45c1f97774c9c84.mesh"
+path="res://.godot/imported/Sinks.obj-197b87cfcb65ef7a68b9a0cb99aa6fcd.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Sinks.obj-28adb553aca58eb0a45c1f97774c9c84.mesh"]
+files=["res://.godot/imported/Sinks.obj-197b87cfcb65ef7a68b9a0cb99aa6fcd.mesh"]
 
 source_file="res://levels/cafe/sinks/Sinks.obj"
-dest_files=["res://.godot/imported/Sinks.obj-28adb553aca58eb0a45c1f97774c9c84.mesh", "res://.godot/imported/Sinks.obj-28adb553aca58eb0a45c1f97774c9c84.mesh"]
+dest_files=["res://.godot/imported/Sinks.obj-197b87cfcb65ef7a68b9a0cb99aa6fcd.mesh", "res://.godot/imported/Sinks.obj-197b87cfcb65ef7a68b9a0cb99aa6fcd.mesh"]
 
 [params]
 

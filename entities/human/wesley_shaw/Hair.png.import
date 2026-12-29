@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://f3xm6i0hei5f"
-path="res://.godot/imported/Hair.png-4714e87d41267d90e587572f5bd2882e.ctex"
+path="res://.godot/imported/Hair.png-5026698c295fe3fe55882e6db0c56f93.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/human/wesley_shaw/Hair.png"
-dest_files=["res://.godot/imported/Hair.png-4714e87d41267d90e587572f5bd2882e.ctex"]
+dest_files=["res://.godot/imported/Hair.png-5026698c295fe3fe55882e6db0c56f93.ctex"]
 
 [params]
 

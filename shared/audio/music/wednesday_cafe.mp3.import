@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://dgbn04h2srxuv"
-path="res://.godot/imported/wednesday_cafe.mp3-b40e180b6ac97144e1e6606d4c78e532.mp3str"
+path="res://.godot/imported/wednesday_cafe.mp3-08096245cbff6ee55b7d9dbd63760df6.mp3str"
 
 [deps]
 
 source_file="res://shared/audio/music/wednesday_cafe.mp3"
-dest_files=["res://.godot/imported/wednesday_cafe.mp3-b40e180b6ac97144e1e6606d4c78e532.mp3str"]
+dest_files=["res://.godot/imported/wednesday_cafe.mp3-08096245cbff6ee55b7d9dbd63760df6.mp3str"]
 
 [params]
 

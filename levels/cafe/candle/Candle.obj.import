@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://cbytu2aphdkcl"
-path="res://.godot/imported/Candle.obj-3b29683a6ef8f74223e8d72022a578c9.mesh"
+path="res://.godot/imported/Candle.obj-5074f513b392b8c2ffe6b07c28ac96bb.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Candle.obj-3b29683a6ef8f74223e8d72022a578c9.mesh"]
+files=["res://.godot/imported/Candle.obj-5074f513b392b8c2ffe6b07c28ac96bb.mesh"]
 
 source_file="res://levels/cafe/candle/Candle.obj"
-dest_files=["res://.godot/imported/Candle.obj-3b29683a6ef8f74223e8d72022a578c9.mesh", "res://.godot/imported/Candle.obj-3b29683a6ef8f74223e8d72022a578c9.mesh"]
+dest_files=["res://.godot/imported/Candle.obj-5074f513b392b8c2ffe6b07c28ac96bb.mesh", "res://.godot/imported/Candle.obj-5074f513b392b8c2ffe6b07c28ac96bb.mesh"]
 
 [params]
 

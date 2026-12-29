@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://dfvv772plupnf"
-path="res://.godot/imported/power config switch.wav-4f1dabeacf76404858519c046483abb2.sample"
+path="res://.godot/imported/power config switch.wav-e0f4560a770389fc58222cb7d74bfc9c.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/power config switch.wav"
-dest_files=["res://.godot/imported/power config switch.wav-4f1dabeacf76404858519c046483abb2.sample"]
+dest_files=["res://.godot/imported/power config switch.wav-e0f4560a770389fc58222cb7d74bfc9c.sample"]
 
 [params]
 

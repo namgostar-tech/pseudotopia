@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bmnsxsq5xblr5"
-path="res://.godot/imported/door close.wav-42ab05df111ef1a208a8df993e2b1205.sample"
+path="res://.godot/imported/door close.wav-abeacf3ffd3e6f27f9c0635993756433.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/door close.wav"
-dest_files=["res://.godot/imported/door close.wav-42ab05df111ef1a208a8df993e2b1205.sample"]
+dest_files=["res://.godot/imported/door close.wav-abeacf3ffd3e6f27f9c0635993756433.sample"]
 
 [params]
 

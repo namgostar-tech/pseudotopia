@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwfnqdem8be3j"
-path="res://.godot/imported/TeaBoxMask.png-2bcff880afb3a8b36358fb31c8c3c948.ctex"
+path="res://.godot/imported/TeaBoxMask.png-4c1e108e5e162e3d720c5ae5a7aa265c.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/cafe/tea_box/TeaBoxMask.png"
-dest_files=["res://.godot/imported/TeaBoxMask.png-2bcff880afb3a8b36358fb31c8c3c948.ctex"]
+dest_files=["res://.godot/imported/TeaBoxMask.png-4c1e108e5e162e3d720c5ae5a7aa265c.ctex"]
 
 [params]
 

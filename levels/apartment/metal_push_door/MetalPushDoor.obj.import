@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bqdiaoiv0x1xm"
-path="res://.godot/imported/MetalPushDoor.obj-b4284e210284f8297186dfcaf2fcdec7.mesh"
+path="res://.godot/imported/MetalPushDoor.obj-b5e11892ecf11a80680fe47714c9d70e.mesh"
 
 [deps]
 
-files=["res://.godot/imported/MetalPushDoor.obj-b4284e210284f8297186dfcaf2fcdec7.mesh"]
+files=["res://.godot/imported/MetalPushDoor.obj-b5e11892ecf11a80680fe47714c9d70e.mesh"]
 
 source_file="res://levels/apartment/metal_push_door/MetalPushDoor.obj"
-dest_files=["res://.godot/imported/MetalPushDoor.obj-b4284e210284f8297186dfcaf2fcdec7.mesh", "res://.godot/imported/MetalPushDoor.obj-b4284e210284f8297186dfcaf2fcdec7.mesh"]
+dest_files=["res://.godot/imported/MetalPushDoor.obj-b5e11892ecf11a80680fe47714c9d70e.mesh", "res://.godot/imported/MetalPushDoor.obj-b5e11892ecf11a80680fe47714c9d70e.mesh"]
 
 [params]
 

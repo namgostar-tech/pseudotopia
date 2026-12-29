@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dwq5w0t7msyx5"
-path="res://.godot/imported/Hallway.png-937646cd2bab072cb7bc68fd682ab976.ctex"
+path="res://.godot/imported/Hallway.png-efd95b644ddc6d8891a0fe24a8ee69eb.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/apartment/Hallway.png"
-dest_files=["res://.godot/imported/Hallway.png-937646cd2bab072cb7bc68fd682ab976.ctex"]
+dest_files=["res://.godot/imported/Hallway.png-efd95b644ddc6d8891a0fe24a8ee69eb.ctex"]
 
 [params]
 

@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://b7fuhpdi7ftn3"
-path="res://.godot/imported/CardboardBox.obj-7891c1561def15d78ca9b3e99a4455bd.mesh"
+path="res://.godot/imported/CardboardBox.obj-57a13a791557b3cc0a4bb63af5ebbfd0.mesh"
 
 [deps]
 
-files=["res://.godot/imported/CardboardBox.obj-7891c1561def15d78ca9b3e99a4455bd.mesh"]
+files=["res://.godot/imported/CardboardBox.obj-57a13a791557b3cc0a4bb63af5ebbfd0.mesh"]
 
 source_file="res://props/cardboard_box/CardboardBox.obj"
-dest_files=["res://.godot/imported/CardboardBox.obj-7891c1561def15d78ca9b3e99a4455bd.mesh", "res://.godot/imported/CardboardBox.obj-7891c1561def15d78ca9b3e99a4455bd.mesh"]
+dest_files=["res://.godot/imported/CardboardBox.obj-57a13a791557b3cc0a4bb63af5ebbfd0.mesh", "res://.godot/imported/CardboardBox.obj-57a13a791557b3cc0a4bb63af5ebbfd0.mesh"]
 
 [params]
 

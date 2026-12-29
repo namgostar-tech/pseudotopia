@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://prvqsvakowwl"
-path="res://.godot/imported/BarbedWire.png-f2217c100b00122cc69c5a6b8df2d763.ctex"
+path="res://.godot/imported/BarbedWire.png-ca1c462294853acc80293f2af8ac603f.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/apartment/fence/BarbedWire.png"
-dest_files=["res://.godot/imported/BarbedWire.png-f2217c100b00122cc69c5a6b8df2d763.ctex"]
+dest_files=["res://.godot/imported/BarbedWire.png-ca1c462294853acc80293f2af8ac603f.ctex"]
 
 [params]
 

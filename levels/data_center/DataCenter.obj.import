@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://f5ng3qu4fpms"
-path="res://.godot/imported/DataCenter.obj-c8622ba459bc328f093c2788acdf508c.mesh"
+path="res://.godot/imported/DataCenter.obj-a530bd162cadd8759aa348965f5468da.mesh"
 
 [deps]
 
-files=["res://.godot/imported/DataCenter.obj-c8622ba459bc328f093c2788acdf508c.mesh"]
+files=["res://.godot/imported/DataCenter.obj-a530bd162cadd8759aa348965f5468da.mesh"]
 
 source_file="res://levels/data_center/DataCenter.obj"
-dest_files=["res://.godot/imported/DataCenter.obj-c8622ba459bc328f093c2788acdf508c.mesh", "res://.godot/imported/DataCenter.obj-c8622ba459bc328f093c2788acdf508c.mesh"]
+dest_files=["res://.godot/imported/DataCenter.obj-a530bd162cadd8759aa348965f5468da.mesh", "res://.godot/imported/DataCenter.obj-a530bd162cadd8759aa348965f5468da.mesh"]
 
 [params]
 

@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://drymgowb4mx13"
-path="res://.godot/imported/Fence.obj-938fcf396c20fe97c10e8bb6d114482c.mesh"
+path="res://.godot/imported/Fence.obj-2e10bce42bc793bc0fd434af91789ab7.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Fence.obj-938fcf396c20fe97c10e8bb6d114482c.mesh"]
+files=["res://.godot/imported/Fence.obj-2e10bce42bc793bc0fd434af91789ab7.mesh"]
 
 source_file="res://levels/cafe/fence/Fence.obj"
-dest_files=["res://.godot/imported/Fence.obj-938fcf396c20fe97c10e8bb6d114482c.mesh", "res://.godot/imported/Fence.obj-938fcf396c20fe97c10e8bb6d114482c.mesh"]
+dest_files=["res://.godot/imported/Fence.obj-2e10bce42bc793bc0fd434af91789ab7.mesh", "res://.godot/imported/Fence.obj-2e10bce42bc793bc0fd434af91789ab7.mesh"]
 
 [params]
 

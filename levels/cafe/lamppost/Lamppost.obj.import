@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://02r5buk181dl"
-path="res://.godot/imported/Lamppost.obj-d9a18c22e8474d6ed9c74f606c47a214.mesh"
+path="res://.godot/imported/Lamppost.obj-096f653fe25965c564b98156a22122bb.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Lamppost.obj-d9a18c22e8474d6ed9c74f606c47a214.mesh"]
+files=["res://.godot/imported/Lamppost.obj-096f653fe25965c564b98156a22122bb.mesh"]
 
 source_file="res://levels/cafe/lamppost/Lamppost.obj"
-dest_files=["res://.godot/imported/Lamppost.obj-d9a18c22e8474d6ed9c74f606c47a214.mesh", "res://.godot/imported/Lamppost.obj-d9a18c22e8474d6ed9c74f606c47a214.mesh"]
+dest_files=["res://.godot/imported/Lamppost.obj-096f653fe25965c564b98156a22122bb.mesh", "res://.godot/imported/Lamppost.obj-096f653fe25965c564b98156a22122bb.mesh"]
 
 [params]
 

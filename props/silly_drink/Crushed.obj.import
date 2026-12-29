@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://8ib1cp3fofso"
-path="res://.godot/imported/Crushed.obj-ae5b09d7c35d9d485c3f4e4fe8652892.mesh"
+path="res://.godot/imported/Crushed.obj-1e6a1f99c69f91ca897c829dd7c1d6bc.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Crushed.obj-ae5b09d7c35d9d485c3f4e4fe8652892.mesh"]
+files=["res://.godot/imported/Crushed.obj-1e6a1f99c69f91ca897c829dd7c1d6bc.mesh"]
 
 source_file="res://props/silly_drink/Crushed.obj"
-dest_files=["res://.godot/imported/Crushed.obj-ae5b09d7c35d9d485c3f4e4fe8652892.mesh", "res://.godot/imported/Crushed.obj-ae5b09d7c35d9d485c3f4e4fe8652892.mesh"]
+dest_files=["res://.godot/imported/Crushed.obj-1e6a1f99c69f91ca897c829dd7c1d6bc.mesh", "res://.godot/imported/Crushed.obj-1e6a1f99c69f91ca897c829dd7c1d6bc.mesh"]
 
 [params]
 

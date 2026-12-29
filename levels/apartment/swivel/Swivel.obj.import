@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://ctivoc3hfxtrd"
-path="res://.godot/imported/Swivel.obj-08a55ee6e354bf59031fae182043cbd4.mesh"
+path="res://.godot/imported/Swivel.obj-f9bda9b459fe58682ed6471a6f2fd840.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Swivel.obj-08a55ee6e354bf59031fae182043cbd4.mesh"]
+files=["res://.godot/imported/Swivel.obj-f9bda9b459fe58682ed6471a6f2fd840.mesh"]
 
 source_file="res://levels/apartment/swivel/Swivel.obj"
-dest_files=["res://.godot/imported/Swivel.obj-08a55ee6e354bf59031fae182043cbd4.mesh", "res://.godot/imported/Swivel.obj-08a55ee6e354bf59031fae182043cbd4.mesh"]
+dest_files=["res://.godot/imported/Swivel.obj-f9bda9b459fe58682ed6471a6f2fd840.mesh", "res://.godot/imported/Swivel.obj-f9bda9b459fe58682ed6471a6f2fd840.mesh"]
 
 [params]
 

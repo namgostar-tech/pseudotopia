@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://blr5rih4ldr6j"
-path="res://.godot/imported/WithDoorHole.obj-06747af22082633b63b46a6eef5e547a.mesh"
+path="res://.godot/imported/WithDoorHole.obj-81a69ae963a5d7cd1f736926809fb482.mesh"
 
 [deps]
 
-files=["res://.godot/imported/WithDoorHole.obj-06747af22082633b63b46a6eef5e547a.mesh"]
+files=["res://.godot/imported/WithDoorHole.obj-81a69ae963a5d7cd1f736926809fb482.mesh"]
 
 source_file="res://props/concrete_pillar/WithDoorHole.obj"
-dest_files=["res://.godot/imported/WithDoorHole.obj-06747af22082633b63b46a6eef5e547a.mesh", "res://.godot/imported/WithDoorHole.obj-06747af22082633b63b46a6eef5e547a.mesh"]
+dest_files=["res://.godot/imported/WithDoorHole.obj-81a69ae963a5d7cd1f736926809fb482.mesh", "res://.godot/imported/WithDoorHole.obj-81a69ae963a5d7cd1f736926809fb482.mesh"]
 
 [params]
 

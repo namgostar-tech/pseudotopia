@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://vr8x1cyhhh6s"
-path="res://.godot/imported/House3.obj-3a757890af58fcae17ba0e21fe34459c.mesh"
+path="res://.godot/imported/House3.obj-1135bf688717fee1819bc8fde03809a7.mesh"
 
 [deps]
 
-files=["res://.godot/imported/House3.obj-3a757890af58fcae17ba0e21fe34459c.mesh"]
+files=["res://.godot/imported/House3.obj-1135bf688717fee1819bc8fde03809a7.mesh"]
 
 source_file="res://levels/cafe/houses/House3.obj"
-dest_files=["res://.godot/imported/House3.obj-3a757890af58fcae17ba0e21fe34459c.mesh", "res://.godot/imported/House3.obj-3a757890af58fcae17ba0e21fe34459c.mesh"]
+dest_files=["res://.godot/imported/House3.obj-1135bf688717fee1819bc8fde03809a7.mesh", "res://.godot/imported/House3.obj-1135bf688717fee1819bc8fde03809a7.mesh"]
 
 [params]
 

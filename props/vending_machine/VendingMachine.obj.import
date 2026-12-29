@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://biv80pqw75dqy"
-path="res://.godot/imported/VendingMachine.obj-3db303a137f1ef75b861a95b55592997.mesh"
+path="res://.godot/imported/VendingMachine.obj-feee3c1836f6571e9d7792b2fb60aefc.mesh"
 
 [deps]
 
-files=["res://.godot/imported/VendingMachine.obj-3db303a137f1ef75b861a95b55592997.mesh"]
+files=["res://.godot/imported/VendingMachine.obj-feee3c1836f6571e9d7792b2fb60aefc.mesh"]
 
 source_file="res://props/vending_machine/VendingMachine.obj"
-dest_files=["res://.godot/imported/VendingMachine.obj-3db303a137f1ef75b861a95b55592997.mesh", "res://.godot/imported/VendingMachine.obj-3db303a137f1ef75b861a95b55592997.mesh"]
+dest_files=["res://.godot/imported/VendingMachine.obj-feee3c1836f6571e9d7792b2fb60aefc.mesh", "res://.godot/imported/VendingMachine.obj-feee3c1836f6571e9d7792b2fb60aefc.mesh"]
 
 [params]
 

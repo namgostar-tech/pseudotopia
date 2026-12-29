@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bw371j1ips85m"
-path="res://.godot/imported/Urinal.obj-a0b95b2e388976fd5fd8406996e8c009.mesh"
+path="res://.godot/imported/Urinal.obj-791c1d8ba2b30f821d85cc2ca206725a.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Urinal.obj-a0b95b2e388976fd5fd8406996e8c009.mesh"]
+files=["res://.godot/imported/Urinal.obj-791c1d8ba2b30f821d85cc2ca206725a.mesh"]
 
 source_file="res://levels/data_center/bathroom/Urinal.obj"
-dest_files=["res://.godot/imported/Urinal.obj-a0b95b2e388976fd5fd8406996e8c009.mesh", "res://.godot/imported/Urinal.obj-a0b95b2e388976fd5fd8406996e8c009.mesh"]
+dest_files=["res://.godot/imported/Urinal.obj-791c1d8ba2b30f821d85cc2ca206725a.mesh", "res://.godot/imported/Urinal.obj-791c1d8ba2b30f821d85cc2ca206725a.mesh"]
 
 [params]
 

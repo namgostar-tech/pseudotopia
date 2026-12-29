@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b03aex7dgo0lf"
-path="res://.godot/imported/AymericDarby.blend-789ad9af897c7e3d040faf96193c8ce0.scn"
+path="res://.godot/imported/AymericDarby.blend-bfe2878602d3e426e60de395239cb4bd.scn"
 
 [deps]
 
 source_file="res://entities/human/aymeric_darby/AymericDarby.blend"
-dest_files=["res://.godot/imported/AymericDarby.blend-789ad9af897c7e3d040faf96193c8ce0.scn"]
+dest_files=["res://.godot/imported/AymericDarby.blend-bfe2878602d3e426e60de395239cb4bd.scn"]
 
 [params]
 

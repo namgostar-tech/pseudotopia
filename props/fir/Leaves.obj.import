@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bcsr2vrj7xgj1"
-path="res://.godot/imported/Leaves.obj-e24917d9db9ab4264b5586b191237dc1.mesh"
+path="res://.godot/imported/Leaves.obj-ea69e00ab133204bd53d0cabd17d9673.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Leaves.obj-e24917d9db9ab4264b5586b191237dc1.mesh"]
+files=["res://.godot/imported/Leaves.obj-ea69e00ab133204bd53d0cabd17d9673.mesh"]
 
 source_file="res://props/fir/Leaves.obj"
-dest_files=["res://.godot/imported/Leaves.obj-e24917d9db9ab4264b5586b191237dc1.mesh", "res://.godot/imported/Leaves.obj-e24917d9db9ab4264b5586b191237dc1.mesh"]
+dest_files=["res://.godot/imported/Leaves.obj-ea69e00ab133204bd53d0cabd17d9673.mesh", "res://.godot/imported/Leaves.obj-ea69e00ab133204bd53d0cabd17d9673.mesh"]
 
 [params]
 

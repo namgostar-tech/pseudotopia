@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bqci2p4m8p7xd"
-path="res://.godot/imported/Face.png-5bd93e638c154adf5d1ffbcf829c49d8.ctex"
+path="res://.godot/imported/Face.png-06e40b84fd132b05ee593ef850c52651.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/human/aymeric_darby/Face.png"
-dest_files=["res://.godot/imported/Face.png-5bd93e638c154adf5d1ffbcf829c49d8.ctex"]
+dest_files=["res://.godot/imported/Face.png-06e40b84fd132b05ee593ef850c52651.ctex"]
 
 [params]
 

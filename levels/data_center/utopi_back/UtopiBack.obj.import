@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dl7bu0gvvi8ga"
-path="res://.godot/imported/UtopiBack.obj-1beba1a74cd7006f80eaa240fc22b6fd.mesh"
+path="res://.godot/imported/UtopiBack.obj-c03c272623022722fd69c7b818cb66b9.mesh"
 
 [deps]
 
-files=["res://.godot/imported/UtopiBack.obj-1beba1a74cd7006f80eaa240fc22b6fd.mesh"]
+files=["res://.godot/imported/UtopiBack.obj-c03c272623022722fd69c7b818cb66b9.mesh"]
 
 source_file="res://levels/data_center/utopi_back/UtopiBack.obj"
-dest_files=["res://.godot/imported/UtopiBack.obj-1beba1a74cd7006f80eaa240fc22b6fd.mesh", "res://.godot/imported/UtopiBack.obj-1beba1a74cd7006f80eaa240fc22b6fd.mesh"]
+dest_files=["res://.godot/imported/UtopiBack.obj-c03c272623022722fd69c7b818cb66b9.mesh", "res://.godot/imported/UtopiBack.obj-c03c272623022722fd69c7b818cb66b9.mesh"]
 
 [params]
 

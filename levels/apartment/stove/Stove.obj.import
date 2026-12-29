@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bmof58tl40ob3"
-path="res://.godot/imported/Stove.obj-44f8064b0c28dbbab0b147c5928b3504.mesh"
+path="res://.godot/imported/Stove.obj-fff459d2f8ed9386ca94333fd61cfd93.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Stove.obj-44f8064b0c28dbbab0b147c5928b3504.mesh"]
+files=["res://.godot/imported/Stove.obj-fff459d2f8ed9386ca94333fd61cfd93.mesh"]
 
 source_file="res://levels/apartment/stove/Stove.obj"
-dest_files=["res://.godot/imported/Stove.obj-44f8064b0c28dbbab0b147c5928b3504.mesh", "res://.godot/imported/Stove.obj-44f8064b0c28dbbab0b147c5928b3504.mesh"]
+dest_files=["res://.godot/imported/Stove.obj-fff459d2f8ed9386ca94333fd61cfd93.mesh", "res://.godot/imported/Stove.obj-fff459d2f8ed9386ca94333fd61cfd93.mesh"]
 
 [params]
 

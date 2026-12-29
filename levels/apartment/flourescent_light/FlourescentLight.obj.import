@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://cmkk3xdp4ihj1"
-path="res://.godot/imported/FlourescentLight.obj-50e144cdc5c53c594b153e9287021c79.mesh"
+path="res://.godot/imported/FlourescentLight.obj-598537340a301c5a620ae5068ddd2450.mesh"
 
 [deps]
 
-files=["res://.godot/imported/FlourescentLight.obj-50e144cdc5c53c594b153e9287021c79.mesh"]
+files=["res://.godot/imported/FlourescentLight.obj-598537340a301c5a620ae5068ddd2450.mesh"]
 
 source_file="res://levels/apartment/flourescent_light/FlourescentLight.obj"
-dest_files=["res://.godot/imported/FlourescentLight.obj-50e144cdc5c53c594b153e9287021c79.mesh", "res://.godot/imported/FlourescentLight.obj-50e144cdc5c53c594b153e9287021c79.mesh"]
+dest_files=["res://.godot/imported/FlourescentLight.obj-598537340a301c5a620ae5068ddd2450.mesh", "res://.godot/imported/FlourescentLight.obj-598537340a301c5a620ae5068ddd2450.mesh"]
 
 [params]
 

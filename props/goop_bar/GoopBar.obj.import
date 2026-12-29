@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bdgguwdus6dcs"
-path="res://.godot/imported/GoopBar.obj-a32e4d89e205e034655bf9fbe4a9b686.mesh"
+path="res://.godot/imported/GoopBar.obj-d3aee4ba2d1caabc8317757eb61c0b6d.mesh"
 
 [deps]
 
-files=["res://.godot/imported/GoopBar.obj-a32e4d89e205e034655bf9fbe4a9b686.mesh"]
+files=["res://.godot/imported/GoopBar.obj-d3aee4ba2d1caabc8317757eb61c0b6d.mesh"]
 
 source_file="res://props/goop_bar/GoopBar.obj"
-dest_files=["res://.godot/imported/GoopBar.obj-a32e4d89e205e034655bf9fbe4a9b686.mesh", "res://.godot/imported/GoopBar.obj-a32e4d89e205e034655bf9fbe4a9b686.mesh"]
+dest_files=["res://.godot/imported/GoopBar.obj-d3aee4ba2d1caabc8317757eb61c0b6d.mesh", "res://.godot/imported/GoopBar.obj-d3aee4ba2d1caabc8317757eb61c0b6d.mesh"]
 
 [params]
 

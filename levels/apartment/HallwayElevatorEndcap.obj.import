@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://c6gx0jm2dfoyd"
-path="res://.godot/imported/HallwayElevatorEndcap.obj-c9fb34b77911a409c20e3b12ef1eb2a7.mesh"
+path="res://.godot/imported/HallwayElevatorEndcap.obj-25a1391597266e692fd6aa61cb435dc0.mesh"
 
 [deps]
 
-files=["res://.godot/imported/HallwayElevatorEndcap.obj-c9fb34b77911a409c20e3b12ef1eb2a7.mesh"]
+files=["res://.godot/imported/HallwayElevatorEndcap.obj-25a1391597266e692fd6aa61cb435dc0.mesh"]
 
 source_file="res://levels/apartment/HallwayElevatorEndcap.obj"
-dest_files=["res://.godot/imported/HallwayElevatorEndcap.obj-c9fb34b77911a409c20e3b12ef1eb2a7.mesh", "res://.godot/imported/HallwayElevatorEndcap.obj-c9fb34b77911a409c20e3b12ef1eb2a7.mesh"]
+dest_files=["res://.godot/imported/HallwayElevatorEndcap.obj-25a1391597266e692fd6aa61cb435dc0.mesh", "res://.godot/imported/HallwayElevatorEndcap.obj-25a1391597266e692fd6aa61cb435dc0.mesh"]
 
 [params]
 

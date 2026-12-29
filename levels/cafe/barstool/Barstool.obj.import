@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bqbe5me0wuqkl"
-path="res://.godot/imported/Barstool.obj-a28cd4cac2817fe95773f6363f766458.mesh"
+path="res://.godot/imported/Barstool.obj-a6bc31cb3d6abd7aae720d4cd5ec072f.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Barstool.obj-a28cd4cac2817fe95773f6363f766458.mesh"]
+files=["res://.godot/imported/Barstool.obj-a6bc31cb3d6abd7aae720d4cd5ec072f.mesh"]
 
 source_file="res://levels/cafe/barstool/Barstool.obj"
-dest_files=["res://.godot/imported/Barstool.obj-a28cd4cac2817fe95773f6363f766458.mesh", "res://.godot/imported/Barstool.obj-a28cd4cac2817fe95773f6363f766458.mesh"]
+dest_files=["res://.godot/imported/Barstool.obj-a6bc31cb3d6abd7aae720d4cd5ec072f.mesh", "res://.godot/imported/Barstool.obj-a6bc31cb3d6abd7aae720d4cd5ec072f.mesh"]
 
 [params]
 

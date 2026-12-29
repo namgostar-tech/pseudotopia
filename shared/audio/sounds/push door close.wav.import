@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://ckrqoj31ppkub"
-path="res://.godot/imported/push door close.wav-cb6f46a15399db2483cea62721b23fad.sample"
+path="res://.godot/imported/push door close.wav-620e517c8c7dd845264bb7f74d490402.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/push door close.wav"
-dest_files=["res://.godot/imported/push door close.wav-cb6f46a15399db2483cea62721b23fad.sample"]
+dest_files=["res://.godot/imported/push door close.wav-620e517c8c7dd845264bb7f74d490402.sample"]
 
 [params]
 

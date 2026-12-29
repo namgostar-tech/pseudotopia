@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dk6u0aluxnbwp"
-path="res://.godot/imported/0018.png-4114883c76560b5b7bffbb9ba0db3b1d.ctex"
+path="res://.godot/imported/0018.png-0c3e2c7db0c6288e737fb0c9bcd93590.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/shadow/0018.png"
-dest_files=["res://.godot/imported/0018.png-4114883c76560b5b7bffbb9ba0db3b1d.ctex"]
+dest_files=["res://.godot/imported/0018.png-0c3e2c7db0c6288e737fb0c9bcd93590.ctex"]
 
 [params]
 

@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://b8adihw6713o7"
-path="res://.godot/imported/SeanStewart.blend-d6eb310eccc428d97951af692f736b39.scn"
+path="res://.godot/imported/SeanStewart.blend-3e56f47d32b5a00ab53e2a2b637e048a.scn"
 
 [deps]
 
 source_file="res://entities/human/sean_stewart/SeanStewart.blend"
-dest_files=["res://.godot/imported/SeanStewart.blend-d6eb310eccc428d97951af692f736b39.scn"]
+dest_files=["res://.godot/imported/SeanStewart.blend-3e56f47d32b5a00ab53e2a2b637e048a.scn"]
 
 [params]
 

@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bg1h4y8f0bs22"
-path="res://.godot/imported/Steel.obj-9e14877b57d678b7de6301a312993935.mesh"
+path="res://.godot/imported/Steel.obj-6aabd2d3061ba6675f6d5e4efb4e3042.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Steel.obj-9e14877b57d678b7de6301a312993935.mesh"]
+files=["res://.godot/imported/Steel.obj-6aabd2d3061ba6675f6d5e4efb4e3042.mesh"]
 
 source_file="res://props/catwalk/Steel.obj"
-dest_files=["res://.godot/imported/Steel.obj-9e14877b57d678b7de6301a312993935.mesh", "res://.godot/imported/Steel.obj-9e14877b57d678b7de6301a312993935.mesh"]
+dest_files=["res://.godot/imported/Steel.obj-6aabd2d3061ba6675f6d5e4efb4e3042.mesh", "res://.godot/imported/Steel.obj-6aabd2d3061ba6675f6d5e4efb4e3042.mesh"]
 
 [params]
 

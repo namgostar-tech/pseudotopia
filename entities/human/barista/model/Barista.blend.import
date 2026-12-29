@@ -4,12 +4,12 @@ importer="scene"
 importer_version=1
 type="PackedScene"
 uid="uid://kbaw1dmqa7m"
-path="res://.godot/imported/Barista.blend-f6de51e689c7ced66de004bf2d12c711.scn"
+path="res://.godot/imported/Barista.blend-b95bcabc4b5a5ed6a6a2c8be4a3fbc7d.scn"
 
 [deps]
 
 source_file="res://entities/human/barista/model/Barista.blend"
-dest_files=["res://.godot/imported/Barista.blend-f6de51e689c7ced66de004bf2d12c711.scn"]
+dest_files=["res://.godot/imported/Barista.blend-b95bcabc4b5a5ed6a6a2c8be4a3fbc7d.scn"]
 
 [params]
 

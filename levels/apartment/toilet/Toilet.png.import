@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dbfw4dvfsrbx6"
-path="res://.godot/imported/Toilet.png-9545a52b65f46064ea7c0870f80a2677.ctex"
+path="res://.godot/imported/Toilet.png-69becb3e8dc2dc9e7ed8f0703a85d924.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/apartment/toilet/Toilet.png"
-dest_files=["res://.godot/imported/Toilet.png-9545a52b65f46064ea7c0870f80a2677.ctex"]
+dest_files=["res://.godot/imported/Toilet.png-69becb3e8dc2dc9e7ed8f0703a85d924.ctex"]
 
 [params]
 

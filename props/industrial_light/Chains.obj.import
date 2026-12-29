@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dwi3xlafikepo"
-path="res://.godot/imported/Chains.obj-31e9380d5a9e332865195345af953508.mesh"
+path="res://.godot/imported/Chains.obj-e8cf7231512fd703a878b51e04983cbe.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Chains.obj-31e9380d5a9e332865195345af953508.mesh"]
+files=["res://.godot/imported/Chains.obj-e8cf7231512fd703a878b51e04983cbe.mesh"]
 
 source_file="res://props/industrial_light/Chains.obj"
-dest_files=["res://.godot/imported/Chains.obj-31e9380d5a9e332865195345af953508.mesh", "res://.godot/imported/Chains.obj-31e9380d5a9e332865195345af953508.mesh"]
+dest_files=["res://.godot/imported/Chains.obj-e8cf7231512fd703a878b51e04983cbe.mesh", "res://.godot/imported/Chains.obj-e8cf7231512fd703a878b51e04983cbe.mesh"]
 
 [params]
 

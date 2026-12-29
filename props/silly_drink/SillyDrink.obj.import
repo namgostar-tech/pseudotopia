@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://eveul50nvi7g"
-path="res://.godot/imported/SillyDrink.obj-0b462406aa457e8b9e7c466e34fb9433.mesh"
+path="res://.godot/imported/SillyDrink.obj-44766d9f337df15c6f971639ae89f239.mesh"
 
 [deps]
 
-files=["res://.godot/imported/SillyDrink.obj-0b462406aa457e8b9e7c466e34fb9433.mesh"]
+files=["res://.godot/imported/SillyDrink.obj-44766d9f337df15c6f971639ae89f239.mesh"]
 
 source_file="res://props/silly_drink/SillyDrink.obj"
-dest_files=["res://.godot/imported/SillyDrink.obj-0b462406aa457e8b9e7c466e34fb9433.mesh", "res://.godot/imported/SillyDrink.obj-0b462406aa457e8b9e7c466e34fb9433.mesh"]
+dest_files=["res://.godot/imported/SillyDrink.obj-44766d9f337df15c6f971639ae89f239.mesh", "res://.godot/imported/SillyDrink.obj-44766d9f337df15c6f971639ae89f239.mesh"]
 
 [params]
 

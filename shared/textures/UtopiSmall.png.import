@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c0qev2whqtdlf"
-path="res://.godot/imported/UtopiSmall.png-a9c54f4187f5616f52246c644783cd64.ctex"
+path="res://.godot/imported/UtopiSmall.png-426df6fb89ecaa9ffd810a576b095bf5.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://shared/textures/UtopiSmall.png"
-dest_files=["res://.godot/imported/UtopiSmall.png-a9c54f4187f5616f52246c644783cd64.ctex"]
+dest_files=["res://.godot/imported/UtopiSmall.png-426df6fb89ecaa9ffd810a576b095bf5.ctex"]
 
 [params]
 

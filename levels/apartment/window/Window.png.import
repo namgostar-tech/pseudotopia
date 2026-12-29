@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ctyjiwiay436y"
-path="res://.godot/imported/Window.png-76100b675eca0ff3222122de96aa4e71.ctex"
+path="res://.godot/imported/Window.png-3c80c6fd3d03ac862a17e1512a6794c2.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/apartment/window/Window.png"
-dest_files=["res://.godot/imported/Window.png-76100b675eca0ff3222122de96aa4e71.ctex"]
+dest_files=["res://.godot/imported/Window.png-3c80c6fd3d03ac862a17e1512a6794c2.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqcd10ux5xvs6"
-path="res://.godot/imported/Desk.png-5134eecc758c8659525f81d2493ce6b4.ctex"
+path="res://.godot/imported/Desk.png-d836269feba690d41c2c0c60d0151c22.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/apartment/reception/desk/Desk.png"
-dest_files=["res://.godot/imported/Desk.png-5134eecc758c8659525f81d2493ce6b4.ctex"]
+dest_files=["res://.godot/imported/Desk.png-d836269feba690d41c2c0c60d0151c22.ctex"]
 
 [params]
 

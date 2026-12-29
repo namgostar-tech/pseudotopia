@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://yxv24c7lt7ml"
-path="res://.godot/imported/apple.obj-ebfcbc92f3362dd5db6d98f3ab665c00.mesh"
+path="res://.godot/imported/apple.obj-03bac7fc26be52ba2166ff4fbe26541f.mesh"
 
 [deps]
 
-files=["res://.godot/imported/apple.obj-ebfcbc92f3362dd5db6d98f3ab665c00.mesh"]
+files=["res://.godot/imported/apple.obj-03bac7fc26be52ba2166ff4fbe26541f.mesh"]
 
 source_file="res://props/apple/apple.obj"
-dest_files=["res://.godot/imported/apple.obj-ebfcbc92f3362dd5db6d98f3ab665c00.mesh", "res://.godot/imported/apple.obj-ebfcbc92f3362dd5db6d98f3ab665c00.mesh"]
+dest_files=["res://.godot/imported/apple.obj-03bac7fc26be52ba2166ff4fbe26541f.mesh", "res://.godot/imported/apple.obj-03bac7fc26be52ba2166ff4fbe26541f.mesh"]
 
 [params]
 

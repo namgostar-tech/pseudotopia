@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c83486ijdbl5q"
-path="res://.godot/imported/News.png-719f90dcf0e336638ca5be24ef7147be.ctex"
+path="res://.godot/imported/News.png-3dfcb6991bd15cfeac665d7f97140cad.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://desktop_os/applications/handbook/pages/News.png"
-dest_files=["res://.godot/imported/News.png-719f90dcf0e336638ca5be24ef7147be.ctex"]
+dest_files=["res://.godot/imported/News.png-3dfcb6991bd15cfeac665d7f97140cad.ctex"]
 
 [params]
 

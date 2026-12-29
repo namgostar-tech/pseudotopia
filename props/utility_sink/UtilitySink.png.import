@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://di65gdsihsagi"
-path="res://.godot/imported/UtilitySink.png-d7c52fa0f456932fe0d553c72f51f280.ctex"
+path="res://.godot/imported/UtilitySink.png-e10e6a3d13a411f90f745c2ee12ae129.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/utility_sink/UtilitySink.png"
-dest_files=["res://.godot/imported/UtilitySink.png-d7c52fa0f456932fe0d553c72f51f280.ctex"]
+dest_files=["res://.godot/imported/UtilitySink.png-e10e6a3d13a411f90f745c2ee12ae129.ctex"]
 
 [params]
 

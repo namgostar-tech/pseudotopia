@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cnhne5to6ew8b"
-path="res://.godot/imported/Floormat.png-14ee666030d762d14986b2538a0294fe.ctex"
+path="res://.godot/imported/Floormat.png-4f62ca262e8e01428e4fc519fe3a4bb8.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/cafe/floor_mat/Floormat.png"
-dest_files=["res://.godot/imported/Floormat.png-14ee666030d762d14986b2538a0294fe.ctex"]
+dest_files=["res://.godot/imported/Floormat.png-4f62ca262e8e01428e4fc519fe3a4bb8.ctex"]
 
 [params]
 

@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bqomt811hlvkn"
-path="res://.godot/imported/Building.obj-05b31cfc3b6a39affdae1c617d862f59.mesh"
+path="res://.godot/imported/Building.obj-9fc0a726a8a1e917f50bcfde7ef2b3da.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Building.obj-05b31cfc3b6a39affdae1c617d862f59.mesh"]
+files=["res://.godot/imported/Building.obj-9fc0a726a8a1e917f50bcfde7ef2b3da.mesh"]
 
 source_file="res://levels/apartment/outdoors/Building.obj"
-dest_files=["res://.godot/imported/Building.obj-05b31cfc3b6a39affdae1c617d862f59.mesh", "res://.godot/imported/Building.obj-05b31cfc3b6a39affdae1c617d862f59.mesh"]
+dest_files=["res://.godot/imported/Building.obj-9fc0a726a8a1e917f50bcfde7ef2b3da.mesh", "res://.godot/imported/Building.obj-9fc0a726a8a1e917f50bcfde7ef2b3da.mesh"]
 
 [params]
 

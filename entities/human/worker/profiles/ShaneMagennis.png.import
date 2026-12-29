@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://8afbbaxdqpjg"
-path="res://.godot/imported/ShaneMagennis.png-5148414aa7c74a643df32525fd9792ab.ctex"
+path="res://.godot/imported/ShaneMagennis.png-309faae941e5f6f6706ddcda8df5cf7d.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/human/worker/profiles/ShaneMagennis.png"
-dest_files=["res://.godot/imported/ShaneMagennis.png-5148414aa7c74a643df32525fd9792ab.ctex"]
+dest_files=["res://.godot/imported/ShaneMagennis.png-309faae941e5f6f6706ddcda8df5cf7d.ctex"]
 
 [params]
 

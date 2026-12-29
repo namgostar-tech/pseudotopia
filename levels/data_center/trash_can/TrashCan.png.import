@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bl1mjmld66hju"
-path="res://.godot/imported/TrashCan.png-65e0d89eca0dedba4ecaa9dbe9a1a6c9.ctex"
+path="res://.godot/imported/TrashCan.png-27ab176688a714710f0d1d0a8dc981ad.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/data_center/trash_can/TrashCan.png"
-dest_files=["res://.godot/imported/TrashCan.png-65e0d89eca0dedba4ecaa9dbe9a1a6c9.ctex"]
+dest_files=["res://.godot/imported/TrashCan.png-27ab176688a714710f0d1d0a8dc981ad.ctex"]
 
 [params]
 

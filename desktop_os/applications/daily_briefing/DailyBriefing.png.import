@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cx4lureexa05g"
-path="res://.godot/imported/DailyBriefing.png-5062a71d9d84c8e6cae286d330f5ff09.ctex"
+path="res://.godot/imported/DailyBriefing.png-db66a43834291910bc4a94240a15081f.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://desktop_os/applications/daily_briefing/DailyBriefing.png"
-dest_files=["res://.godot/imported/DailyBriefing.png-5062a71d9d84c8e6cae286d330f5ff09.ctex"]
+dest_files=["res://.godot/imported/DailyBriefing.png-db66a43834291910bc4a94240a15081f.ctex"]
 
 [params]
 

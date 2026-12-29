@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://ch7sexxs55pbk"
-path="res://.godot/imported/WoodenDoor.obj-ad42b73da19dc745bba235fea64fa912.mesh"
+path="res://.godot/imported/WoodenDoor.obj-19e2e4839d6497076e70ddc1a8c7d12d.mesh"
 
 [deps]
 
-files=["res://.godot/imported/WoodenDoor.obj-ad42b73da19dc745bba235fea64fa912.mesh"]
+files=["res://.godot/imported/WoodenDoor.obj-19e2e4839d6497076e70ddc1a8c7d12d.mesh"]
 
 source_file="res://levels/cafe/wooden_door/WoodenDoor.obj"
-dest_files=["res://.godot/imported/WoodenDoor.obj-ad42b73da19dc745bba235fea64fa912.mesh", "res://.godot/imported/WoodenDoor.obj-ad42b73da19dc745bba235fea64fa912.mesh"]
+dest_files=["res://.godot/imported/WoodenDoor.obj-19e2e4839d6497076e70ddc1a8c7d12d.mesh", "res://.godot/imported/WoodenDoor.obj-19e2e4839d6497076e70ddc1a8c7d12d.mesh"]
 
 [params]
 

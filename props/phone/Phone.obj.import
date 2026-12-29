@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dbpwlngerflw2"
-path="res://.godot/imported/Phone.obj-dc27f976586e8f04bf7c2e65d246a195.mesh"
+path="res://.godot/imported/Phone.obj-de68053c1e17fef5f3d9a2afd72a1508.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Phone.obj-dc27f976586e8f04bf7c2e65d246a195.mesh"]
+files=["res://.godot/imported/Phone.obj-de68053c1e17fef5f3d9a2afd72a1508.mesh"]
 
 source_file="res://props/phone/Phone.obj"
-dest_files=["res://.godot/imported/Phone.obj-dc27f976586e8f04bf7c2e65d246a195.mesh", "res://.godot/imported/Phone.obj-dc27f976586e8f04bf7c2e65d246a195.mesh"]
+dest_files=["res://.godot/imported/Phone.obj-de68053c1e17fef5f3d9a2afd72a1508.mesh", "res://.godot/imported/Phone.obj-de68053c1e17fef5f3d9a2afd72a1508.mesh"]
 
 [params]
 

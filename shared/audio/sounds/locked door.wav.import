@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bmhhu2ukvpjt4"
-path="res://.godot/imported/locked door.wav-27ce98d95462d73c89e2a2212ee5efc2.sample"
+path="res://.godot/imported/locked door.wav-4f22fe3d98d6bd8983d3965432ed907b.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/locked door.wav"
-dest_files=["res://.godot/imported/locked door.wav-27ce98d95462d73c89e2a2212ee5efc2.sample"]
+dest_files=["res://.godot/imported/locked door.wav-4f22fe3d98d6bd8983d3965432ed907b.sample"]
 
 [params]
 

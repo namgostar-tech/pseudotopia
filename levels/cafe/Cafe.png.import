@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://oc8odo187ijp"
-path="res://.godot/imported/Cafe.png-94ff0e005036cd67767f3199e5b69ca8.ctex"
+path="res://.godot/imported/Cafe.png-95afc01f6ef02319c90e649a16b53be8.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/cafe/Cafe.png"
-dest_files=["res://.godot/imported/Cafe.png-94ff0e005036cd67767f3199e5b69ca8.ctex"]
+dest_files=["res://.godot/imported/Cafe.png-95afc01f6ef02319c90e649a16b53be8.ctex"]
 
 [params]
 

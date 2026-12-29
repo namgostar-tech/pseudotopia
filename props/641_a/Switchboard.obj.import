@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dyocikkc6m6o4"
-path="res://.godot/imported/Switchboard.obj-630c9b70ad8ba594d8bc37c8b23bf789.mesh"
+path="res://.godot/imported/Switchboard.obj-d466bcf75a36a0a363fcf68408622b89.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Switchboard.obj-630c9b70ad8ba594d8bc37c8b23bf789.mesh"]
+files=["res://.godot/imported/Switchboard.obj-d466bcf75a36a0a363fcf68408622b89.mesh"]
 
 source_file="res://props/641_a/Switchboard.obj"
-dest_files=["res://.godot/imported/Switchboard.obj-630c9b70ad8ba594d8bc37c8b23bf789.mesh", "res://.godot/imported/Switchboard.obj-630c9b70ad8ba594d8bc37c8b23bf789.mesh"]
+dest_files=["res://.godot/imported/Switchboard.obj-d466bcf75a36a0a363fcf68408622b89.mesh", "res://.godot/imported/Switchboard.obj-d466bcf75a36a0a363fcf68408622b89.mesh"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dfsuktu143gjd"
-path="res://.godot/imported/InteriorDiffuse.png-230d49c75f59450c6c49633778060331.ctex"
+path="res://.godot/imported/InteriorDiffuse.png-9ef48ed147d1e66a3b8804d15ef2af2b.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/abdul/InteriorDiffuse.png"
-dest_files=["res://.godot/imported/InteriorDiffuse.png-230d49c75f59450c6c49633778060331.ctex"]
+dest_files=["res://.godot/imported/InteriorDiffuse.png-9ef48ed147d1e66a3b8804d15ef2af2b.ctex"]
 
 [params]
 

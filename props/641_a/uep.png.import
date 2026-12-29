@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://3yy75r7ber3e"
-path="res://.godot/imported/uep.png-31afee5942af8ff98124feb49297f1c9.ctex"
+path="res://.godot/imported/uep.png-9650cfd0eb12f2fd6c56202da8821358.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/641_a/uep.png"
-dest_files=["res://.godot/imported/uep.png-31afee5942af8ff98124feb49297f1c9.ctex"]
+dest_files=["res://.godot/imported/uep.png-9650cfd0eb12f2fd6c56202da8821358.ctex"]
 
 [params]
 

@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://vtqhwte8w7lw"
-path="res://.godot/imported/Body.obj-c5bf79bc200f975b08e122fbb6be54bc.mesh"
+path="res://.godot/imported/Body.obj-e0da920f5f8c08dca64d5a472e6e4370.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Body.obj-c5bf79bc200f975b08e122fbb6be54bc.mesh"]
+files=["res://.godot/imported/Body.obj-e0da920f5f8c08dca64d5a472e6e4370.mesh"]
 
 source_file="res://entities/sentinel/Body.obj"
-dest_files=["res://.godot/imported/Body.obj-c5bf79bc200f975b08e122fbb6be54bc.mesh", "res://.godot/imported/Body.obj-c5bf79bc200f975b08e122fbb6be54bc.mesh"]
+dest_files=["res://.godot/imported/Body.obj-e0da920f5f8c08dca64d5a472e6e4370.mesh", "res://.godot/imported/Body.obj-e0da920f5f8c08dca64d5a472e6e4370.mesh"]
 
 [params]
 

@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://cdlh8kyff8814"
-path="res://.godot/imported/HallwayCeiling.obj-89159680b6aece918da25c6aaf0e447b.mesh"
+path="res://.godot/imported/HallwayCeiling.obj-b7e8938c898e6239bc7c68a8a6c9a1d8.mesh"
 
 [deps]
 
-files=["res://.godot/imported/HallwayCeiling.obj-89159680b6aece918da25c6aaf0e447b.mesh"]
+files=["res://.godot/imported/HallwayCeiling.obj-b7e8938c898e6239bc7c68a8a6c9a1d8.mesh"]
 
 source_file="res://props/641_a/HallwayCeiling.obj"
-dest_files=["res://.godot/imported/HallwayCeiling.obj-89159680b6aece918da25c6aaf0e447b.mesh", "res://.godot/imported/HallwayCeiling.obj-89159680b6aece918da25c6aaf0e447b.mesh"]
+dest_files=["res://.godot/imported/HallwayCeiling.obj-b7e8938c898e6239bc7c68a8a6c9a1d8.mesh", "res://.godot/imported/HallwayCeiling.obj-b7e8938c898e6239bc7c68a8a6c9a1d8.mesh"]
 
 [params]
 

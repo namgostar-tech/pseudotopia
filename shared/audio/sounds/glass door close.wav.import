@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bh52w01a2ed0v"
-path="res://.godot/imported/glass door close.wav-7bb8f8ebaa679c94ae242a4843a7303d.sample"
+path="res://.godot/imported/glass door close.wav-87bc5dfdbd81561ea8cfb54360f6a834.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/glass door close.wav"
-dest_files=["res://.godot/imported/glass door close.wav-7bb8f8ebaa679c94ae242a4843a7303d.sample"]
+dest_files=["res://.godot/imported/glass door close.wav-87bc5dfdbd81561ea8cfb54360f6a834.sample"]
 
 [params]
 

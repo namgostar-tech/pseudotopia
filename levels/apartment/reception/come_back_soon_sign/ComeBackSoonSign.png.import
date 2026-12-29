@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cfhelmw83wmcp"
-path="res://.godot/imported/ComeBackSoonSign.png-c4d399e0215e4a2c49b5410b65dd3888.ctex"
+path="res://.godot/imported/ComeBackSoonSign.png-35b5ea6455cf6b795deee1a8ba4350cc.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/apartment/reception/come_back_soon_sign/ComeBackSoonSign.png"
-dest_files=["res://.godot/imported/ComeBackSoonSign.png-c4d399e0215e4a2c49b5410b65dd3888.ctex"]
+dest_files=["res://.godot/imported/ComeBackSoonSign.png-35b5ea6455cf6b795deee1a8ba4350cc.ctex"]
 
 [params]
 

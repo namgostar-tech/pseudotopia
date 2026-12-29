@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bdccc4s847k0p"
-path="res://.godot/imported/Curtain.obj-171d77b5964c852951bf31d2c6461203.mesh"
+path="res://.godot/imported/Curtain.obj-46e1560fcebe538699da66fc641821b5.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Curtain.obj-171d77b5964c852951bf31d2c6461203.mesh"]
+files=["res://.godot/imported/Curtain.obj-46e1560fcebe538699da66fc641821b5.mesh"]
 
 source_file="res://levels/apartment/bathtub/Curtain.obj"
-dest_files=["res://.godot/imported/Curtain.obj-171d77b5964c852951bf31d2c6461203.mesh", "res://.godot/imported/Curtain.obj-171d77b5964c852951bf31d2c6461203.mesh"]
+dest_files=["res://.godot/imported/Curtain.obj-46e1560fcebe538699da66fc641821b5.mesh", "res://.godot/imported/Curtain.obj-46e1560fcebe538699da66fc641821b5.mesh"]
 
 [params]
 

@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dwehswc0wh0lw"
-path="res://.godot/imported/Hallway.obj-abbdd1e0fce306d289ceeabdfa6155f6.mesh"
+path="res://.godot/imported/Hallway.obj-7f750c5b0114582d519076eb4955e018.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Hallway.obj-abbdd1e0fce306d289ceeabdfa6155f6.mesh"]
+files=["res://.godot/imported/Hallway.obj-7f750c5b0114582d519076eb4955e018.mesh"]
 
 source_file="res://props/641_a/Hallway.obj"
-dest_files=["res://.godot/imported/Hallway.obj-abbdd1e0fce306d289ceeabdfa6155f6.mesh", "res://.godot/imported/Hallway.obj-abbdd1e0fce306d289ceeabdfa6155f6.mesh"]
+dest_files=["res://.godot/imported/Hallway.obj-7f750c5b0114582d519076eb4955e018.mesh", "res://.godot/imported/Hallway.obj-7f750c5b0114582d519076eb4955e018.mesh"]
 
 [params]
 

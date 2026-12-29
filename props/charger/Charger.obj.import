@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://tb1g1n3tyt7x"
-path="res://.godot/imported/Charger.obj-aad938f9516dbc13cac6b84aeec50b8e.mesh"
+path="res://.godot/imported/Charger.obj-434279e64993bcdc58ab2c096ce38ccf.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Charger.obj-aad938f9516dbc13cac6b84aeec50b8e.mesh"]
+files=["res://.godot/imported/Charger.obj-434279e64993bcdc58ab2c096ce38ccf.mesh"]
 
 source_file="res://props/charger/Charger.obj"
-dest_files=["res://.godot/imported/Charger.obj-aad938f9516dbc13cac6b84aeec50b8e.mesh", "res://.godot/imported/Charger.obj-aad938f9516dbc13cac6b84aeec50b8e.mesh"]
+dest_files=["res://.godot/imported/Charger.obj-434279e64993bcdc58ab2c096ce38ccf.mesh", "res://.godot/imported/Charger.obj-434279e64993bcdc58ab2c096ce38ccf.mesh"]
 
 [params]
 

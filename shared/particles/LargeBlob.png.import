@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://i7unckjq45c"
-path="res://.godot/imported/LargeBlob.png-5241a681a41056eace4f249c297783cd.ctex"
+path="res://.godot/imported/LargeBlob.png-5a8d91dba0c6718fd9a133a2dca0527c.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://shared/particles/LargeBlob.png"
-dest_files=["res://.godot/imported/LargeBlob.png-5241a681a41056eace4f249c297783cd.ctex"]
+dest_files=["res://.godot/imported/LargeBlob.png-5a8d91dba0c6718fd9a133a2dca0527c.ctex"]
 
 [params]
 

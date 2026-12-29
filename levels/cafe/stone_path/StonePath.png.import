@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bweuie8yfq0kw"
-path="res://.godot/imported/StonePath.png-b99acbcad995bd822413c2ea1c7de897.ctex"
+path="res://.godot/imported/StonePath.png-51680aae7d71bc541d2c28f0a1fa3d05.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/cafe/stone_path/StonePath.png"
-dest_files=["res://.godot/imported/StonePath.png-b99acbcad995bd822413c2ea1c7de897.ctex"]
+dest_files=["res://.godot/imported/StonePath.png-51680aae7d71bc541d2c28f0a1fa3d05.ctex"]
 
 [params]
 

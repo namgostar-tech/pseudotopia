@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ddhys5uc3uak0"
-path="res://.godot/imported/Fridge.png-367f5e6882b1a8c86db039aa0dc66e05.ctex"
+path="res://.godot/imported/Fridge.png-959400fb830646068a79cbd12bc59138.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/apartment/fridge/Fridge.png"
-dest_files=["res://.godot/imported/Fridge.png-367f5e6882b1a8c86db039aa0dc66e05.ctex"]
+dest_files=["res://.godot/imported/Fridge.png-959400fb830646068a79cbd12bc59138.ctex"]
 
 [params]
 

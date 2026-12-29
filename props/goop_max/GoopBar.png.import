@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dldgjfhputamx"
-path="res://.godot/imported/GoopBar.png-d562c9741a7f13265a78948d7d987a9b.ctex"
+path="res://.godot/imported/GoopBar.png-f629496349b71e65a665e5198b3f0585.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/goop_max/GoopBar.png"
-dest_files=["res://.godot/imported/GoopBar.png-d562c9741a7f13265a78948d7d987a9b.ctex"]
+dest_files=["res://.godot/imported/GoopBar.png-f629496349b71e65a665e5198b3f0585.ctex"]
 
 [params]
 

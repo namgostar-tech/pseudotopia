@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c5uhajjn3x74n"
-path="res://.godot/imported/BikeRack.png-f5eb631c78c5b01bd77b5dc5e4a88c3a.ctex"
+path="res://.godot/imported/BikeRack.png-f0f404b502fdc1114770482bddaeaca4.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/apartment/outdoors/entrance/bike_rack/BikeRack.png"
-dest_files=["res://.godot/imported/BikeRack.png-f5eb631c78c5b01bd77b5dc5e4a88c3a.ctex"]
+dest_files=["res://.godot/imported/BikeRack.png-f0f404b502fdc1114770482bddaeaca4.ctex"]
 
 [params]
 

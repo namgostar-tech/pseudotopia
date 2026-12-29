@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dcvhlp5gs6qjw"
-path="res://.godot/imported/Gina.obj-0e1fc3a12dc00948e11d10f3b526c0de.mesh"
+path="res://.godot/imported/Gina.obj-00181e195ee602100c9a5a9fa70df6aa.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Gina.obj-0e1fc3a12dc00948e11d10f3b526c0de.mesh"]
+files=["res://.godot/imported/Gina.obj-00181e195ee602100c9a5a9fa70df6aa.mesh"]
 
 source_file="res://levels/cafe/gina/Gina.obj"
-dest_files=["res://.godot/imported/Gina.obj-0e1fc3a12dc00948e11d10f3b526c0de.mesh", "res://.godot/imported/Gina.obj-0e1fc3a12dc00948e11d10f3b526c0de.mesh"]
+dest_files=["res://.godot/imported/Gina.obj-00181e195ee602100c9a5a9fa70df6aa.mesh", "res://.godot/imported/Gina.obj-00181e195ee602100c9a5a9fa70df6aa.mesh"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bcrqwrid10a1t"
-path="res://.godot/imported/eyes.png-272a4f362ee0a3b88082c0187d24d50b.ctex"
+path="res://.godot/imported/eyes.png-6b6e1ca431eabbd166f22e3f0cc5e278.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/sentinel/eye/eyes.png"
-dest_files=["res://.godot/imported/eyes.png-272a4f362ee0a3b88082c0187d24d50b.ctex"]
+dest_files=["res://.godot/imported/eyes.png-6b6e1ca431eabbd166f22e3f0cc5e278.ctex"]
 
 [params]
 

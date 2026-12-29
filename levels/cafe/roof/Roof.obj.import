@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://k6vjoex03xc"
-path="res://.godot/imported/Roof.obj-d6fd364e2d19f9d5a8681ec6a2d6cd6b.mesh"
+path="res://.godot/imported/Roof.obj-4e6cd43f966ccd48c9c77a499b2c5c43.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Roof.obj-d6fd364e2d19f9d5a8681ec6a2d6cd6b.mesh"]
+files=["res://.godot/imported/Roof.obj-4e6cd43f966ccd48c9c77a499b2c5c43.mesh"]
 
 source_file="res://levels/cafe/roof/Roof.obj"
-dest_files=["res://.godot/imported/Roof.obj-d6fd364e2d19f9d5a8681ec6a2d6cd6b.mesh", "res://.godot/imported/Roof.obj-d6fd364e2d19f9d5a8681ec6a2d6cd6b.mesh"]
+dest_files=["res://.godot/imported/Roof.obj-4e6cd43f966ccd48c9c77a499b2c5c43.mesh", "res://.godot/imported/Roof.obj-4e6cd43f966ccd48c9c77a499b2c5c43.mesh"]
 
 [params]
 

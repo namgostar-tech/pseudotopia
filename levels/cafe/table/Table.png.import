@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bepphx8sahjva"
-path="res://.godot/imported/Table.png-f4d0cb7dd7e86cd9d7e07be2356a369c.ctex"
+path="res://.godot/imported/Table.png-9b14ed40da069e47bcb81597c3d3b94c.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/cafe/table/Table.png"
-dest_files=["res://.godot/imported/Table.png-f4d0cb7dd7e86cd9d7e07be2356a369c.ctex"]
+dest_files=["res://.godot/imported/Table.png-9b14ed40da069e47bcb81597c3d3b94c.ctex"]
 
 [params]
 

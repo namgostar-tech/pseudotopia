@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://3anruf4uur5k"
-path="res://.godot/imported/BlueChair.png-f44bfa6f85ea9f3a1e4321e9c5ca1af7.ctex"
+path="res://.godot/imported/BlueChair.png-107103d75d78cd1e930cf0dc2e94bd89.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/apartment/blue_chair/BlueChair.png"
-dest_files=["res://.godot/imported/BlueChair.png-f44bfa6f85ea9f3a1e4321e9c5ca1af7.ctex"]
+dest_files=["res://.godot/imported/BlueChair.png-107103d75d78cd1e930cf0dc2e94bd89.ctex"]
 
 [params]
 

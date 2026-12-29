@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dgqndo13rolfs"
-path="res://.godot/imported/Bottle.obj-a3b5d2c2ef56c0c4ddeb43c605a2ef30.mesh"
+path="res://.godot/imported/Bottle.obj-03fac39a2b14c93e0a2fdace689b4ead.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Bottle.obj-a3b5d2c2ef56c0c4ddeb43c605a2ef30.mesh"]
+files=["res://.godot/imported/Bottle.obj-03fac39a2b14c93e0a2fdace689b4ead.mesh"]
 
 source_file="res://levels/cafe/bottle/Bottle.obj"
-dest_files=["res://.godot/imported/Bottle.obj-a3b5d2c2ef56c0c4ddeb43c605a2ef30.mesh", "res://.godot/imported/Bottle.obj-a3b5d2c2ef56c0c4ddeb43c605a2ef30.mesh"]
+dest_files=["res://.godot/imported/Bottle.obj-03fac39a2b14c93e0a2fdace689b4ead.mesh", "res://.godot/imported/Bottle.obj-03fac39a2b14c93e0a2fdace689b4ead.mesh"]
 
 [params]
 

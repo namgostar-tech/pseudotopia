@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://ue64cio3us4l"
-path="res://.godot/imported/ReceptionSign.obj-df36c8209e8fee297b1d42a010217b68.mesh"
+path="res://.godot/imported/ReceptionSign.obj-55de4b9fd1bfc1e0548ffab0562e9b32.mesh"
 
 [deps]
 
-files=["res://.godot/imported/ReceptionSign.obj-df36c8209e8fee297b1d42a010217b68.mesh"]
+files=["res://.godot/imported/ReceptionSign.obj-55de4b9fd1bfc1e0548ffab0562e9b32.mesh"]
 
 source_file="res://levels/apartment/reception/reception_sign/ReceptionSign.obj"
-dest_files=["res://.godot/imported/ReceptionSign.obj-df36c8209e8fee297b1d42a010217b68.mesh", "res://.godot/imported/ReceptionSign.obj-df36c8209e8fee297b1d42a010217b68.mesh"]
+dest_files=["res://.godot/imported/ReceptionSign.obj-55de4b9fd1bfc1e0548ffab0562e9b32.mesh", "res://.godot/imported/ReceptionSign.obj-55de4b9fd1bfc1e0548ffab0562e9b32.mesh"]
 
 [params]
 

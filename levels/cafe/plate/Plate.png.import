@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://bl7wr0cgsloj7"
-path="res://.godot/imported/Plate.png-4e04e7f9a6833e3510abdd9b98824f14.ctex"
+path="res://.godot/imported/Plate.png-d9ab7e761ae71036ad068eb454753448.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/cafe/plate/Plate.png"
-dest_files=["res://.godot/imported/Plate.png-4e04e7f9a6833e3510abdd9b98824f14.ctex"]
+dest_files=["res://.godot/imported/Plate.png-d9ab7e761ae71036ad068eb454753448.ctex"]
 
 [params]
 

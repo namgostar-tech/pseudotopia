@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://4e7brxvdgxy1"
-path="res://.godot/imported/Wires.obj-55389d5a84d493694ed7572aa320e8fa.mesh"
+path="res://.godot/imported/Wires.obj-c691d7f24aeb7850a399060da4be43c2.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Wires.obj-55389d5a84d493694ed7572aa320e8fa.mesh"]
+files=["res://.godot/imported/Wires.obj-c691d7f24aeb7850a399060da4be43c2.mesh"]
 
 source_file="res://entities/sentinel/Wires.obj"
-dest_files=["res://.godot/imported/Wires.obj-55389d5a84d493694ed7572aa320e8fa.mesh", "res://.godot/imported/Wires.obj-55389d5a84d493694ed7572aa320e8fa.mesh"]
+dest_files=["res://.godot/imported/Wires.obj-c691d7f24aeb7850a399060da4be43c2.mesh", "res://.godot/imported/Wires.obj-c691d7f24aeb7850a399060da4be43c2.mesh"]
 
 [params]
 

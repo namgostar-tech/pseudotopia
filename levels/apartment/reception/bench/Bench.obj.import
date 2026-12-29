@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://dhfnrdvt0apjl"
-path="res://.godot/imported/Bench.obj-03d54297665a00a42a7356fa572148ae.mesh"
+path="res://.godot/imported/Bench.obj-bb83f8edf5118c027253e10cb6a7bd57.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Bench.obj-03d54297665a00a42a7356fa572148ae.mesh"]
+files=["res://.godot/imported/Bench.obj-bb83f8edf5118c027253e10cb6a7bd57.mesh"]
 
 source_file="res://levels/apartment/reception/bench/Bench.obj"
-dest_files=["res://.godot/imported/Bench.obj-03d54297665a00a42a7356fa572148ae.mesh", "res://.godot/imported/Bench.obj-03d54297665a00a42a7356fa572148ae.mesh"]
+dest_files=["res://.godot/imported/Bench.obj-bb83f8edf5118c027253e10cb6a7bd57.mesh", "res://.godot/imported/Bench.obj-bb83f8edf5118c027253e10cb6a7bd57.mesh"]
 
 [params]
 

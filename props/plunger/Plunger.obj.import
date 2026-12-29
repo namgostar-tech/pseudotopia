@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://bdmifmfov4ral"
-path="res://.godot/imported/Plunger.obj-f99ff131fa67fce74242fcc781e797af.mesh"
+path="res://.godot/imported/Plunger.obj-16c4ac1c26ab20ea75fb77a8ea063848.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Plunger.obj-f99ff131fa67fce74242fcc781e797af.mesh"]
+files=["res://.godot/imported/Plunger.obj-16c4ac1c26ab20ea75fb77a8ea063848.mesh"]
 
 source_file="res://props/plunger/Plunger.obj"
-dest_files=["res://.godot/imported/Plunger.obj-f99ff131fa67fce74242fcc781e797af.mesh", "res://.godot/imported/Plunger.obj-f99ff131fa67fce74242fcc781e797af.mesh"]
+dest_files=["res://.godot/imported/Plunger.obj-16c4ac1c26ab20ea75fb77a8ea063848.mesh", "res://.godot/imported/Plunger.obj-16c4ac1c26ab20ea75fb77a8ea063848.mesh"]
 
 [params]
 

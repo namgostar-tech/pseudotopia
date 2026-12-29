@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://psvmn16bvbvp"
-path="res://.godot/imported/credits.mp3-d581c0b618608b930c811624c58f2a74.mp3str"
+path="res://.godot/imported/credits.mp3-14768cdaaf40c3c143f3e12fbc0779c4.mp3str"
 
 [deps]
 
 source_file="res://shared/audio/music/credits.mp3"
-dest_files=["res://.godot/imported/credits.mp3-d581c0b618608b930c811624c58f2a74.mp3str"]
+dest_files=["res://.godot/imported/credits.mp3-14768cdaaf40c3c143f3e12fbc0779c4.mp3str"]
 
 [params]
 

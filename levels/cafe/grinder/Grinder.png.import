@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dl7st6pxnv6wx"
-path="res://.godot/imported/Grinder.png-5c2e14c8d970879c367ba0ee199b9c72.ctex"
+path="res://.godot/imported/Grinder.png-d037c04f5d1b5cdf31c047f9dc206af4.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/cafe/grinder/Grinder.png"
-dest_files=["res://.godot/imported/Grinder.png-5c2e14c8d970879c367ba0ee199b9c72.ctex"]
+dest_files=["res://.godot/imported/Grinder.png-d037c04f5d1b5cdf31c047f9dc206af4.ctex"]
 
 [params]
 

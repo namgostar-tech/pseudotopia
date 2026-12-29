@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://ogyqg76aslav"
-path="res://.godot/imported/animals.jpg-28a96833424cb32ec33442d22affacbf.ctex"
+path="res://.godot/imported/animals.jpg-90d228d3126511bcb5efe377fefc309a.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://phone_os/apps/sloppr/categories/animals.jpg"
-dest_files=["res://.godot/imported/animals.jpg-28a96833424cb32ec33442d22affacbf.ctex"]
+dest_files=["res://.godot/imported/animals.jpg-90d228d3126511bcb5efe377fefc309a.ctex"]
 
 [params]
 

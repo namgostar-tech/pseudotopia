@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://qfo0ycq2hw5w"
-path="res://.godot/imported/Glass.obj-5efaf4c3a4fee786f0c63481f880e0a3.mesh"
+path="res://.godot/imported/Glass.obj-01419ed2b341fcefb23559e3634e5dfd.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Glass.obj-5efaf4c3a4fee786f0c63481f880e0a3.mesh"]
+files=["res://.godot/imported/Glass.obj-01419ed2b341fcefb23559e3634e5dfd.mesh"]
 
 source_file="res://levels/data_center/glass_barrier/Glass.obj"
-dest_files=["res://.godot/imported/Glass.obj-5efaf4c3a4fee786f0c63481f880e0a3.mesh", "res://.godot/imported/Glass.obj-5efaf4c3a4fee786f0c63481f880e0a3.mesh"]
+dest_files=["res://.godot/imported/Glass.obj-01419ed2b341fcefb23559e3634e5dfd.mesh", "res://.godot/imported/Glass.obj-01419ed2b341fcefb23559e3634e5dfd.mesh"]
 
 [params]
 

@@ -3,12 +3,12 @@
 importer="mp3"
 type="AudioStreamMP3"
 uid="uid://dw7mcwbeagaa0"
-path="res://.godot/imported/outside ambience.mp3-430b4c82b5fa06a1c2ee69c15cedf151.mp3str"
+path="res://.godot/imported/outside ambience.mp3-f61deaba836733df285307cad1e221aa.mp3str"
 
 [deps]
 
 source_file="res://shared/audio/sounds/outside ambience.mp3"
-dest_files=["res://.godot/imported/outside ambience.mp3-430b4c82b5fa06a1c2ee69c15cedf151.mp3str"]
+dest_files=["res://.godot/imported/outside ambience.mp3-f61deaba836733df285307cad1e221aa.mp3str"]
 
 [params]
 

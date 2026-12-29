@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://sww0e8o51trm"
-path="res://.godot/imported/Outside.obj-ef75a2e9f677887860fcefbe0ba7c484.mesh"
+path="res://.godot/imported/Outside.obj-22bb6101e13aa126841818c134f7ef24.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Outside.obj-ef75a2e9f677887860fcefbe0ba7c484.mesh"]
+files=["res://.godot/imported/Outside.obj-22bb6101e13aa126841818c134f7ef24.mesh"]
 
 source_file="res://levels/data_center/outside/Outside.obj"
-dest_files=["res://.godot/imported/Outside.obj-ef75a2e9f677887860fcefbe0ba7c484.mesh", "res://.godot/imported/Outside.obj-ef75a2e9f677887860fcefbe0ba7c484.mesh"]
+dest_files=["res://.godot/imported/Outside.obj-22bb6101e13aa126841818c134f7ef24.mesh", "res://.godot/imported/Outside.obj-22bb6101e13aa126841818c134f7ef24.mesh"]
 
 [params]
 

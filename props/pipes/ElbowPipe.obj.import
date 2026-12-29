@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://c0xqx06txgtc4"
-path="res://.godot/imported/ElbowPipe.obj-5a22832db975e9ab7692539159b23484.mesh"
+path="res://.godot/imported/ElbowPipe.obj-ff993ac9b46942de8e735c5ed6f47678.mesh"
 
 [deps]
 
-files=["res://.godot/imported/ElbowPipe.obj-5a22832db975e9ab7692539159b23484.mesh"]
+files=["res://.godot/imported/ElbowPipe.obj-ff993ac9b46942de8e735c5ed6f47678.mesh"]
 
 source_file="res://props/pipes/ElbowPipe.obj"
-dest_files=["res://.godot/imported/ElbowPipe.obj-5a22832db975e9ab7692539159b23484.mesh", "res://.godot/imported/ElbowPipe.obj-5a22832db975e9ab7692539159b23484.mesh"]
+dest_files=["res://.godot/imported/ElbowPipe.obj-ff993ac9b46942de8e735c5ed6f47678.mesh", "res://.godot/imported/ElbowPipe.obj-ff993ac9b46942de8e735c5ed6f47678.mesh"]
 
 [params]
 

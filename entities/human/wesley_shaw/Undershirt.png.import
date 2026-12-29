@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://72hea1ehrt8r"
-path="res://.godot/imported/Undershirt.png-2a782b751bcedae71a3e5093a911ed46.ctex"
+path="res://.godot/imported/Undershirt.png-5345ccca85bff462e3e933751435c64c.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/human/wesley_shaw/Undershirt.png"
-dest_files=["res://.godot/imported/Undershirt.png-2a782b751bcedae71a3e5093a911ed46.ctex"]
+dest_files=["res://.godot/imported/Undershirt.png-5345ccca85bff462e3e933751435c64c.ctex"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cj23t3hhfvm7r"
-path="res://.godot/imported/ParkingLot.png-1c056139d2be01793317b30fc17131f8.ctex"
+path="res://.godot/imported/ParkingLot.png-97649426695360dbe493956faa860758.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/apartment/outdoors/parking_lot/ParkingLot.png"
-dest_files=["res://.godot/imported/ParkingLot.png-1c056139d2be01793317b30fc17131f8.ctex"]
+dest_files=["res://.godot/imported/ParkingLot.png-97649426695360dbe493956faa860758.ctex"]
 
 [params]
 

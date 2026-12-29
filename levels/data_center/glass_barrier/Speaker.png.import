@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqd2hxrerflad"
-path="res://.godot/imported/Speaker.png-b571f2e52fdb8a993a35e722ab25f7fa.ctex"
+path="res://.godot/imported/Speaker.png-b79d3edd2fcd5ab568acc7d322b850d3.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/data_center/glass_barrier/Speaker.png"
-dest_files=["res://.godot/imported/Speaker.png-b571f2e52fdb8a993a35e722ab25f7fa.ctex"]
+dest_files=["res://.godot/imported/Speaker.png-b79d3edd2fcd5ab568acc7d322b850d3.ctex"]
 
 [params]
 

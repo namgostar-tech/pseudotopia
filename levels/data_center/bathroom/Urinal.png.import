@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://c2xbfprbrx6fi"
-path="res://.godot/imported/Urinal.png-57533cecc0ddcf848ff2996206d51f7d.ctex"
+path="res://.godot/imported/Urinal.png-267673512dc47b6a804e22ef5c5f29d9.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/data_center/bathroom/Urinal.png"
-dest_files=["res://.godot/imported/Urinal.png-57533cecc0ddcf848ff2996206d51f7d.ctex"]
+dest_files=["res://.godot/imported/Urinal.png-267673512dc47b6a804e22ef5c5f29d9.ctex"]
 
 [params]
 

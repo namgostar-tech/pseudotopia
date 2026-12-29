@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cga3672vqwtt3"
-path="res://.godot/imported/HallwayWindowEndcap.png-5936d6f79c370aad1440ed1e92da2480.ctex"
+path="res://.godot/imported/HallwayWindowEndcap.png-57122a4bc58bdf3df6a95c1e5d2e392b.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/apartment/HallwayWindowEndcap.png"
-dest_files=["res://.godot/imported/HallwayWindowEndcap.png-5936d6f79c370aad1440ed1e92da2480.ctex"]
+dest_files=["res://.godot/imported/HallwayWindowEndcap.png-57122a4bc58bdf3df6a95c1e5d2e392b.ctex"]
 
 [params]
 

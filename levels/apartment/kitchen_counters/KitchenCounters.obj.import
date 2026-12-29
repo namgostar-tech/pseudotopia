@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://duyrdgcm6xspv"
-path="res://.godot/imported/KitchenCounters.obj-48d7018c08b606e2d5db463ba3bb5acb.mesh"
+path="res://.godot/imported/KitchenCounters.obj-f8353f84b3c5e7a1d40c671dc145f4b1.mesh"
 
 [deps]
 
-files=["res://.godot/imported/KitchenCounters.obj-48d7018c08b606e2d5db463ba3bb5acb.mesh"]
+files=["res://.godot/imported/KitchenCounters.obj-f8353f84b3c5e7a1d40c671dc145f4b1.mesh"]
 
 source_file="res://levels/apartment/kitchen_counters/KitchenCounters.obj"
-dest_files=["res://.godot/imported/KitchenCounters.obj-48d7018c08b606e2d5db463ba3bb5acb.mesh", "res://.godot/imported/KitchenCounters.obj-48d7018c08b606e2d5db463ba3bb5acb.mesh"]
+dest_files=["res://.godot/imported/KitchenCounters.obj-f8353f84b3c5e7a1d40c671dc145f4b1.mesh", "res://.godot/imported/KitchenCounters.obj-f8353f84b3c5e7a1d40c671dc145f4b1.mesh"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cok6o7rp2y5os"
-path="res://.godot/imported/OctagonWindow.png-5e564259cf3c3fb9788822aaa2e93210.ctex"
+path="res://.godot/imported/OctagonWindow.png-3c2ceb697968f6867b2e4cb88e17f140.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/cafe/window/OctagonWindow.png"
-dest_files=["res://.godot/imported/OctagonWindow.png-5e564259cf3c3fb9788822aaa2e93210.ctex"]
+dest_files=["res://.godot/imported/OctagonWindow.png-3c2ceb697968f6867b2e4cb88e17f140.ctex"]
 
 [params]
 

@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://b5reo1jyrakdk"
-path="res://.godot/imported/Lamp.obj-2177eba7b1fc432c4958b133342b6092.mesh"
+path="res://.godot/imported/Lamp.obj-2eb12b857777709ad1f7f83e944766d7.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Lamp.obj-2177eba7b1fc432c4958b133342b6092.mesh"]
+files=["res://.godot/imported/Lamp.obj-2eb12b857777709ad1f7f83e944766d7.mesh"]
 
 source_file="res://props/lamp/Lamp.obj"
-dest_files=["res://.godot/imported/Lamp.obj-2177eba7b1fc432c4958b133342b6092.mesh", "res://.godot/imported/Lamp.obj-2177eba7b1fc432c4958b133342b6092.mesh"]
+dest_files=["res://.godot/imported/Lamp.obj-2eb12b857777709ad1f7f83e944766d7.mesh", "res://.godot/imported/Lamp.obj-2eb12b857777709ad1f7f83e944766d7.mesh"]
 
 [params]
 

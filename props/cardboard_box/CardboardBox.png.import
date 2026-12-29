@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dq0jvmjh1uvvc"
-path="res://.godot/imported/CardboardBox.png-511d4036b7daa648bdbc4033ffffba81.ctex"
+path="res://.godot/imported/CardboardBox.png-852333a32dea20ebd98198740cb5dd3c.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/cardboard_box/CardboardBox.png"
-dest_files=["res://.godot/imported/CardboardBox.png-511d4036b7daa648bdbc4033ffffba81.ctex"]
+dest_files=["res://.godot/imported/CardboardBox.png-852333a32dea20ebd98198740cb5dd3c.ctex"]
 
 [params]
 

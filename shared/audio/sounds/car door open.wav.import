@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://c6qaqpijeuruy"
-path="res://.godot/imported/car door open.wav-36a6e8a827d2edcea7752907d8c391bb.sample"
+path="res://.godot/imported/car door open.wav-c35e9cfde83a3411e1efaf6d7b9bd934.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/car door open.wav"
-dest_files=["res://.godot/imported/car door open.wav-36a6e8a827d2edcea7752907d8c391bb.sample"]
+dest_files=["res://.godot/imported/car door open.wav-c35e9cfde83a3411e1efaf6d7b9bd934.sample"]
 
 [params]
 

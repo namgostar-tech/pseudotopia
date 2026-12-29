@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://chteedtdeiev7"
-path="res://.godot/imported/max.png-111e2dd01fed0745f64676d7e48d0fb2.ctex"
+path="res://.godot/imported/max.png-b4d29ec234be198b27e30c1a8b226c12.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/advertisements/better/max.png"
-dest_files=["res://.godot/imported/max.png-111e2dd01fed0745f64676d7e48d0fb2.ctex"]
+dest_files=["res://.godot/imported/max.png-b4d29ec234be198b27e30c1a8b226c12.ctex"]
 
 [params]
 

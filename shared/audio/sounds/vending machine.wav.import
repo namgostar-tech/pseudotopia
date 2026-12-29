@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://c1dwuad81kyed"
-path="res://.godot/imported/vending machine.wav-93b388e1c9cfee5c74d3ac30e252be02.sample"
+path="res://.godot/imported/vending machine.wav-3060c47a02ad27e1762637b392c66a89.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/vending machine.wav"
-dest_files=["res://.godot/imported/vending machine.wav-93b388e1c9cfee5c74d3ac30e252be02.sample"]
+dest_files=["res://.godot/imported/vending machine.wav-3060c47a02ad27e1762637b392c66a89.sample"]
 
 [params]
 

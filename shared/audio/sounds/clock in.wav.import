@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bswxhashjo3mu"
-path="res://.godot/imported/clock in.wav-bfb0e2264d70fcc2c2af63a4ff1d1da9.sample"
+path="res://.godot/imported/clock in.wav-5fbd26c2d33f088b496916a6ded1a85a.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/clock in.wav"
-dest_files=["res://.godot/imported/clock in.wav-bfb0e2264d70fcc2c2af63a4ff1d1da9.sample"]
+dest_files=["res://.godot/imported/clock in.wav-5fbd26c2d33f088b496916a6ded1a85a.sample"]
 
 [params]
 

@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://7kk4ht4rvs8p"
-path="res://.godot/imported/UtilityShelf.obj-f1772e3dca1a8cb35cf48eb46cbfa8e5.mesh"
+path="res://.godot/imported/UtilityShelf.obj-d9c2a07371997fd5c29d3f1dadba8fb7.mesh"
 
 [deps]
 
-files=["res://.godot/imported/UtilityShelf.obj-f1772e3dca1a8cb35cf48eb46cbfa8e5.mesh"]
+files=["res://.godot/imported/UtilityShelf.obj-d9c2a07371997fd5c29d3f1dadba8fb7.mesh"]
 
 source_file="res://props/utility_shelf/UtilityShelf.obj"
-dest_files=["res://.godot/imported/UtilityShelf.obj-f1772e3dca1a8cb35cf48eb46cbfa8e5.mesh", "res://.godot/imported/UtilityShelf.obj-f1772e3dca1a8cb35cf48eb46cbfa8e5.mesh"]
+dest_files=["res://.godot/imported/UtilityShelf.obj-d9c2a07371997fd5c29d3f1dadba8fb7.mesh", "res://.godot/imported/UtilityShelf.obj-d9c2a07371997fd5c29d3f1dadba8fb7.mesh"]
 
 [params]
 

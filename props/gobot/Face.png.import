@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://be0g67685qph5"
-path="res://.godot/imported/Face.png-3e2a3d8f59fc1cd3ac97d3a7d2fad3e1.ctex"
+path="res://.godot/imported/Face.png-7fb7b823b7a115317e490903770941c3.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://props/gobot/Face.png"
-dest_files=["res://.godot/imported/Face.png-3e2a3d8f59fc1cd3ac97d3a7d2fad3e1.ctex"]
+dest_files=["res://.godot/imported/Face.png-7fb7b823b7a115317e490903770941c3.ctex"]
 
 [params]
 

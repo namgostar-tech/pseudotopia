@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://bht8q7o46nob6"
-path="res://.godot/imported/getting out of bed.wav-e2fa702852147a743eab825f7466e7a5.sample"
+path="res://.godot/imported/getting out of bed.wav-ba00e1831434d3f11060bff184481319.sample"
 
 [deps]
 
 source_file="res://levels/apartment/foldout/getting out of bed.wav"
-dest_files=["res://.godot/imported/getting out of bed.wav-e2fa702852147a743eab825f7466e7a5.sample"]
+dest_files=["res://.godot/imported/getting out of bed.wav-ba00e1831434d3f11060bff184481319.sample"]
 
 [params]
 

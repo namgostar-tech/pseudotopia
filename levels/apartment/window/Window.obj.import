@@ -4,14 +4,14 @@ importer="wavefront_obj"
 importer_version=1
 type="Mesh"
 uid="uid://cdcjrfax2ni7n"
-path="res://.godot/imported/Window.obj-e168ef76603092362e27027866fcd863.mesh"
+path="res://.godot/imported/Window.obj-567b2e7103ae3cc7334e6cc5314aaabe.mesh"
 
 [deps]
 
-files=["res://.godot/imported/Window.obj-e168ef76603092362e27027866fcd863.mesh"]
+files=["res://.godot/imported/Window.obj-567b2e7103ae3cc7334e6cc5314aaabe.mesh"]
 
 source_file="res://levels/apartment/window/Window.obj"
-dest_files=["res://.godot/imported/Window.obj-e168ef76603092362e27027866fcd863.mesh", "res://.godot/imported/Window.obj-e168ef76603092362e27027866fcd863.mesh"]
+dest_files=["res://.godot/imported/Window.obj-567b2e7103ae3cc7334e6cc5314aaabe.mesh", "res://.godot/imported/Window.obj-567b2e7103ae3cc7334e6cc5314aaabe.mesh"]
 
 [params]
 

@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://but757laqhrbm"
-path="res://.godot/imported/Mirror.png-8487ad4c22ff79889f9f4f894e4de3ed.ctex"
+path="res://.godot/imported/Mirror.png-ed4bf5e465a6a36301f8a2aaee79ceee.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://levels/apartment/mirror/Mirror.png"
-dest_files=["res://.godot/imported/Mirror.png-8487ad4c22ff79889f9f4f894e4de3ed.ctex"]
+dest_files=["res://.godot/imported/Mirror.png-ed4bf5e465a6a36301f8a2aaee79ceee.ctex"]
 
 [params]
 

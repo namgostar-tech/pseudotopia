@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://cgcerflq2i2bd"
-path="res://.godot/imported/0007.png-0f58df7559a3ad9f5a133aa596ee776b.ctex"
+path="res://.godot/imported/0007.png-1906a3a773272cda73fdcb00310a0d8c.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/sentinel/hands/0007.png"
-dest_files=["res://.godot/imported/0007.png-0f58df7559a3ad9f5a133aa596ee776b.ctex"]
+dest_files=["res://.godot/imported/0007.png-1906a3a773272cda73fdcb00310a0d8c.ctex"]
 
 [params]
 

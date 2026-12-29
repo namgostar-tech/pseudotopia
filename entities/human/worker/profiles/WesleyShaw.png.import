@@ -3,7 +3,7 @@
 importer="texture"
 type="CompressedTexture2D"
 uid="uid://dqubx2hthygw7"
-path="res://.godot/imported/WesleyShaw.png-06d19d9be3daab6b93a0fc2f86828e49.ctex"
+path="res://.godot/imported/WesleyShaw.png-ee3308239f19a61c406fc350b304af79.ctex"
 metadata={
 "vram_texture": false
 }
@@ -11,7 +11,7 @@ metadata={
 [deps]
 
 source_file="res://entities/human/worker/profiles/WesleyShaw.png"
-dest_files=["res://.godot/imported/WesleyShaw.png-06d19d9be3daab6b93a0fc2f86828e49.ctex"]
+dest_files=["res://.godot/imported/WesleyShaw.png-ee3308239f19a61c406fc350b304af79.ctex"]
 
 [params]
 

@@ -3,12 +3,12 @@
 importer="wav"
 type="AudioStreamWAV"
 uid="uid://k86qqdccgvc"
-path="res://.godot/imported/stock market chaching.wav-9b4556abe0e7e0a25e651e72ef534056.sample"
+path="res://.godot/imported/stock market chaching.wav-0992c951d61a71c9669664be9b176d61.sample"
 
 [deps]
 
 source_file="res://shared/audio/sounds/stock market chaching.wav"
-dest_files=["res://.godot/imported/stock market chaching.wav-9b4556abe0e7e0a25e651e72ef534056.sample"]
+dest_files=["res://.godot/imported/stock market chaching.wav-0992c951d61a71c9669664be9b176d61.sample"]
 
 [params]
 
