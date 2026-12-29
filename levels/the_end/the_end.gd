@@ -18,4 +18,4 @@ func _physics_process(delta: float) -> void:
 		main_menu.show()
 
 func _on_main_menu_pressed() -> void:
-	get_tree().change_scene_to_file("res://menus/main_menu.tscn")
+	get_tree().change_scene_to_file(LevelRegistry.MAIN_MENU)

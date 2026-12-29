@@ -67,10 +67,9 @@ func toggle_door() -> void:
 		if door_close:
 			door_close.play()
 	else:
-		var cur = get_tree().current_scene
 		var p_pos := Vector3.ZERO
-		if cur and "player" in cur and cur.player:
-			p_pos = cur.player.global_position
+		if Global.level and is_instance_valid(Global.level) and Global.level.player:
+			p_pos = Global.level.player.global_position
 		var facing: bool = global_basis.x.dot(p_pos - global_position) >= 0.0
 		if facing and opens_away:
 			target_rot = start_rot + (90.0 * (-1.0 + (2.0 * float(opens_opposite))))

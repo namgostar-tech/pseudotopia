@@ -15,6 +15,9 @@ var carry_over_data: Dictionary = {}
 ## Debug overlay reference (assigned by DebugOverlay in Player/debug.gd)
 var debug: Node = null
 
+## Active GameScene level, or null in menus / date_time / TheEnd.
+var level: GameScene = null
+
 ## Calendar days enum
 enum DAYS { MONDAY, TUESDAY, WEDNESDAY, THURSDAY, FRIDAY, SATURDAY, SUNDAY }
 
@@ -98,13 +101,9 @@ func save_global() -> void:
 	var file := FileAccess.open(UserDataPaths.resolve(global_save_path), FileAccess.WRITE)
 	if not file:
 		return
-	var current_scene_path := "res://levels/apartment/apartment.tscn"
-	if is_inside_tree():
-		var tree := get_tree()
-		if tree and tree.current_scene:
-			var current_scene = tree.current_scene
-			if current_scene.has_method("save_data"):
-				current_scene_path = current_scene.scene_file_path
+	var current_scene_path := LevelRegistry.APARTMENT
+	if level and is_instance_valid(level) and not level.scene_file_path.is_empty():
+		current_scene_path = level.scene_file_path
 	var global_dict_to_save := {
 		"current_scene": current_scene_path,
 		"day": day,
@@ -116,9 +115,9 @@ func save_global() -> void:
 ## Old level scene paths stored in pre-reorganize global saves.
 ## Keys omit the res:// prefix; translate_saved_res_path strips that prefix before lookup.
 const OLD_LEVEL_SCENE_PATHS := {
-	"Scenes/Apartment/Apartment.tscn": "res://levels/apartment/apartment.tscn",
-	"Scenes/Cafe/Cafe.tscn": "res://levels/cafe/cafe.tscn",
-	"Scenes/DataCenter/DataCenter.tscn": "res://levels/data_center/data_center.tscn",
+	"Scenes/Apartment/Apartment.tscn": LevelRegistry.APARTMENT,
+	"Scenes/Cafe/Cafe.tscn": LevelRegistry.CAFE,
+	"Scenes/DataCenter/DataCenter.tscn": LevelRegistry.DATA_CENTER,
 }
 
 ## Maps a saved res:// path from the old layout to the current layout.
@@ -159,26 +158,24 @@ func load_global() -> Variant:
 
 ## Handles cinematic player transition to a new scene with inventory stowage and state persistence.
 func change_to_scene(to_scene: String, show_date_time: bool = false) -> void:
-	var current = get_tree().current_scene
-	if current and "player" in current and current.player:
-		current.player.close_eyes()
+	if level and is_instance_valid(level) and level.player:
+		level.player.close_eyes()
 	await get_tree().create_timer(1.0).timeout
 	close_out_inventory()
 	await get_tree().create_timer(0.2).timeout
-	if get_tree().current_scene and get_tree().current_scene.has_method("save_data"):
-		get_tree().current_scene.save_data()
+	if level and is_instance_valid(level):
+		level.save_data()
 	if show_date_time:
-		get_tree().change_scene_to_file("res://menus/date_time.tscn")
+		get_tree().change_scene_to_file(LevelRegistry.DATE_TIME)
 	else:
 		get_tree().change_scene_to_file(to_scene)
 
 ## Stows held items into inventory prior to level unload to prevent orphan nodes.
 func close_out_inventory() -> void:
-	var current = get_tree().current_scene
-	if not (current and "player" in current and current.player):
+	if not (level and is_instance_valid(level) and level.player):
 		return
-	var player = current.player
-	if not (player and "HAND" in player and player.HAND and "INVENTORY_INTERFACE" in player and player.INVENTORY_INTERFACE):
+	var player := level.player
+	if not (player.HAND and player.INVENTORY_INTERFACE):
 		return
 	match player.HAND.get_child_count():
 		1:

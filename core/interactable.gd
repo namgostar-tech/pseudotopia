@@ -20,11 +20,9 @@ var current_scene: GameScene
 signal interacted
 
 func _ready() -> void:
-	var cur = get_tree().current_scene
-	if cur is GameScene:
-		current_scene = cur
-	if cur and "player" in cur:
-		PLAYER = cur.player
+	if Global.level and is_instance_valid(Global.level):
+		current_scene = Global.level
+		PLAYER = Global.level.player
 
 ## Triggers the interaction behavior. Override in child classes or connect to signal.
 func interact() -> void:

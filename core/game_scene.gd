@@ -57,9 +57,15 @@ var _ambient_bus_idx : int = -1
 var _anxiety_bus_idx : int = -1
 
 func _enter_tree() -> void:
+	Global.level = self
 	save_path = UserDataPaths.resolve(save_path)
 	load_path_day = UserDataPaths.resolve(load_path_day)
 	load_path_night = UserDataPaths.resolve(load_path_night)
+
+
+func _exit_tree() -> void:
+	if Global.level == self:
+		Global.level = null
 
 
 func _ready() -> void:
@@ -164,7 +170,7 @@ func save_data(dict_arg : Dictionary = {}) -> void:
 	for key in dict_arg.keys():
 		save_dictionary[key] = dict_arg[key]
 	Global.carry_over_data = {
-		"game_time" : get_tree().current_scene.game_time,
+		"game_time" : game_time,
 		"player_inventory" : player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.save_inv_array(),
 		"player_balance" : player.balance,
 		"player_stock_balances" : player.stock_balances,

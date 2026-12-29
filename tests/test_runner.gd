@@ -12,7 +12,7 @@ var global_inst: Node
 var task_manager_inst: Node
 var settings_manager_inst: Node
 
-func _init() -> void:
+func _initialize() -> void:
 	print("==================================================")
 	print("  Pseudotopia Automated Headless Test Suite")
 	print("==================================================")
@@ -23,31 +23,26 @@ func _init() -> void:
 		return
 	print("Isolated user data root: %s" % UserDataPaths.TEST_ROOT)
 	print("Real user data dir: %s" % OS.get_user_data_dir())
-	
-	var global_res = load("res://autoload/global.gd")
-	var task_mgr_res = load("res://autoload/task_manager.gd")
-	var settings_mgr_res = load("res://autoload/settings_manager.gd")
-	
-	global_inst = global_res.new()
-	task_manager_inst = task_mgr_res.new()
-	settings_manager_inst = settings_mgr_res.new()
-	# The runner instantiates these nodes itself; remap before any disk I/O in
-	# case _enter_tree has not run yet during SceneTree._init().
+
+	global_inst = root.get_node_or_null("Global")
+	task_manager_inst = root.get_node_or_null("TaskManager")
+	settings_manager_inst = root.get_node_or_null("SettingsManager")
+	if global_inst == null or task_manager_inst == null or settings_manager_inst == null:
+		printerr("TEST SUITE ABORTED: expected autoloads not mounted.")
+		quit(1)
+		return
+	# Ensure sandboxed paths even if an autoload initialized earlier.
 	global_inst.video_settings_path = UserDataPaths.resolve(global_inst.video_settings_path)
 	global_inst.game_settings_path = UserDataPaths.resolve(global_inst.game_settings_path)
 	global_inst.global_save_path = UserDataPaths.resolve(global_inst.global_save_path)
 	settings_manager_inst.video_settings_path = UserDataPaths.resolve(settings_manager_inst.video_settings_path)
-	
-	root.add_child(global_inst)
-	root.add_child(task_manager_inst)
-	root.add_child(settings_manager_inst)
-	
+
 	run_all_tests()
-	
+
 	print("--------------------------------------------------")
 	print("Results: %d total, %d passed, %d failed" % [total_tests, passed_tests, failed_tests])
 	print("==================================================")
-	
+
 	if failed_tests > 0:
 		print("TEST SUITE FAILED!")
 		quit(1)

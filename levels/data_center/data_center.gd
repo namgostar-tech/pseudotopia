@@ -449,4 +449,4 @@ func shuffle_no_adjacent_duplicates(input_array: Array) -> Array:
 
 func end_game():
 	await get_tree().create_timer(3).timeout
-	get_tree().change_scene_to_file("res://levels/the_end/the_end.tscn")
+	get_tree().change_scene_to_file(LevelRegistry.THE_END)

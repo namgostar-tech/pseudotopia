@@ -14,32 +14,32 @@ func _process(delta):
 	else:
 		destinations.hide()
 		disclaimer.show()
-	if visible and TaskManager.can_travel():
+	if visible and TaskManager.can_travel() and Global.level and is_instance_valid(Global.level):
 		if Global.night:
-			match get_tree().current_scene.scene_file_path:
-				"res://levels/apartment/apartment.tscn":
+			match Global.level.scene_file_path:
+				LevelRegistry.APARTMENT:
 					utopi_apartments.disabled = true
 					utopi_data_center.disabled = true
 					cafe_sairas.disabled = true
-				"res://levels/data_center/data_center.tscn":
+				LevelRegistry.DATA_CENTER:
 					utopi_apartments.disabled = true
 					utopi_data_center.disabled = true
 					cafe_sairas.disabled = false
-				"res://levels/cafe/cafe.tscn":
+				LevelRegistry.CAFE:
 					utopi_apartments.disabled = false
 					utopi_data_center.disabled = true
 					cafe_sairas.disabled = true
 		else:
-			match get_tree().current_scene.scene_file_path:
-				"res://levels/apartment/apartment.tscn":
+			match Global.level.scene_file_path:
+				LevelRegistry.APARTMENT:
 					utopi_apartments.disabled = true
 					utopi_data_center.disabled = true
 					cafe_sairas.disabled = false
-				"res://levels/data_center/data_center.tscn":
+				LevelRegistry.DATA_CENTER:
 					utopi_apartments.disabled = true
 					utopi_data_center.disabled = true
 					cafe_sairas.disabled = true
-				"res://levels/cafe/cafe.tscn":
+				LevelRegistry.CAFE:
 					utopi_apartments.disabled = true
 					utopi_data_center.disabled = false
 					cafe_sairas.disabled = true
@@ -49,10 +49,10 @@ func _process(delta):
 		cafe_sairas.disabled = true
 
 func _on_utopi_apartments_pressed() -> void:
-	Global.change_to_scene("res://levels/apartment/apartment.tscn")
+	Global.change_to_scene(LevelRegistry.APARTMENT)
 
 func _on_utopi_data_center_pressed() -> void:
-	Global.change_to_scene("res://levels/data_center/data_center.tscn")
+	Global.change_to_scene(LevelRegistry.DATA_CENTER)
 
 func _on_cafe_sairas_pressed() -> void:
-	Global.change_to_scene("res://levels/cafe/cafe.tscn")
+	Global.change_to_scene(LevelRegistry.CAFE)

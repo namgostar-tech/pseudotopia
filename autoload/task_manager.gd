@@ -258,11 +258,8 @@ func create_task_instance(template_id: String, custom_data: Dictionary = {}) -> 
 			template[key] = custom_data[key]
 		active_task_instances[instance_id] = template
 		if not first_incomplete and is_inside_tree():
-			var tree := get_tree()
-			if tree and tree.current_scene:
-				var current = tree.current_scene
-				if "player" in current and current.player and "NOTIFICATION" in current.player and current.player.NOTIFICATION:
-					current.player.NOTIFICATION.task_notify()
+			if Global.level and is_instance_valid(Global.level) and Global.level.player and Global.level.player.NOTIFICATION:
+				Global.level.player.NOTIFICATION.task_notify()
 		task_created.emit(instance_id)
 		return instance_id
 	else:
