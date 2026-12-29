@@ -34,23 +34,12 @@ func _process(delta: float) -> void:
 	else:
 		top_bar.show()
 
-func update_time_string():
+func update_time_string() -> void:
 	if Global.level:
 		os_time = Global.level.game_time
-	var display_hour = int(os_time.y) % 12
-	if display_hour == 0:
-		display_hour = 12
-	if os_time.x < 10:
-		time_string = str(display_hour) + ":0" + str(int(os_time.x))
-	else:
-		time_string = str(display_hour) + ":" + str(int(os_time.x))
-	
-	if os_time.y > 11:
-		am_pm = "PM"
-	else:
-		am_pm = "AM"
-		
-	time_label.text = time_string + " " + am_pm
+	time_string = GameTime.format(os_time)
+	am_pm = GameTime.period(os_time)
+	time_label.text = GameTime.format_with_period(os_time)
 
 func _on_home_button_pressed() -> void:
 	home_button_pressed.emit()

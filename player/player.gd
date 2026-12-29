@@ -283,109 +283,29 @@ func _physics_process(delta):
 		if first_incomplete["name"] != "Wait for Further Instruction" and Global.level:
 			add_anxiety(Global.level.passive_anxiety)
 
-func start_vape_timeout():
-	VAPE_TIMEOUT.start()
-	can_vape = false
-	
-func end_vape_timeout():
-	can_vape = true
+func start_vape_timeout() -> void:
+	PlayerConsumables.start_vape_timeout(self)
 
-func player_vape():
-	var goop_bar : GoopBar
-	if HAND.get_child_count() > 0 and HAND.get_child(0) is GoopBar:
-		goop_bar = HAND.get_child(0)
-		VAPE_TIMER.start(HAND.get_child(0).item.custom_data["duration"])
-	if !vaping_sound.playing:
-		vaping_sound.play()
+func end_vape_timeout() -> void:
+	PlayerConsumables.end_vape_timeout(self)
 
-func exhale_vape():
-	vape_cloud_index = (vape_cloud_index + 1) % 4
-	var vape_cloud : GPUParticles3D = VAPE_CLOUDS.get_child(vape_cloud_index)
-	vape_cloud.amount_ratio = clamp(remap(VAPE_TIMER.time_left, 0.0, 3.0, 1.0, 0.2), 0.2, 1.0)
-	LOCAL_VAPE_CLOUD.amount_ratio = clamp(remap(VAPE_TIMER.time_left, 0.0, 3.0, 1.0, 0.2), 0.2, 1.0)
-	vape_cloud.restart()
-	vape_cloud.emitting = true
-	vape_exhale.play()
-	LOCAL_VAPE_CLOUD.restart()
-	LOCAL_VAPE_CLOUD.emitting = true
+func player_vape() -> void:
+	PlayerConsumables.player_vape(self)
 
-func player_eat():
-	FOOD_REFERENCE.position.y = food_ref_at_start.y
-	FOOD_REFERENCE.rotation.x = 0.0
-	var eating_time = 1.0
-	if !eating and food_tween.is_valid():
-		food_tween.kill()
-	if HAND.get_child_count() > 0 and HAND.get_child(0) is Consumable:
-		eating_time = HAND.get_child(0).EATING_TIME
-	if food_tween:
-		food_tween.kill()
-		food_tween = null
-	if HAND.get_child_count() > 0 and HAND.get_child(0) is Consumable and HAND.get_child(0) is not Beverage:
-		food_tween = get_tree().create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).set_parallel(false).set_loops(8)
-		if eating:
-			munching.play()
-			food_tween.tween_property(FOOD_REFERENCE, "position:y", food_ref_at_start.y + 0.03, eating_time / 16.0)
-			food_tween.tween_property(FOOD_REFERENCE, "position:y", food_ref_at_start.y, eating_time / 16.0)
-			await food_tween.finished
-		else:
-			munching.stop()
-	elif HAND.get_child_count() > 0 and HAND.get_child(0) is Consumable:
-		food_tween = get_tree().create_tween().set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT).set_parallel(true)
-		if eating:
-			coffee_slurp.play()
-			food_tween.tween_property(FOOD_REFERENCE, "position:y", food_ref_at_start.y + 0.03, eating_time)
-			food_tween.tween_property(FOOD_REFERENCE, "rotation_degrees:x", 60.0, eating_time)
-			await food_tween.finished
-		else:
-			coffee_slurp.stop()
-	food_tween.kill()
-	food_tween = null
-	if HAND.get_child_count() > 0 and HAND.get_child(0) is Consumable and !food_tween and eating:
-		HAND.get_child(0).eat()
-		eating = false
+func exhale_vape() -> void:
+	PlayerConsumables.exhale_vape(self)
 
-func tween_hand(new_reference : Node3D, duration, hpi):
-	if hand_pos_index != hpi and hand_new_pos_index != hpi:
-		hand_new_pos_index = hpi
-		var tween = get_tree().create_tween().set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT).set_parallel(true)
-		tween.tween_property(CAMERA, "rotation", Vector3.ZERO, duration)
-		tween.tween_property(HAND, "transform", new_reference.transform, duration)
-		await get_tree().create_timer(duration).timeout
-		if eating:
-			player_eat()
-		else:
-			if coffee_slurp.playing:
-				coffee_slurp.stop()
-				if HAND.get_child_count() == 0 and !INVENTORY_INTERFACE.visible:
-					coffee_exhale.play()
-			if munching.playing:
-				munching.stop()
-				if HAND.get_child_count() == 0 and !INVENTORY_INTERFACE.visible:
-					coffee_exhale.play()
-		if vaping:
-			player_vape()
-		hand_pos_index = hpi
-	elif hand_pos_index == hpi and hand_new_pos_index == hpi:
-		CAMERA.rotation = Vector3.ZERO
-		HAND.transform = new_reference.transform
+func player_eat() -> void:
+	await PlayerConsumables.player_eat(self)
 
-func summon_drop(new_item : Item):
-	var drop = new_item.drop.instantiate()
-	drop.item = new_item.duplicate()
-	get_tree().root.add_child(drop)
-	drop.rotation_degrees.x = randf_range(-10, 10)
-	drop.rotation_degrees.y = randf_range(-10, 10)
-	drop.rotation_degrees.z = randf_range(-10, 10)
-	drop.global_position = (CAMERA_CONTROLLER.global_transform.basis * (Vector3.FORWARD * 0.75)) + CAMERA_CONTROLLER.global_position
+func tween_hand(new_reference : Node3D, duration, hpi) -> void:
+	await PlayerHand.tween_hand(self, new_reference, duration, hpi)
 
+func summon_drop(new_item : Item) -> void:
+	PlayerHand.summon_drop(self, new_item)
 
-func move_hand(new_reference : Node3D, time_mult, delta):
-	CAMERA.rotation.z = lerpf(CAMERA.rotation.z, 0.0, delta * 5)
-	CAMERA.rotation.x = lerpf(CAMERA.rotation.x, 0.0, delta * 5)
-	HAND.global_position = lerp(HAND.global_position, new_reference.global_position, delta * 4 * time_mult)
-	HAND.global_rotation.x = lerp_angle(HAND.global_rotation.x, new_reference.global_rotation.x, delta * time_mult)
-	HAND.global_rotation.y = lerp_angle(HAND.global_rotation.y, new_reference.global_rotation.y, delta * time_mult)
-	HAND.global_rotation.z = lerp_angle(HAND.global_rotation.z, new_reference.global_rotation.z, delta * time_mult)
+func move_hand(new_reference : Node3D, time_mult, delta) -> void:
+	PlayerHand.move_hand(self, new_reference, time_mult, delta)
 
 func open_eyes(duration : float):
 	EYES_CLOSED.modulate.a = 1.0
