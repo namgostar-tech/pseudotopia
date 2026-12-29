@@ -27,6 +27,13 @@ var night: bool = false
 ## In-memory snapshot of global save data
 var global_save_dict: Dictionary = {}
 
+func _enter_tree() -> void:
+	UserDataPaths.prepare()
+	video_settings_path = UserDataPaths.resolve(video_settings_path)
+	game_settings_path = UserDataPaths.resolve(game_settings_path)
+	global_save_path = UserDataPaths.resolve(global_save_path)
+
+
 func _ready() -> void:
 	var loaded = load_global()
 	if loaded is Dictionary and not loaded.is_empty():
@@ -38,14 +45,15 @@ func _ready() -> void:
 
 ## Saves video configuration dictionary to disk.
 func save_video_settings(video_settings_dict: Dictionary) -> void:
-	var file := FileAccess.open(video_settings_path, FileAccess.WRITE)
+	var file := FileAccess.open(UserDataPaths.resolve(video_settings_path), FileAccess.WRITE)
 	if file:
 		file.store_var(video_settings_dict)
 
 ## Loads video configuration dictionary from disk, or returns null if not found.
 func load_video_settings() -> Variant:
-	if FileAccess.file_exists(video_settings_path):
-		var file := FileAccess.open(video_settings_path, FileAccess.READ)
+	var path := UserDataPaths.resolve(video_settings_path)
+	if FileAccess.file_exists(path):
+		var file := FileAccess.open(path, FileAccess.READ)
 		if file:
 			return file.get_var()
 	return null
@@ -56,7 +64,11 @@ func clear_save_files() -> void:
 	global_save_dict = {}
 	day = DAYS.MONDAY
 	night = false
-	var save_paths := ["user://apartment_save.tres", "user://data_center_save.tres", "user://cafe_save.tres"]
+	var save_paths := [
+		UserDataPaths.resolve("user://apartment_save.tres"),
+		UserDataPaths.resolve("user://data_center_save.tres"),
+		UserDataPaths.resolve("user://cafe_save.tres"),
+	]
 	for save_path in save_paths:
 		var file := FileAccess.open(save_path, FileAccess.WRITE)
 		if file:
@@ -68,21 +80,22 @@ func clear_save_files() -> void:
 
 ## Saves general gameplay settings dictionary to disk.
 func save_game_settings(game_settings_dict: Dictionary) -> void:
-	var file := FileAccess.open(game_settings_path, FileAccess.WRITE)
+	var file := FileAccess.open(UserDataPaths.resolve(game_settings_path), FileAccess.WRITE)
 	if file:
 		file.store_var(game_settings_dict)
 
 ## Loads general gameplay settings from disk, or returns null if not found.
 func load_game_settings() -> Variant:
-	if FileAccess.file_exists(game_settings_path):
-		var file := FileAccess.open(game_settings_path, FileAccess.READ)
+	var path := UserDataPaths.resolve(game_settings_path)
+	if FileAccess.file_exists(path):
+		var file := FileAccess.open(path, FileAccess.READ)
 		if file:
 			return file.get_var()
 	return null
 
 ## Persists global state (current scene, day, night) to global_save_path.
 func save_global() -> void:
-	var file := FileAccess.open(global_save_path, FileAccess.WRITE)
+	var file := FileAccess.open(UserDataPaths.resolve(global_save_path), FileAccess.WRITE)
 	if not file:
 		return
 	var current_scene_path := "res://Scenes/Apartment/Apartment.tscn"
@@ -102,8 +115,9 @@ func save_global() -> void:
 
 ## Loads global state dictionary from disk, or returns null if not found.
 func load_global() -> Variant:
-	if FileAccess.file_exists(global_save_path):
-		var file := FileAccess.open(global_save_path, FileAccess.READ)
+	var path := UserDataPaths.resolve(global_save_path)
+	if FileAccess.file_exists(path):
+		var file := FileAccess.open(path, FileAccess.READ)
 		if file:
 			return file.get_var()
 	return null

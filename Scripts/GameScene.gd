@@ -56,6 +56,12 @@ var employees_terminated : Dictionary = {}
 var _ambient_bus_idx : int = -1
 var _anxiety_bus_idx : int = -1
 
+func _enter_tree() -> void:
+	save_path = UserDataPaths.resolve(save_path)
+	load_path_day = UserDataPaths.resolve(load_path_day)
+	load_path_night = UserDataPaths.resolve(load_path_night)
+
+
 func _ready() -> void:
 	TaskManager.clear_tasks()
 	TaskManager.task_completed.connect(on_task_completed)
@@ -147,7 +153,7 @@ func time_vector_to_minutes(time : Vector2) -> float:
 	return (time.y * 60.0) + time.x
 
 func save_data(dict_arg : Dictionary = {}) -> void:
-	var file = FileAccess.open(save_path, FileAccess.WRITE)
+	var file = FileAccess.open(UserDataPaths.resolve(save_path), FileAccess.WRITE)
 	var save_dictionary = {
 		"game_time" : game_time,
 		#"player_global_transform" : player.global_transform,
@@ -195,6 +201,7 @@ func get_instanced_drops_as_dicts_array(hand_only : bool = false) -> Array:
 func load_data(load_from_path: String) -> void:
 	for drop in get_tree().get_nodes_in_group("Drops"):
 		drop.queue_free()
+	load_from_path = UserDataPaths.resolve(load_from_path)
 	if FileAccess.file_exists(load_from_path):
 		var file = FileAccess.open(load_from_path, FileAccess.READ)
 		var load_dictionary : Dictionary = file.get_var()

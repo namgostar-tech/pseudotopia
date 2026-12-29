@@ -16,12 +16,16 @@ signal revert_timer_updated(time_left: float)
 ## Emitted when user confirms settings and cancels revert countdown.
 signal revert_canceled
 
-const VIDEO_SETTINGS_PATH: String = "user://video_settings.tres"
+var video_settings_path: String = "user://video_settings.tres"
 
 var current_settings: Dictionary = {}
 var last_confirmed_settings: Dictionary = {}
 var revert_timer: Timer
 var revert_duration: int = 9
+
+func _enter_tree() -> void:
+	UserDataPaths.prepare()
+	video_settings_path = UserDataPaths.resolve(video_settings_path)
 
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -54,8 +58,9 @@ func get_default_settings() -> Dictionary:
 	}
 
 func load_settings() -> void:
-	if FileAccess.file_exists(VIDEO_SETTINGS_PATH):
-		var file = FileAccess.open(VIDEO_SETTINGS_PATH, FileAccess.READ)
+	var path := UserDataPaths.resolve(video_settings_path)
+	if FileAccess.file_exists(path):
+		var file = FileAccess.open(path, FileAccess.READ)
 		var loaded_data = file.get_var()
 		if loaded_data is Dictionary:
 			current_settings = get_default_settings()
@@ -65,7 +70,7 @@ func load_settings() -> void:
 	current_settings = get_default_settings()
 
 func save_settings() -> void:
-	var file = FileAccess.open(VIDEO_SETTINGS_PATH, FileAccess.WRITE)
+	var file = FileAccess.open(UserDataPaths.resolve(video_settings_path), FileAccess.WRITE)
 	file.store_var(current_settings)
 
 func apply_settings(settings: Dictionary) -> void:
