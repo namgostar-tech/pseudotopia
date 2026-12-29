@@ -44,7 +44,7 @@ func enter(argument = null) -> void:
 				PLAYER.HAND.get_child(1).queue_free()
 	move_camera(entering)
 	
-func exit(argument = null):
+func exit(argument = null) -> void:
 	if !going_into_menu:
 		operable.exited.emit()
 		PLAYER.CAMERA_CONTROLLER.global_position = state_args["initial_position"]
@@ -55,7 +55,7 @@ func exit(argument = null):
 	else:
 		going_into_menu = false
 	
-func physics_update(delta):
+func physics_update(delta) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	PLAYER.velocity = Vector3.ZERO
 
@@ -76,7 +76,7 @@ func physics_update(delta):
 			hold_ready = true
 		
 
-func begin_exit():
+func begin_exit() -> void:
 	entering = false
 	operable.exiting.emit()
 	in_position = false
@@ -85,7 +85,7 @@ func begin_exit():
 func is_in_position() -> bool:
 	return entering and in_position
 
-func move_camera(is_entering : bool):
+func move_camera(is_entering : bool) -> void:
 	if is_entering:
 		var tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).set_parallel(true)
 		tween.tween_property(PLAYER.CAMERA_CONTROLLER, "global_position", operable.LOOK_FROM.global_position, state_args["enter_duration"])

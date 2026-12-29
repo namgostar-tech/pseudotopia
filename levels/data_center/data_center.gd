@@ -166,6 +166,6 @@ func _fade_music_delay_dry(target_dry: float) -> void:
 	dry_tween.tween_property(delay_effect, "dry", target_dry, 2.0)
 
 
-func end_game():
+func end_game() -> void:
 	await get_tree().create_timer(3).timeout
 	get_tree().change_scene_to_file(LevelRegistry.THE_END)

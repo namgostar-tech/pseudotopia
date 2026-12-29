@@ -11,13 +11,13 @@ var desktop_os: DesktopOS
 
 var dates = ["Monday 1/14", "Tuesday 1/15", "Wednesday 1/16", "Thursday 1/17", "FriYAY! 1/18"]
 
-func _ready():
+func _ready() -> void:
 	main_menu.hide()
 
 func _on_home_pressed() -> void:
 	main_menu.visible = !main_menu.visible
 
-func _process(delta):
+func _process(delta) -> void:
 	time_label.text = desktop_os.time_string
 	date_label.text = dates[Global.day]
 	var first_incomplete_task = TaskManager.get_first_incomplete_task()

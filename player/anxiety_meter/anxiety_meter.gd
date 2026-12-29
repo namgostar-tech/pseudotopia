@@ -52,7 +52,7 @@ var exclam_state := ExclamState.HIDDEN
 var spike_visible_until := 0.0             # absolute time (time_passed) until which TEMP stays visible
 var prev_anxiety_raw := 0.0                # for spike detection
 
-func _ready():
+func _ready() -> void:
 	exclamation_target_position = exclamation.position
 	exclamation_resting_position = exclamation.position - Vector2(28, 0)
 	exclamation.position = exclamation_resting_position
@@ -66,7 +66,7 @@ func _ready():
 
 	set_process(true)
 
-func _physics_process(delta):
+func _physics_process(delta) -> void:
 	time_passed += delta
 	time += delta
 
@@ -160,7 +160,7 @@ func _update_exclamation_state(delta: float) -> void:
 	prev_anxiety_raw = anxiety
 
 # --- Exclamation animation helpers ---
-func _exclam_show():
+func _exclam_show() -> void:
 	if tween:
 		tween.kill()
 		tween = null
@@ -169,7 +169,7 @@ func _exclam_show():
 	tween.tween_property(exclamation, "position", exclamation_target_position, show_time)
 	tween.parallel().tween_property(exclamation, "modulate", Color(1.0, 1.0, 1.0, 1.0), show_time)
 
-func _exclam_hide():
+func _exclam_hide() -> void:
 	if tween:
 		tween.kill()
 		tween = null
@@ -178,7 +178,7 @@ func _exclam_hide():
 	tween.tween_property(exclamation, "position", exclamation_resting_position, hide_time)
 	tween.parallel().tween_property(exclamation, "modulate", Color(1.0, 1.0, 1.0, 0.0), hide_time)
 
-func _exclam_hide_immediate():
+func _exclam_hide_immediate() -> void:
 	# Use during flatline; sets state and snaps out fast.
 	exclam_state = ExclamState.HIDDEN
 	if tween:
@@ -218,5 +218,5 @@ func get_heartbeat_waveform_from_phase(ph: float) -> float:
 		# Back to baseline within pulse
 		return 0.0
 
-func flatline():
+func flatline() -> void:
 	flatlining = true

@@ -16,5 +16,5 @@ func _ready() -> void:
 	cam_rot_at_start = camera.rotation
 	cam_pos_at_start = camera.position
 
-func _process(delta):
+func _process(delta) -> void:
 	disabled_screen.visible = camera_disabled

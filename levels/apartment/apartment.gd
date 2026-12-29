@@ -20,7 +20,7 @@ extends GameScene
 @onready var morning_start: Node3D = $MorningStart
 @onready var night_start: Node3D = $NightStart
 
-func _ready():
+func _ready() -> void:
 	super._ready()
 	if !Global.night:
 		match Global.day:

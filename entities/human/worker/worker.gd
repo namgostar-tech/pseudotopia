@@ -41,7 +41,7 @@ func _ready() -> void:
 	else:
 		will_be_slopping = true
 
-func pick_random_work_station():
+func pick_random_work_station() -> void:
 	var in_view : bool = true
 	if randf() < 0.2:
 		in_view = false
@@ -55,11 +55,11 @@ func pick_random_work_station():
 func distance_to_work_station() -> float:
 	return global_position.distance_to(work_station.global_position)
 
-func work(delta):
+func work(delta) -> void:
 	super.work(delta)
 	global_position = work_station.global_position - Vector3(0.0, 0.225, 0.0)
 
-func slop(delta):
+func slop(delta) -> void:
 	super.slop(delta)
 	global_position = work_station.global_position - Vector3(0.0, 0.225, 0.0)
 
@@ -88,7 +88,7 @@ func _physics_process(delta: float) -> void:
 	elif state == STATE.WAITING_TO_CHECK_IN and !id_bubble.visible and !worker_identity.clocked_in:
 		show_bubble()
 		
-func show_bubble():
+func show_bubble() -> void:
 	id_bubble.modulate = Color(1.0, 1.0, 1.0, 0.0)
 	id_bubble.scale = Vector3.ONE * 0.5
 	id_bubble.show()
@@ -96,6 +96,6 @@ func show_bubble():
 	tween.tween_property(id_bubble, "modulate", Color(1.0, 1.0, 1.0, 1.0), 0.3)
 	tween.tween_property(id_bubble, "scale", Vector3.ONE, 0.5)
 
-func interact():
+func interact() -> void:
 	Dialogic.VAR.worker_id = worker_identity.worker_id
 	Dialogic.start("share_id")

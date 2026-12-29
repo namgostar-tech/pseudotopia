@@ -36,6 +36,6 @@ func _on_button_pressed() -> void:
 				TaskManager.create_task_instance("go_to_cafe_night")
 				Global.night = true
 
-func task_created(task_id):
+func task_created(task_id) -> void:
 	if TaskManager.active_task_instances[task_id]["name"] == "Clock Out":
 		button.disabled = false

@@ -15,7 +15,7 @@ extends OperableInterface
 
 var selection : VendingSelection
 
-func _ready():
+func _ready() -> void:
 	super._ready()
 	var template_viewer := selection_button.get_node_or_null("ItemViewer") as SubViewportContainer
 	if template_viewer:
@@ -48,7 +48,7 @@ func _copy_drop_mesh(item: Item) -> MeshInstance3D:
 	temp_drop.free()
 	return copied
 
-func stock_shelves():
+func stock_shelves() -> void:
 	for child in shelves.get_children():
 		var item: Item = available_items[child.get_index()]
 		if item:
@@ -61,7 +61,7 @@ func stock_shelves():
 				spot.add_child(mesh.duplicate())
 			mesh.free()
 
-func stock_menu():
+func stock_menu() -> void:
 	var unique_items := unique_array(available_items)
 	for item in unique_items:
 		if item:
@@ -82,7 +82,7 @@ func unique_array(arr: Array) -> Array:
 		dict[a] = 1
 	return dict.keys()
 
-func buy_item(item : Item):
+func buy_item(item : Item) -> void:
 	var new_drop = item.drop.instantiate()
 	new_drop.item = item.duplicate()
 	if new_drop.item.custom_data and new_drop.item.custom_data.has("level"):

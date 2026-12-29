@@ -3,10 +3,10 @@ extends Node3D
 
 @export var size_curve : Curve
 
-func _process(delta):
+func _process(delta) -> void:
 	calculate_new_size()
 
-func calculate_new_size():
+func calculate_new_size() -> void:
 	var mesh : MeshInstance3D
 	var mesh_aabb : AABB
 	var mesh_aabb_height : float

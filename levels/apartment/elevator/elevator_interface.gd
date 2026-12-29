@@ -20,7 +20,7 @@ func _ready() -> void:
 	elevator_button.queue_free()
 	populate_buttons()
 
-func populate_buttons():
+func populate_buttons() -> void:
 	var generated_numbers = generate_array()
 	for floor_value in generated_numbers:
 		var new_button = template_button.duplicate()
@@ -35,7 +35,7 @@ func populate_buttons():
 				if button.text == str(disabled_floor):
 					button.disabled = true
 
-func generate_array():
+func generate_array() -> Array:
 	var result = []
 	var start = minimum_floor + 21
 	while start >= minimum_floor:
@@ -43,7 +43,7 @@ func generate_array():
 		start -= 3
 	return result
 	
-func clear_buttons():
+func clear_buttons() -> void:
 	for child in grid_container.get_children():
 		child.queue_free()
 

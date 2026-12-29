@@ -6,7 +6,7 @@ extends Node3D
 
 var rand_chance : float = 0.0
 
-func _ready():
+func _ready() -> void:
 	animated_sprite_3d.modulate.a = 0.0
 	visible_on_screen_notifier_3d.screen_entered.connect(walk_back)
 	animated_sprite_3d.stop()
@@ -23,7 +23,7 @@ func _ready():
 		Global.DAYS.FRIDAY:
 			rand_chance = 0.01
 
-func walk_back():
+func walk_back() -> void:
 	if not (Global.level and Global.level.player):
 		return
 	var player := Global.level.player
@@ -34,5 +34,5 @@ func walk_back():
 		animated_sprite_3d.modulate.a = 1.0
 		animated_sprite_3d.play()
 
-func hide_away():
+func hide_away() -> void:
 	animated_sprite_3d.modulate.a = 0.0

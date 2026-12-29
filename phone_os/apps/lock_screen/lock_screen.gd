@@ -9,7 +9,7 @@ var phone_os: OperatingSystem
 
 var days = ["Monday", "Tuesday", "Wednesday", "Thursday", "FriYAY!"]
 
-func _ready():
+func _ready() -> void:
 	day.text = days[Global.day]
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -32,12 +32,12 @@ func _process(delta: float) -> void:
 	else:
 		panel.hide()
 
-func unlock():
+func unlock() -> void:
 	var tween = create_tween().set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(self, "position:y", -340, 0.5)
 	tween.tween_callback(phone_os.unlock)
 
-func lock():
+func lock() -> void:
 	var tween = create_tween().set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN_OUT)
 	tween.tween_property(self, "position:y", 0, 0.5)
 	tween.tween_callback(phone_os.lock)

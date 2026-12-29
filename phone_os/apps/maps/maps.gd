@@ -6,7 +6,7 @@ extends App
 @onready var utopi_data_center: Button = $Destinations/UtopiDataCenter
 @onready var cafe_sairas: Button = $Destinations/CafeSairas
 
-func _process(delta):
+func _process(delta) -> void:
 	super._process(delta)
 	if player.operable and player.operable is Vehicle:
 		destinations.show()

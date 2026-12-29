@@ -18,7 +18,7 @@ var is_mouse_over : bool = false
 var look_from_at_start : Vector3
 var in_use : bool = false
 
-func _ready():
+func _ready() -> void:
 	super._ready()
 	look_from_at_start = LOOK_FROM.global_position
 	interface_container.mouse_entered.connect(on_mouse_enter)
@@ -61,25 +61,25 @@ func _process(delta: float) -> void:
 		position_interface()
 		
 
-func on_mouse_enter():
+func on_mouse_enter() -> void:
 	is_mouse_over = true
 
-func on_mouse_exit():
+func on_mouse_exit() -> void:
 	is_mouse_over = false
 
-func center_interface():
+func center_interface() -> void:
 	var window_size = compute_window_size()
 	interface_container.scale = Vector2.ONE * (window_size.y / 648.0) * expanded_interface_scale
 	interface_container.position = (Vector2(window_size) / 2.0) - ((interface_container.size / 2.0) * interface_container.scale)
 	interface_container.modulate = Color(1.0, 1.0, 1.0, 0.0)
 
-func position_interface():
+func position_interface() -> void:
 	var window_size = compute_window_size()
 	interface_container.scale = Vector2.ONE * (window_size.y / 648.0) * interface_scale
 	interface_container.position = (Vector2(window_size) / 2.0) - ((interface_container.size / 2.0) * interface_container.scale) + (offset_ratio * Vector2(window_size).y)
 	interface_container.modulate = Color(1.0, 1.0, 1.0, 0.0)
 
-func compute_window_size():
+func compute_window_size() -> Variant:
 	var window_size = Vector2i.ZERO
 	if (DisplayServer.window_get_size() != window_size and get_tree().root.content_scale_mode == Window.CONTENT_SCALE_MODE_DISABLED)\
 	or (get_viewport().content_scale_size != window_size and get_tree().root.content_scale_mode == Window.CONTENT_SCALE_MODE_VIEWPORT):

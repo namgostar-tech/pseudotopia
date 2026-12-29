@@ -11,11 +11,11 @@ var prev_selection : ItemContainer
 
 var mouse_input : bool = true
 
-func _process(delta):
+func _process(delta) -> void:
 	if SELECTOR.selection != selection:
 		SELECTOR.select(selection)
 
-func _input(event):
+func _input(event) -> void:
 	if visible:
 		if event.is_action_pressed("ui_accept"):
 			if !PREV_SELECTOR.selection:
@@ -97,16 +97,16 @@ func _input(event):
 					prev_selection = null
 					SELECTOR.put_slot(null)
 				
-func enable():
+func enable() -> void:
 	show()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	PRIMARY_INVENTORY.item_containers[0].grab_focus()
 
-func disable():
+func disable() -> void:
 	hide()
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-func drop(container : ItemContainer, drop_one : bool = false, holding : bool = false):
+func drop(container : ItemContainer, drop_one : bool = false, holding : bool = false) -> void:
 	var new_drop_duplicate = container.slot.item.drop.duplicate()
 	var new_drop : Drop = new_drop_duplicate.instantiate()
 	new_drop.item = container.slot.item
@@ -148,7 +148,7 @@ func drop(container : ItemContainer, drop_one : bool = false, holding : bool = f
 			var cam := Global.level.player.CAMERA_CONTROLLER
 			new_drop.global_position = (cam.global_transform.basis * (Vector3.FORWARD * 0.75)) + cam.global_position
 
-func pick_up(new_drop : Drop):
+func pick_up(new_drop : Drop) -> void:
 	var new_slot = Slot.new()
 	new_slot.item = new_drop.item
 	new_slot.quantity = new_drop.quantity
@@ -167,7 +167,7 @@ func pick_up(new_drop : Drop):
 				new_drop.queue_free()
 				break
 
-func give(item : Item, quantity : int):
+func give(item : Item, quantity : int) -> void:
 	var new_slot = Slot.new()
 	new_slot.item = item
 	new_slot.quantity = quantity

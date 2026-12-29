@@ -59,7 +59,7 @@ func _on_area_body_exited(body: Node3D) -> void:
 		_player_inside = false
 		omni_light_3d.hide()
 
-func initialize(sf):
+func initialize(sf) -> void:
 	station_floor = sf
 	target_floor = sf
 	var rand_floor = randi_range(2, 20)
@@ -69,11 +69,11 @@ func initialize(sf):
 		curr_floor = rand_floor
 	transform_elevator_position()
 
-func on_interaction(interactable):
+func on_interaction(interactable) -> void:
 	if interactable == call_elevator_button:
 		call_elevator_to_floor(station_floor)
 
-func call_elevator_to_floor(targ_floor):
+func call_elevator_to_floor(targ_floor) -> void:
 	if player.STATE_MACHINE.CURRENT_STATE is OperatingPlayerState:
 		player.STATE_MACHINE.CURRENT_STATE.begin_exit()
 	if !in_transit:
@@ -101,7 +101,7 @@ func call_elevator_to_floor(targ_floor):
 			await get_tree().create_timer(0.5, false).timeout
 			open_doors()
 
-func transform_elevator_position():
+func transform_elevator_position() -> void:
 	if floors.has(station_floor):
 		var new_pos_vector = floors[station_floor] - global_position
 		global_position = floors[station_floor]
@@ -121,7 +121,7 @@ func transform_elevator_position():
 	if server_room:
 		server_room.to_floor(station_floor)
 
-func open_doors():
+func open_doors() -> void:
 	elevator_door_open.play()
 	keep_in.disabled = true
 	elevator_ride.stop()
@@ -134,7 +134,7 @@ func open_doors():
 	tween.tween_property(elevator_door_right, "position:x", right_door_start_pos.x + 0.9, 2)
 	in_transit = false
 
-func close_doors():
+func close_doors() -> void:
 	keep_in.disabled = false
 	if area_3d.get_overlapping_bodies().has(player):
 		for light in get_tree().get_nodes_in_group("light"):
@@ -164,7 +164,7 @@ func _physics_process(delta: float) -> void:
 		omni_light_3d.light_energy = lerpf(omni_light_3d.light_energy, 2, delta)
 		elevator_mesh.position = lerp(elevator_mesh.position, Vector3.ZERO, delta * 8)
 
-func set_label_string():
+func set_label_string() -> void:
 	var direction : String = ""
 	var spacing : String = ""
 	

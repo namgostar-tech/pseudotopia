@@ -72,7 +72,7 @@ var smoothed_aggression := 0
 var aggression_timer := 0.0
 const AGGR_SWITCH_DELAY := 0.01
 
-func _ready():
+func _ready() -> void:
 	camera = get_viewport().get_camera_3d()
 	player = Global.level.player if Global.level else null
 	_init_hands()
@@ -343,7 +343,7 @@ func _lerp_head_to_default(delta: float) -> void:
 
 # --- Hands -------------------------------------------------------------------
 
-func _init_hands():
+func _init_hands() -> void:
 	if randf() > 0.5:
 		right_hand.frame = 5
 	else:
@@ -379,10 +379,10 @@ func _randomize_hand_visuals(sprite: AnimatedSprite3D) -> void:
 	sprite.scale = Vector3(s, s, s)
 	sprite.offset = Vector2(randf_range(-5.0, 5.0), randf_range(25.0, 35.0))
 
-func _reset_right_hand_interval():
+func _reset_right_hand_interval() -> void:
 	right_hand_interval = randf_range(0.2, 0.5)
 
-func _reset_left_hand_interval():
+func _reset_left_hand_interval() -> void:
 	left_hand_interval = randf_range(0.2, 0.5)
 
 # --- Wheels ------------------------------------------------------------------

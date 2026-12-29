@@ -8,8 +8,8 @@ func _ready() -> void:
 	exited.connect(wake_up_complete)
 	exiting.connect(play_get_up_sound)
 
-func wake_up_complete():
+func wake_up_complete() -> void:
 	TaskManager.complete_task("wake_up")
 
-func play_get_up_sound():
+func play_get_up_sound() -> void:
 	audio_stream_player_3d.play()

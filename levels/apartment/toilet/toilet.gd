@@ -20,12 +20,12 @@ var lid_open : bool = false
 
 @export var clog_level : int = 0
 
-func _ready():
+func _ready() -> void:
 	super._ready()
 	update_liquid_level()
 	timeout.timeout.connect(plunge)
 
-func interact():
+func interact() -> void:
 	super.interact()
 	if lid_open:
 		if PLAYER.HAND.get_child_count() > 0 and PLAYER.HAND.get_child(0) is Plunger and clog_level > 0:
@@ -36,19 +36,19 @@ func interact():
 	else:
 		open_lid()
 
-func close_lid():
+func close_lid() -> void:
 	animation_player.play("close_lid")
 	lid_open = false
 	update_liquid_level()
 	toilet_close.play()
 
-func open_lid():
+func open_lid() -> void:
 	animation_player.play("open_lid")
 	lid_open = true
 	update_liquid_level()
 	toilet_open.play()
 
-func plunge():
+func plunge() -> void:
 	clog_level = clampi(clog_level - 1, 0, 3)
 	little_splash.emitting = true
 	medium_splash.emitting = true
@@ -59,13 +59,13 @@ func plunge():
 	update_liquid_level()
 	plunge_sound.play()
 
-func clog_toilet():
+func clog_toilet() -> void:
 	clog_level = 3
 	lid_open = false
 	update_liquid_level()
 	TaskManager.create_task_instance("plunge_toilet")
 
-func update_liquid_level():
+func update_liquid_level() -> void:
 	match clog_level:
 		3:
 			full.show()

@@ -8,7 +8,7 @@ extends ActionLeaf
 
 var is_timeline_ended : bool = false
 
-func before_run(actor: Node, blackboard: Blackboard):
+func before_run(actor: Node, blackboard: Blackboard) -> void:
 	if actor.worker_identity.worker_id:
 		Dialogic.VAR.set_variable("worker_id", actor.worker_identity.worker_id)
 	for var_string in dialogue_variables.keys():

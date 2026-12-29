@@ -10,7 +10,7 @@ var window_mode : int
 var ui_scale : float = 1.0
 var in_use : bool
 
-func _process(delta):
+func _process(delta) -> void:
 	if (DisplayServer.window_get_size() != window_size and get_tree().root.content_scale_mode == Window.CONTENT_SCALE_MODE_DISABLED)\
 	or (get_viewport().content_scale_size != window_size and get_tree().root.content_scale_mode == Window.CONTENT_SCALE_MODE_VIEWPORT):
 		if get_tree().root.content_scale_mode == Window.CONTENT_SCALE_MODE_DISABLED:
@@ -22,7 +22,7 @@ func _process(delta):
 		in_use = Global.level.player.looking_at_phone
 		update_container(window_size, in_use)
 
-func update_container(win_size, using):
+func update_container(win_size, using) -> void:
 	if using:
 		scale = (Vector2.ONE * (win_size.y / size.y) * phone_view_scale) / get_tree().root.content_scale_factor
 		position = ((window_size / get_tree().root.content_scale_factor) / 2.0) - ((size * scale) / 2.0)

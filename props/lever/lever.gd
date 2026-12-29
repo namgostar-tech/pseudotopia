@@ -18,7 +18,7 @@ func _ready() -> void:
 	else:
 		switch.rotation_degrees.x = 180
 
-func interact():
+func interact() -> void:
 	super.interact()
 	if !enabled and !can_only_be_disabled:
 		enabled = true
@@ -27,7 +27,7 @@ func interact():
 		enabled = false
 		flip_switch()
 
-func flip_switch():
+func flip_switch() -> void:
 	var tween = get_tree().create_tween()
 	flipped_switch.emit(enabled)
 	sound.play()

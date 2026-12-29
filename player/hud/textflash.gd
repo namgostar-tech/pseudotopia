@@ -11,14 +11,14 @@ var min_bound = 0
 var max_bound = 0
 var among = 1
 
-func _ready():
+func _ready() -> void:
 	teleport_timer.timeout.connect(teleport)
 	die.timeout.connect(queue_free)
 	teleport()
 	teleport_timer.start()
 	die.start()
 
-func teleport():
+func teleport() -> void:
 	position.x = randi_range(min_bound, max_bound)
 	modulate.a = randf()
 	if among == 1:

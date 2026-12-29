@@ -10,7 +10,7 @@ extends DarkRoom
 
 @export var data_center: DataCenter
 
-func _ready():
+func _ready() -> void:
 	super._ready()
 	stack_of_cones.stack_updated.connect(check_stacks)
 	stack_of_signs.stack_updated.connect(check_stacks)
@@ -19,7 +19,7 @@ func _ready():
 	stack_of_spray_bottles.stack_updated.connect(check_stacks)
 	utility_rack.item_put.connect(check_stacks)
 
-func check_stacks():
+func check_stacks() -> bool:
 	if stack_of_cones.full and \
 	stack_of_signs.full and \
 	stack_of_boxes.full and \

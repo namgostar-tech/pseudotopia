@@ -62,6 +62,7 @@ func run_all_tests() -> void:
 	test_decouple_maps_and_date_time()
 	test_decouple_null_level_safety()
 	test_decouple_wired_exports()
+	test_typing_and_split_modules()
 
 func assert_test(condition: bool, test_name: String) -> void:
 	total_tests += 1
@@ -402,4 +403,39 @@ func test_decouple_wired_exports() -> void:
 	vm.free()
 	var orphans_after := int(Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT))
 	assert_test(orphans_after - orphans_before == 0, "VendingMachine stocking shelves/menu leaks 0 nodes (delta=%d)" % (orphans_after - orphans_before))
+
+# -----------------------------------------------------------------------------
+# 8. Typing & Split Modules (SlopprHandles, DataCenterTasks, Player helpers)
+# -----------------------------------------------------------------------------
+func test_typing_and_split_modules() -> void:
+	print("\nRunning Typing & Split Modules Suite...")
+	var handles := load("res://phone_os/apps/sloppr/sloppr_handles.tres") as Resource
+	assert_test(handles != null, "SlopprHandles resource loads")
+	if handles != null:
+		var cats := ["sports","food","fashion","nature","fitness","tech","art","travel","memes","beauty","animals","decor"]
+		var all_64 := true
+		for c in cats:
+			var arr: PackedStringArray = handles.call("get_handles", c)
+			if arr.size() != 64:
+				all_64 = false
+		assert_test(all_64, "All 12 SlopprHandles categories contain 64 handles")
+		var unknown_arr: PackedStringArray = handles.call("get_handles", "nonexistent")
+		assert_test(unknown_arr.size() == 0, "Unknown SlopprHandles category returns empty array")
+
+	var dct := load("res://levels/data_center/data_center_tasks.gd") as Script
+	assert_test(dct != null, "DataCenterTasks script loads")
+	if dct != null:
+		var shuffled: Array = dct.call("shuffle_no_adjacent_duplicates", ["a", "a", "b", "b", "c", "c"])
+		assert_test(shuffled.size() == 6, "shuffle_no_adjacent_duplicates preserves length")
+		var no_adj := true
+		for i in range(1, shuffled.size()):
+			if shuffled[i] == shuffled[i - 1]:
+				no_adj = false
+		assert_test(no_adj, "shuffle_no_adjacent_duplicates avoids adjacent duplicates")
+
+	var dc_day := load("res://levels/data_center/data_center_day_setup.gd") as Script
+	var dc_mess := load("res://levels/data_center/data_center_messes.gd") as Script
+	var p_hand := load("res://player/player_hand.gd") as Script
+	var p_cons := load("res://player/player_consumables.gd") as Script
+	assert_test(dc_day != null and dc_mess != null and p_hand != null and p_cons != null, "All DataCenter/Player split helper scripts load")
 

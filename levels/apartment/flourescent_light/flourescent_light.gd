@@ -27,25 +27,25 @@ func _ready() -> void:
 		area.body_entered.connect(enable_light)
 		area.body_exited.connect(disable_light)
 
-func dim(duration):
+func dim(duration) -> void:
 	var tween = create_tween()
 	dimming = true
 	tween.tween_property(self, "max_bright", 0.0, duration)
 
-func un_dim(duration):
+func un_dim(duration) -> void:
 	var tween = create_tween()
 	dimming = true
 	tween.tween_property(self, "max_bright", init_max_bright, duration)
 	tween.tween_callback(set_dimming_false)
 
-func set_dimming_false():
+func set_dimming_false() -> void:
 	dimming = false
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	proximity_light()
 
-func proximity_light():
+func proximity_light() -> void:
 	if not (Global.level and Global.level.player):
 		return
 	var player_pos: Vector3 = Global.level.player.global_position
@@ -65,17 +65,17 @@ func proximity_light():
 		if not _is_enabled or area != null:
 			enable_light()
 
-func area_light():
+func area_light() -> void:
 	omni_light_3d.light_energy = max_bright + randf_range(-0.1, 0.1)
 
-func enable_light(body = null):
+func enable_light(body = null) -> void:
 	if (body and body is Player) or area == null:
 		if not _is_enabled:
 			_is_enabled = true
 			omni_light_3d.show()
 			flourescent_light.material_override.backlight_enabled = true
 		
-func disable_light(body = null):
+func disable_light(body = null) -> void:
 	if (body and body is Player)  or area == null:
 		if _is_enabled or not omni_light_3d.visible:
 			_is_enabled = false

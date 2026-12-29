@@ -49,7 +49,7 @@ func _on_home_button_pressed() -> void:
 		app_in_use.close()
 		app_in_use = null
 
-func open_app(app : PackedScene, app_name : StringName):
+func open_app(app : PackedScene, app_name : StringName) -> void:
 	var existing_app_instance = null
 	for child in app_container.get_children():
 		if child is App:
@@ -66,10 +66,10 @@ func open_app(app : PackedScene, app_name : StringName):
 		app_in_use = existing_app_instance
 		existing_app_instance.open()
 
-func unlock():
+func unlock() -> void:
 	locked = false
 
-func lock():
+func lock() -> void:
 	locked = true
 
 func _on_lock_button_pressed() -> void:

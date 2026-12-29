@@ -9,7 +9,7 @@ func _ready() -> void:
 	wooden_door.interacted.connect(on_beginning_door_interacted)
 	end_door.interacted.connect(on_end_door_interacted)
 
-func on_beginning_door_interacted():
+func on_beginning_door_interacted() -> void:
 	var data_center := Global.level as DataCenter
 	if data_center == null:
 		return
@@ -20,5 +20,5 @@ func on_beginning_door_interacted():
 		data_center.player.add_anxiety(-10.0)
 	data_center.passive_anxiety = 0.0
 
-func on_end_door_interacted():
+func on_end_door_interacted() -> void:
 	end_room_theme.play()

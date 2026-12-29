@@ -23,7 +23,7 @@ var holding_out_hand : bool = false
 var current_path_offset : float = 0.0
 var slopping = null
 
-func _ready():
+func _ready() -> void:
 	Dialogic.signal_event.connect(_on_dialogue)
 	PLAYER = Global.level.player if Global.level else null
 	head = skeleton.find_bone("spine.005")
@@ -31,22 +31,22 @@ func _ready():
 	current_head_rotation = initial_head_pose.basis.get_rotation_quaternion()
 	idle(0)
 	
-func idle(delta):
+func idle(delta) -> void:
 	# Default state where the entity is stationary
 	play_animation("idle", delta)
 
-func work(delta):
+func work(delta) -> void:
 	play_animation("working", delta)
 	skeleton.clear_bones_global_pose_override()
 
-func slop(delta):
+func slop(delta) -> void:
 	play_animation("slopping", delta)
 
-func face_target(targ_pos):
+func face_target(targ_pos) -> void:
 	var target_position = (targ_pos * Vector3(1, 0, 1)) + global_position * Vector3.UP
 	look_at(target_position, Vector3.UP, true)
 
-func look_at_target(target, delta):
+func look_at_target(target, delta) -> void:
 	# Rotate head to look at target
 	var head_pose: Transform3D = skeleton.global_transform * skeleton.get_bone_global_pose_no_override(head)
 	var target_transform = head_pose.looking_at(PLAYER.global_position + Vector3.UP * 1.2, Vector3.UP, true)
@@ -59,7 +59,7 @@ func look_at_target(target, delta):
 
 	skeleton.set_bone_global_pose_override(head, skeleton.global_transform.affine_inverse() * interpolated_transform, 1.0, true)
 
-func walk_to(target, delta):
+func walk_to(target, delta) -> void:
 	# Controlled movement at a standard speed
 	skeleton.clear_bones_global_pose_override()
 	play_animation("walk", delta)
@@ -78,31 +78,31 @@ func walk_to(target, delta):
 func _physics_process(delta: float) -> void:
 	animation_tree["parameters/hold_out_hand/add_amount"] = lerpf(animation_tree["parameters/hold_out_hand/add_amount"], int(holding_out_hand), delta * 5)
 
-func _on_dialogue(arg : String):
+func _on_dialogue(arg : String) -> void:
 	pass
 
-func run():
+func run() -> void:
 	# Sprinting, increased movement speeds
 	pass
 
-func jump():
+func jump() -> void:
 	# Vertical movement, potentially with various jump types (high, short, long)
 	pass
 
-func attack():
+func attack() -> void:
 	# Initiating combat actions, including melee strikes, ranged attacks, or special abilities
 	pass
 
-func die():
+func die() -> void:
 	# Handling death, including animation, death effects, and potential loot drops
 	pass
 
-func interact():
+func interact() -> void:
 	pass
 
 # Animation & Visuals
 
-func play_animation(animation_name, delta = 0.0):
+func play_animation(animation_name, delta = 0.0) -> void:
 	match animation_name:
 		"idle":
 			animation_tree["parameters/idletowalk/blend_amount"] = lerpf(animation_tree["parameters/idletowalk/blend_amount"], 0.0, delta * 10)
@@ -123,10 +123,10 @@ func play_animation(animation_name, delta = 0.0):
 			animation_tree["parameters/idletoworking/blend_amount"] = lerpf(animation_tree["parameters/idletoworking/blend_amount"], 0.0, delta * 10)
 			animation_tree["parameters/slopping/add_amount"] = lerpf(animation_tree["parameters/slopping/add_amount"], 1.0, delta * 10)
 	
-func play_sound(sound_name):
+func play_sound(sound_name) -> void:
 	# Plays a sound effect based on the given name
 	pass
 
-func spawn_particle_effect(effect_name):
+func spawn_particle_effect(effect_name) -> void:
 	# Spawns a particle effect at the entity's position
 	pass

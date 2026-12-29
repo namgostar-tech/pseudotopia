@@ -6,17 +6,17 @@ var frames_per_second : String
 var _labels : Dictionary = {}
 var _pending : Dictionary = {}
 
-func _ready():
+func _ready() -> void:
 	Global.debug = self
 	visible = false
 	visibility_changed.connect(_on_visibility_changed)
 	
-func _process(delta):
+func _process(delta) -> void:
 	if visible:
 		frames_per_second = "%.2f" % (1.0/delta)
 		add_property("FPS", frames_per_second, 0)
 
-func _input(event):
+func _input(event) -> void:
 	if event.is_action_pressed("debug"):
 		visible = !visible
 
@@ -28,7 +28,7 @@ func _on_visibility_changed() -> void:
 		_apply_property(title, entry[0], entry[1])
 	_pending.clear()
 
-func add_property(title: String, value, order):
+func add_property(title: String, value, order) -> void:
 	if not visible:
 		_pending[title] = [value, order]
 		return

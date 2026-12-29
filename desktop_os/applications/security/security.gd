@@ -26,7 +26,7 @@ func _ready() -> void:
 				server_room_cam_view = new_camera_view
 				server_cam = cam
 
-func _process(delta):
+func _process(delta) -> void:
 	desktop_os.server_room_floor_selected = server_room_cam_view.multi_cam.value
 	var data_center := Global.level as DataCenter
 	if data_center and int(server_room_cam_view.multi_cam.value) in data_center.disabled_cameras:
@@ -34,7 +34,7 @@ func _process(delta):
 	else:
 		server_cam.camera_disabled = false
 
-func expand_view(cam_view : CameraView):
+func expand_view(cam_view : CameraView) -> void:
 	if expanded:
 		expanded = null
 		grid_container.columns = 3

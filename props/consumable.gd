@@ -7,7 +7,7 @@ extends Drop
 @export var byproduct : Item
 
 
-func eat():
+func eat() -> void:
 	PLAYER.total_calories += CALORIES
 	if quantity > 1:
 		quantity -= 1

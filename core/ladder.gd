@@ -5,11 +5,11 @@ extends Interactable
 @export var PATH_FOLLOW : PathFollow3D
 @export var ENTER_AREA : Area3D
 
-func _ready():
+func _ready() -> void:
 	super._ready()
 	ENTER_AREA.body_entered.connect(entered)
 
-func interact():
+func interact() -> void:
 	super.interact()
 	if not (Global.level and Global.level.player):
 		return
@@ -19,6 +19,6 @@ func interact():
 		state_machine.on_child_transition("ClimbingPlayerState", {"ladder" : self})
 	pass
 
-func entered(body):
+func entered(body) -> void:
 	if body == PLAYER:
 		interact()

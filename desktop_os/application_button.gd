@@ -14,7 +14,7 @@ signal application_pressed
 func _on_pressed() -> void:
 	application_pressed.emit(self)
 
-func _process(delta):
+func _process(delta) -> void:
 	if always_visible:
 		show()
 	else:

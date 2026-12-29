@@ -10,7 +10,7 @@ extends Control
 var phrase_array
 var text_flash: TextFlash
 
-func _ready():
+func _ready() -> void:
 	phrase_array = Array(phrases.split("\n"))
 	text_flash = text_flash_instance.duplicate()
 	text_flash_instance.queue_free()
@@ -21,7 +21,7 @@ func _process(delta: float) -> void:
 	else:
 		audio_stream_player.volume_db = -80.0
 
-func flash_text(in_phrase : Array = []):
+func flash_text(in_phrase : Array = []) -> void:
 	var this_phrase : String
 	var word_array : Array
 	if in_phrase.is_empty():

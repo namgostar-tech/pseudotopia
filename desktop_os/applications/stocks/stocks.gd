@@ -16,7 +16,7 @@ extends Application
 var player : Player
 var current_index_displayed : StockIndex
 
-func _ready():
+func _ready() -> void:
 	current_index_displayed = index_a
 	if Global.level and Global.level.player:
 		player = Global.level.player
@@ -24,7 +24,7 @@ func _ready():
 	sell_button.pressed.connect(sell_stock)
 	sell_all_button.pressed.connect(sell_all_stock)
 
-func _process(delta):
+func _process(delta) -> void:
 	if player:
 		balance_label.text = "ü" + str(player.balance)
 		stock_balance.text = "%.2f" % current_index_displayed.player_holds
@@ -44,17 +44,17 @@ func _process(delta):
 		coin_balance.modulate = Color.LIGHT_BLUE
 		current_index_displayed.modulate = Color.LIGHT_BLUE
 		coin_balance.text = "■ ü0"
-func buy_stock():
+func buy_stock() -> void:
 	player.balance -= int(spin_box.value)
 	current_index_displayed.last_bought_at = current_index_displayed.current_price
 	current_index_displayed.add_player_holds(float(spin_box.value) / current_index_displayed.current_price)
 	
-func sell_stock():
+func sell_stock() -> void:
 	player.balance += int(spin_box.value)
 	current_index_displayed.sub_player_holds(float(spin_box.value) / current_index_displayed.current_price)
 	cha_ching.play()
 
-func sell_all_stock():
+func sell_all_stock() -> void:
 	player.balance += int(current_index_displayed.player_holds * current_index_displayed.current_price)
 	current_index_displayed.set_player_holds(0)
 	cha_ching.play()

@@ -51,7 +51,7 @@ func _ready() -> void:
 	foreground.mouse_entered.connect(foreground_mouse_entered)
 	foreground.mouse_exited.connect(foreground_mouse_exited)
 	
-func _process(delta):
+func _process(delta) -> void:
 	super._process(delta)
 	var first_incomplete_task = TaskManager.get_first_incomplete_task()
 	var data_center := Global.level as DataCenter
@@ -86,25 +86,25 @@ func _process(delta):
 func _physics_process(delta: float) -> void:
 	preference_dict[slop.animation] += 0.1
 
-func thumbs_up_mouse_entered():
+func thumbs_up_mouse_entered() -> void:
 	mouse_over = thumbs_up
 
-func thumbs_up_mouse_exited():
+func thumbs_up_mouse_exited() -> void:
 	mouse_over = null
 
-func thumbs_down_mouse_entered():
+func thumbs_down_mouse_entered() -> void:
 	mouse_over = thumbs_down
 
-func thumbs_down_mouse_exited():
+func thumbs_down_mouse_exited() -> void:
 	mouse_over = null
 
-func foreground_mouse_entered():
+func foreground_mouse_entered() -> void:
 	mouse_over = foreground
 	
-func foreground_mouse_exited():
+func foreground_mouse_exited() -> void:
 	mouse_over = null
 
-func scroll_slop():
+func scroll_slop() -> void:
 	var tween1 = get_tree().create_tween()
 	tween1.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_IN)
 
@@ -171,7 +171,7 @@ func get_weighted_random_preference() -> String:
 		else:
 			return other_keys[randi() % other_keys.size()]
 
-func load_new_slop(category : String):
+func load_new_slop(category : String) -> void:
 	pick_random_name_from_category(category)
 	slop.animation = category
 	slop.set_frame_and_progress(randi_range(0, 63), 0.0)

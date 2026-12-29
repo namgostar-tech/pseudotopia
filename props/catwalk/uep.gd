@@ -3,7 +3,7 @@ extends Interactable
 @export var floppy_disk_item : Item
 @onready var floppy_disk: MeshInstance3D = $FloppyDisk
 
-func interact():
+func interact() -> void:
 	super.interact()
 	if PLAYER.HAND.get_child_count() > 0 \
 	and PLAYER.HAND.get_child(0) is Drop \

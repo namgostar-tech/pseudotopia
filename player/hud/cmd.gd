@@ -23,21 +23,21 @@ func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("exit"):
 		exit_cmd()
 
-func open_cmd():
+func open_cmd() -> void:
 	text = ""
 	show()
 	grab_focus()
 	ex_cmd_index = 0
 	get_tree().paused = true
 
-func exit_cmd():
+func exit_cmd() -> void:
 	text = ""
 	hide()
 	release_focus()
 	ex_cmd_index = 0
 	get_tree().paused = false
 
-func execute_cmd():
+func execute_cmd() -> void:
 	var cmd_text : String = text
 	var cmd_array : Array = text.to_lower().trim_prefix("/").split(" ")
 	var executed : bool = false
@@ -136,7 +136,7 @@ func execute_cmd():
 	if executed and ((len(executed_commands) > 0 and executed_commands[0] != cmd_text) or len(executed_commands) == 0):
 		executed_commands.push_front(cmd_text)
 
-func give(item_name, quantity):
+func give(item_name, quantity) -> void:
 	for item in items:
 		if item.title.to_lower().replace(" ", "_") == item_name:
 			player.INVENTORY_INTERFACE.give(item, quantity)

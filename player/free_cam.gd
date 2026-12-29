@@ -42,7 +42,7 @@ func  _process(delta: float) -> void:
 	size = DisplayServer.screen_get_size()
 	position = Vector2.ZERO
 
-func change_to_state(new_state):
+func change_to_state(new_state) -> void:
 	current_state = new_state
 	match new_state:
 		state.CLOSED:

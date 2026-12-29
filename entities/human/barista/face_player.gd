@@ -12,7 +12,7 @@ enum Targets {PLAYER, WORK_STATION, IDLE_STATION, POS_Z}
 var player : Player
 var face_at
 
-func before_run(actor, blackboard):
+func before_run(actor, blackboard) -> void:
 	if Global.level:
 		player = Global.level.player
 	if target_node:
@@ -29,5 +29,5 @@ func before_run(actor, blackboard):
 				face_at = actor.global_position + Vector3(0, 0, 1000)
 	actor.face_target(face_at)
 
-func tick(actor, blackboard):
+func tick(actor, blackboard) -> int:
 	return SUCCESS

@@ -5,6 +5,6 @@ extends Node3D
 
 @export var enabled : bool = true
 
-func _ready():
+func _ready() -> void:
 	spot_light_3d.visible = enabled
 	lightcone.visible = enabled

@@ -9,14 +9,14 @@ extends PanelContainer
 var selection : ItemContainer
 var slot : Slot
 
-func _ready():
+func _ready() -> void:
 	hide()
 	global_position = Vector2.ONE * -(size)
 
-func _process(delta):
+func _process(delta) -> void:
 	item_viewer.global_position = get_global_mouse_position() - Vector2(((item_viewer.size.x * inventory_interface.scale.x) / 2), ((item_viewer.size.y * inventory_interface.scale.y) / 2))
 
-func select(new_selection):
+func select(new_selection) -> void:
 	selection = new_selection
 	if selection:
 		show()

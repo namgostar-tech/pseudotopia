@@ -7,7 +7,7 @@ extends Interactable
 var phone
 var player_xz
 
-func _process(delta):
+func _process(delta) -> void:
 	if phone_position.get_child_count() > 0:
 		spotlight.light_energy = 0.4 * phone_position.get_child(0).os.brightness
 		spotlight.show()
@@ -16,7 +16,7 @@ func _process(delta):
 	can_interact = phone_position.get_child_count() > 0 and PLAYER.HAND.get_child_count() == 0 \
 	or PLAYER.HAND.get_child_count() > 0 and PLAYER.HAND.get_child(0) is Phone
 
-func interact():
+func interact() -> void:
 	super.interact()
 	if phone_position.get_child_count() > 0 and PLAYER.HAND.get_child_count() == 0:
 		phone = phone_position.get_child(0)
@@ -37,7 +37,7 @@ func interact():
 			phone.rotation_degrees.y += 180
 	phone = null
 
-func out_of_hand(object: Phone):
+func out_of_hand(object: Phone) -> void:
 	var new_material = object.mesh.material_override
 	object.os.charging = true
 	new_material.set_shader_parameter("in_hand", false)
@@ -48,7 +48,7 @@ func out_of_hand(object: Phone):
 	object.freeze = true
 	object.COLLISION_SHAPE_3D.disabled = true
 	
-func into_hand(object: Phone):
+func into_hand(object: Phone) -> void:
 	var new_material = object.mesh.material_override
 	object.os.charging = false
 	new_material.set_shader_parameter("in_hand", true)

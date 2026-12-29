@@ -17,7 +17,7 @@ func _ready() -> void:
 	if current_scene is DataCenter and current_scene.server_room.player_on_floor:
 		current_floor = current_scene.server_room.current_floor
 
-func interact():
+func interact() -> void:
 	super.interact()
 	if PLAYER.HAND.get_child_count() > 0 and PLAYER.HAND.get_child(0) is Mop:
 		can_interact = false
@@ -30,7 +30,7 @@ func interact():
 		await tween.finished
 		queue_free()
 
-func _process(delta):
+func _process(delta) -> void:
 	if current_scene and current_scene is DataCenter and get_parent() is not ItemHolder:
 		if current_scene.server_room.current_floor == current_floor or current_floor == 0:
 			show()

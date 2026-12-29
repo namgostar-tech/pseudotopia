@@ -6,11 +6,11 @@ extends SubViewportContainer
 @onready var item_holder: ItemHolder = $SubViewport/ItemHolder
 @onready var camera_3d: Camera3D = $SubViewport/Camera3D
 
-func _ready():
+func _ready() -> void:
 	if fov_curve:
 		calculate_new_fov()
 
-func calculate_new_fov(target_node: Node = null):
+func calculate_new_fov(target_node: Node = null) -> void:
 	if camera_3d == null:
 		return
 	var target : Node = target_node

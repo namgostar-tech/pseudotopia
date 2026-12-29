@@ -22,7 +22,7 @@ func _ready() -> void:
 	add_child(bullet_view)
 	hide()
 
-func increment_step(nav_path_array : PackedVector3Array, delta : float):
+func increment_step(nav_path_array : PackedVector3Array, delta : float) -> void:
 	last_step = nav_path_array.size() - 1
 	update_colliders(nav_path_array)
 	if current_step < last_step:
@@ -37,7 +37,7 @@ func increment_step(nav_path_array : PackedVector3Array, delta : float):
 		global_position = nav_path_array[0]
 	global_position = global_position.move_toward(nav_path_array[current_step], 0.1)
 	
-func update_colliders(nav_path_array : PackedVector3Array):
+func update_colliders(nav_path_array : PackedVector3Array) -> void:
 	for collider in get_overlapping_bodies():
 		if collider is Interactable and (testing_colliders.is_empty() or !testing_colliders.has(collider)):
 			testing_colliders.append(collider)

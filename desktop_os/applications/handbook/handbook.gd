@@ -6,13 +6,13 @@ extends Application
 
 @export var pages : Dictionary
 
-func show_page(page : String):
+func show_page(page : String) -> void:
 	menu.hide()
 	texture_rect.texture = pages[page]
 	texture_rect.show()
 	back.show()
 
-func open_menu():
+func open_menu() -> void:
 	menu.show()
 	texture_rect.hide()
 	back.hide()

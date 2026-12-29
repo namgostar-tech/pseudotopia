@@ -116,7 +116,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		_rotation_input = (-curr_event.relative.x * MOUSE_SENSITIVITY) * screen_size.x / 10
 		_tilt_input = (-curr_event.relative.y * MOUSE_SENSITIVITY) * screen_size.y / 10
 
-func _input(event):
+func _input(event) -> void:
 	if event.is_action_pressed("exit"):
 		PAUSE_MENU.pause()
 
@@ -140,7 +140,7 @@ func update_camera(delta) -> void:
 	
 	last_sin_value = current_sin_value
 	
-func _ready():
+func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	CROUCH_SHAPECAST.add_exception($".")
 	INTERACTION_RAY.interaction.connect(on_player_interaction)
@@ -164,10 +164,10 @@ func _ready():
 	open_eyes(1)
 	PAUSE_MENU.resume()
 	
-func on_player_interaction(interactable):
+func on_player_interaction(interactable) -> void:
 	pass
 
-func play_footstep_noise():
+func play_footstep_noise() -> void:
 	FOOTSTEP_PLAYER.play()
 
 var time_accumulator := 0.0
@@ -177,7 +177,7 @@ func get_sine_variation(base_value: float, factor: float, delta: float) -> float
 	var variation := sin(time_accumulator) * factor
 	return base_value + variation
 
-func _process(delta):
+func _process(delta) -> void:
 	var anxiety_sine_var = get_sine_variation(anxiety, anxiety * 0.3, delta * 5)
 	SHARPEN.material["shader_parameter/blur_sharp"] = remap(anxiety_sine_var, 0.0, 1.0, -1.0, -5.0)
 	SHARPEN.material["shader_parameter/pixel"] = remap(anxiety, 0.0, 1.0, 1.0, 3.0)
@@ -190,7 +190,7 @@ func _process(delta):
 		phone_in_hand = false
 		
 
-func add_anxiety(add_level : float):
+func add_anxiety(add_level : float) -> void:
 	var new_level = clampf(anxiety + add_level, 0.0, 1.0)
 	if add_level > 0.1:
 		text_flashes.flash_text()
@@ -200,7 +200,7 @@ func add_anxiety(add_level : float):
 	anxiety = new_level
 	ANXIETY_METER.anxiety = anxiety
 
-func _physics_process(delta):
+func _physics_process(delta) -> void:
 	Global.debug.add_property("Velocity","%.2f" % velocity.length(), 2)
 	Global.debug.add_property("Calories", total_calories, 5)
 	total_calories -= STATE_MACHINE.CURRENT_STATE.CALORIES_COST * delta
@@ -307,14 +307,14 @@ func summon_drop(new_item : Item) -> void:
 func move_hand(new_reference : Node3D, time_mult, delta) -> void:
 	PlayerHand.move_hand(self, new_reference, time_mult, delta)
 
-func open_eyes(duration : float):
+func open_eyes(duration : float) -> void:
 	EYES_CLOSED.modulate.a = 1.0
 	var tween = get_tree().create_tween().set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN).set_parallel(false)
 	tween.tween_interval(0.5)
 	tween.tween_property(EYES_CLOSED, "modulate:a", 0.0, duration)
 	tween.tween_callback(EYES_CLOSED.hide)
 	
-func close_eyes(dying : bool = false):
+func close_eyes(dying : bool = false) -> void:
 	EYES_CLOSED.show()
 	var tween = get_tree().create_tween().set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_IN)
 	tween.tween_property(EYES_CLOSED, "modulate", Color(1.0, 1.0, 1.0, 1.0), 1)
@@ -365,7 +365,7 @@ func update_velocity(speed: float, acceleration: float, deceleration: float, del
 		if col.get_collider() is RigidBody3D:
 			col.get_collider().apply_impulse(-col.get_normal() * 10 * delta, col.get_position() - col.get_collider().global_position)
 
-func jumpscare(target_position, target_rotation, delta):
+func jumpscare(target_position, target_rotation, delta) -> void:
 	if JUMPSCARE_TIMER.is_stopped():
 		JUMPSCARE_TIMER.start()
 		JUMPSCARE_TIMER.timeout.connect(end_jumpscare)
@@ -377,7 +377,7 @@ func jumpscare(target_position, target_rotation, delta):
 	CAMERA_CONTROLLER.global_rotation_degrees = lerp(CAMERA_CONTROLLER.global_rotation_degrees, target_rotation, delta * 10)
 	CAMERA.rotation_degrees.z = lerpf(CAMERA.rotation_degrees.z, randf_range(-40.0, 40.0), delta * 20)
 
-func end_jumpscare(fell_in_basement : bool = false):
+func end_jumpscare(fell_in_basement : bool = false) -> void:
 	fall_in_basement = fell_in_basement
 	STATE_MACHINE.on_child_transition("JumpscarePlayerState")
 	JUMPSCARE_BLACKOUT.show()

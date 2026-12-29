@@ -13,7 +13,7 @@ var wait_timer : Timer
 var ready_to_tick : bool = false
 var the_actor
 
-func before_run(actor, blackboard):
+func before_run(actor, blackboard) -> void:
 	if Global.level:
 		player = Global.level.player
 	the_actor = actor
@@ -27,7 +27,7 @@ func before_run(actor, blackboard):
 	else:
 		ready_to_tick = true
 	
-func tick(actor, blackboard):
+func tick(actor, blackboard) -> int:
 	if actor.global_position.distance_to(target.global_position) < detection_range:
 			return SUCCESS
 	if ready_to_tick:
@@ -35,9 +35,9 @@ func tick(actor, blackboard):
 		actor.walk_to(target, delta)
 	return RUNNING
 
-func start_ticking():
+func start_ticking() -> void:
 	ready_to_tick = true
 
-func after_run(actor, blackboard):
+func after_run(actor, blackboard) -> void:
 	if face_player_after:
 		actor.face_target(player.CAMERA_CONTROLLER.global_position)

@@ -134,12 +134,12 @@ func _play_thud_scaled(intensity: float) -> void:
 func _on_body_entered_fallback(_body: Node) -> void:
 	_play_thud_scaled(impulse_threshold)
 
-func interact():
+func interact() -> void:
 	super.interact()
 	PLAYER.INVENTORY_INTERFACE.pick_up(self)
 	PLAYER.pick_up_sound.play()
 
-func update_quantity_label():
+func update_quantity_label() -> void:
 	if get_parent() == PLAYER.HAND:
 		quantity_label.hide()
 	else:
@@ -150,7 +150,7 @@ func update_quantity_label():
 			else:
 				quantity_label.show()
 
-func _process(_delta):
+func _process(_delta) -> void:
 	if shadow:
 		shadow.global_position = global_position + shadow_offset
 	if not (_is_data_center and _is_world_drop):

@@ -87,10 +87,10 @@ func _ready() -> void:
 		maximize()
 	label.text = new_application.name
 
-func minimize():
+func minimize() -> void:
 	hide()
 
-func maximize():
+func maximize() -> void:
 	if maximized:
 		maximized = false
 		size = previous_size
@@ -102,7 +102,7 @@ func maximize():
 		size = Vector2(800, 396)
 		position = Vector2(0, 0)
 
-func close():
+func close() -> void:
 	if container.get_child(0).persistant:
 		minimize()
 	else:

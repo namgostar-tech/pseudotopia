@@ -5,7 +5,7 @@ extends Area3D
 
 var modified_visuals: Dictionary = {}
 
-func _ready():
+func _ready() -> void:
 	for child in get_children():
 		process_node_recursively(child)
 

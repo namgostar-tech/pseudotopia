@@ -1,7 +1,7 @@
 class_name SillyDrink
 extends Beverage
 
-func eat():
+func eat() -> void:
 	super.eat()
 	if Global.level and Global.level.player:
 		Global.level.player.CAFFEINE_TIMER.start()

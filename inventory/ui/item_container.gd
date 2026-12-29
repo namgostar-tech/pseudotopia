@@ -7,14 +7,14 @@ var inventory: Inventory
 
 @export var slot : Slot
 
-func _ready():
+func _ready() -> void:
 	mouse_entered.connect(select)
 	mouse_exited.connect(deselect)
 	focus_entered.connect(select)
 	focus_exited.connect(deselect)
 	put_slot(slot)
 
-func _process(delta):
+func _process(delta) -> void:
 	if inventory.INVENTORY_INTERFACE.prev_selection == self:
 		modulate = Color(1.0, 1.0, 1.0, 0.8)
 	else:
@@ -27,11 +27,11 @@ func _process(delta):
 	else:
 		label.show()
 
-func select():
+func select() -> void:
 	grab_focus()
 	inventory.INVENTORY_INTERFACE.selection = self
 
-func deselect():
+func deselect() -> void:
 	inventory.INVENTORY_INTERFACE.selection = null
 
 func put_slot(new_slot : Slot) -> bool:

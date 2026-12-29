@@ -10,7 +10,7 @@ enum STATE {WAITING, WORKING, DONE}
 
 var state = STATE.WAITING
 
-func interact():
+func interact() -> void:
 	if Global.night:
 		match Global.day:
 			Global.DAYS.MONDAY:
@@ -27,7 +27,7 @@ func interact():
 		elif state == STATE.DONE:
 			Dialogic.start("baristagiveorder")
 
-func _on_dialogue(arg : String):
+func _on_dialogue(arg : String) -> void:
 	if arg == "bought_coffee":
 		state = STATE.WORKING
 	if arg == "take_coffee":

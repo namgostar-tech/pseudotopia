@@ -24,7 +24,7 @@ var currently_selected_index = -1
 
 var possible_stations = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
 
-func _ready():
+func _ready() -> void:
 	var data_center := Global.level as DataCenter
 	if data_center:
 		data_center.worker_terminated.connect(on_worker_terminated)
@@ -35,11 +35,11 @@ func _ready():
 			if child.has_method("setup"):
 				child.setup(self, active_employees)
 
-func on_worker_terminated(worker_identity):
+func on_worker_terminated(worker_identity) -> void:
 	if employee_id_lineedit.text == str(worker_identity.worker_id) and employee_id_lineedit.visible:
 		populate_identity()
 
-func populate_identity():
+func populate_identity() -> Variant:
 	var index : int = -1
 	if employee_id_lineedit.text.is_valid_int():
 		for i in range(identities.size()):
@@ -105,17 +105,20 @@ func populate_identity():
 		clock_out.hide()
 		employed_or_terminated.text = "ENTER VALID ID"
 		employed_or_terminated.label_settings.font_color = Color.LIGHT_CORAL
+	return null
 		
-func update_workers_identity(index):
+func update_workers_identity(index) -> Variant:
 	for worker in get_tree().get_nodes_in_group("worker"):
 			if worker.worker_identity.worker_id == identities[index].worker_id:
 				worker.worker_identity = identities[index]
 				return worker
+	return null
 
-func get_worker_from_identity(identity):
+func get_worker_from_identity(identity) -> Variant:
 	for worker in get_tree().get_nodes_in_group("worker"):
 			if worker.worker_identity.worker_id == identity.worker_id:
 				return worker
+	return null
 
 func _process(delta: float) -> void:
 	var data_center := Global.level as DataCenter
@@ -185,13 +188,13 @@ func _on_off_task_pressed() -> void:
 	else:
 		correct_choice_made(false)
 
-func incorrect_choice_made():
+func incorrect_choice_made() -> void:
 	desktop_os.warn("That's incorrect.")
 	if Global.level and Global.level.player:
 		Global.level.player.add_anxiety(0.333)
 	populate_identity()
 
-func correct_choice_made(is_worker_on_task):
+func correct_choice_made(is_worker_on_task) -> void:
 	desktop_os.warn("That's correct.")
 	var data_center := Global.level as DataCenter
 	if data_center:

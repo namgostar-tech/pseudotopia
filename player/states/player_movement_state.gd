@@ -16,6 +16,6 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	pass
 
-func set_animation_speed(speed, spd, top_spd):
+func set_animation_speed(speed, spd, top_spd) -> void:
 	var alpha = remap(spd, 0.0, speed, 0.0, 1.0)
 	#ANIMATION_TREE["parameters/TimeScale/scale"] = lerp(0.0, top_spd, alpha)

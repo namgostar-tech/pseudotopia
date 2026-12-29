@@ -37,12 +37,12 @@ var min_visible_price := start_price
 var max_visible_price := start_price
 var _visual_dirty := true
 
-func _ready():
+func _ready() -> void:
 	randomize()
 	for i in range(MAX_POINTS):
 		_add_new_point(i * STEP_X)
 
-func _physics_process(delta):
+func _physics_process(delta) -> void:
 	player_holds = stocks.player.stock_balances[index_char]
 	time_since_last_step += delta
 
@@ -76,16 +76,16 @@ func _physics_process(delta):
 	mid_label.text = "%.2f" % ((max_visible_price + min_visible_price) / 2.0)
 	value_label.text = "%.2f" % current_price
 
-func add_player_holds(amount : float):
+func add_player_holds(amount : float) -> void:
 	stocks.player.stock_balances[index_char] += amount
 
-func sub_player_holds(amount : float):
+func sub_player_holds(amount : float) -> void:
 	stocks.player.stock_balances[index_char] -= amount
 
-func set_player_holds(amount : float):
+func set_player_holds(amount : float) -> void:
 	stocks.player.stock_balances[index_char] = amount
 
-func _add_new_point(x_position: float):
+func _add_new_point(x_position: float) -> void:
 	var delta := biased_randf_range(min_delta, max_delta)
 	var distance_to_min = current_price - min_price
 	var distance_to_max = max_price - current_price
@@ -98,7 +98,7 @@ func _add_new_point(x_position: float):
 	var point := Vector2(x_position, current_price)
 	points.append(point)
 
-func _update_price_bounds():
+func _update_price_bounds() -> void:
 	if points.is_empty():
 		return
 	min_visible_price = points[0].y
@@ -120,7 +120,7 @@ func _update_price_bounds():
 		max_visible_price += 1.0
 		min_visible_price -= 1.0
 
-func _update_line_points():
+func _update_line_points() -> void:
 	var panel_rect := panel.get_rect()
 	var panel_height := panel_rect.size.y
 
@@ -150,7 +150,7 @@ func _update_line_points():
 	else:
 		bought_at_line.visible = false
 
-func adjust_horizontal_scale():
+func adjust_horizontal_scale() -> void:
 	if line.points.size() < 2:
 		return
 	var first_value: float = line.points[0].x

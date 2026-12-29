@@ -27,7 +27,7 @@ var maps_tip_dismissed : bool = false
 var wallet_tip_dismissed : bool = false
 var tips_tip_dismissed : bool = false
 
-func _ready():
+func _ready() -> void:
 	if Global.day != Global.DAYS.MONDAY or Global.night:
 		queue_free()
 

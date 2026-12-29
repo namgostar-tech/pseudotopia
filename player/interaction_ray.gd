@@ -5,7 +5,7 @@ var current_collider
 
 signal interaction(interactable)
 
-func _process(delta):
+func _process(delta) -> void:
 	Global.debug.add_property("Interacting",current_collider, 3)
 	var collider = get_collider()
 	if is_colliding() and (collider is Interactable or collider is Entity) :

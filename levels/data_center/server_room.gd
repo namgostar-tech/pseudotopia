@@ -21,7 +21,7 @@ func _ready() -> void:
 	await get_tree().create_timer(2).timeout
 	to_floor(workstation.desktop_os.server_room_floor_selected, true)
 
-func to_floor(floor_int : int, on_ready : bool = false):
+func to_floor(floor_int : int, on_ready : bool = false) -> void:
 	current_floor = floor_int
 	server_floor_sign_label.text = "Floor " + str(current_floor)
 	if !on_ready:
@@ -68,7 +68,7 @@ func get_pos_offset(int_seed: int) -> Vector3:
 	else:
 		return Vector3.ZERO
 
-func hide_random_fans(int_seed: int):
+func hide_random_fans(int_seed: int) -> void:
 	var to_hide_array = generate_random_array(int_seed)
 	var fans_array = fans.get_children()
 	for i in fans_array:

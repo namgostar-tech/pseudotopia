@@ -7,7 +7,7 @@ extends Drop
 var blinking : bool = false
 var blink_state : bool = false
 
-func _process(delta):
+func _process(delta) -> void:
 	if PLAYER and !PLAYER.VAPE_TIMEOUT.is_stopped() and get_parent() is Hand:
 		if !blinking:
 			blinking = true
@@ -16,7 +16,7 @@ func _process(delta):
 		update_texture_by_battery_level()
 		blinking = false
 
-func play_blinker_animation():
+func play_blinker_animation() -> void:
 	if blinking and blinker_textures.size() == 2:
 		await get_tree().create_timer(0.2).timeout
 		if blink_state:
@@ -27,7 +27,7 @@ func play_blinker_animation():
 			mesh.material_override.set_shader_parameter("texture_albedo", blinker_textures[1])
 		play_blinker_animation()
 
-func update_texture_by_battery_level():
+func update_texture_by_battery_level() -> void:
 	var battery_level_int : int = 7
 	if item and item.custom_data and item.custom_data.has("level"):
 		if item.custom_data["level"] > 0.833:

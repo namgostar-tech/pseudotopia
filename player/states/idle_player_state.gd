@@ -13,12 +13,12 @@ func enter(argument = null) -> void:
 	PLAYER.can_interact = true
 	hold_ready = false
 
-func update(delta):
+func update(delta) -> void:
 	if !Dialogic.current_timeline:
 		PLAYER.update_input()
 		PLAYER.update_camera(delta)
 
-func physics_update(delta):
+func physics_update(delta) -> void:
 	if !Dialogic.current_timeline:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 		PLAYER.update_gravity(delta)

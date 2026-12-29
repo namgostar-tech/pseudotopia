@@ -19,14 +19,14 @@ var leng : float = 0.0
 var target_rot : float = 0.0
 var alpha : float = 0.0
 
-func _ready():
+func _ready() -> void:
 	up.width = thickness
 	down.width = thickness
 	left.width = thickness
 	right.width = thickness
 	set_ret(0.01, min_alpha)
 
-func _physics_process(delta):
+func _physics_process(delta) -> void:
 	var player := Global.level.player if Global.level else null
 	looking_at = player != null and player.can_interact \
 	and is_instance_valid(player.INTERACTION_RAY.current_collider) \
@@ -56,21 +56,21 @@ func _physics_process(delta):
 				alpha = min_alpha
 			set_ret(leng, alpha)
 
-func open_reticle(delta):
+func open_reticle(delta) -> void:
 	open = true
 	alpha = lerpf(alpha, max_alpha, delta * 10)
 	leng = lerpf(leng, max_length, delta * 10)
 	rotation_degrees = lerpf(rotation_degrees, target_rot, delta * 10)
 	set_ret(leng, alpha)
 
-func close_reticle(delta):
+func close_reticle(delta) -> void:
 	open = false
 	alpha = lerpf(alpha, min_alpha, delta * 10)
 	leng = lerpf(leng, 0.01, delta * 10)
 	rotation_degrees = lerpf(rotation_degrees, target_rot, delta * 10)
 	set_ret(leng, alpha)
 
-func set_ret(length, transparency):
+func set_ret(length, transparency) -> void:
 	up.points[1].y = -length
 	down.points[1].y = length
 	left.points[1].x = -length

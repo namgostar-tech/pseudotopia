@@ -22,7 +22,7 @@ var mouse_over : Control
 
 var server_room_floor_selected : int = 2
 
-func _ready():
+func _ready() -> void:
 	home_screen.desktop_os = self
 	for child in application_button_container.get_children():
 		if child is ApplicationButton:
@@ -34,22 +34,22 @@ func _ready():
 	if tips_look_at and Global.level and Global.level.player and Global.level.player.tutorial:
 		Global.level.player.tutorial.tips_look_at = tips_look_at
 
-func warn(warning_text):
+func warn(warning_text) -> void:
 	warning.show()
 	warning.global_position = get_global_mouse_position()
 	warning.text = warning_text
 
-func unwarn():
+func unwarn() -> void:
 	warning.hide()
 
-func open_application_from_packed_scene(packed_scene):
+func open_application_from_packed_scene(packed_scene) -> void:
 	var new_application_container : ApplicationContainer = application_container.instantiate()
 	new_application_container.desktop_os = self
 	new_application_container.application = packed_scene
 	applications.add_child(new_application_container)
 	new_application_container.move_to_front()
 
-func open_application(application_button):
+func open_application(application_button) -> void:
 	var current_application_container : ApplicationContainer
 	for child in applications.get_children():
 		if child is ApplicationContainer and child.application == application_button.application:

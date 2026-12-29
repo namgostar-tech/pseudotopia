@@ -29,7 +29,7 @@ func enter(argument = null) -> void:
 		"phone":
 			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
-func exit(argument = null):
+func exit(argument = null) -> void:
 	super.exit(argument)
 	match arg:
 		"inventory":
@@ -39,7 +39,7 @@ func exit(argument = null):
 			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	operable = null
 
-func physics_update(delta):
+func physics_update(delta) -> void:
 	if !operable:
 		PLAYER.update_gravity(delta)
 	PLAYER.update_velocity(SPEED, ACCELERATION, DECELERATION, delta, true)

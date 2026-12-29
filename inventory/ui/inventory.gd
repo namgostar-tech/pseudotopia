@@ -9,7 +9,7 @@ extends GridContainer
 
 var item_containers : Array[ItemContainer]
 
-func _ready():
+func _ready() -> void:
 	#await get_tree().create_timer(0.02).timeout
 	ITEM_CONTAINER.inventory = self
 	item_containers.append(ITEM_CONTAINER)
@@ -35,14 +35,14 @@ func _ready():
 		#if slot_array[i]:
 			#item_containers[i].put_slot(slot_array[i])
 
-func clear_inv():
+func clear_inv() -> void:
 	slot_array.clear()
 	for item_container in item_containers:
 		item_container.slot = null
 		if item_container.item_holder.get_child_count() > 0:
 			item_container.item_holder.get_child(0).queue_free()
 
-func save_inv_array():
+func save_inv_array() -> Array:
 	var save_array : Array = []
 	for i in ITEM_CONTAINER_COUNT:
 		if item_containers[i].slot:
@@ -62,7 +62,7 @@ func save_inv_array():
 			save_array.append(null)
 	return save_array
 
-func load_inv_array(save_array : Array = []):
+func load_inv_array(save_array : Array = []) -> void:
 	var new_slot_array : Array = []
 	if !save_array.is_empty():
 		for i in save_array:

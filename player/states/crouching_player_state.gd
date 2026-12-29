@@ -17,11 +17,11 @@ func enter(argument = null) -> void:
 	PLAYER.can_interact = false
 	PLAYER.can_eat = true
 
-func update(delta):
+func update(delta) -> void:
 	PLAYER.update_input()
 	PLAYER.update_camera(delta)
 
-func physics_update(delta):
+func physics_update(delta) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	PLAYER.update_gravity(delta)
 	PLAYER.update_velocity(SPEED, ACCELERATION, DECELERATION, delta)
@@ -29,7 +29,7 @@ func physics_update(delta):
 	if Input.is_action_just_released("crouch"):
 		uncrouch()
 
-func uncrouch():
+func uncrouch() -> void:
 	if CROUCH_SHAPECAST.is_colliding() == false and Input.is_action_pressed("crouch") == false:
 		ANIMATION_PLAYER.play("Crouch", -1.0, -CROUCH_SPEED * 1.5, true)
 		if ANIMATION_PLAYER.is_playing():

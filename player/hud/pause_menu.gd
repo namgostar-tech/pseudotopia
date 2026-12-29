@@ -48,7 +48,7 @@ func _ready() -> void:
 		await get_tree().create_timer(0.1).timeout
 		apply_game_settings()
 	
-func pause():
+func pause() -> void:
 	resume_button.grab_focus()
 	get_tree().paused = true
 	show()
@@ -60,7 +60,7 @@ func pause():
 	tween.tween_property(blur.material, "shader_parameter/brightness", 0.4, 0.6)
 	tween.tween_property(blur.material, "shader_parameter/radius", 20.0, 0.6)
 
-func resume():
+func resume() -> void:
 	get_tree().paused = false
 	hide()
 	if Global.level and Global.level.player:
@@ -73,16 +73,16 @@ func resume():
 		blur.hide()
 	#Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 
-func _on_resume_pressed():
+func _on_resume_pressed() -> void:
 	resume()
 
-func _on_quit_to_menu_pressed():
+func _on_quit_to_menu_pressed() -> void:
 	get_tree().change_scene_to_file(LevelRegistry.MAIN_MENU)
 
-func _on_exit_pressed():
+func _on_exit_pressed() -> void:
 	get_tree().quit()
 
-func _on_video_settings_pressed():
+func _on_video_settings_pressed() -> void:
 	_set_current_menu(settings_menu)
 
 func _on_game_settings_pressed() -> void:

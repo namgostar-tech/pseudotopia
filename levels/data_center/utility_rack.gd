@@ -14,7 +14,7 @@ func _ready() -> void:
 	mop = mop_instance.duplicate()
 	plunger = plunger_instance.duplicate()
 
-func interact():
+func interact() -> void:
 	super.interact()
 	var item_in_player_hand = null
 	if PLAYER.HAND.get_children().size() > 0:

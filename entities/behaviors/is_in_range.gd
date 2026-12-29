@@ -11,7 +11,7 @@ enum Targets {PLAYER, WORK_STATION, IDLE_STATION}
 var player : Player
 var walk_to
 
-func before_run(actor, blackboard):
+func before_run(actor, blackboard) -> void:
 	if Global.level:
 		player = Global.level.player
 	match target:
@@ -24,7 +24,7 @@ func before_run(actor, blackboard):
 	if target_node:
 		walk_to = target_node
 
-func tick(actor, blackboard):
+func tick(actor, blackboard) -> int:
 	if actor.global_position.distance_to(walk_to.global_position) < detection_range:
 		return SUCCESS
 	return FAILURE

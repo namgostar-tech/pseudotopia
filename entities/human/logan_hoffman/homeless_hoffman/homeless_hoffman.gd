@@ -9,7 +9,7 @@ extends Operable
 var animation_sitting_talking : int = -1
 var been_through_the_dialogue : bool
 
-func _ready():
+func _ready() -> void:
 	super._ready()
 	animation_player.play("sitting_idle")
 	Dialogic.timeline_ended.connect(on_timeline_ended)
@@ -17,7 +17,7 @@ func _ready():
 	Dialogic.Text.textbox_updated.connect(textbox_updated)
 	Dialogic.signal_event.connect(_on_dialogue)
 
-func textbox_updated():
+func textbox_updated() -> void:
 	animation_sitting_talking = randi_range(-1,1)
 	if animation_sitting_talking == -1 and randi() % 3 == 0:
 		animation_tree["parameters/sip/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
@@ -25,7 +25,7 @@ func textbox_updated():
 func _physics_process(delta: float) -> void:
 	animation_tree["parameters/talking/blend_amount"] = lerpf(animation_tree["parameters/talking/blend_amount"], animation_sitting_talking, delta * 5)
 
-func interact():
+func interact() -> void:
 	super.interact()
 	TaskManager.complete_task("find_logan")
 	if operating:
@@ -57,7 +57,7 @@ func interact():
 				Global.DAYS.THURSDAY:
 					Dialogic.start("thursday_crapshoot")
 
-func on_timeline_ended():
+func on_timeline_ended() -> void:
 	animation_sitting_talking = -1
 	if PLAYER.STATE_MACHINE.CURRENT_STATE is OperatingPlayerState:
 		PLAYER.STATE_MACHINE.CURRENT_STATE.begin_exit()
@@ -65,7 +65,7 @@ func on_timeline_ended():
 			been_through_the_dialogue = true
 			TaskManager.create_task_instance("go_to_apartments")
 
-func _on_dialogue(arg : String):
+func _on_dialogue(arg : String) -> void:
 	await get_tree().create_timer(0.3).timeout
 	if arg == "give_disk":
 		animation_tree["parameters/sip/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_ABORT
@@ -78,7 +78,7 @@ func _on_dialogue(arg : String):
 		PLAYER.INVENTORY_INTERFACE.give(floppy_disk_item, 1)
 		animation_tree["parameters/sip/request"] = AnimationNodeOneShot.ONE_SHOT_REQUEST_FIRE
 
-func on_timeline_started():
+func on_timeline_started() -> void:
 	await get_tree().create_timer(0.1).timeout
 	if PLAYER.STATE_MACHINE.CURRENT_STATE is OperatingPlayerState:
 		animation_sitting_talking = 1
