@@ -8,13 +8,11 @@
 [ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="5_qkbmy"]
 [ext_resource type="Texture2D" uid="uid://dgicnnek3nlgy" path="res://Models/GoopBar/3battery.png" id="5_wve4p"]
 [ext_resource type="Texture2D" uid="uid://b8l2it81xlkvp" path="res://Models/GoopBar/4battery.png" id="6_pt8kk"]
+[ext_resource type="Texture2D" uid="uid://co2kvftbdsl4x" path="res://Models/GoopBar/5battery.png" id="7_5batt"]
 [ext_resource type="Texture2D" uid="uid://ctwgyhwwuwqkj" path="res://Models/GoopBar/6battery.png" id="8_x1vo8"]
 [ext_resource type="Texture2D" uid="uid://cpps3i3r5cvf2" path="res://Models/GoopBar/GoopBar1.png" id="10_agnru"]
 [ext_resource type="Texture2D" uid="uid://uw7640olteef" path="res://Models/GoopBar/GoopBar.png" id="10_x0yjn"]
 [ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="12_agnru"]
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_pt8kk"]
-load_path = "res://.godot/imported/5battery.png-a694b324e898646641d7b9b1eb8a776d.ctex"
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_c6kia"]
 resource_local_to_scene = true
@@ -48,7 +46,7 @@ opentype_features = {
 continuous_cd = true
 contact_monitor = true
 script = ExtResource("1_qkbmy")
-battery_level_textures = Array[Texture2D]([ExtResource("10_x0yjn"), ExtResource("3_x0yjn"), ExtResource("4_s47wl"), ExtResource("5_wve4p"), ExtResource("6_pt8kk"), SubResource("CompressedTexture2D_pt8kk"), ExtResource("8_x1vo8"), ExtResource("10_agnru")])
+battery_level_textures = Array[Texture2D]([ExtResource("10_x0yjn"), ExtResource("3_x0yjn"), ExtResource("4_s47wl"), ExtResource("5_wve4p"), ExtResource("6_pt8kk"), ExtResource("7_5batt"), ExtResource("8_x1vo8"), ExtResource("10_agnru")])
 blinker_textures = Array[Texture2D]([ExtResource("10_x0yjn"), ExtResource("10_agnru")])
 mesh = NodePath("GoopBar")
 quantity_label = NodePath("QuantityLabel")
