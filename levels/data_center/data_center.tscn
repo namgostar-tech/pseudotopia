@@ -755,9 +755,10 @@ skeleton = NodePath("../..")
 [node name="CollisionShape3D" type="CollisionShape3D" parent="NavigationRegion3D/Outside/StaticBody3D"]
 shape = SubResource("ConcavePolygonShape3D_me2y7")
 
-[node name="ServerRoom" type="Node3D" parent="NavigationRegion3D" node_paths=PackedStringArray("security_camera")]
+[node name="ServerRoom" type="Node3D" parent="NavigationRegion3D" node_paths=PackedStringArray("data_center", "security_camera")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 27.901, -11.3955, -25.079)
 script = ExtResource("11_7mdtj")
+data_center = NodePath("../..")
 security_camera = NodePath("../../Cameras/ServerRoom")
 
 [node name="ServerRoomMesh" type="MeshInstance3D" parent="NavigationRegion3D/ServerRoom"]
@@ -1063,13 +1064,15 @@ transform = Transform3D(-4.37112e-08, 0, -1, 0, 1, 0, 1, 0, -4.37112e-08, 14.412
 retreat_speed = 0.8
 server_room = NodePath("..")
 
-[node name="VendingMachine2" parent="NavigationRegion3D/ServerRoom" instance=ExtResource("105_utu88")]
+[node name="VendingMachine2" parent="NavigationRegion3D/ServerRoom" node_paths=PackedStringArray("server_room") instance=ExtResource("105_utu88")]
 transform = Transform3D(-1, 0, 8.74228e-08, 0, 1, 0, -8.74228e-08, 0, -1, -13.9571, -0.822919, 14.3097)
 server_vending_machine = true
+server_room = NodePath("..")
 
-[node name="UtilityCloset" type="Area3D" parent="NavigationRegion3D"]
+[node name="UtilityCloset" type="Area3D" parent="NavigationRegion3D" node_paths=PackedStringArray("data_center")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 35.5221, 0, -25.6198)
 script = ExtResource("20_j2u8m")
+data_center = NodePath("../..")
 
 [node name="UtilityCloset" type="MeshInstance3D" parent="NavigationRegion3D/UtilityCloset"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.5221, 0, 25.6198)

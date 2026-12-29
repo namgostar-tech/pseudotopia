@@ -6,7 +6,9 @@ extends PlayerMovementState
 @export var DECELERATION : float = 0.25
 @export_range(1, 6, 0.1) var CROUCH_SPEED : float = 4.0
 
-@onready var CROUCH_SHAPECAST : ShapeCast3D = $"../../ShapeCast3D"
+var CROUCH_SHAPECAST : ShapeCast3D:
+	get:
+		return PLAYER.CROUCH_SHAPECAST as ShapeCast3D if PLAYER else null
 
 func enter(argument = null) -> void:
 	super.enter(argument)

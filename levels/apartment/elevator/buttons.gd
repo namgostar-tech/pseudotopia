@@ -1,7 +1,8 @@
 extends OperableInterface
 
-@onready var elevator: Elevator = $"../.."
+var elevator: Elevator
 
 func _process(delta):
 	super._process(delta)
-	can_interact = !elevator.in_transit
+	if elevator:
+		can_interact = !elevator.in_transit

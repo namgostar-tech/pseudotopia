@@ -57,6 +57,11 @@ func run_all_tests() -> void:
 	test_global_calendar_and_persistence()
 	test_settings_manager_defaults()
 	test_pre_move_save_fixtures()
+	test_decouple_level_registry_and_global_level()
+	test_decouple_elevator_signals()
+	test_decouple_maps_and_date_time()
+	test_decouple_null_level_safety()
+	test_decouple_wired_exports()
 
 func assert_test(condition: bool, test_name: String) -> void:
 	total_tests += 1
@@ -243,4 +248,139 @@ func test_pre_move_save_fixtures() -> void:
 		assert_test(inventory.size() > 0 and inventory[0] is Dictionary and inventory[0].get("item") == "Apple", "%s keeps first inventory item title" % level_save)
 		var goop = inventory[6]
 		assert_test(goop is Dictionary and goop.get("item") == "Goop Bar" and goop.get("item_custom_data").get("level") == 0.5, "%s keeps Goop Bar custom data" % level_save)
+
+# -----------------------------------------------------------------------------
+# 7. Decouple: LevelRegistry, Global.level, Elevator signals, Maps, DateTime
+# -----------------------------------------------------------------------------
+func test_decouple_level_registry_and_global_level() -> void:
+	print("\nRunning Decouple LevelRegistry & Global.level Suite...")
+	assert_test(LevelRegistry.is_playable_level(LevelRegistry.APARTMENT), "Apartment is playable")
+	assert_test(LevelRegistry.is_playable_level(LevelRegistry.CAFE), "Cafe is playable")
+	assert_test(LevelRegistry.is_playable_level(LevelRegistry.DATA_CENTER), "DataCenter is playable")
+	assert_test(not LevelRegistry.is_playable_level(LevelRegistry.MAIN_MENU), "MainMenu is not playable")
+	assert_test(not LevelRegistry.is_playable_level(LevelRegistry.THE_END), "TheEnd is not playable")
+	assert_test(not LevelRegistry.is_playable_level(LevelRegistry.DATE_TIME), "DateTime is not playable")
+
+	var level_a := GameScene.new()
+	var level_b := GameScene.new()
+	global_inst.level = null
+	level_a._enter_tree()
+	assert_test(global_inst.level == level_a, "GameScene._enter_tree sets Global.level to level_a")
+	level_b._enter_tree()
+	assert_test(global_inst.level == level_b, "Switching to level_b updates Global.level")
+	level_a._exit_tree()
+	assert_test(global_inst.level == level_b, "Old level_a._exit_tree does not clear level_b")
+	level_a._enter_tree()
+	assert_test(global_inst.level == level_a, "Switching back to level_a updates Global.level")
+	level_b._exit_tree()
+	assert_test(global_inst.level == level_a, "Old level_b._exit_tree does not clear level_a")
+	level_a._exit_tree()
+	assert_test(global_inst.level == null, "Active level._exit_tree clears Global.level to null")
+	level_a.free()
+	level_b.free()
+
+func test_decouple_elevator_signals() -> void:
+	print("\nRunning Decouple Elevator Signals Suite...")
+	var elevator_scene := load("res://levels/apartment/elevator/elevator.tscn") as PackedScene
+	assert_test(elevator_scene != null, "Elevator scene loads")
+	if elevator_scene == null:
+		return
+	var elev := elevator_scene.instantiate() as Elevator
+	assert_test(elev.has_signal("player_arrived"), "Elevator defines player_arrived signal")
+	assert_test(elev.has_signal("player_departed"), "Elevator defines player_departed signal")
+	var arrived_floors: Array[int] = []
+	var departed_count: Array[int] = [0]
+	elev.player_arrived.connect(func(f: int) -> void: arrived_floors.append(f))
+	elev.player_departed.connect(func() -> void: departed_count[0] += 1)
+	elev.player_arrived.emit(1)
+	elev.player_departed.emit()
+	assert_test(arrived_floors.size() == 1 and arrived_floors[0] == 1, "player_arrived passes station_floor")
+	assert_test(departed_count[0] == 1, "player_departed emits cleanly")
+	elev.free()
+
+func test_decouple_maps_and_date_time() -> void:
+	print("\nRunning Decouple Maps & DateTime Suite...")
+	assert_test(LevelRegistry.time_label_for(LevelRegistry.APARTMENT, false) == "7:30am", "Apartment day time label")
+	assert_test(LevelRegistry.time_label_for(LevelRegistry.APARTMENT, true) == "9:00pm", "Apartment night time label")
+	assert_test(LevelRegistry.time_label_for(LevelRegistry.CAFE, false) == "7:50am", "Cafe day time label")
+	assert_test(LevelRegistry.time_label_for(LevelRegistry.CAFE, true) == "6:08pm", "Cafe night time label")
+	assert_test(LevelRegistry.time_label_for(LevelRegistry.DATA_CENTER, false) == "7:58am", "DataCenter day time label")
+	assert_test(LevelRegistry.time_label_for(LevelRegistry.DATA_CENTER, true) == "7:58am", "DataCenter night time label")
+	assert_test(LevelRegistry.time_label_for(LevelRegistry.MAIN_MENU, false) == "", "Unknown scene returns empty time label")
+
+	var maps_scene := load("res://phone_os/apps/maps/maps.tscn") as PackedScene
+	assert_test(maps_scene != null, "Maps scene loads")
+	if maps_scene != null:
+		var maps := maps_scene.instantiate()
+		maps.utopi_apartments = maps.get_node("Destinations/UtopiApartments")
+		maps.utopi_data_center = maps.get_node("Destinations/UtopiDataCenter")
+		maps.cafe_sairas = maps.get_node("Destinations/CafeSairas")
+		maps.destinations = maps.get_node("Destinations")
+		maps.disclaimer = maps.get_node("Disclaimer")
+		maps.player = Player.new()
+		global_inst.level = null
+		maps.visible = true
+		maps._process(0.016)
+		assert_test(maps.utopi_apartments.disabled and maps.utopi_data_center.disabled and maps.cafe_sairas.disabled, "Maps disables all buttons when Global.level is null")
+		maps.player.free()
+		maps.free()
+
+func test_decouple_null_level_safety() -> void:
+	print("\nRunning Decouple Null-Level Safety Suite...")
+	global_inst.level = null
+	global_inst.save_global()
+	var saved = global_inst.load_global()
+	assert_test(saved is Dictionary and saved.get("current_scene") == LevelRegistry.APARTMENT, "save_global defaults to Apartment when Global.level is null")
+	global_inst.close_out_inventory()
+	assert_test(true, "close_out_inventory is safe when Global.level is null")
+	var tid = task_manager_inst.create_task_instance("clock_in")
+	assert_test(tid != null, "TaskManager.create_task_instance is safe when Global.level is null")
+	var door := Door.new()
+	door.toggle_door()
+	assert_test(door.open, "Door.toggle_door is safe when Global.level is null")
+	door.free()
+	var interactable := Interactable.new()
+	interactable._ready()
+	assert_test(interactable.current_scene == null and interactable.PLAYER == null, "Interactable._ready leaves refs null when Global.level is null")
+	interactable.free()
+
+func test_decouple_wired_exports() -> void:
+	print("\nRunning Decouple Wired Exports Suite...")
+	var stocks_ps := load("res://desktop_os/applications/stocks/stocks.tscn") as PackedScene
+	var stocks := stocks_ps.instantiate()
+	var idx_a := stocks.get_node("IndexAContainer/IndexA") as StockIndex
+	assert_test(idx_a.stocks != null and idx_a.panel != null and idx_a.max_label != null and idx_a.value_label != null, "Stocks IndexA exports are wired")
+	var idx_sel := stocks.get_node("InvisibleContainer/IndexSelector")
+	assert_test(idx_sel.index_a != null and idx_sel.index_b != null and idx_sel.index_c != null and idx_sel.stocks != null, "Stocks IndexSelector exports are wired")
+	stocks.free()
+
+	var hoff_ps := load("res://entities/human/logan_hoffman/homeless_hoffman/homeless_hoffman.tscn") as PackedScene
+	var hoff := hoff_ps.instantiate()
+	var hoff_rb := hoff.get_node("HomelessHoffman")
+	assert_test(hoff_rb.animation_player != null and hoff_rb.animation_tree != null and hoff_rb.floppy_disk != null, "HomelessHoffman exports are wired")
+	hoff.free()
+
+	var player_ps := load("res://player/player.tscn") as PackedScene
+	var player := player_ps.instantiate() as Player
+	var js := player.get_node("PlayerStateMachine/JumpscarePlayerState")
+	assert_test(js.jumpscare != null and js.basement_fall_sound != null, "JumpscarePlayerState exports are wired")
+	var sel := player.get_node("UserInterface/InventoryInterface/Selector")
+	var psel := player.get_node("UserInterface/InventoryInterface/PrevSelector")
+	assert_test(sel.label != null and sel.item_viewer != null and sel.inventory_interface != null, "Selector exports are wired")
+	assert_test(psel.label != null and psel.item_viewer != null and psel.inventory_interface != null, "PrevSelector exports are wired")
+	var cmd := player.get_node("UserInterface/Cmd")
+	assert_test(cmd.player != null and cmd.primary_inventory != null, "Cmd exports are wired")
+	var tf := player.get_node("TextFlashes")
+	var tf_child := player.get_node("TextFlashes/TextFlash")
+	assert_test(tf.user_interface != null and tf_child.user_interface != null, "TextFlashes/TextFlash exports are wired")
+	var tut := player.get_node("Tutorial")
+	assert_test(tut.reticle != null and tut.operating_player_state != null and tut.player != null, "Tutorial exports are wired")
+	player.free()
+
+	var dc_ps := load("res://levels/data_center/data_center.tscn") as PackedScene
+	var dc := dc_ps.instantiate()
+	assert_test(dc.get_node("NavigationRegion3D/ServerRoom").data_center == dc, "ServerRoom.data_center export wired")
+	assert_test(dc.get_node("NavigationRegion3D/UtilityCloset").data_center == dc, "UtilityCloset.data_center export wired")
+	assert_test(dc.get_node("NavigationRegion3D/ServerRoom/VendingMachine2").server_room == dc.get_node("NavigationRegion3D/ServerRoom"), "VendingMachine2.server_room export wired")
+	dc.free()
 

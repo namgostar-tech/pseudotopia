@@ -1,7 +1,7 @@
 class_name ItemContainer
 extends PanelContainer
 
-@onready var inventory = $".."
+var inventory: Inventory
 @onready var label = $Label
 @onready var item_holder = $ItemViewer/SubViewport/ItemHolder
 

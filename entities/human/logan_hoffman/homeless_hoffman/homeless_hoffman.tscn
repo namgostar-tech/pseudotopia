@@ -214,9 +214,12 @@ parameters/sip/internal_active = true
 parameters/sip/request = 0
 parameters/talking/blend_amount = -1.0
 
-[node name="HomelessHoffman" type="RigidBody3D" parent="." index="3" node_paths=PackedStringArray("COLLISION_SHAPE_3D")]
+[node name="HomelessHoffman" type="RigidBody3D" parent="." index="3" node_paths=PackedStringArray("animation_player", "animation_tree", "floppy_disk", "COLLISION_SHAPE_3D")]
 freeze = true
 script = ExtResource("2_ul43p")
+animation_player = NodePath("../AnimationPlayer")
+animation_tree = NodePath("../AnimationTree")
+floppy_disk = NodePath("../metarig/Skeleton3D/BoneAttachment3D/FloppyDisk")
 COLLISION_SHAPE_3D = NodePath("CollisionShape3D2")
 metadata/_custom_type_script = "uid://hvp7fkl15v83"
 

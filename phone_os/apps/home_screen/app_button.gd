@@ -1,7 +1,7 @@
 class_name AppButton
 extends TextureButton
 
-@onready var home_screen: Control = $"../.."
+var home_screen: Control
 
 @export var app_scene : PackedScene
 @export var app_name : StringName

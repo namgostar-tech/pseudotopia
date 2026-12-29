@@ -27,6 +27,8 @@ var previous_size = max_size
 var can_move : bool = true
 var can_resize : bool = true
 
+var desktop_os: DesktopOS
+
 enum RESIZING {RIGHT, BOTTOM, CORNER, NONE}
 
 func _process(delta: float) -> void:
@@ -78,6 +80,7 @@ func _ready() -> void:
 		can_resize = false
 	size = default_size
 	position = default_pos
+	new_application.desktop_os = desktop_os
 	container.add_child(new_application)
 	new_application.container = self
 	if new_application.auto_maximize:

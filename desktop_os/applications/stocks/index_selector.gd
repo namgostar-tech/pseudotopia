@@ -3,10 +3,10 @@ extends Control
 @onready var a: Button = $A
 @onready var b: Button = $B
 @onready var c: Button = $C
-@onready var index_a: StockIndex = $"../../IndexAContainer/IndexA"
-@onready var index_b: StockIndex = $"../../IndexBContainer/IndexB"
-@onready var index_c: StockIndex = $"../../IndexCContainer/IndexC"
-@onready var stocks: Control = $"../.."
+@export var index_a: StockIndex
+@export var index_b: StockIndex
+@export var index_c: StockIndex
+@export var stocks: Control
 
 func _ready():
 	a.toggled.connect(a_toggled)

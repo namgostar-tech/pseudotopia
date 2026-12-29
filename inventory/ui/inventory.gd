@@ -11,6 +11,7 @@ var item_containers : Array[ItemContainer]
 
 func _ready():
 	#await get_tree().create_timer(0.02).timeout
+	ITEM_CONTAINER.inventory = self
 	item_containers.append(ITEM_CONTAINER)
 	var template_viewer := ITEM_CONTAINER.get_node_or_null("ItemViewer") as SubViewportContainer
 	var restore_stretch := false
@@ -24,6 +25,7 @@ func _ready():
 			var new_viewer := new_container.get_node_or_null("ItemViewer") as SubViewportContainer
 			if new_viewer:
 				new_viewer.stretch = true
+		new_container.inventory = self
 		add_child(new_container)
 		item_containers.append(new_container)
 	if restore_stretch:

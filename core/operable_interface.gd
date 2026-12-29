@@ -23,6 +23,13 @@ func _ready():
 	look_from_at_start = LOOK_FROM.global_position
 	interface_container.mouse_entered.connect(on_mouse_enter)
 	interface_container.mouse_exited.connect(on_mouse_exit)
+	if desktop_os:
+		desktop_os.workstation = self
+		var tips := get_node_or_null("SubViewportContainer/TipsLookAt") as Node2D
+		if tips:
+			desktop_os.tips_look_at = tips
+			if Global.level and Global.level.player and Global.level.player.tutorial:
+				Global.level.player.tutorial.tips_look_at = tips
 
 func _process(delta: float) -> void:
 	if PLAYER.STATE_MACHINE.CURRENT_STATE is OperatingPlayerState and \

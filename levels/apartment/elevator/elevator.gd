@@ -39,6 +39,8 @@ func _ready() -> void:
 		player.INTERACTION_RAY.interaction.connect(on_interaction)
 	left_door_start_pos = elevator_door_left.position
 	right_door_start_pos = elevator_door_right.position
+	buttons.elevator = self
+	elevator_interface.elevator = self
 	elevator_interface.new_job.connect(call_elevator_to_floor)
 
 func initialize(sf):

@@ -14,15 +14,16 @@ const STEP_X := 10
 @export var max_price := 999.0
 @export var price_padding := 5.0
 
-@onready var stocks: Control = $"../.."
+@export var stocks: Control
+@export var panel: Panel
+@export var max_label: Label
+@export var min_label: Label
+@export var mid_label: Label
+@export var balance: Label
+@export var stock_balance_title: Label
+@export var value_label: Label
+
 @onready var line := $StockLine
-@onready var panel: Panel = $".."
-@onready var max_label: Label = $"../MaxMarker/MaxLabel"
-@onready var min_label: Label = $"../MinMarker/MinLabel"
-@onready var mid_label: Label = $"../MidMarker/MidLabel"
-@onready var balance: Label = $"../../StockBalanceTitle/Balance"
-@onready var stock_balance_title: Label = $"../../StockBalanceTitle"
-@onready var value_label: Label = $"../ValueLabel"
 @onready var bought_at_line: Line2D = $BoughtAtLine
 
 var player_holds : float = 0.0

@@ -3,10 +3,14 @@ extends Button
 @onready var profile_texture_rect: TextureRect = $TextureRect
 @onready var name_label: Label = $Name
 @onready var id_label: Label = $ID
-@onready var manager: Control = $"../../../.."
-@onready var active_employees: Panel = $"../.."
+var manager: Control
+var active_employees: Panel
 
 @export var worker_identity : WorkerIdentity
+
+func setup(p_manager: Control, p_active_employees: Panel) -> void:
+	manager = p_manager
+	active_employees = p_active_employees
 
 func _pressed() -> void:
 	manager.employee_id_lineedit.text = str(worker_identity.worker_id)

@@ -29,6 +29,11 @@ func _ready():
 	if data_center:
 		data_center.worker_terminated.connect(on_worker_terminated)
 	timer.timeout.connect(populate_identity)
+	var list := active_employees.get_node_or_null("VBoxContainer")
+	if list:
+		for child in list.get_children():
+			if child.has_method("setup"):
+				child.setup(self, active_employees)
 
 func on_worker_terminated(worker_identity):
 	if employee_id_lineedit.text == str(worker_identity.worker_id) and employee_id_lineedit.visible:

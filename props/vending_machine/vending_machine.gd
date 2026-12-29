@@ -3,6 +3,7 @@ extends OperableInterface
 
 @export var available_items : Array[Item]
 @export var server_vending_machine : bool = false
+@export var server_room: ServerRoom
 
 @onready var shelves: Node3D = $Shelves
 @onready var selection_container: VBoxContainer = $SubViewportContainer/SubViewport/Menu/SelectionContainer
@@ -10,6 +11,7 @@ extends OperableInterface
 @onready var drop_location: Node3D = $DropLocation
 @onready var balance_label: Label = $SubViewportContainer/SubViewport/Menu/BalanceLabel
 @onready var collision_shape_3d: CollisionShape3D = $CollisionShape3D
+@onready var sound: AudioStreamPlayer = $SubViewportContainer/SubViewport/Menu/Sound
 
 var selection : VendingSelection
 
@@ -27,8 +29,7 @@ func _process(delta: float) -> void:
 	super._process(delta)
 	if PLAYER:
 		balance_label.text = "Bal: ü" + str(PLAYER.balance)
-	if server_vending_machine:
-		var server_room: ServerRoom = $".."
+	if server_vending_machine and server_room:
 		if server_room.current_floor % 5 != 0:
 			collision_shape_3d.disabled = true
 			hide()
@@ -57,6 +58,7 @@ func stock_menu():
 				new_viewer.stretch = true
 			var mesh = unique_array(available_items)[index].drop.instantiate().mesh.duplicate()
 			new_selection.item = item
+			new_selection.setup(self, sound)
 			selection_container.add_child(new_selection)
 			new_selection.item_holder.add_child(mesh.duplicate())
 			new_selection.label.text = item.title

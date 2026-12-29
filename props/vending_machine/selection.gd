@@ -4,12 +4,16 @@ extends Button
 @onready var item_viewer: ItemViewer = $ItemViewer
 @onready var item_holder: ItemHolder = $ItemViewer/SubViewport/ItemHolder
 @onready var label: Label = $Label
-@onready var vending_machine: VendingMachine = $"../../../../.."
-@onready var sound: AudioStreamPlayer = $"../../Sound"
+var vending_machine: VendingMachine
+var sound: AudioStreamPlayer
 
 var mouse_over : bool
 
 var item : Item
+
+func setup(p_machine: VendingMachine, p_sound: AudioStreamPlayer) -> void:
+	vending_machine = p_machine
+	sound = p_sound
 
 func _ready():
 	mouse_entered.connect(mouse_enter)

@@ -1,6 +1,6 @@
 extends Control
 
-@onready var phone_os: OperatingSystem = $"../.."
+var phone_os: OperatingSystem
 @onready var time: Label = $Time
 @onready var day: Label = $Time/Day
 @onready var title: Label = $Panel/VBoxContainer/Title

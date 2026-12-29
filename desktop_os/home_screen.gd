@@ -1,6 +1,6 @@
 extends Control
 
-@onready var desktop_os: DesktopOS = $".."
+var desktop_os: DesktopOS
 @onready var home: Button = $TaskBar/TaskBarContainer/Home
 @onready var main_menu: Panel = $MainMenu
 @onready var time_label: Label = $TaskBar/Time

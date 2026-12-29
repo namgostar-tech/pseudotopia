@@ -1,8 +1,8 @@
 class_name JumpscarePlayerState
 extends PlayerMovementState
 
-@onready var jumpscare: AudioStreamPlayer3D = $"../../Sounds/Jumpscare"
-@onready var basement_fall_sound: AudioStreamPlayer3D = $"../../Sounds/BasementFallSound"
+@export var jumpscare: AudioStreamPlayer3D
+@export var basement_fall_sound: AudioStreamPlayer3D
 
 var already_played_sound : bool = false
 

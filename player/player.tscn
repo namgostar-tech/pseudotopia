@@ -810,8 +810,10 @@ CALORIES_COST = 0.2
 script = ExtResource("19_qd0hp")
 CALORIES_COST = 0.2
 
-[node name="JumpscarePlayerState" type="Node" parent="PlayerStateMachine"]
+[node name="JumpscarePlayerState" type="Node" parent="PlayerStateMachine" node_paths=PackedStringArray("jumpscare", "basement_fall_sound")]
 script = ExtResource("13_6pogt")
+jumpscare = NodePath("../../Sounds/Jumpscare")
+basement_fall_sound = NodePath("../../Sounds/BasementFallSound")
 CALORIES_COST = 0.2
 
 [node name="Sharpen" type="ColorRect" parent="."]
@@ -986,7 +988,7 @@ label_settings = SubResource("LabelSettings_1tl7f")
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="PrevSelector" type="PanelContainer" parent="UserInterface/InventoryInterface"]
+[node name="PrevSelector" type="PanelContainer" parent="UserInterface/InventoryInterface" node_paths=PackedStringArray("label", "item_viewer", "inventory_interface")]
 modulate = Color(0.517647, 0.537255, 0.607843, 1)
 texture_filter = 1
 texture_repeat = 1
@@ -1000,6 +1002,9 @@ pivot_offset = Vector2(96, 96)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_fbfk6")
 script = ExtResource("10_aeaei")
+label = NodePath("../Selector/Label")
+item_viewer = NodePath("../Selector/ItemViewer")
+inventory_interface = NodePath("..")
 
 [node name="ItemViewer" parent="UserInterface/InventoryInterface/PrevSelector" instance=ExtResource("11_p8liy")]
 layout_mode = 2
@@ -1014,7 +1019,7 @@ label_settings = SubResource("LabelSettings_1tl7f")
 horizontal_alignment = 2
 vertical_alignment = 2
 
-[node name="Selector" type="PanelContainer" parent="UserInterface/InventoryInterface"]
+[node name="Selector" type="PanelContainer" parent="UserInterface/InventoryInterface" node_paths=PackedStringArray("label", "item_viewer", "inventory_interface")]
 modulate = Color(0.823529, 0.85098, 0.933333, 1)
 texture_filter = 1
 texture_repeat = 1
@@ -1030,6 +1035,9 @@ pivot_offset = Vector2(96, 96)
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxTexture_e6ak8")
 script = ExtResource("10_aeaei")
+label = NodePath("Label")
+item_viewer = NodePath("ItemViewer")
+inventory_interface = NodePath("..")
 
 [node name="ItemViewer" parent="UserInterface/InventoryInterface/Selector" instance=ExtResource("11_p8liy")]
 layout_mode = 2
@@ -1047,7 +1055,7 @@ vertical_alignment = 2
 [node name="PointAt" type="Node2D" parent="UserInterface/InventoryInterface"]
 position = Vector2(-474.286, 207.143)
 
-[node name="Cmd" type="LineEdit" parent="UserInterface"]
+[node name="Cmd" type="LineEdit" parent="UserInterface" node_paths=PackedStringArray("player", "primary_inventory")]
 process_mode = 3
 visible = false
 layout_mode = 1
@@ -1063,6 +1071,8 @@ theme_override_fonts/font = SubResource("SystemFont_x4fch")
 theme_override_styles/focus = SubResource("StyleBoxEmpty_2byo7")
 theme_override_styles/normal = SubResource("StyleBoxFlat_0uvpq")
 script = ExtResource("27_jeciu")
+player = NodePath("../..")
+primary_inventory = NodePath("../InventoryInterface/PrimaryInventory")
 items = Array[ExtResource("28_qgj1u")]([ExtResource("29_qoa65"), ExtResource("30_dsrbk"), ExtResource("32_ie76m"), ExtResource("33_1l10g"), ExtResource("34_6rl0i"), ExtResource("35_7x5p2"), ExtResource("36_7x5p2"), ExtResource("37_6eb1q"), ExtResource("39_gvnt1"), ExtResource("40_1kmt7"), ExtResource("41_1kmt7"), ExtResource("43_c4i3b")])
 
 [node name="AnxietyMeter" parent="UserInterface" instance=ExtResource("34_8ynux")]
@@ -1137,11 +1147,12 @@ color = Color(0, 0, 0, 1)
 wait_time = 2.0
 one_shot = true
 
-[node name="TextFlashes" type="Control" parent="."]
+[node name="TextFlashes" type="Control" parent="." node_paths=PackedStringArray("user_interface")]
 layout_mode = 3
 anchors_preset = 0
 mouse_filter = 2
 script = ExtResource("52_ntwt4")
+user_interface = NodePath("../UserInterface")
 phrases = "live laugh luv
 everything is funnyy
 thank god 4 utopi
@@ -1218,7 +1229,7 @@ ya
 xD
 brooo"
 
-[node name="TextFlash" type="Label" parent="TextFlashes"]
+[node name="TextFlash" type="Label" parent="TextFlashes" node_paths=PackedStringArray("user_interface")]
 layout_mode = 0
 offset_left = 34.0
 offset_top = 27.0
@@ -1228,6 +1239,7 @@ scale = Vector2(3.03, 3.03)
 size_flags_horizontal = 0
 label_settings = SubResource("LabelSettings_3e3ym")
 script = ExtResource("53_kdg72")
+user_interface = NodePath("../../UserInterface")
 
 [node name="Clip" type="TextureRect" parent="TextFlashes/TextFlash"]
 clip_children = 1
@@ -1268,7 +1280,7 @@ stream = ExtResource("54_x0uyb")
 volume_db = -20.0
 autoplay = true
 
-[node name="Tutorial" type="Control" parent="."]
+[node name="Tutorial" type="Control" parent="." node_paths=PackedStringArray("reticle", "operating_player_state", "player")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -1277,6 +1289,9 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("54_kdg72")
+reticle = NodePath("../UserInterface/Reticle")
+operating_player_state = NodePath("../PlayerStateMachine/OperatingPlayerState")
+player = NodePath("..")
 
 [node name="PressEToInteract" type="Label" parent="Tutorial"]
 visible = false

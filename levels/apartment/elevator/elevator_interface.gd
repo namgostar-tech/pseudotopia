@@ -8,7 +8,7 @@ extends Control
 
 @onready var elevator_button : ElevatorButton = $"ColorRect/GridContainer/1"
 @onready var grid_container: GridContainer = $ColorRect/GridContainer
-@onready var elevator: Elevator = $"../../../../.."
+var elevator: Elevator
 @onready var elevator_button_sound: AudioStreamPlayer3D = $ElevatorButton
 
 var template_button : ElevatorButton
@@ -27,6 +27,7 @@ func populate_buttons():
 		new_button.floor_number = floor_value + (displaying_level * 24)
 		new_button.is_valid = floor_value + (displaying_level * 24) >= minimum_floor and floor_value + (displaying_level * 24) <= maximum_floor
 		new_button.name = str(floor_value)
+		new_button.setup(self, elevator_button_sound)
 		grid_container.add_child(new_button)
 	if Global.level and Global.level.floors_disabled.size() > 0:
 		for disabled_floor in Global.level.floors_disabled:

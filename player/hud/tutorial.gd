@@ -1,8 +1,8 @@
 extends Control
 
-@onready var reticle: Reticle = $"../UserInterface/Reticle"
-@onready var operating_player_state: OperatingPlayerState = $"../PlayerStateMachine/OperatingPlayerState"
-@onready var player: Player = $".."
+@export var reticle: Reticle
+@export var operating_player_state: OperatingPlayerState
+@export var player: Player
 @onready var press_e_to_interact: Label = $PressEToInteract
 @onready var press_space_to_exit: Label = $PressSpaceToExit
 @onready var right_click_to_use: Label = $RightClickToUse

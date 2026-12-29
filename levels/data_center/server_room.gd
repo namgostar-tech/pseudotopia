@@ -3,9 +3,9 @@ extends Node3D
 
 @onready var server_floor_sign_label: Label3D = $ServerFloorSign/Label3D
 @onready var area_3d: Area3D = $Area3D
-@onready var data_center: Node3D = $"../.."
 @onready var fans: Node3D = $Fans
 
+@export var data_center: DataCenter
 @export var security_camera : SecurityCamera
 
 var current_floor : int

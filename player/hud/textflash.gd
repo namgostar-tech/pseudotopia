@@ -5,7 +5,7 @@ extends Label
 @onready var cloud: TextureRect = $Clip/Cloud
 @onready var teleport_timer: Timer = $Teleport
 @onready var die: Timer = $Die
-@onready var user_interface: Control = $"../../UserInterface"
+@export var user_interface: Control
 
 var min_bound = 0
 var max_bound = 0

@@ -1,9 +1,8 @@
 extends LineEdit
 
 @export var items : Array[Item]
-
-@onready var player: Player = $"../.."
-@onready var primary_inventory: Inventory = $"../InventoryInterface/PrimaryInventory"
+@export var player: Player
+@export var primary_inventory: Inventory
 
 var executed_commands : Array[String]
 var ex_cmd_index : int = 0

@@ -6,8 +6,9 @@ extends DarkRoom
 @onready var stack_of_boxes: StackedDrops = $StackOfBoxes
 @onready var stack_of_paper_towel: StackedDrops = $StackOfPaperTowel
 @onready var stack_of_spray_bottles: StackedDrops = $StackOfSprayBottles
-@onready var data_center: DataCenter = $"../.."
 @onready var utility_rack: UtilityRack = $UtilityRack
+
+@export var data_center: DataCenter
 
 func _ready():
 	super._ready()

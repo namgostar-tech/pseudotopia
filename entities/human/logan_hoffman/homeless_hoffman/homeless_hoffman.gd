@@ -1,8 +1,8 @@
 extends Operable
 
-@onready var animation_player: AnimationPlayer = $"../AnimationPlayer"
-@onready var animation_tree: AnimationTree = $"../AnimationTree"
-@onready var floppy_disk: MeshInstance3D = $"../metarig/Skeleton3D/BoneAttachment3D/FloppyDisk"
+@export var animation_player: AnimationPlayer
+@export var animation_tree: AnimationTree
+@export var floppy_disk: MeshInstance3D
 
 @export var floppy_disk_item : Item
 

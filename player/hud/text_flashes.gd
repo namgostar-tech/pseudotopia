@@ -2,9 +2,9 @@ class_name TextFlashes
 extends Control
 
 @onready var text_flash_instance: TextFlash = $TextFlash
-@onready var user_interface: Control = $"../UserInterface"
 @onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
 
+@export var user_interface: Control
 @export_multiline var phrases : String
 
 var phrase_array
@@ -33,6 +33,7 @@ func flash_text(in_phrase : Array = []):
 	var i = 0
 	for word in word_array:
 		var new_text_flash = text_flash.duplicate()
+		new_text_flash.user_interface = user_interface
 		add_child(new_text_flash)
 		new_text_flash.text = word
 		new_text_flash.min_bound = 0

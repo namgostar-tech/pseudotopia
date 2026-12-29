@@ -1,10 +1,10 @@
 class_name Selector
 extends PanelContainer
 
-@onready var label = $"../Selector/Label"
-@onready var item_viewer = $"../Selector/ItemViewer"
+@export var label: Label
+@export var item_viewer: SubViewportContainer
+@export var inventory_interface: InventoryInterface
 @onready var item_holder = $ItemViewer/SubViewport/ItemHolder
-@onready var inventory_interface = $".."
 
 var selection : ItemContainer
 var slot : Slot

@@ -19,6 +19,10 @@ var os_time : Vector2
 var time_string : String
 var am_pm : String = "AM"
 
+func _ready() -> void:
+	home_screen.phone_os = self
+	lock_screen.phone_os = self
+
 func _input(event: InputEvent) -> void:
 	if event.is_action_pressed("inventory"):
 		_on_lock_button_pressed()

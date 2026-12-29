@@ -278,11 +278,19 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_q2q8b")
 
-[node name="IndexA" type="Node2D" parent="IndexAContainer"]
+[node name="IndexA" type="Node2D" parent="IndexAContainer" node_paths=PackedStringArray("stocks", "panel", "max_label", "min_label", "mid_label", "balance", "stock_balance_title", "value_label")]
 script = ExtResource("3_q2q8b")
 min_delta = -3.0
 max_delta = 3.0
 price_padding = 3.0
+stocks = NodePath("../..")
+panel = NodePath("..")
+max_label = NodePath("../MaxMarker/MaxLabel")
+min_label = NodePath("../MinMarker/MinLabel")
+mid_label = NodePath("../MidMarker/MidLabel")
+balance = NodePath("../../StockBalanceTitle/Balance")
+stock_balance_title = NodePath("../../StockBalanceTitle")
+value_label = NodePath("../ValueLabel")
 
 [node name="StockLine" type="Line2D" parent="IndexAContainer/IndexA"]
 points = PackedVector2Array(0, -1)
@@ -385,9 +393,17 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_q2q8b")
 
-[node name="IndexB" type="Node2D" parent="IndexBContainer"]
+[node name="IndexB" type="Node2D" parent="IndexBContainer" node_paths=PackedStringArray("stocks", "panel", "max_label", "min_label", "mid_label", "balance", "stock_balance_title", "value_label")]
 script = ExtResource("3_q2q8b")
 index_char = "B"
+stocks = NodePath("../..")
+panel = NodePath("..")
+max_label = NodePath("../MaxMarker/MaxLabel")
+min_label = NodePath("../MinMarker/MinLabel")
+mid_label = NodePath("../MidMarker/MidLabel")
+balance = NodePath("../../StockBalanceTitle/Balance")
+stock_balance_title = NodePath("../../StockBalanceTitle")
+value_label = NodePath("../ValueLabel")
 
 [node name="StockLine" type="Line2D" parent="IndexBContainer/IndexB"]
 points = PackedVector2Array(0, -1)
@@ -490,11 +506,19 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_q2q8b")
 
-[node name="IndexC" type="Node2D" parent="IndexCContainer"]
+[node name="IndexC" type="Node2D" parent="IndexCContainer" node_paths=PackedStringArray("stocks", "panel", "max_label", "min_label", "mid_label", "balance", "stock_balance_title", "value_label")]
 script = ExtResource("3_q2q8b")
 index_char = "C"
 min_delta = -8.0
 max_delta = 8.0
+stocks = NodePath("../..")
+panel = NodePath("..")
+max_label = NodePath("../MaxMarker/MaxLabel")
+min_label = NodePath("../MinMarker/MinLabel")
+mid_label = NodePath("../MidMarker/MidLabel")
+balance = NodePath("../../StockBalanceTitle/Balance")
+stock_balance_title = NodePath("../../StockBalanceTitle")
+value_label = NodePath("../ValueLabel")
 price_padding = 8.0
 
 [node name="StockLine" type="Line2D" parent="IndexCContainer/IndexC"]
@@ -597,7 +621,7 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_styles/panel = SubResource("StyleBoxEmpty_c641v")
 
-[node name="IndexSelector" type="Control" parent="InvisibleContainer"]
+[node name="IndexSelector" type="Control" parent="InvisibleContainer" node_paths=PackedStringArray("index_a", "index_b", "index_c", "stocks")]
 layout_mode = 1
 anchors_preset = 1
 anchor_left = 1.0
@@ -609,6 +633,10 @@ offset_bottom = 50.0
 grow_horizontal = 0
 theme = SubResource("Theme_18xg4")
 script = ExtResource("5_c641v")
+index_a = NodePath("../../IndexAContainer/IndexA")
+index_b = NodePath("../../IndexBContainer/IndexB")
+index_c = NodePath("../../IndexCContainer/IndexC")
+stocks = NodePath("../..")
 
 [node name="A" type="Button" parent="InvisibleContainer/IndexSelector"]
 layout_mode = 1

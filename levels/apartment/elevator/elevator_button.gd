@@ -1,11 +1,15 @@
 class_name ElevatorButton
 extends Button
 
-@onready var elevator_interface: Control = $"../../.."
-@onready var elevator_button: AudioStreamPlayer3D = $"../../../ElevatorButton"
+var elevator_interface: Control
+var elevator_button: AudioStreamPlayer3D
 
 var floor_number : int
 var is_valid : bool = true
+
+func setup(p_interface: Control, p_sound: AudioStreamPlayer3D) -> void:
+	elevator_interface = p_interface
+	elevator_button = p_sound
 
 func _ready() -> void:
 	if is_valid:
