@@ -11,7 +11,9 @@ var expanded
 var server_cam
 
 func _ready() -> void:
-	security_cameras = get_tree().current_scene.cameras.get_children()
+	var data_center := Global.level as DataCenter
+	if data_center and data_center.cameras:
+		security_cameras = data_center.cameras.get_children()
 	for cam in security_cameras:
 		if cam.viewport:
 			var new_camera_view = CAMERA_VIEW.instantiate()
@@ -26,7 +28,8 @@ func _ready() -> void:
 
 func _process(delta):
 	desktop_os.server_room_floor_selected = server_room_cam_view.multi_cam.value
-	if int(server_room_cam_view.multi_cam.value) in get_tree().current_scene.disabled_cameras:
+	var data_center := Global.level as DataCenter
+	if data_center and int(server_room_cam_view.multi_cam.value) in data_center.disabled_cameras:
 		server_cam.camera_disabled = true
 	else:
 		server_cam.camera_disabled = false

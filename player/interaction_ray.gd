@@ -12,6 +12,6 @@ func _process(delta):
 		current_collider = collider
 	else:
 		current_collider = null
-	if Input.is_action_just_pressed("interact") and is_instance_valid(current_collider) and current_collider.can_interact and get_tree().current_scene.player.can_interact:
+	if Input.is_action_just_pressed("interact") and is_instance_valid(current_collider) and current_collider.can_interact and Global.level and Global.level.player and Global.level.player.can_interact:
 		current_collider.interact()
 		interaction.emit(current_collider)

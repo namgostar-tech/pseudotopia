@@ -66,7 +66,9 @@ func execute_cmd():
 				get_tree().reload_current_scene()
 				executed = true
 			"open_basement":
-				get_tree().current_scene.open_basement()
+				var data_center := Global.level as DataCenter
+				if data_center:
+					data_center.open_basement()
 				executed = true
 			"empty":
 				primary_inventory.clear_inv()

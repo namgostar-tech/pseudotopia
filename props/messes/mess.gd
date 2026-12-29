@@ -11,5 +11,7 @@ func _ready():
 
 func _process(delta: float) -> void:
 	if get_child_count() == 0:
-		get_tree().current_scene.mess_cleaned.emit(self)
+		var data_center := Global.level as DataCenter
+		if data_center:
+			data_center.mess_cleaned.emit(self)
 		queue_free()

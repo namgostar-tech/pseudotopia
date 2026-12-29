@@ -77,8 +77,9 @@ func _ready() -> void:
 func _process(delta):
 	super._process(delta)
 	var first_incomplete_task = TaskManager.get_first_incomplete_task()
-	if get_tree().current_scene is DataCenter and first_incomplete_task and first_incomplete_task is Dictionary:
-		if get_tree().current_scene.clocked_in and first_incomplete_task["name"] != "Wait for Further Instruction":
+	var data_center := Global.level as DataCenter
+	if data_center and first_incomplete_task and first_incomplete_task is Dictionary:
+		if data_center.clocked_in and first_incomplete_task["name"] != "Wait for Further Instruction":
 			panel.show()
 			if first_incomplete_task["name"] == "Check on Employee #":
 				var worker_id = first_incomplete_task["worker_to_check"].worker_identity.worker_id

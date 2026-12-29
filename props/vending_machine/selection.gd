@@ -19,7 +19,7 @@ func _ready():
 func mouse_enter():
 	mouse_over = true
 	label.text = str(item.price)
-	if item.price > get_tree().current_scene.player.balance:
+	if Global.level and Global.level.player and item.price > Global.level.player.balance:
 		modulate = Color.INDIAN_RED
 		disabled = true
 	else:
@@ -33,7 +33,7 @@ func mouse_exit():
 	disabled = false
 
 func pressed_buy_item():
-	if item.price <= get_tree().current_scene.player.balance:
-		get_tree().current_scene.player.balance -= item.price
+	if Global.level and Global.level.player and item.price <= Global.level.player.balance:
+		Global.level.player.balance -= item.price
 		vending_machine.buy_item(item)
 		sound.play()

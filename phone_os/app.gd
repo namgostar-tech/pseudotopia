@@ -5,7 +5,7 @@ var mod = 0.0
 var player : Player
 
 func _ready():
-	player = get_tree().current_scene.player
+	player = Global.level.player if Global.level else null
 
 func _init():
 	hide()

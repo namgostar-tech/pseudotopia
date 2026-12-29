@@ -74,7 +74,7 @@ const AGGR_SWITCH_DELAY := 0.01
 
 func _ready():
 	camera = get_viewport().get_camera_3d()
-	player = get_tree().current_scene.player
+	player = Global.level.player if Global.level else null
 	_init_hands()
 	eye_sprite.play()
 	initial_position = global_position
@@ -222,7 +222,9 @@ func _handle_employee_pursuit(delta: float) -> void:
 	if global_position.distance_to(pursuing_employee.global_position) < 3.0:
 		pursuing_employee.global_position.y -= 100.0
 		pursuing_employee.worker_identity.status = 1
-		get_tree().current_scene.worker_terminated.emit(pursuing_employee.worker_identity)
+		var data_center := Global.level as DataCenter
+		if data_center:
+			data_center.worker_terminated.emit(pursuing_employee.worker_identity)
 		pursuing_employee = null
 		global_position = initial_position
 		# do not snap rotation here; let normal steering take over

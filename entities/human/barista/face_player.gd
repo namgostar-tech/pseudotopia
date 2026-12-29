@@ -13,7 +13,8 @@ var player : Player
 var face_at
 
 func before_run(actor, blackboard):
-	player = get_tree().current_scene.player
+	if Global.level:
+		player = Global.level.player
 	if target_node:
 		face_at = target_node
 	else:

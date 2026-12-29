@@ -12,7 +12,8 @@ var player : Player
 var walk_to
 
 func before_run(actor, blackboard):
-	player = get_tree().current_scene.player
+	if Global.level:
+		player = Global.level.player
 	match target:
 		Targets.PLAYER:
 			walk_to = player

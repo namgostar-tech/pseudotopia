@@ -24,10 +24,13 @@ func _ready():
 			rand_chance = 0.01
 
 func walk_back():
-	var distance = global_position.distance_to(get_tree().current_scene.player.global_position)
+	if not (Global.level and Global.level.player):
+		return
+	var player := Global.level.player
+	var distance = global_position.distance_to(player.global_position)
 	animated_sprite_3d.flip_h = randf() < 0.5
 	if randf() < rand_chance and distance > 3:
-		get_tree().current_scene.player.add_anxiety(clamp(remap(distance, 3, 12, 0.3, 0.0), 0.0, 0.3))
+		player.add_anxiety(clamp(remap(distance, 3, 12, 0.3, 0.0), 0.0, 0.3))
 		animated_sprite_3d.modulate.a = 1.0
 		animated_sprite_3d.play()
 

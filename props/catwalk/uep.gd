@@ -10,4 +10,6 @@ func interact():
 	and PLAYER.HAND.get_child(0).item == floppy_disk_item:
 		PLAYER.HAND.get_child(0).queue_free()
 		floppy_disk.show()
-		get_tree().current_scene.end_game()
+		var data_center := Global.level as DataCenter
+		if data_center:
+			data_center.end_game()

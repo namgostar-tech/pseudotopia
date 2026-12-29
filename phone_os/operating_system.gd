@@ -31,7 +31,8 @@ func _process(delta: float) -> void:
 		top_bar.show()
 
 func update_time_string():
-	os_time = get_tree().current_scene.game_time
+	if Global.level:
+		os_time = Global.level.game_time
 	var display_hour = int(os_time.y) % 12
 	if display_hour == 0:
 		display_hour = 12

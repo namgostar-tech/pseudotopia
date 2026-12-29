@@ -49,7 +49,7 @@ func _ready() -> void:
 	if misc and misc.has_method("set_max_distance"):
 		misc.set_max_distance(50.0)
 
-	if get_tree().root == get_parent() or get_tree().current_scene.player.HAND == get_parent():
+	if get_tree().root == get_parent() or (Global.level and Global.level.player and Global.level.player.HAND == get_parent()):
 		add_to_group("Drops")
 	update_quantity_label()
 	previous_visibility = visible

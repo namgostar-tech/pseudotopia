@@ -35,8 +35,8 @@ func _physics_process(delta: float) -> void:
 			state.MAXIMIZED:
 				change_to_state(state.CLOSED)
 	
-	if Input.is_action_just_pressed("ui_home"):
-		get_tree().current_scene.player.global_position = camera.global_position
+	if Input.is_action_just_pressed("ui_home") and Global.level and Global.level.player:
+		Global.level.player.global_position = camera.global_position
 
 func  _process(delta: float) -> void:
 	size = DisplayServer.screen_get_size()

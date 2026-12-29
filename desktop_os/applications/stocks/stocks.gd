@@ -18,8 +18,8 @@ var current_index_displayed : StockIndex
 
 func _ready():
 	current_index_displayed = index_a
-	if get_tree().current_scene.player:
-		player = get_tree().current_scene.player
+	if Global.level and Global.level.player:
+		player = Global.level.player
 	buy_button.pressed.connect(buy_stock)
 	sell_button.pressed.connect(sell_stock)
 	sell_all_button.pressed.connect(sell_all_stock)

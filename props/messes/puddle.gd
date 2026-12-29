@@ -13,7 +13,7 @@ extends Interactable
 func _ready() -> void:
 	super._ready()
 	sprite_3d.play("default")
-	current_scene = get_tree().current_scene
+	current_scene = Global.level
 	if current_scene is DataCenter and current_scene.server_room.player_on_floor:
 		current_floor = current_scene.server_room.current_floor
 

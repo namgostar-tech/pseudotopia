@@ -142,7 +142,7 @@ func _process(delta: float) -> void:
 			right_click_to_use.show()
 			right_click_to_use.text = "hold 'right click' to eat"
 	
-	if !anxiety_meter_tip_dismissed and get_tree().current_scene.passive_anxiety and get_tree().current_scene.passive_anxiety > 0.00002:
+	if !anxiety_meter_tip_dismissed and Global.level and Global.level.passive_anxiety and Global.level.passive_anxiety > 0.00002:
 		anxiety_meter_explanation.show()
 		anxiety_meter_explanation.global_position = player.ANXIETY_METER.point_at.global_position
 	else:

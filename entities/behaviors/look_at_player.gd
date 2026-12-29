@@ -5,7 +5,8 @@ extends ActionLeaf
 var player : Player
 
 func before_run(actor, blackboard):
-	player = get_tree().current_scene.player
+	if Global.level:
+		player = Global.level.player
 
 func tick(actor, blackboard):
 	var delta = get_physics_process_delta_time()

@@ -13,4 +13,6 @@ func on_area_entered(body):
 		body.end_jumpscare(true)
 
 func enter_economy_mode(enabled):
-	get_tree().current_scene.enter_economy_mode(enabled)
+	var data_center := Global.level as DataCenter
+	if data_center:
+		data_center.enter_economy_mode(enabled)

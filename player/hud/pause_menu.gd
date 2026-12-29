@@ -51,7 +51,8 @@ func pause():
 	resume_button.grab_focus()
 	get_tree().paused = true
 	show()
-	get_tree().current_scene.player.RETICLE.hide()
+	if Global.level and Global.level.player:
+		Global.level.player.RETICLE.hide()
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	blur.show()
 	var tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_parallel(true)
@@ -61,7 +62,8 @@ func pause():
 func resume():
 	get_tree().paused = false
 	hide()
-	get_tree().current_scene.player.RETICLE.show()
+	if Global.level and Global.level.player:
+		Global.level.player.RETICLE.show()
 	var tween = create_tween().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT).set_parallel(true)
 	tween.tween_property(blur.material, "shader_parameter/brightness", 1.0, 0.2)
 	tween.tween_property(blur.material, "shader_parameter/radius", 0.0, 0.2)
@@ -74,7 +76,7 @@ func _on_resume_pressed():
 	resume()
 
 func _on_quit_to_menu_pressed():
-	get_tree().change_scene_to_file("res://menus/main_menu.tscn")
+	get_tree().change_scene_to_file(LevelRegistry.MAIN_MENU)
 
 func _on_exit_pressed():
 	get_tree().quit()
@@ -101,8 +103,9 @@ func _update_gui_scale(settings: Dictionary) -> void:
 		user_interface.scale = Vector2.ONE * scale_value
 
 func apply_game_settings() -> void:
-	get_tree().current_scene.player.CAMERA.fov = fov
-	get_tree().current_scene.player.MOUSE_SENSITIVITY = sensitivity
+	if Global.level and Global.level.player:
+		Global.level.player.CAMERA.fov = fov
+		Global.level.player.MOUSE_SENSITIVITY = sensitivity
 	var game_settings_dict = {
 		"fov" : fov,
 		"sensitivity" : sensitivity

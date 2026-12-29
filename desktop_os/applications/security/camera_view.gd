@@ -23,8 +23,9 @@ func _process(delta: float) -> void:
 	viewport.size = size
 
 func _on_multi_cam_value_changed(value: float) -> void:
-	if get_tree().current_scene.server_room:
-		get_tree().current_scene.server_room.to_floor(value)
+	var data_center := Global.level as DataCenter
+	if data_center and data_center.server_room:
+		data_center.server_room.to_floor(value)
 		var curr_size = size
 		size = curr_size - Vector2(5, 5)
 		await get_tree().create_timer(0.01).timeout

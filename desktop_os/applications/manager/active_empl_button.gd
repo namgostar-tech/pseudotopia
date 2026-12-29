@@ -18,7 +18,8 @@ func _process(delta: float) -> void:
 	for worker in get_tree().get_nodes_in_group("worker"):
 		if worker.worker_identity.worker_id == worker_identity.worker_id and worker.worker_identity.clocked_in:
 			clocked_in = true
-			if get_tree().current_scene.worker_to_check and get_tree().current_scene.worker_to_check.worker_identity.worker_id == worker_identity.worker_id:
+			var data_center := Global.level as DataCenter
+			if data_center and data_center.worker_to_check and data_center.worker_to_check.worker_identity.worker_id == worker_identity.worker_id:
 				name_label.text = worker_identity.l_name + ", " + worker_identity.f_name + " ⚠︎"
 			else:
 				name_label.text = worker_identity.l_name + ", " + worker_identity.f_name

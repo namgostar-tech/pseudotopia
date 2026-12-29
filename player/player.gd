@@ -280,8 +280,8 @@ func _physics_process(delta):
 	
 	var first_incomplete = TaskManager.get_first_incomplete_task()
 	if first_incomplete and first_incomplete is Dictionary:
-		if first_incomplete["name"] != "Wait for Further Instruction":
-			add_anxiety(get_tree().current_scene.passive_anxiety)
+		if first_incomplete["name"] != "Wait for Further Instruction" and Global.level:
+			add_anxiety(Global.level.passive_anxiety)
 
 func start_vape_timeout():
 	VAPE_TIMEOUT.start()
@@ -450,7 +450,8 @@ func jumpscare(target_position, target_rotation, delta):
 		JUMPSCARE_TIMER.start()
 		JUMPSCARE_TIMER.timeout.connect(end_jumpscare)
 		add_anxiety(1)
-		get_tree().current_scene.anxiety_theme.stop()
+		if Global.level and Global.level.anxiety_theme:
+			Global.level.anxiety_theme.stop()
 	STATE_MACHINE.on_child_transition("JumpscarePlayerState")
 	CAMERA_CONTROLLER.global_position = lerp(CAMERA_CONTROLLER.global_position, target_position, delta * 10)
 	CAMERA_CONTROLLER.global_rotation_degrees = lerp(CAMERA_CONTROLLER.global_rotation_degrees, target_rotation, delta * 10)

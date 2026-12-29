@@ -45,7 +45,9 @@ func _process(delta: float) -> void:
 	proximity_light()
 
 func proximity_light():
-	var player_distance = get_tree().current_scene.player.global_position.distance_to(global_position)
+	if not (Global.level and Global.level.player):
+		return
+	var player_distance = Global.level.player.global_position.distance_to(global_position)
 	var target_light_energy = clamp(remap(player_distance, 0, range, max_bright, min_bright), min_bright, max_bright)
 	omni_light_3d.light_energy = target_light_energy + (randf_range(-0.1, 0.1) * flicker_factor)
 	if target_light_energy < 0.2 and !dimming:

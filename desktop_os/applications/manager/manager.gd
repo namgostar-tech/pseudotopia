@@ -25,7 +25,9 @@ var currently_selected_index = -1
 var possible_stations = [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50]
 
 func _ready():
-	get_tree().current_scene.worker_terminated.connect(on_worker_terminated)
+	var data_center := Global.level as DataCenter
+	if data_center:
+		data_center.worker_terminated.connect(on_worker_terminated)
 	timer.timeout.connect(populate_identity)
 
 func on_worker_terminated(worker_identity):
@@ -63,7 +65,8 @@ func populate_identity():
 			employed_or_terminated.text = "TERMINATED"
 			employed_or_terminated.label_settings.font_color = Color.LIGHT_CORAL
 			station.hide()
-		var worker_to_check = get_tree().current_scene.worker_to_check
+		var data_center := Global.level as DataCenter
+		var worker_to_check = data_center.worker_to_check if data_center else null
 		if worker_to_check and worker_to_check.worker_identity == identities[index]:
 			clock_in.hide()
 			clock_out.hide()
@@ -110,7 +113,8 @@ func get_worker_from_identity(identity):
 				return worker
 
 func _process(delta: float) -> void:
-	if get_tree().current_scene.has_checked_floor:
+	var data_center := Global.level as DataCenter
+	if data_center and data_center.has_checked_floor:
 		on_task.disabled = false
 		off_task.disabled = false
 	else:
@@ -131,7 +135,9 @@ func _on_clock_in_pressed() -> void:
 				this_worker = worker
 		populate_identity()
 		Dialogic.start("thanks")
-		get_tree().current_scene.employee_clocked_in(this_worker)
+		var data_center := Global.level as DataCenter
+		if data_center:
+			data_center.employee_clocked_in(this_worker)
 
 func _on_employee_id_text_changed(new_text: String) -> void:
 	populate_identity()
@@ -159,14 +165,16 @@ func _on_off_task_mouse_exited() -> void:
 	desktop_os.mouse_over = null
 	
 func _on_on_task_pressed() -> void:
-	var worker_to_check = get_tree().current_scene.worker_to_check
+	var data_center := Global.level as DataCenter
+	var worker_to_check = data_center.worker_to_check if data_center else null
 	if worker_to_check and worker_to_check.slopping:
 		incorrect_choice_made()
 	else:
 		correct_choice_made(true)
 
 func _on_off_task_pressed() -> void:
-	var worker_to_check = get_tree().current_scene.worker_to_check
+	var data_center := Global.level as DataCenter
+	var worker_to_check = data_center.worker_to_check if data_center else null
 	if worker_to_check and !worker_to_check.slopping:
 		incorrect_choice_made()
 	else:
@@ -174,10 +182,13 @@ func _on_off_task_pressed() -> void:
 
 func incorrect_choice_made():
 	desktop_os.warn("That's incorrect.")
-	get_tree().current_scene.player.add_anxiety(0.333)
+	if Global.level and Global.level.player:
+		Global.level.player.add_anxiety(0.333)
 	populate_identity()
 
 func correct_choice_made(is_worker_on_task):
 	desktop_os.warn("That's correct.")
-	get_tree().current_scene.worker_checked(is_worker_on_task)
+	var data_center := Global.level as DataCenter
+	if data_center:
+		data_center.worker_checked(is_worker_on_task)
 	populate_identity()

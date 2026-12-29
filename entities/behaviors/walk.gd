@@ -14,7 +14,8 @@ var ready_to_tick : bool = false
 var the_actor
 
 func before_run(actor, blackboard):
-	player = get_tree().current_scene.player
+	if Global.level:
+		player = Global.level.player
 	the_actor = actor
 	if work_station:
 		target = actor.work_station

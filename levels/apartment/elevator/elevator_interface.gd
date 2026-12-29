@@ -28,8 +28,8 @@ func populate_buttons():
 		new_button.is_valid = floor_value + (displaying_level * 24) >= minimum_floor and floor_value + (displaying_level * 24) <= maximum_floor
 		new_button.name = str(floor_value)
 		grid_container.add_child(new_button)
-	if get_tree().current_scene.floors_disabled.size() > 0:
-		for disabled_floor in get_tree().current_scene.floors_disabled:
+	if Global.level and Global.level.floors_disabled.size() > 0:
+		for disabled_floor in Global.level.floors_disabled:
 			for button in grid_container.get_children():
 				if button.text == str(disabled_floor):
 					button.disabled = true

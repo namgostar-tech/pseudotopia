@@ -25,7 +25,7 @@ var slopping = null
 
 func _ready():
 	Dialogic.signal_event.connect(_on_dialogue)
-	PLAYER = get_tree().current_scene.player
+	PLAYER = Global.level.player if Global.level else null
 	head = skeleton.find_bone("spine.005")
 	var initial_head_pose = skeleton.global_transform * skeleton.get_bone_global_pose_no_override(head)
 	current_head_rotation = initial_head_pose.basis.get_rotation_quaternion()
@@ -79,12 +79,15 @@ func get_nav_path_colliders(delta : float):
 	var nav_path_array : PackedVector3Array = navigation.get_current_navigation_path()
 	if nav_path_array:
 		var bullet : NavPathBullet
-		if !get_tree().current_scene.has_node("NavPathBullet"):
+		var scene_root := Global.level
+		if scene_root == null:
+			return
+		if !scene_root.has_node("NavPathBullet"):
 			bullet = NavPathBullet.new()
 			bullet.radius = COLLISION_SHAPE_3D.shape.radius
-			get_tree().current_scene.add_child(bullet)
+			scene_root.add_child(bullet)
 		else:
-			bullet = get_tree().current_scene.get_node("NavPathBullet")
+			bullet = scene_root.get_node("NavPathBullet")
 		bullet.increment_step(nav_path_array, delta)
 		label.text = str("Current Colliders: " + str(bullet.current_colliders) + "\nTesting Colliders: " + str(bullet.testing_colliders))
 

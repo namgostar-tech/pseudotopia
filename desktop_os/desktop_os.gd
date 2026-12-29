@@ -30,7 +30,8 @@ func _ready():
 		if child is ApplicationButton:
 			child.application_pressed.connect(open_application)
 	open_application_from_packed_scene(clock_application)
-	get_tree().current_scene.player.tutorial.tips_look_at = tips_look_at
+	if Global.level and Global.level.player and Global.level.player.tutorial:
+		Global.level.player.tutorial.tips_look_at = tips_look_at
 
 func warn(warning_text):
 	warning.show()
@@ -68,7 +69,8 @@ func _input(event: InputEvent) -> void:
 		click_sound.play()
 
 func update_time_string():
-	os_time = get_tree().current_scene.game_time
+	if Global.level:
+		os_time = Global.level.game_time
 	var display_hour = int(os_time.y) % 12
 	if display_hour == 0:
 		display_hour = 12

@@ -13,8 +13,10 @@ func _process(delta: float) -> void:
 
 func _on_button_pressed() -> void:
 	if button.text == "Clock In":
-		get_tree().current_scene.clocked_in = true
-		get_tree().current_scene.clocked_in_at = desktop_os.os_time
+		var data_center := Global.level as DataCenter
+		if data_center:
+			data_center.clocked_in = true
+			data_center.clocked_in_at = desktop_os.os_time
 		clocked_in_at.text = "Clocked in at " + desktop_os.time_string
 		clocked_in_at.show()
 		button.disabled = true

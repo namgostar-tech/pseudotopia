@@ -35,8 +35,9 @@ func _ready() -> void:
 		id_label.text = str(worker_identity.worker_id)
 	pick_random_work_station()
 	await get_tree().create_timer(5.0).timeout
-	if get_tree().current_scene.order_of_elimination.size() > 0:
-		will_be_slopping = get_tree().current_scene.order_of_elimination.pop_front()
+	var data_center := Global.level as DataCenter
+	if data_center and data_center.order_of_elimination.size() > 0:
+		will_be_slopping = data_center.order_of_elimination.pop_front()
 	else:
 		will_be_slopping = true
 
@@ -66,7 +67,8 @@ func is_work_station_in_view() -> bool:
 	return work_station and work_station.get_parent().name == "ServerWorkStationsInView"
 
 func _process(delta: float) -> void:
-	if !get_tree().current_scene.clocked_in or worker_identity and worker_identity.on_station_floor and server_room.current_floor != worker_identity.stationed:
+	var data_center := Global.level as DataCenter
+	if (data_center and !data_center.clocked_in) or (worker_identity and worker_identity.on_station_floor and server_room.current_floor != worker_identity.stationed):
 		hide()
 		COLLISION_SHAPE_3D.disabled = true
 	else:

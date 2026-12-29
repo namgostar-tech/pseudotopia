@@ -12,8 +12,8 @@ func _ready():
 	new_random_ad()
 
 func _physics_process(delta):
-	if get_tree().current_scene.player.anxiety > 0.6:
-		if randf() < remap(get_tree().current_scene.player.anxiety, 0.6, 1.0, 0.0, 1.0):
+	if Global.level and Global.level.player and Global.level.player.anxiety > 0.6:
+		if randf() < remap(Global.level.player.anxiety, 0.6, 1.0, 0.0, 1.0):
 			sprite_3d_2.show()
 		else:
 			sprite_3d_2.hide()
