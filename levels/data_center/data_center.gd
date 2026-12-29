@@ -51,6 +51,9 @@ signal mess_cleaned(floor)
 
 func _ready() -> void:
 	super._ready()
+	if elevator:
+		elevator.player_arrived.connect(_on_elevator_player_arrived)
+		elevator.player_departed.connect(_on_elevator_player_departed)
 	navigation_region_3d.bake_navigation_mesh()
 	Global.night = false
 	if !Global.night:
@@ -446,6 +449,36 @@ func shuffle_no_adjacent_duplicates(input_array: Array) -> Array:
 	var fallback := input_array.duplicate()
 	fallback.shuffle()
 	return fallback
+
+func _on_elevator_player_arrived(station_floor: int) -> void:
+	match station_floor:
+		1:
+			ground_floor_theme.play()
+			basement_theme.stop()
+			server_room_theme.stop()
+		0:
+			ground_floor_theme.stop()
+			basement_theme.play()
+			server_room_theme.stop()
+		_:
+			ground_floor_theme.stop()
+			basement_theme.stop()
+			server_room_theme.play()
+	_fade_music_delay_dry(1.0)
+
+
+func _on_elevator_player_departed() -> void:
+	_fade_music_delay_dry(0.0)
+
+
+func _fade_music_delay_dry(target_dry: float) -> void:
+	var music_bus := AudioServer.get_bus_index("Music")
+	if music_bus < 0 or AudioServer.get_bus_effect_count(music_bus) <= 0:
+		return
+	var delay_effect := AudioServer.get_bus_effect(music_bus, 0)
+	var dry_tween := get_tree().create_tween()
+	dry_tween.tween_property(delay_effect, "dry", target_dry, 2.0)
+
 
 func end_game():
 	await get_tree().create_timer(3).timeout
