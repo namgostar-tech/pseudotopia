@@ -329,7 +329,8 @@ class VerifyProjectTests(unittest.TestCase):
         self.assertNotIn("res://comment.png", dangling)
 
     def test_autoload_star_prefix_and_placeholder_paths(self) -> None:
-        write(os.path.join(self.tmpdir, "global.gd"), "extends Node\n")
+        # Excluded from automated path rewrites: keep fixture path aligned with project.godot.
+        write(os.path.join(self.tmpdir, "autoload", "global.gd"), "extends Node\n")
         write(
             os.path.join(self.tmpdir, "project.godot"),
             'config_version=5\n[autoload]\nGlobal="*res://autoload/global.gd"\n',

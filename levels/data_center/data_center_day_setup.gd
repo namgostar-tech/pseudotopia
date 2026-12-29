@@ -111,8 +111,8 @@ static func configure_day(dc: DataCenter) -> void:
 			open_basement(dc)
 
 
-static func collect_active_workers_and_spawn_messes(dc: DataCenter) -> Array:
-	var active_workers: Array = []
+static func collect_active_workers_and_spawn_messes(dc: DataCenter) -> Array[Worker]:
+	var active_workers: Array[Worker] = []
 	for worker in dc.get_tree().get_nodes_in_group("worker"):
 		if worker is Worker:
 			if dc.employees_terminated.keys().has(worker.worker_identity.worker_id):
