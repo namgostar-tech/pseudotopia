@@ -132,16 +132,16 @@ func _update_line_points():
 
 	for i in range(count):
 		var point := points[i]
-		var norm_price := (point.y - min_visible_price) * inv_span
-		var y_pixel := lerp(panel_height, 0.0, norm_price)  # flip vertically
+		var norm_price: float = (point.y - min_visible_price) * inv_span
+		var y_pixel: float = lerpf(panel_height, 0.0, norm_price)  # flip vertically
 		new_line_points[i] = Vector2(point.x, y_pixel)
 
 	position = panel_rect.position
 	line.points = new_line_points
 	
 	if count > 0 and last_bought_at >= min_visible_price and last_bought_at <= max_visible_price:
-		var norm_bought := (last_bought_at - min_visible_price) * inv_span
-		var bought_y := lerp(panel_height, 0.0, norm_bought)
+		var norm_bought: float = (last_bought_at - min_visible_price) * inv_span
+		var bought_y: float = lerpf(panel_height, 0.0, norm_bought)
 
 		bought_at_line.clear_points()
 		bought_at_line.add_point(Vector2(0, bought_y))
