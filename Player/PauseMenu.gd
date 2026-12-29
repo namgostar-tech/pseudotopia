@@ -31,9 +31,9 @@ func _ready() -> void:
 	
 	if in_game:
 		var current_game_settings = Global.load_game_settings()
-		if current_game_settings:
-			fov = current_game_settings["fov"]
-			sensitivity = current_game_settings["sensitivity"]
+		if current_game_settings is Dictionary:
+			fov = current_game_settings.get("fov", 75)
+			sensitivity = current_game_settings.get("sensitivity", 1.0)
 		else:
 			fov = 75
 			sensitivity = 1.0

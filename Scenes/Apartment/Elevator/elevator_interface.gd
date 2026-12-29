@@ -24,14 +24,14 @@ func populate_buttons():
 	var generated_numbers = generate_array()
 	for floor_value in generated_numbers:
 		var new_button = template_button.duplicate()
-		new_button.floor = floor_value + (displaying_level * 24)
+		new_button.floor_number = floor_value + (displaying_level * 24)
 		new_button.is_valid = floor_value + (displaying_level * 24) >= minimum_floor and floor_value + (displaying_level * 24) <= maximum_floor
 		new_button.name = str(floor_value)
 		grid_container.add_child(new_button)
 	if get_tree().current_scene.floors_disabled.size() > 0:
-		for floor in get_tree().current_scene.floors_disabled:
+		for disabled_floor in get_tree().current_scene.floors_disabled:
 			for button in grid_container.get_children():
-				if button.text == str(floor):
+				if button.text == str(disabled_floor):
 					button.disabled = true
 
 func generate_array():

@@ -40,6 +40,7 @@ layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 volume_db = 7.0
+expand = true
 
 [node name="Skip" type="Button" parent="Background"]
 layout_mode = 1

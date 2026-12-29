@@ -8,7 +8,7 @@ extends Control
 @onready var task_bar_container: HBoxContainer = $HomeScreen/TaskBar/TaskBarContainer
 @onready var warning: Label = $Warning
 @onready var workstation: OperableInterface = $"../../.."
-@onready var audio_stream_player: AudioStreamPlayer = $AudioStreamPlayer
+@onready var audio_stream_player: AudioStreamPlayer = get_node_or_null("AudioStreamPlayer")
 @onready var click_sound: AudioStreamPlayer = $ClickSound
 @onready var tips_look_at: Node2D = $"../../TipsLookAt"
 

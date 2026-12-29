@@ -85,8 +85,8 @@ func begin_exit():
 func is_in_position() -> bool:
 	return entering and in_position
 
-func move_camera(entering : bool):
-	if entering:
+func move_camera(is_entering : bool):
+	if is_entering:
 		var tween = create_tween().set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT).set_parallel(true)
 		tween.tween_property(PLAYER.CAMERA_CONTROLLER, "global_position", operable.LOOK_FROM.global_position, state_args["enter_duration"])
 		tween.tween_property(PLAYER.CAMERA_CONTROLLER, "global_basis", operable.LOOK_FROM.global_basis, state_args["enter_duration"])

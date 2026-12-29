@@ -1,3 +1,4 @@
+@tool
 extends ActionLeaf
 
 @export var door : Door

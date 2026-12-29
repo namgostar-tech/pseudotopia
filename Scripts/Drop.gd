@@ -9,7 +9,7 @@ var in_hand = false
 @export var quantity_label : Label3D
 @export var shadow : Decal
 
-@onready var misc: AudioStreamPlayer3D = $Misc
+@onready var misc: AudioStreamPlayer3D = get_node_or_null("Misc")
 
 @export var current_floor : int = 0
 
