@@ -19,7 +19,8 @@ graph TD
     end
 
     subgraph LevelLayer ["Level Lifecycle (GameScene)"]
-        GameScene["GameScene Base<br/>(Apartment / DataCenter / Cafe / Lundeen)"]
+        GameScene["GameScene Base<br/>(Apartment / DataCenter / Cafe)"]
+        LevelRegistry["LevelRegistry<br/>(Scene Path Constants)"]
         TimeEngine["Dynamic Game Time Engine<br/>(Task-linked Time Scaling)"]
         AudioCurves["Audio Attenuation Matrix<br/>(Ambient vs Anxiety Curves)"]
     end
@@ -65,7 +66,7 @@ graph TD
 
 | Singleton | Script Path | Architectural Responsibility |
 | :--- | :--- | :--- |
-| **`Global`** | `res://autoload/global.gd` | Manages day-of-week calendar (`DAYS` enum), `day` / `night` state phases, global persistence (`user://global_save.tres`), level transitions with eye-closing fade animations, and inventory hand stowing before level unloads. |
+| **`Global`** | `res://autoload/global.gd` | Manages day-of-week calendar (`DAYS` enum), `day` / `night` state phases, typed active level reference (`level: GameScene`), global persistence (`user://global_save.tres` with legacy path translation via `OLD_LEVEL_SCENE_PATHS`), level transitions with eye-closing fade animations, and inventory hand stowing before level unloads. |
 | **`TaskManager`** | `res://autoload/task_manager.gd` | Master catalog of quest templates, runtime instantiation with parameter payloads, task completion events, travel prerequisites, and time dilation metadata. |
 | **`SettingsManager`** | `res://autoload/settings_manager.gd` | Hardware video settings manager with resolution scaling, VSync modes, display server integration, and a 10-second countdown revert mechanism. |
 | **`Dialogic`** | `res://addons/dialogic/...` | Branching narrative subsystem handling visual novel timelines, character text boxes, layout overrides, and timeline signal events. |
@@ -75,7 +76,12 @@ graph TD
 
 ## 3. GameScene Level Lifecycle Contract
 
-Every playable level inherits from `GameScene` (`res://core/game_scene.gd`). Non-playable screens (such as `MainMenu.tscn`, `DateTime.tscn`, `Disclaimer.tscn`, and `TheEnd.tscn`) do not extend `GameScene`.
+Every playable level inherits from `GameScene` (`res://core/game_scene.gd`). Scene path constants and transition labels live in `LevelRegistry` (`res://core/level_registry.gd`). Non-playable screens (such as `main_menu.tscn`, `date_time.tscn`, `disclaimer.tscn`, and `the_end.tscn`) do not extend `GameScene`; `Global.level` is set in `GameScene._enter_tree()` and cleared in `GameScene._exit_tree()` only when `Global.level == self`.
+
+### Decoupled Helpers & Shared Utilities
+- **DataCenter (`levels/data_center/`)**: `data_center.gd` delegates to `DataCenterDaySetup`, `DataCenterMesses`, and `DataCenterTasks` (`RefCounted`), and connects to `Elevator.player_arrived(station_floor: int)` / `Elevator.player_departed` to manage floor themes and the Music bus delay `dry` fade.
+- **Player (`player/`)**: `player.gd` delegates hand tweening/dropping and vape/food routines to `PlayerHand` and `PlayerConsumables` (`RefCounted`), keeping all `@export`s and signals on the root `Player` node.
+- **Presenters & Resources**: `DesktopOS` and `PhoneOS` format clocks through `GameTime` (`core/game_time.gd`). `Sloppr` formats active tasks through `TaskPresenter` (`core/task_presenter.gd`) and loads its 12×64 handle lists from `SlopprHandles` (`phone_os/apps/sloppr/sloppr_handles.tres`).
 
 ### Contract Requirements & Exports
 1. **Player Reference (`@export var player: Player`)**: Direct node pointer to the local player CharacterBody3D.

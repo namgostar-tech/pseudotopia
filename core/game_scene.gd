@@ -1,6 +1,6 @@
 ## Core Level Base Class for Pseudotopia.
 ##
-## All playable environment scenes (Apartment, DataCenter, Cafe, Lundeen) inherit
+## All playable environment scenes (Apartment, DataCenter, Cafe) inherit
 ## from GameScene. Defines the lifecycle contract for player references, dynamic
 ## game time progression linked to TaskManager, audio bus attenuation curves,
 ## and user:// state persistence.

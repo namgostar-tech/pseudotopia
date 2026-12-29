@@ -2,13 +2,13 @@ name: CI
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, 'refactor/**' ]
   pull_request:
     branches: [ main ]
 
 jobs:
   validate-and-test:
-    name: Godot Headless Validation & Unit Tests
+    name: Godot 4.6.3 Headless Validation & Unit Tests
     runs-on: ubuntu-latest
 
     steps:
@@ -17,19 +17,71 @@ jobs:
         with:
           lfs: true
 
-      - name: Download Godot Engine 4.x
+      - name: Install Blender 4.2.23 LTS
         run: |
-          GODOT_VERSION="4.3-stable"
-          wget -q https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip
-          unzip -q Godot_v${GODOT_VERSION}_linux.x86_64.zip
-          mv Godot_v${GODOT_VERSION}_linux.x86_64 /usr/local/bin/godot
-          chmod +x /usr/local/bin/godot
+          BLENDER_VERSION="4.2.23"
+          wget -q "https://download.blender.org/release/Blender4.2/blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          tar -xf "blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          sudo mv "blender-${BLENDER_VERSION}-linux-x64" /usr/local/blender
+          sudo ln -sf /usr/local/blender/blender /usr/local/bin/blender
+          rm "blender-${BLENDER_VERSION}-linux-x64.tar.xz"
+          blender --version | head -n 2
+
+      - name: Download Godot Engine 4.6.3
+        run: |
+          GODOT_VERSION="4.6.3-stable"
+          wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          unzip -q "Godot_v${GODOT_VERSION}_linux.x86_64.zip"
+          sudo mv "Godot_v${GODOT_VERSION}_linux.x86_64" /usr/local/bin/godot
+          sudo chmod +x /usr/local/bin/godot
+          rm "Godot_v${GODOT_VERSION}_linux.x86_64.zip"
           godot --version
 
-      - name: Import Assets & Validate Project
+      - name: Run Static Project Checker & Self-Tests
         run: |
-          godot --headless --editor --quit || true
+          python3 tools/test_verify_project.py
+          python3 tools/verify_project.py || true
+
+      - name: Import Assets (Isolated HOME + Blender)
+        run: |
+          TMPHOME="$(mktemp -d)"
+          mkdir -p "$TMPHOME/.config/godot"
+          cat > "$TMPHOME/.config/godot/editor_settings-4.6.tres" << 'EOF'
+          [gd_resource type="EditorSettings" format=3]
+
+          [resource]
+          filesystem/import/blender/enabled = true
+          filesystem/import/blender/blender_path = "/usr/local/bin/blender"
+          EOF
+          cp project.godot "$TMPHOME/project.godot.bak"
+          set +e
+          HOME="$TMPHOME" PSEUDOTOPIA_ISOLATE_USER_DATA=1 \
+            godot --headless --editor --quit 2>&1 | tee import.log
+          RC=${PIPESTATUS[0]}
+          set -e
+          cp "$TMPHOME/project.godot.bak" project.godot
+          rm -rf "$TMPHOME"
+          # Fail on any unexpected ERROR/SCRIPT ERROR other than Dialogic's known dock exit error.
+          UNEXPECTED="$(grep -E '^(ERROR:|SCRIPT ERROR:)' import.log | grep -v 'Cannot remove unknown dock "EditorView"' || true)"
+          if [ -n "$UNEXPECTED" ]; then
+            echo "Unexpected import errors:"
+            echo "$UNEXPECTED"
+            exit 1
+          fi
+          if [ "$RC" -ne 0 ]; then
+            echo "Godot import exited with status $RC"
+            exit "$RC"
+          fi
 
       - name: Run Headless Unit Tests
         run: |
-          godot --headless --script tests/test_runner.gd
+          TMPHOME="$(mktemp -d)"
+          HOME="$TMPHOME" PSEUDOTOPIA_ISOLATE_USER_DATA=1 \
+            godot --headless --script tests/test_runner.gd 2>&1 | tee tests.log
+          RC=${PIPESTATUS[0]}
+          rm -rf "$TMPHOME"
+          if grep -q 'SCRIPT ERROR:' tests.log; then
+            echo "Script errors detected during unit tests."
+            exit 1
+          fi
+          exit "$RC"

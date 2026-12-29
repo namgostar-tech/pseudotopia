@@ -41,7 +41,6 @@ graph TD
         Apartment["Apartment Level"]
         Cafe["Cafe Level"]
         DataCenter["Data Center Level"]
-        Lundeen["Lundeen Level"]
     end
 
     subgraph PlayerSystem ["Player Controller"]
@@ -83,27 +82,33 @@ pseudotopia/
 ├── .github/                 # CI/CD workflows and GitHub issue/PR templates
 │   ├── workflows/           # Automated testing & linting actions
 │   └── ISSUE_TEMPLATE/      # Bug reports and feature request forms
+├── addons/                  # Third-party plugins (Dialogic, Beehave, Resonate, etc.)
+├── art_source/              # Source art & Blender files (excluded via .gdignore)
+├── autoload/                # Singletons (global.gd, task_manager.gd, settings_manager.gd)
+├── core/                    # Base classes & utilities (GameScene, LevelRegistry, Interactable, Door, Drop, GameTime, TaskPresenter)
+├── desktop_os/              # Corporate workstation OS (Manager, Security CCTV, Stocks, Clock, Daily Briefing, Sloppr)
 ├── docs/                    # Deep-dive architecture and subsystem specifications
 │   ├── ARCHITECTURE.md      # High-level architecture and class hierarchy
 │   ├── SYSTEMS.md           # Subsystems breakdown (PhoneOS, DesktopOS, TaskManager)
 │   └── DATA_FLOW.md         # Sequence diagrams for scene transitions & task flow
-├── entities/                # NPC entities, AI behavior trees, and threat models
-│   ├── Human/               # Worker and Barista character rigs & animations
-│   └── Sentinel/            # Threat detection & jumpscare state machine
-├── menus/                   # Main menu, date/time transition screen, settings menu
-├── Models/                  # 3D assets, human models, furniture, and phone mesh
-├── phone_os/                 # In-game smartphone OS application suite
-├── player/                  # First-person controller, state machine, and HUD
-├── Scenes/                  # Playable levels extending GameScene
-│   ├── Apartment/           # Morning/night apartment environment
-│   ├── Cafe/                # Cafe Sairas meeting location
-│   ├── DataCenter/          # Corporate data center workplace & DesktopOS
-│   └── Lundeen/             # Suburbia exploration level
-├── Scripts/                 # Core engine base classes (GameScene, Interactable, Door, Drop)
-├── tests/                   # GdUnit4 automated test suites and headless test runner
+├── entities/                # NPC entities, AI behavior trees, and Sentinel threat models
+│   ├── behaviors/           # Shared Beehave behavior leaves
+│   ├── human/               # Worker, Barista, and Logan Hoffman character rigs & dialogue
+│   └── sentinel/            # Threat detection & jumpscare state machine
+├── inventory/               # Item Resources, Slot model, and Inventory UI
+├── levels/                  # Playable levels extending GameScene plus TheEnd credits
+│   ├── apartment/           # Morning/night apartment, elevator, and props
+│   ├── cafe/                # Cafe Sairas meeting location
+│   ├── data_center/         # Workplace, day/mess/task helpers, server room & utility closet
+│   └── the_end/             # End credits scene (Control)
+├── menus/                   # Main menu, date/time transition screen, death & settings menus
+├── phone_os/                # Diegetic smartphone OS (LockScreen, Maps, Sloppr + SlopprHandles, Wallet, Flashlight)
+├── player/                  # First-person controller, hand/consumables helpers, state machine, and HUD
+├── props/                   # Shared interactive world props (vending machine, messes, drinks, catwalk)
+├── shared/                  # Shared fonts, audio, shaders, themes, and videos
+├── tests/                   # Headless automated test runner and pre-move save fixtures
+├── tools/                   # Static project verifier (verify_project.py), self-tests, and model viewer
 ├── project.godot            # Godot Engine project configuration manifest
-├── autoload/task_manager.gd           # Quest & objective manager singleton
-├── autoload/global.gd                # Global calendar & persistence singleton
 └── default_bus_layout.tres  # Audio bus routing (Master, Sound, Music, Ambient, Anxiety)
 ```
 

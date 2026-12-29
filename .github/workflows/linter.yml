@@ -2,7 +2,7 @@ name: Lint
 
 on:
   push:
-    branches: [ main ]
+    branches: [ main, 'refactor/**' ]
   pull_request:
     branches: [ main ]
 
@@ -24,7 +24,9 @@ jobs:
         run: |
           pip install gdtoolkit
 
-      - name: Run gdlint on GDScript files
+      - name: Run gdlint on GDScript files (report-only until baseline style cleanup)
         run: |
-          # Lint all project GDScripts (excluding addons)
-          gdlint autoload/ core/ player/ entities/ inventory/ levels/ desktop_os/ phone_os/ props/ menus/ shared/ tests/ || true
+          # gdlint is not yet verified clean across all pre-existing scripts, so report
+          # violations as warnings without blocking CI until a dedicated style pass runs.
+          gdlint autoload/ core/ player/ entities/ inventory/ levels/ desktop_os/ phone_os/ props/ menus/ shared/ tests/ 2>&1 | tee gdlint.log || true
+          echo "::notice title=gdlint summary::$(wc -l < gdlint.log) output lines (non-blocking baseline)"
