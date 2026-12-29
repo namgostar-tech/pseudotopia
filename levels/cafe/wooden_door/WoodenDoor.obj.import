@@ -10,7 +10,7 @@ path="res://.godot/imported/WoodenDoor.obj-ad42b73da19dc745bba235fea64fa912.mesh
 
 files=["res://.godot/imported/WoodenDoor.obj-ad42b73da19dc745bba235fea64fa912.mesh"]
 
-source_file="res://Scenes/Cafe/WoodenDoor/WoodenDoor.obj"
+source_file="res://levels/cafe/wooden_door/WoodenDoor.obj"
 dest_files=["res://.godot/imported/WoodenDoor.obj-ad42b73da19dc745bba235fea64fa912.mesh", "res://.godot/imported/WoodenDoor.obj-ad42b73da19dc745bba235fea64fa912.mesh"]
 
 [params]

@@ -10,7 +10,7 @@ path="res://.godot/imported/SillyDrink.obj-0b462406aa457e8b9e7c466e34fb9433.mesh
 
 files=["res://.godot/imported/SillyDrink.obj-0b462406aa457e8b9e7c466e34fb9433.mesh"]
 
-source_file="res://Models/SillyDrink/SillyDrink.obj"
+source_file="res://props/silly_drink/SillyDrink.obj"
 dest_files=["res://.godot/imported/SillyDrink.obj-0b462406aa457e8b9e7c466e34fb9433.mesh", "res://.godot/imported/SillyDrink.obj-0b462406aa457e8b9e7c466e34fb9433.mesh"]
 
 [params]

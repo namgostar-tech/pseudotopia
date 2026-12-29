@@ -1,14 +1,14 @@
 [gd_scene load_steps=16 format=3 uid="uid://5j0rq2b3acrb"]
 
-[ext_resource type="PackedScene" uid="uid://b8adihw6713o7" path="res://Models/Human/SeanStewart/SeanStewart.blend" id="1_q60xj"]
-[ext_resource type="Script" uid="uid://blyxaa6f746v5" path="res://Models/Human/worker_model_scene.gd" id="2_4x5rm"]
-[ext_resource type="Texture2D" uid="uid://dbqlnbdeiywrw" path="res://Models/Human/SeanStewart/Face.png" id="2_g8161"]
-[ext_resource type="Texture2D" uid="uid://dvep3ue3b3mh0" path="res://Models/Human/SeanStewart/Overalls.png" id="2_j8ijw"]
-[ext_resource type="Texture2D" uid="uid://c1hwag6f13paq" path="res://Models/Human/Albedo - Copy.png" id="2_vpr5d"]
-[ext_resource type="Texture2D" uid="uid://tpmxgaipitwt" path="res://Models/Human/SeanStewart/Undershirt.png" id="3_4v8lf"]
-[ext_resource type="Texture2D" uid="uid://cjvfaxf8sjrpq" path="res://Models/Human/SeanStewart/Hair.png" id="4_ug6nl"]
-[ext_resource type="Texture2D" uid="uid://wiffiyy2iy8u" path="res://Models/Human/Barista/Boots.png" id="5_kmrk8"]
-[ext_resource type="PackedScene" uid="uid://4knudugs2gg1" path="res://Models/Phone/DummyPhone.tscn" id="9_v0jnn"]
+[ext_resource type="PackedScene" uid="uid://b8adihw6713o7" path="res://entities/human/sean_stewart/SeanStewart.blend" id="1_q60xj"]
+[ext_resource type="Script" uid="uid://blyxaa6f746v5" path="res://entities/human/worker_model_scene.gd" id="2_4x5rm"]
+[ext_resource type="Texture2D" uid="uid://dbqlnbdeiywrw" path="res://entities/human/sean_stewart/Face.png" id="2_g8161"]
+[ext_resource type="Texture2D" uid="uid://dvep3ue3b3mh0" path="res://entities/human/sean_stewart/Overalls.png" id="2_j8ijw"]
+[ext_resource type="Texture2D" uid="uid://c1hwag6f13paq" path="res://entities/human/Albedo - Copy.png" id="2_vpr5d"]
+[ext_resource type="Texture2D" uid="uid://tpmxgaipitwt" path="res://entities/human/sean_stewart/Undershirt.png" id="3_4v8lf"]
+[ext_resource type="Texture2D" uid="uid://cjvfaxf8sjrpq" path="res://entities/human/sean_stewart/Hair.png" id="4_ug6nl"]
+[ext_resource type="Texture2D" uid="uid://wiffiyy2iy8u" path="res://entities/human/barista/model/Boots.png" id="5_kmrk8"]
+[ext_resource type="PackedScene" uid="uid://4knudugs2gg1" path="res://props/phone/dummy_phone.tscn" id="9_v0jnn"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uj782"]
 transparency = 4

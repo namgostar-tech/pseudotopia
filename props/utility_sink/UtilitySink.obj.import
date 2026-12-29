@@ -10,7 +10,7 @@ path="res://.godot/imported/UtilitySink.obj-d6445f86388745e81a7a37debd2e0d2c.mes
 
 files=["res://.godot/imported/UtilitySink.obj-d6445f86388745e81a7a37debd2e0d2c.mesh"]
 
-source_file="res://Models/UtilitySink/UtilitySink.obj"
+source_file="res://props/utility_sink/UtilitySink.obj"
 dest_files=["res://.godot/imported/UtilitySink.obj-d6445f86388745e81a7a37debd2e0d2c.mesh", "res://.godot/imported/UtilitySink.obj-d6445f86388745e81a7a37debd2e0d2c.mesh"]
 
 [params]

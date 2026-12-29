@@ -10,7 +10,7 @@ path="res://.godot/imported/Flap.obj-3a29c2b7bc5589753a61f2bba253790d.mesh"
 
 files=["res://.godot/imported/Flap.obj-3a29c2b7bc5589753a61f2bba253790d.mesh"]
 
-source_file="res://Models/VendingMachine/Flap.obj"
+source_file="res://props/vending_machine/Flap.obj"
 dest_files=["res://.godot/imported/Flap.obj-3a29c2b7bc5589753a61f2bba253790d.mesh", "res://.godot/imported/Flap.obj-3a29c2b7bc5589753a61f2bba253790d.mesh"]
 
 [params]

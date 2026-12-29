@@ -10,7 +10,7 @@ path="res://.godot/imported/ServerRoom.obj-0d9ddc94bfaeea3ae382af57fb8ea4c8.mesh
 
 files=["res://.godot/imported/ServerRoom.obj-0d9ddc94bfaeea3ae382af57fb8ea4c8.mesh"]
 
-source_file="res://Scenes/DataCenter/ServerRoom/ServerRoom.obj"
+source_file="res://levels/data_center/server_room/ServerRoom.obj"
 dest_files=["res://.godot/imported/ServerRoom.obj-0d9ddc94bfaeea3ae382af57fb8ea4c8.mesh", "res://.godot/imported/ServerRoom.obj-0d9ddc94bfaeea3ae382af57fb8ea4c8.mesh"]
 
 [params]

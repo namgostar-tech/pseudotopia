@@ -10,7 +10,7 @@ path="res://.godot/imported/Steel.obj-9e14877b57d678b7de6301a312993935.mesh"
 
 files=["res://.godot/imported/Steel.obj-9e14877b57d678b7de6301a312993935.mesh"]
 
-source_file="res://Models/Catwalk/Steel.obj"
+source_file="res://props/catwalk/Steel.obj"
 dest_files=["res://.godot/imported/Steel.obj-9e14877b57d678b7de6301a312993935.mesh", "res://.godot/imported/Steel.obj-9e14877b57d678b7de6301a312993935.mesh"]
 
 [params]

@@ -10,7 +10,7 @@ path="res://.godot/imported/LeftWheel.obj-829c06b01be4cd3805a39574d340d1d8.mesh"
 
 files=["res://.godot/imported/LeftWheel.obj-829c06b01be4cd3805a39574d340d1d8.mesh"]
 
-source_file="res://Entities/Sentinel/LeftWheel.obj"
+source_file="res://entities/sentinel/LeftWheel.obj"
 dest_files=["res://.godot/imported/LeftWheel.obj-829c06b01be4cd3805a39574d340d1d8.mesh", "res://.godot/imported/LeftWheel.obj-829c06b01be4cd3805a39574d340d1d8.mesh"]
 
 [params]

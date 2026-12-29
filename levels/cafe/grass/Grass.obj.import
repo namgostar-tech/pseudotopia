@@ -10,7 +10,7 @@ path="res://.godot/imported/Grass.obj-04976d0f1def1f7db9978c8ada648da6.mesh"
 
 files=["res://.godot/imported/Grass.obj-04976d0f1def1f7db9978c8ada648da6.mesh"]
 
-source_file="res://Scenes/Cafe/Grass/Grass.obj"
+source_file="res://levels/cafe/grass/Grass.obj"
 dest_files=["res://.godot/imported/Grass.obj-04976d0f1def1f7db9978c8ada648da6.mesh", "res://.godot/imported/Grass.obj-04976d0f1def1f7db9978c8ada648da6.mesh"]
 
 [params]

@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://dl1vgmnfbxx6v"]
 
-[ext_resource type="Script" uid="uid://bqfp2wy11ddf8" path="res://Menus/SettingsMenu.gd" id="1_script"]
-[ext_resource type="StyleBox" uid="uid://f1u6pltddv6r" path="res://Dialogue/PseudoPanel.tres" id="2_panel"]
+[ext_resource type="Script" uid="uid://bqfp2wy11ddf8" path="res://menus/settings_menu.gd" id="1_script"]
+[ext_resource type="StyleBox" uid="uid://f1u6pltddv6r" path="res://shared/dialogue/pseudo_panel.tres" id="2_panel"]
 
 [node name="SettingsMenu" type="MarginContainer"]
 anchors_preset = 15

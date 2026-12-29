@@ -47,12 +47,12 @@ All contributors and maintainers are expected to abide by our [Code of Conduct](
 - **Node References**: Prefer `@onready var node_name: Type = $NodeName` or `@export var node_name: Type` over untyped `get_node()`.
 
 ### Scene & Resource Organization
-- Place reusable gameplay components in `Scripts/` or component-specific folders.
-- Level scenes must extend `GameScene` (`res://Scripts/GameScene.gd`).
+- Place reusable gameplay components in `core/` or component-specific folders.
+- Level scenes must extend `GameScene` (`res://core/game_scene.gd`).
 - Do not commit temporary editor files (`*.tmp`), Blender backups (`*.blend1`), or OS artifacts (`.DS_Store`).
 
 ### No Debug Prints in Production Code
-- Avoid committing raw `print()` calls in gameplay loops. Use `push_warning()`, `printerr()`, or route debug output through the developer console (`Player/cmd.gd`) or `DebugOverlay` (`Player/debug.gd`).
+- Avoid committing raw `print()` calls in gameplay loops. Use `push_warning()`, `printerr()`, or route debug output through the developer console (`player/hud/cmd.gd`) or `DebugOverlay` (`player/hud/debug.gd`).
 
 ---
 
@@ -65,7 +65,7 @@ Before submitting a Pull Request, verify that:
    ```
 2. Automated unit tests pass:
    ```bash
-   godot --headless --script Tests/test_runner.gd
+   godot --headless --script tests/test_runner.gd
    ```
 
 ---

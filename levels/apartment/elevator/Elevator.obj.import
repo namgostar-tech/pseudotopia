@@ -10,7 +10,7 @@ path="res://.godot/imported/Elevator.obj-1a34fbffa3e2755d749df87345490a43.mesh"
 
 files=["res://.godot/imported/Elevator.obj-1a34fbffa3e2755d749df87345490a43.mesh"]
 
-source_file="res://Scenes/Apartment/Elevator/Elevator.obj"
+source_file="res://levels/apartment/elevator/Elevator.obj"
 dest_files=["res://.godot/imported/Elevator.obj-1a34fbffa3e2755d749df87345490a43.mesh", "res://.godot/imported/Elevator.obj-1a34fbffa3e2755d749df87345490a43.mesh"]
 
 [params]

@@ -10,7 +10,7 @@ metadata={
 
 [deps]
 
-source_file="res://Scenes/Apartment/DiningTable/DiningTable.png"
+source_file="res://levels/apartment/dining_table/DiningTable.png"
 dest_files=["res://.godot/imported/DiningTable.png-d1353c1ea6f67469b9ba8d0d3cb9d9f4.ctex"]
 
 [params]
@@ -26,7 +26,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=1
-roughness/src_normal="res://Models/Fir/FirNormal.png"
+roughness/src_normal="res://props/fir/FirNormal.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

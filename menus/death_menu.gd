@@ -14,12 +14,12 @@ func _on_try_again_pressed() -> void:
 	var tween = get_tree().create_tween().set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)
 	tween.tween_property(eyes_closed, "modulate", Color(1.0, 1.0, 1.0, 1.0), 1)
 	await get_tree().create_timer(1.1).timeout
-	get_tree().change_scene_to_file("res://Menus/DateTime.tscn")
+	get_tree().change_scene_to_file("res://menus/date_time.tscn")
 
 func _on_main_menu_pressed() -> void:
 	eyes_closed.show()
 	var tween = get_tree().create_tween().set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)
 	tween.tween_property(eyes_closed, "modulate", Color(1.0, 1.0, 1.0, 1.0), 1)
 	await get_tree().create_timer(1.1).timeout
-	get_tree().change_scene_to_file("res://Menus/MainMenu.tscn")
+	get_tree().change_scene_to_file("res://menus/main_menu.tscn")
 	

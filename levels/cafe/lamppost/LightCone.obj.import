@@ -10,7 +10,7 @@ path="res://.godot/imported/LightCone.obj-7287a34689c710c4a6510ddd9640ccf5.mesh"
 
 files=["res://.godot/imported/LightCone.obj-7287a34689c710c4a6510ddd9640ccf5.mesh"]
 
-source_file="res://Scenes/Cafe/Lamppost/LightCone.obj"
+source_file="res://levels/cafe/lamppost/LightCone.obj"
 dest_files=["res://.godot/imported/LightCone.obj-7287a34689c710c4a6510ddd9640ccf5.mesh", "res://.godot/imported/LightCone.obj-7287a34689c710c4a6510ddd9640ccf5.mesh"]
 
 [params]

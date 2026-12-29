@@ -10,7 +10,7 @@ path="res://.godot/imported/Building.obj-05b31cfc3b6a39affdae1c617d862f59.mesh"
 
 files=["res://.godot/imported/Building.obj-05b31cfc3b6a39affdae1c617d862f59.mesh"]
 
-source_file="res://Scenes/Apartment/Outdoors/Building.obj"
+source_file="res://levels/apartment/outdoors/Building.obj"
 dest_files=["res://.godot/imported/Building.obj-05b31cfc3b6a39affdae1c617d862f59.mesh", "res://.godot/imported/Building.obj-05b31cfc3b6a39affdae1c617d862f59.mesh"]
 
 [params]

@@ -4,13 +4,13 @@ extends Control
 @export var fade_in_time: float = 0.6
 @export var fade_out_time: float = 0.6
 @export var between_labels_pause: float = 0.2
-@export var next_scene: String = "res://Menus/MainMenu.tscn"
+@export var next_scene: String = "res://menus/main_menu.tscn"
 
 # You can add more items easily by appending {node: <Label>, hold: <seconds>}
 @onready var steps := [
-	{ "node": $disclaimer, "hold": 15.0 },
-	{ "node": $godot,      "hold": 3.0  },
-	{ "node": $roshan,     "hold": 3.0  },
+	{ "node": $DisclaimerLabel, "hold": 15.0 },
+	{ "node": $GodotLabel,      "hold": 3.0  },
+	{ "node": $RoshanLabel,     "hold": 3.0  },
 ]
 
 # ---------------- internal state ----------------

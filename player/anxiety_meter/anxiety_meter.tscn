@@ -1,8 +1,8 @@
 [gd_scene load_steps=11 format=3 uid="uid://okthmxanbmf"]
 
-[ext_resource type="Script" uid="uid://bcby63ngkoudl" path="res://Player/AnxietyMeter/anxiety_meter.gd" id="1_0oy35"]
-[ext_resource type="Texture2D" uid="uid://dwiqu5s58ytve" path="res://Player/AnxietyMeter/meter.png" id="2_t6aaj"]
-[ext_resource type="Texture2D" uid="uid://dmoi67fhjlhuj" path="res://Player/AnxietyMeter/exclamation.png" id="2_yubxy"]
+[ext_resource type="Script" uid="uid://bcby63ngkoudl" path="res://player/anxiety_meter/anxiety_meter.gd" id="1_0oy35"]
+[ext_resource type="Texture2D" uid="uid://dwiqu5s58ytve" path="res://player/anxiety_meter/meter.png" id="2_t6aaj"]
+[ext_resource type="Texture2D" uid="uid://dmoi67fhjlhuj" path="res://player/anxiety_meter/exclamation.png" id="2_yubxy"]
 
 [sub_resource type="Gradient" id="Gradient_haklq"]
 interpolation_mode = 2

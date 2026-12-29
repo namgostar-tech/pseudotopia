@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://b2mhkd54q2qa3"]
 
-[ext_resource type="Texture2D" uid="uid://bl1mjmld66hju" path="res://Scenes/DataCenter/TrashCan/TrashCan.png" id="1_11gke"]
-[ext_resource type="ArrayMesh" uid="uid://bocujv1pqwm4l" path="res://Scenes/DataCenter/TrashCan/Trashcan.obj" id="2_wmgmn"]
+[ext_resource type="Texture2D" uid="uid://bl1mjmld66hju" path="res://levels/data_center/trash_can/TrashCan.png" id="1_11gke"]
+[ext_resource type="ArrayMesh" uid="uid://bocujv1pqwm4l" path="res://levels/data_center/trash_can/Trashcan.obj" id="2_wmgmn"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_huxlb"]
 diffuse_mode = 2

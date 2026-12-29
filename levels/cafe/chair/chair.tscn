@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://nl2etjxmepb1"]
 
-[ext_resource type="Texture2D" uid="uid://brmu68ip3d85b" path="res://Scenes/Cafe/Chair/Chair.png" id="1_vob2d"]
-[ext_resource type="ArrayMesh" uid="uid://dyd8cboy0jy0w" path="res://Scenes/Cafe/Chair/Chair.obj" id="2_2y5hm"]
+[ext_resource type="Texture2D" uid="uid://brmu68ip3d85b" path="res://levels/cafe/chair/Chair.png" id="1_vob2d"]
+[ext_resource type="ArrayMesh" uid="uid://dyd8cboy0jy0w" path="res://levels/cafe/chair/Chair.obj" id="2_2y5hm"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ymx65"]
 diffuse_mode = 2

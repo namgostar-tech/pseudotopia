@@ -1,11 +1,11 @@
 [gd_scene load_steps=11 format=3 uid="uid://dxw6dpl8y0088"]
 
-[ext_resource type="Texture2D" uid="uid://r2h16enwuh1t" path="res://Scenes/DataCenter/Bathroom/BathroomStall.png" id="1_fc3d2"]
-[ext_resource type="ArrayMesh" uid="uid://b27jpef275ce1" path="res://Scenes/DataCenter/Bathroom/BathroomStall.obj" id="2_x35a6"]
-[ext_resource type="ArrayMesh" uid="uid://gvkldg43hxvv" path="res://Scenes/DataCenter/Bathroom/BathroomStallDoor.obj" id="3_adijn"]
-[ext_resource type="Script" uid="uid://cydpwinxoig4x" path="res://Scripts/Door.gd" id="3_x35a6"]
-[ext_resource type="AudioStream" uid="uid://ibcybf6bnufk" path="res://Sounds/door open.wav" id="5_m1hiv"]
-[ext_resource type="AudioStream" uid="uid://bmnsxsq5xblr5" path="res://Sounds/door close.wav" id="6_hw8ct"]
+[ext_resource type="Texture2D" uid="uid://r2h16enwuh1t" path="res://levels/data_center/bathroom/BathroomStall.png" id="1_fc3d2"]
+[ext_resource type="ArrayMesh" uid="uid://b27jpef275ce1" path="res://levels/data_center/bathroom/BathroomStall.obj" id="2_x35a6"]
+[ext_resource type="ArrayMesh" uid="uid://gvkldg43hxvv" path="res://levels/data_center/bathroom/BathroomStallDoor.obj" id="3_adijn"]
+[ext_resource type="Script" uid="uid://cydpwinxoig4x" path="res://core/door.gd" id="3_x35a6"]
+[ext_resource type="AudioStream" uid="uid://ibcybf6bnufk" path="res://shared/audio/sounds/door open.wav" id="5_m1hiv"]
+[ext_resource type="AudioStream" uid="uid://bmnsxsq5xblr5" path="res://shared/audio/sounds/door close.wav" id="6_hw8ct"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_m1hiv"]
 diffuse_mode = 2

@@ -10,7 +10,7 @@ path="res://.godot/imported/Window.obj-e168ef76603092362e27027866fcd863.mesh"
 
 files=["res://.godot/imported/Window.obj-e168ef76603092362e27027866fcd863.mesh"]
 
-source_file="res://Scenes/Apartment/Window/Window.obj"
+source_file="res://levels/apartment/window/Window.obj"
 dest_files=["res://.godot/imported/Window.obj-e168ef76603092362e27027866fcd863.mesh", "res://.godot/imported/Window.obj-e168ef76603092362e27027866fcd863.mesh"]
 
 [params]

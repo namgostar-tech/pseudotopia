@@ -10,7 +10,7 @@ path="res://.godot/imported/Urinal.obj-a0b95b2e388976fd5fd8406996e8c009.mesh"
 
 files=["res://.godot/imported/Urinal.obj-a0b95b2e388976fd5fd8406996e8c009.mesh"]
 
-source_file="res://Scenes/DataCenter/Bathroom/Urinal.obj"
+source_file="res://levels/data_center/bathroom/Urinal.obj"
 dest_files=["res://.godot/imported/Urinal.obj-a0b95b2e388976fd5fd8406996e8c009.mesh", "res://.godot/imported/Urinal.obj-a0b95b2e388976fd5fd8406996e8c009.mesh"]
 
 [params]

@@ -10,7 +10,7 @@ path="res://.godot/imported/TeaCup.obj-6c7840bd2730185b724ed839b311e132.mesh"
 
 files=["res://.godot/imported/TeaCup.obj-6c7840bd2730185b724ed839b311e132.mesh"]
 
-source_file="res://Scenes/Cafe/TeaCup/TeaCup.obj"
+source_file="res://levels/cafe/tea_cup/TeaCup.obj"
 dest_files=["res://.godot/imported/TeaCup.obj-6c7840bd2730185b724ed839b311e132.mesh", "res://.godot/imported/TeaCup.obj-6c7840bd2730185b724ed839b311e132.mesh"]
 
 [params]

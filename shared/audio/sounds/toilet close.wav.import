@@ -7,7 +7,7 @@ path="res://.godot/imported/toilet close.wav-fa2f68e379dc6ba54dd04543e75f8b00.sa
 
 [deps]
 
-source_file="res://Sounds/toilet close.wav"
+source_file="res://shared/audio/sounds/toilet close.wav"
 dest_files=["res://.godot/imported/toilet close.wav-fa2f68e379dc6ba54dd04543e75f8b00.sample"]
 
 [params]

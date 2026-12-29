@@ -7,7 +7,7 @@ path="res://.godot/imported/whispers.mp3-5f34f454422343dd650a04b42c7f9d6c.mp3str
 
 [deps]
 
-source_file="res://Sounds/whispers.mp3"
+source_file="res://shared/audio/sounds/whispers.mp3"
 dest_files=["res://.godot/imported/whispers.mp3-5f34f454422343dd650a04b42c7f9d6c.mp3str"]
 
 [params]

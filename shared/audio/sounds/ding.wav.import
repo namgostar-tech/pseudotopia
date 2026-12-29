@@ -7,7 +7,7 @@ path="res://.godot/imported/ding.wav-88e1747ad335c067902263abe685dc63.sample"
 
 [deps]
 
-source_file="res://Sounds/ding.wav"
+source_file="res://shared/audio/sounds/ding.wav"
 dest_files=["res://.godot/imported/ding.wav-88e1747ad335c067902263abe685dc63.sample"]
 
 [params]

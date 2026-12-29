@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://blvcwy0lt6pgx"]
 
-[ext_resource type="Script" uid="uid://dghcllk05uv4r" path="res://Menus/disclaimer.gd" id="1_pifhc"]
+[ext_resource type="Script" uid="uid://dghcllk05uv4r" path="res://menus/disclaimer.gd" id="1_pifhc"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_2fj46"]
 font_size = 26
@@ -14,7 +14,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_pifhc")
 
-[node name="disclaimer" type="Label" parent="." unique_id=1463662686]
+[node name="DisclaimerLabel" type="Label" parent="." unique_id=1463662686]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -35,7 +35,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="godot" type="Label" parent="." unique_id=886548325]
+[node name="GodotLabel" type="Label" parent="." unique_id=886548325]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -54,7 +54,7 @@ horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 3
 
-[node name="roshan" type="Label" parent="." unique_id=1622365863]
+[node name="RoshanLabel" type="Label" parent="." unique_id=1622365863]
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5

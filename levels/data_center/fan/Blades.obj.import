@@ -10,7 +10,7 @@ path="res://.godot/imported/Blades.obj-cd97f575c6977b316462175b5bca59c5.mesh"
 
 files=["res://.godot/imported/Blades.obj-cd97f575c6977b316462175b5bca59c5.mesh"]
 
-source_file="res://Scenes/DataCenter/Fan/Blades.obj"
+source_file="res://levels/data_center/fan/Blades.obj"
 dest_files=["res://.godot/imported/Blades.obj-cd97f575c6977b316462175b5bca59c5.mesh", "res://.godot/imported/Blades.obj-cd97f575c6977b316462175b5bca59c5.mesh"]
 
 [params]

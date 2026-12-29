@@ -10,7 +10,7 @@ path="res://.godot/imported/Glass.obj-8c7e45a0ae5500ad0186de4537ebd618.mesh"
 
 files=["res://.godot/imported/Glass.obj-8c7e45a0ae5500ad0186de4537ebd618.mesh"]
 
-source_file="res://Scenes/DataCenter/ServerRoom/Server/Glass.obj"
+source_file="res://levels/data_center/server_room/server/Glass.obj"
 dest_files=["res://.godot/imported/Glass.obj-8c7e45a0ae5500ad0186de4537ebd618.mesh", "res://.godot/imported/Glass.obj-8c7e45a0ae5500ad0186de4537ebd618.mesh"]
 
 [params]

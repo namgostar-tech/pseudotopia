@@ -7,7 +7,7 @@ path="res://.godot/imported/wednesday_cafe.mp3-b40e180b6ac97144e1e6606d4c78e532.
 
 [deps]
 
-source_file="res://Music/wednesday_cafe.mp3"
+source_file="res://shared/audio/music/wednesday_cafe.mp3"
 dest_files=["res://.godot/imported/wednesday_cafe.mp3-b40e180b6ac97144e1e6606d4c78e532.mp3str"]
 
 [params]

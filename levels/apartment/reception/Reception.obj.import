@@ -10,7 +10,7 @@ path="res://.godot/imported/Reception.obj-40568e11b873124f93b09d7902093513.mesh"
 
 files=["res://.godot/imported/Reception.obj-40568e11b873124f93b09d7902093513.mesh"]
 
-source_file="res://Scenes/Apartment/Reception/Reception.obj"
+source_file="res://levels/apartment/reception/Reception.obj"
 dest_files=["res://.godot/imported/Reception.obj-40568e11b873124f93b09d7902093513.mesh", "res://.godot/imported/Reception.obj-40568e11b873124f93b09d7902093513.mesh"]
 
 [params]

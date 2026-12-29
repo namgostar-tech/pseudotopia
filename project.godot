@@ -34,14 +34,14 @@ manager/music/bus="Music"
 
 [autoload]
 
-Global="*res://global.gd"
+Global="*res://autoload/global.gd"
 BeehaveGlobalMetrics="*uid://bo4srjh2i20fg"
 BeehaveGlobalDebugger="*uid://bsqd0quf8ppjj"
-TaskManager="*res://TaskManager.gd"
+TaskManager="*res://autoload/task_manager.gd"
 Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
 SoundManager="*uid://lpt61ihnik6c"
 MusicManager="*uid://dwrjb2bpxbilm"
-SettingsManager="*res://Scripts/SettingsManager.gd"
+SettingsManager="*res://autoload/settings_manager.gd"
 
 [debug]
 
@@ -54,30 +54,30 @@ gdscript/warnings/unused_signal=0
 [dialogic]
 
 directories/dch_directory={
-"LoganHoffman": "res://Models/Human/LoganHoffman/HomelessHoffman/LoganHoffman.dch",
-"barista": "res://Entities/Human/Barista/barista.dch",
-"unit_test_character": "res://Tests/Resources/unit_test_character.dch"
+"LoganHoffman": "res://entities/human/logan_hoffman/homeless_hoffman/LoganHoffman.dch",
+"barista": "res://entities/human/barista/barista.dch",
+"unit_test_character": "res://tests/resources/unit_test_character.dch"
 }
 directories/dtl_directory={
-"barista_monday": "res://Models/Human/Barista/barista_monday.dtl",
-"barista_thursday": "res://Models/Human/Barista/barista_thursday.dtl",
-"barista_tuesday": "res://Models/Human/Barista/barista_tuesday.dtl",
-"barista_wednesday": "res://Models/Human/Barista/barista_wednesday.dtl",
-"baristagiveorder": "res://Entities/Human/Barista/baristagiveorder.dtl",
-"baristatakeorder": "res://Entities/Human/Barista/baristatakeorder.dtl",
-"check_in": "res://Entities/Human/Worker/check_in.dtl",
-"monday_crapshoot": "res://Models/Human/LoganHoffman/HomelessHoffman/monday_crapshoot.dtl",
-"monday_rant": "res://Models/Human/LoganHoffman/HomelessHoffman/monday_rant.dtl",
-"see_you_tomorrow": "res://Models/Human/LoganHoffman/HomelessHoffman/see_you_tomorrow.dtl",
-"share_id": "res://Entities/Human/Worker/share_id.dtl",
-"thanks": "res://Entities/Human/Worker/thanks.dtl",
-"thursday_crapshoot": "res://Models/Human/LoganHoffman/HomelessHoffman/thursday_crapshoot.dtl",
-"thursday_questions": "res://Models/Human/LoganHoffman/HomelessHoffman/thursday_questions.dtl",
-"thursday_rant": "res://Models/Human/LoganHoffman/HomelessHoffman/thursday_rant.dtl",
-"tuesday_crapshoot": "res://Models/Human/LoganHoffman/HomelessHoffman/tuesday_crapshoot.dtl",
-"tuesday_rant": "res://Models/Human/LoganHoffman/HomelessHoffman/tuesday_rant.dtl",
-"wednesday_crapshoot": "res://Models/Human/LoganHoffman/HomelessHoffman/wednesday_crapshoot.dtl",
-"wednesday_rant": "res://Models/Human/LoganHoffman/HomelessHoffman/wednesday_rant.dtl"
+"barista_monday": "res://entities/human/barista/model/barista_monday.dtl",
+"barista_thursday": "res://entities/human/barista/model/barista_thursday.dtl",
+"barista_tuesday": "res://entities/human/barista/model/barista_tuesday.dtl",
+"barista_wednesday": "res://entities/human/barista/model/barista_wednesday.dtl",
+"baristagiveorder": "res://entities/human/barista/baristagiveorder.dtl",
+"baristatakeorder": "res://entities/human/barista/baristatakeorder.dtl",
+"check_in": "res://entities/human/worker/check_in.dtl",
+"monday_crapshoot": "res://entities/human/logan_hoffman/homeless_hoffman/monday_crapshoot.dtl",
+"monday_rant": "res://entities/human/logan_hoffman/homeless_hoffman/monday_rant.dtl",
+"see_you_tomorrow": "res://entities/human/logan_hoffman/homeless_hoffman/see_you_tomorrow.dtl",
+"share_id": "res://entities/human/worker/share_id.dtl",
+"thanks": "res://entities/human/worker/thanks.dtl",
+"thursday_crapshoot": "res://entities/human/logan_hoffman/homeless_hoffman/thursday_crapshoot.dtl",
+"thursday_questions": "res://entities/human/logan_hoffman/homeless_hoffman/thursday_questions.dtl",
+"thursday_rant": "res://entities/human/logan_hoffman/homeless_hoffman/thursday_rant.dtl",
+"tuesday_crapshoot": "res://entities/human/logan_hoffman/homeless_hoffman/tuesday_crapshoot.dtl",
+"tuesday_rant": "res://entities/human/logan_hoffman/homeless_hoffman/tuesday_rant.dtl",
+"wednesday_crapshoot": "res://entities/human/logan_hoffman/homeless_hoffman/wednesday_crapshoot.dtl",
+"wednesday_rant": "res://entities/human/logan_hoffman/homeless_hoffman/wednesday_rant.dtl"
 }
 extensions_folder="res://addons/dialogic_additions"
 text/letter_speed=0.01
@@ -103,8 +103,8 @@ variables={
 "name": "",
 "worker_id": ""
 }
-layout/style_list=["res://Dialogue/PseudoStyle.tres"]
-layout/default_style="res://Dialogue/PseudoStyle.tres"
+layout/style_list=["res://shared/dialogue/pseudo_style.tres"]
+layout/default_style="res://shared/dialogue/pseudo_style.tres"
 glossary/default_case_sensitive=true
 
 [display]
@@ -147,7 +147,7 @@ texture={
 "process/premult_alpha": false,
 "process/size_limit": 0,
 "roughness/mode": 1,
-"roughness/src_normal": "res://Models/Fir/FirNormal.png"
+"roughness/src_normal": "res://props/fir/FirNormal.png"
 }
 animation_library={
 "blender/animation/always_sample": false

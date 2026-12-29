@@ -8,7 +8,7 @@ path="res://.godot/imported/SeanStewart.blend-d6eb310eccc428d97951af692f736b39.s
 
 [deps]
 
-source_file="res://Models/Human/SeanStewart/SeanStewart.blend"
+source_file="res://entities/human/sean_stewart/SeanStewart.blend"
 dest_files=["res://.godot/imported/SeanStewart.blend-d6eb310eccc428d97951af692f736b39.scn"]
 
 [params]

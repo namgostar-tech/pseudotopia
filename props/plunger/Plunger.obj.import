@@ -10,7 +10,7 @@ path="res://.godot/imported/Plunger.obj-f99ff131fa67fce74242fcc781e797af.mesh"
 
 files=["res://.godot/imported/Plunger.obj-f99ff131fa67fce74242fcc781e797af.mesh"]
 
-source_file="res://Models/Plunger/Plunger.obj"
+source_file="res://props/plunger/Plunger.obj"
 dest_files=["res://.godot/imported/Plunger.obj-f99ff131fa67fce74242fcc781e797af.mesh", "res://.godot/imported/Plunger.obj-f99ff131fa67fce74242fcc781e797af.mesh"]
 
 [params]

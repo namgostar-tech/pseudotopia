@@ -29,7 +29,7 @@ sequenceDiagram
     ActiveLevel->>Disk: FileAccess.store_var(save_dictionary)
     GlobalSingleton->>Disk: save_global()
     alt show_date_time is true
-        GlobalSingleton->>SceneTree: change_scene_to_file("res://Menus/DateTime.tscn")
+        GlobalSingleton->>SceneTree: change_scene_to_file("res://menus/date_time.tscn")
         SceneTree->>NewLevel: Transition after clock display
     else direct transition
         GlobalSingleton->>SceneTree: change_scene_to_file(dest_scene_path)

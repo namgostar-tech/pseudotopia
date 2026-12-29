@@ -8,7 +8,7 @@ path="res://.godot/imported/AymericDarby.blend-789ad9af897c7e3d040faf96193c8ce0.
 
 [deps]
 
-source_file="res://Models/Human/AymericDarby/AymericDarby.blend"
+source_file="res://entities/human/aymeric_darby/AymericDarby.blend"
 dest_files=["res://.godot/imported/AymericDarby.blend-789ad9af897c7e3d040faf96193c8ce0.scn"]
 
 [params]

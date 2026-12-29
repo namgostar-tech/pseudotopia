@@ -1,8 +1,8 @@
 [gd_scene load_steps=14 format=3 uid="uid://bb02271t5p7k2"]
 
-[ext_resource type="Texture2D" uid="uid://0eosjb6inbb1" path="res://Models/Pipes/Pipe.png" id="1_bjq21"]
-[ext_resource type="ArrayMesh" uid="uid://dhphcnrid35f5" path="res://Models/Pipes/Pipe.obj" id="2_kwac5"]
-[ext_resource type="Texture2D" uid="uid://bvxr1wte1jqkk" path="res://Particles/MediumCloud.png" id="3_bjq21"]
+[ext_resource type="Texture2D" uid="uid://0eosjb6inbb1" path="res://props/pipes/Pipe.png" id="1_bjq21"]
+[ext_resource type="ArrayMesh" uid="uid://dhphcnrid35f5" path="res://props/pipes/Pipe.obj" id="2_kwac5"]
+[ext_resource type="Texture2D" uid="uid://bvxr1wte1jqkk" path="res://shared/particles/MediumCloud.png" id="3_bjq21"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_exq8v"]
 diffuse_mode = 2

@@ -10,7 +10,7 @@ path="res://.godot/imported/SprayBottle.obj-356a7afbcfa85935236e9f0c539534f0.mes
 
 files=["res://.godot/imported/SprayBottle.obj-356a7afbcfa85935236e9f0c539534f0.mesh"]
 
-source_file="res://Models/SprayBottle/SprayBottle.obj"
+source_file="res://props/spray_bottle/SprayBottle.obj"
 dest_files=["res://.godot/imported/SprayBottle.obj-356a7afbcfa85935236e9f0c539534f0.mesh", "res://.godot/imported/SprayBottle.obj-356a7afbcfa85935236e9f0c539534f0.mesh"]
 
 [params]

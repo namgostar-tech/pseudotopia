@@ -10,7 +10,7 @@ path="res://.godot/imported/WetFloorSign.obj-674f04767e3d053bff9e69accec0be43.me
 
 files=["res://.godot/imported/WetFloorSign.obj-674f04767e3d053bff9e69accec0be43.mesh"]
 
-source_file="res://Models/WetFloorSign/WetFloorSign.obj"
+source_file="res://props/wet_floor_sign/WetFloorSign.obj"
 dest_files=["res://.godot/imported/WetFloorSign.obj-674f04767e3d053bff9e69accec0be43.mesh", "res://.godot/imported/WetFloorSign.obj-674f04767e3d053bff9e69accec0be43.mesh"]
 
 [params]

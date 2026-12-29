@@ -1,8 +1,8 @@
 [gd_scene load_steps=7 format=3 uid="uid://dlwn08fuy0l3o"]
 
-[ext_resource type="Texture2D" uid="uid://bwqeqtvswa70h" path="res://Scenes/DataCenter/ServerRoom/Server/Server.png" id="1_csjuq"]
-[ext_resource type="ArrayMesh" uid="uid://bbovcwyrt6j8j" path="res://Scenes/DataCenter/ServerRoom/Server/Server.obj" id="2_tl7sh"]
-[ext_resource type="ArrayMesh" uid="uid://du0pqsymr2bsw" path="res://Scenes/DataCenter/ServerRoom/Server/Glass.obj" id="3_6wcwi"]
+[ext_resource type="Texture2D" uid="uid://bwqeqtvswa70h" path="res://levels/data_center/server_room/server/Server.png" id="1_csjuq"]
+[ext_resource type="ArrayMesh" uid="uid://bbovcwyrt6j8j" path="res://levels/data_center/server_room/server/Server.obj" id="2_tl7sh"]
+[ext_resource type="ArrayMesh" uid="uid://du0pqsymr2bsw" path="res://levels/data_center/server_room/server/Glass.obj" id="3_6wcwi"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7nslw"]
 diffuse_mode = 2

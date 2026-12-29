@@ -10,7 +10,7 @@ path="res://.godot/imported/GlassDoor.obj-6049c43dfd7f70fd7c7f2c341aba438e.mesh"
 
 files=["res://.godot/imported/GlassDoor.obj-6049c43dfd7f70fd7c7f2c341aba438e.mesh"]
 
-source_file="res://Scenes/Apartment/Reception/GlassDoor/GlassDoor.obj"
+source_file="res://levels/apartment/reception/glass_door/GlassDoor.obj"
 dest_files=["res://.godot/imported/GlassDoor.obj-6049c43dfd7f70fd7c7f2c341aba438e.mesh", "res://.godot/imported/GlassDoor.obj-6049c43dfd7f70fd7c7f2c341aba438e.mesh"]
 
 [params]

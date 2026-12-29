@@ -10,7 +10,7 @@ metadata={
 
 [deps]
 
-source_file="res://Models/Plunger/Plunger.png"
+source_file="res://props/plunger/Plunger.png"
 dest_files=["res://.godot/imported/Plunger.png-812244d892c2ec274a33c3d6599b5fde.ctex"]
 
 [params]
@@ -26,7 +26,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=1
-roughness/src_normal="res://Models/Fir/FirNormal.png"
+roughness/src_normal="res://props/fir/FirNormal.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

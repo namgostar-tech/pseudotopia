@@ -1,6 +1,6 @@
 [gd_scene load_steps=4 format=3 uid="uid://mmy2vhdlenx5"]
 
-[ext_resource type="Script" uid="uid://d3xvqg4ntyaao" path="res://Scenes/DataCenter/DesktopOS/Applications/DailyBriefing/daily_briefing.gd" id="1_xd5eo"]
+[ext_resource type="Script" uid="uid://d3xvqg4ntyaao" path="res://desktop_os/applications/daily_briefing/daily_briefing.gd" id="1_xd5eo"]
 
 [sub_resource type="Gradient" id="Gradient_k78cw"]
 colors = PackedColorArray(0, 0, 0, 1, 0.04, 0.04, 0.04, 1)

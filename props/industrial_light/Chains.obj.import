@@ -10,7 +10,7 @@ path="res://.godot/imported/Chains.obj-31e9380d5a9e332865195345af953508.mesh"
 
 files=["res://.godot/imported/Chains.obj-31e9380d5a9e332865195345af953508.mesh"]
 
-source_file="res://Models/IndustrialLight/Chains.obj"
+source_file="res://props/industrial_light/Chains.obj"
 dest_files=["res://.godot/imported/Chains.obj-31e9380d5a9e332865195345af953508.mesh", "res://.godot/imported/Chains.obj-31e9380d5a9e332865195345af953508.mesh"]
 
 [params]

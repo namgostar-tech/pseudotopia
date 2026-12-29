@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://4j1iy1njh5xo"]
 
-[ext_resource type="PackedScene" uid="uid://bfikjo5qtqo5m" path="res://Models/SillyDrink/CrushedCan.tscn" id="1_4dxv2"]
-[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="1_dn4h2"]
+[ext_resource type="PackedScene" uid="uid://bfikjo5qtqo5m" path="res://props/silly_drink/crushed_can.tscn" id="1_4dxv2"]
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://inventory/item.gd" id="1_dn4h2"]
 
 [resource]
 script = ExtResource("1_dn4h2")

@@ -1,9 +1,9 @@
 [gd_scene load_steps=8 format=3 uid="uid://0ohvfsvq8veu"]
 
-[ext_resource type="Script" uid="uid://fwkfvqt1u2ew" path="res://Scenes/Cafe/Lamppost/lamppost.gd" id="1_754a7"]
-[ext_resource type="Texture2D" uid="uid://br0tnnj0ru417" path="res://Scenes/Cafe/Lamppost/Lamppost.png" id="2_i251e"]
-[ext_resource type="ArrayMesh" uid="uid://02r5buk181dl" path="res://Scenes/Cafe/Lamppost/Lamppost.obj" id="3_7cs3u"]
-[ext_resource type="ArrayMesh" uid="uid://dsl5tk66ke55m" path="res://Scenes/Cafe/Lamppost/LightCone.obj" id="4_qqxa6"]
+[ext_resource type="Script" uid="uid://fwkfvqt1u2ew" path="res://levels/cafe/lamppost/lamppost.gd" id="1_754a7"]
+[ext_resource type="Texture2D" uid="uid://br0tnnj0ru417" path="res://levels/cafe/lamppost/Lamppost.png" id="2_i251e"]
+[ext_resource type="ArrayMesh" uid="uid://02r5buk181dl" path="res://levels/cafe/lamppost/Lamppost.obj" id="3_7cs3u"]
+[ext_resource type="ArrayMesh" uid="uid://dsl5tk66ke55m" path="res://levels/cafe/lamppost/LightCone.obj" id="4_qqxa6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_gnjsf"]
 diffuse_mode = 2

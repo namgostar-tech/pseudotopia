@@ -1,6 +1,6 @@
 [gd_scene load_steps=8 format=3 uid="uid://rtgq7mndt6ge"]
 
-[ext_resource type="Script" uid="uid://btip00etkfeh0" path="res://Menus/DateTimeMenu.gd" id="1_yc7jg"]
+[ext_resource type="Script" uid="uid://btip00etkfeh0" path="res://menus/date_time_menu.gd" id="1_yc7jg"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e7nmd"]
 bg_color = Color(0.0562916, 0.0562916, 0.0562916, 1)

@@ -7,7 +7,7 @@ path="res://.godot/imported/vending machine.wav-93b388e1c9cfee5c74d3ac30e252be02
 
 [deps]
 
-source_file="res://Sounds/vending machine.wav"
+source_file="res://shared/audio/sounds/vending machine.wav"
 dest_files=["res://.godot/imported/vending machine.wav-93b388e1c9cfee5c74d3ac30e252be02.sample"]
 
 [params]

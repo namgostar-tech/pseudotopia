@@ -10,7 +10,7 @@ path="res://.godot/imported/Mop.obj-d0ea21d036f194d0c7d336711113931e.mesh"
 
 files=["res://.godot/imported/Mop.obj-d0ea21d036f194d0c7d336711113931e.mesh"]
 
-source_file="res://Models/Mop/Mop.obj"
+source_file="res://props/mop/Mop.obj"
 dest_files=["res://.godot/imported/Mop.obj-d0ea21d036f194d0c7d336711113931e.mesh", "res://.godot/imported/Mop.obj-d0ea21d036f194d0c7d336711113931e.mesh"]
 
 [params]

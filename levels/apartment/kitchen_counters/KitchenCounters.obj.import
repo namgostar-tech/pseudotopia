@@ -10,7 +10,7 @@ path="res://.godot/imported/KitchenCounters.obj-48d7018c08b606e2d5db463ba3bb5acb
 
 files=["res://.godot/imported/KitchenCounters.obj-48d7018c08b606e2d5db463ba3bb5acb.mesh"]
 
-source_file="res://Scenes/Apartment/KitchenCounters/KitchenCounters.obj"
+source_file="res://levels/apartment/kitchen_counters/KitchenCounters.obj"
 dest_files=["res://.godot/imported/KitchenCounters.obj-48d7018c08b606e2d5db463ba3bb5acb.mesh", "res://.godot/imported/KitchenCounters.obj-48d7018c08b606e2d5db463ba3bb5acb.mesh"]
 
 [params]

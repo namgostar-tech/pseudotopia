@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3 uid="uid://dwm1nfkthahg8"]
 
-[ext_resource type="PackedScene" uid="uid://b4udhochkvctk" path="res://Models/Apple/Apple.tscn" id="1_521m0"]
-[ext_resource type="Script" uid="uid://cak5pr8mb1frd" path="res://Inventory/item_holder.gd" id="1_d6wwp"]
-[ext_resource type="Script" uid="uid://bq0un48luwjo4" path="res://Inventory/item_viewer.gd" id="1_o6nvd"]
+[ext_resource type="PackedScene" uid="uid://b4udhochkvctk" path="res://props/apple/apple.tscn" id="1_521m0"]
+[ext_resource type="Script" uid="uid://cak5pr8mb1frd" path="res://inventory/ui/item_holder.gd" id="1_d6wwp"]
+[ext_resource type="Script" uid="uid://bq0un48luwjo4" path="res://inventory/ui/item_viewer.gd" id="1_o6nvd"]
 
 [sub_resource type="Curve" id="Curve_o6nvd"]
 _limits = [10.0, 72.0, 0.0, 2.0]

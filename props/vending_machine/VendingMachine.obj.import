@@ -10,7 +10,7 @@ path="res://.godot/imported/VendingMachine.obj-3db303a137f1ef75b861a95b55592997.
 
 files=["res://.godot/imported/VendingMachine.obj-3db303a137f1ef75b861a95b55592997.mesh"]
 
-source_file="res://Models/VendingMachine/VendingMachine.obj"
+source_file="res://props/vending_machine/VendingMachine.obj"
 dest_files=["res://.godot/imported/VendingMachine.obj-3db303a137f1ef75b861a95b55592997.mesh", "res://.godot/imported/VendingMachine.obj-3db303a137f1ef75b861a95b55592997.mesh"]
 
 [params]

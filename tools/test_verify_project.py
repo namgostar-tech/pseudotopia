@@ -332,7 +332,7 @@ class VerifyProjectTests(unittest.TestCase):
         write(os.path.join(self.tmpdir, "global.gd"), "extends Node\n")
         write(
             os.path.join(self.tmpdir, "project.godot"),
-            'config_version=5\n[autoload]\nGlobal="*res://global.gd"\n',
+            'config_version=5\n[autoload]\nGlobal="*res://autoload/global.gd"\n',
         )
         write(
             os.path.join(self.tmpdir, "docs.tscn"),
@@ -343,8 +343,8 @@ class VerifyProjectTests(unittest.TestCase):
         self.git_track()
         report = self.report()
         dangling = {item.get("path") for item in self.findings(report, "dangling_path")}
-        self.assertNotIn("res://global.gd", dangling)
-        self.assertNotIn("*res://global.gd", dangling)
+        self.assertNotIn("res://autoload/global.gd", dangling)
+        self.assertNotIn("*res://autoload/global.gd", dangling)
         self.assertFalse(any(path and "path/to/" in path for path in dangling))
         self.assertTrue(
             any("path/to/" in item["snippet"] for item in report["cant_check"])

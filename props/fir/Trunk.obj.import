@@ -10,7 +10,7 @@ path="res://.godot/imported/Trunk.obj-a5dbbf53e61064afdd4e8d0fecf27b18.mesh"
 
 files=["res://.godot/imported/Trunk.obj-a5dbbf53e61064afdd4e8d0fecf27b18.mesh"]
 
-source_file="res://Models/Fir/Trunk.obj"
+source_file="res://props/fir/Trunk.obj"
 dest_files=["res://.godot/imported/Trunk.obj-a5dbbf53e61064afdd4e8d0fecf27b18.mesh", "res://.godot/imported/Trunk.obj-a5dbbf53e61064afdd4e8d0fecf27b18.mesh"]
 
 [params]

@@ -1,8 +1,8 @@
 [gd_scene load_steps=6 format=3 uid="uid://dk4s5ychfflru"]
 
-[ext_resource type="Texture2D" uid="uid://cfhelmw83wmcp" path="res://Scenes/Apartment/Reception/ComeBackSoonSign/ComeBackSoonSign.png" id="1_potdm"]
-[ext_resource type="ArrayMesh" uid="uid://v8rt5j1lx1f3" path="res://Scenes/Apartment/Reception/ComeBackSoonSign/ComeBackSoonSign.obj" id="2_fnpmv"]
-[ext_resource type="Texture2D" uid="uid://c0qev2whqtdlf" path="res://Scenes/UtopiSmall.png" id="3_i6mr6"]
+[ext_resource type="Texture2D" uid="uid://cfhelmw83wmcp" path="res://levels/apartment/reception/come_back_soon_sign/ComeBackSoonSign.png" id="1_potdm"]
+[ext_resource type="ArrayMesh" uid="uid://v8rt5j1lx1f3" path="res://levels/apartment/reception/come_back_soon_sign/ComeBackSoonSign.obj" id="2_fnpmv"]
+[ext_resource type="Texture2D" uid="uid://c0qev2whqtdlf" path="res://shared/textures/UtopiSmall.png" id="3_i6mr6"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_asvxi"]
 diffuse_mode = 2

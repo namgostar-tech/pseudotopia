@@ -8,7 +8,7 @@ path="res://.godot/imported/Barista.blend-f6de51e689c7ced66de004bf2d12c711.scn"
 
 [deps]
 
-source_file="res://Models/Human/Barista/Barista.blend"
+source_file="res://entities/human/barista/model/Barista.blend"
 dest_files=["res://.godot/imported/Barista.blend-f6de51e689c7ced66de004bf2d12c711.scn"]
 
 [params]

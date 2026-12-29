@@ -10,7 +10,7 @@ path="res://.godot/imported/DataCenter.obj-c8622ba459bc328f093c2788acdf508c.mesh
 
 files=["res://.godot/imported/DataCenter.obj-c8622ba459bc328f093c2788acdf508c.mesh"]
 
-source_file="res://Scenes/DataCenter/DataCenter.obj"
+source_file="res://levels/data_center/DataCenter.obj"
 dest_files=["res://.godot/imported/DataCenter.obj-c8622ba459bc328f093c2788acdf508c.mesh", "res://.godot/imported/DataCenter.obj-c8622ba459bc328f093c2788acdf508c.mesh"]
 
 [params]

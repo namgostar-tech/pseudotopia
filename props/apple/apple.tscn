@@ -1,13 +1,13 @@
 [gd_scene load_steps=12 format=3 uid="uid://b4udhochkvctk"]
 
-[ext_resource type="Script" uid="uid://bh1xl7uh5rhgc" path="res://Models/Consumable.gd" id="1_5cjmf"]
-[ext_resource type="Texture2D" uid="uid://br4314mrtwwwc" path="res://Models/Apple/applealbedo.png" id="2_4w5d5"]
-[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_deiup"]
-[ext_resource type="Texture2D" uid="uid://ckxjopu8bvkei" path="res://Models/Apple/applenormal.png" id="3_81soa"]
-[ext_resource type="Texture2D" uid="uid://d1onl62ivllo1" path="res://Models/Apple/appleroughness.png" id="4_a68np"]
-[ext_resource type="ArrayMesh" uid="uid://yxv24c7lt7ml" path="res://Models/Apple/apple.obj" id="5_5ruvl"]
-[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="7_co1fc"]
-[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="8_hcu31"]
+[ext_resource type="Script" uid="uid://bh1xl7uh5rhgc" path="res://props/consumable.gd" id="1_5cjmf"]
+[ext_resource type="Texture2D" uid="uid://br4314mrtwwwc" path="res://props/apple/applealbedo.png" id="2_4w5d5"]
+[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://shared/materials/drop_material.tres" id="2_deiup"]
+[ext_resource type="Texture2D" uid="uid://ckxjopu8bvkei" path="res://props/apple/applenormal.png" id="3_81soa"]
+[ext_resource type="Texture2D" uid="uid://d1onl62ivllo1" path="res://props/apple/appleroughness.png" id="4_a68np"]
+[ext_resource type="ArrayMesh" uid="uid://yxv24c7lt7ml" path="res://props/apple/apple.obj" id="5_5ruvl"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://shared/fonts/JETBRAINSMONO[WGHT].TTF" id="7_co1fc"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://shared/audio/sounds/misc.mp3" id="8_hcu31"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_7nrv6"]
 render_priority = 0

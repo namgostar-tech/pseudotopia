@@ -19,7 +19,7 @@ extends GameScene
 @onready var server_work_stations_in_view: Node3D = $ServerWorkStations/ServerWorkStationsInView
 @onready var server_work_stations_out_of_view: Node3D = $ServerWorkStations/ServerWorkStationsOutOfView
 
-const WORKER_MESS = preload("res://Interactions/Messes/WorkerMess.tscn")
+const WORKER_MESS = preload("res://props/messes/worker_mess.tscn")
 
 @export var elevator : Elevator
 @export var workstation : OperableInterface
@@ -449,4 +449,4 @@ func shuffle_no_adjacent_duplicates(input_array: Array) -> Array:
 
 func end_game():
 	await get_tree().create_timer(3).timeout
-	get_tree().change_scene_to_file("res://TheEnd/TheEnd.tscn")
+	get_tree().change_scene_to_file("res://levels/the_end/the_end.tscn")

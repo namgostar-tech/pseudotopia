@@ -1,10 +1,10 @@
 class_name TextFlash
 extends Label
 
-@onready var clip: TextureRect = $clip
-@onready var cloud: TextureRect = $clip/cloud
-@onready var teleport_timer: Timer = $teleport
-@onready var die: Timer = $die
+@onready var clip: TextureRect = $Clip
+@onready var cloud: TextureRect = $Clip/Cloud
+@onready var teleport_timer: Timer = $Teleport
+@onready var die: Timer = $Die
 @onready var user_interface: Control = $"../../UserInterface"
 
 var min_bound = 0

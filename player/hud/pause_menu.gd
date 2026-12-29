@@ -74,7 +74,7 @@ func _on_resume_pressed():
 	resume()
 
 func _on_quit_to_menu_pressed():
-	get_tree().change_scene_to_file("res://Menus/MainMenu.tscn")
+	get_tree().change_scene_to_file("res://menus/main_menu.tscn")
 
 func _on_exit_pressed():
 	get_tree().quit()

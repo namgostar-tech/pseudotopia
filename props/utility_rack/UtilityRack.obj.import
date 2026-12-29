@@ -10,7 +10,7 @@ path="res://.godot/imported/UtilityRack.obj-6da5cabd11eeb082def8fca47e405c6f.mes
 
 files=["res://.godot/imported/UtilityRack.obj-6da5cabd11eeb082def8fca47e405c6f.mesh"]
 
-source_file="res://Models/UtilityRack/UtilityRack.obj"
+source_file="res://props/utility_rack/UtilityRack.obj"
 dest_files=["res://.godot/imported/UtilityRack.obj-6da5cabd11eeb082def8fca47e405c6f.mesh", "res://.godot/imported/UtilityRack.obj-6da5cabd11eeb082def8fca47e405c6f.mesh"]
 
 [params]

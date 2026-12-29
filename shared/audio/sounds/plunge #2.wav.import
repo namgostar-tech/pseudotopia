@@ -7,7 +7,7 @@ path="res://.godot/imported/plunge #2.wav-65fabc25061d77afb1d4f04afdb7a0ab.sampl
 
 [deps]
 
-source_file="res://Sounds/plunge #2.wav"
+source_file="res://shared/audio/sounds/plunge #2.wav"
 dest_files=["res://.godot/imported/plunge #2.wav-65fabc25061d77afb1d4f04afdb7a0ab.sample"]
 
 [params]

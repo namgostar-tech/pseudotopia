@@ -1,13 +1,13 @@
 [gd_scene load_steps=11 format=3 uid="uid://buujr6ku4xd66"]
 
-[ext_resource type="Script" uid="uid://byh0twaov4or2" path="res://PhoneOS/OperatingSystem.gd" id="1_vtxgq"]
-[ext_resource type="PackedScene" uid="uid://b2rmi3uwo172o" path="res://PhoneOS/LockScreen/LockScreen.tscn" id="2_aud40"]
-[ext_resource type="PackedScene" uid="uid://b64ih2dp5iqp0" path="res://PhoneOS/HomeScreen/HomeScreen.tscn" id="3_jdvp5"]
-[ext_resource type="Texture2D" uid="uid://cfugjkncl3nka" path="res://PhoneOS/PhoneOverlay.png" id="3_k2ogv"]
-[ext_resource type="Texture2D" uid="uid://ddo1ac10iwrxf" path="res://PhoneOS/HomeButton/HomeButtonNormal.png" id="4_6lf3y"]
-[ext_resource type="Texture2D" uid="uid://bk1sbuep0o7u3" path="res://PhoneOS/HomeButton/HomeButtonPressed.png" id="5_a6eth"]
-[ext_resource type="Texture2D" uid="uid://dmsbc46hk8i1a" path="res://PhoneOS/LockScreen/Lock.png" id="5_odxx7"]
-[ext_resource type="Texture2D" uid="uid://bek7syyavd18i" path="res://PhoneOS/HomeButton/HomeButtonHover.png" id="6_8e70s"]
+[ext_resource type="Script" uid="uid://byh0twaov4or2" path="res://phone_os/operating_system.gd" id="1_vtxgq"]
+[ext_resource type="PackedScene" uid="uid://b2rmi3uwo172o" path="res://phone_os/apps/lock_screen/lock_screen.tscn" id="2_aud40"]
+[ext_resource type="PackedScene" uid="uid://b64ih2dp5iqp0" path="res://phone_os/apps/home_screen/home_screen.tscn" id="3_jdvp5"]
+[ext_resource type="Texture2D" uid="uid://cfugjkncl3nka" path="res://phone_os/PhoneOverlay.png" id="3_k2ogv"]
+[ext_resource type="Texture2D" uid="uid://ddo1ac10iwrxf" path="res://phone_os/apps/home_button/HomeButtonNormal.png" id="4_6lf3y"]
+[ext_resource type="Texture2D" uid="uid://bk1sbuep0o7u3" path="res://phone_os/apps/home_button/HomeButtonPressed.png" id="5_a6eth"]
+[ext_resource type="Texture2D" uid="uid://dmsbc46hk8i1a" path="res://phone_os/apps/lock_screen/Lock.png" id="5_odxx7"]
+[ext_resource type="Texture2D" uid="uid://bek7syyavd18i" path="res://phone_os/apps/home_button/HomeButtonHover.png" id="6_8e70s"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ursiv"]
 bg_color = Color(0, 0, 0, 0.431373)

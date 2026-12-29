@@ -1,11 +1,11 @@
 [gd_scene load_steps=10 format=3 uid="uid://54anjbqogjf1"]
 
-[ext_resource type="Script" uid="uid://nclfcg7txfgj" path="res://Scenes/Cafe/TogoCup/Coffee.gd" id="1_l1xkf"]
-[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_c4cym"]
-[ext_resource type="Texture2D" uid="uid://cnu1a6lo3482r" path="res://Scenes/Cafe/TogoCup/TogoCup.png" id="3_knexp"]
-[ext_resource type="ArrayMesh" uid="uid://b1a3empq7ypg2" path="res://Scenes/Cafe/TogoCup/TogoCup.obj" id="4_2iuro"]
-[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="6_mu5q4"]
-[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="7_6bqya"]
+[ext_resource type="Script" uid="uid://nclfcg7txfgj" path="res://levels/cafe/togo_cup/coffee.gd" id="1_l1xkf"]
+[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://shared/materials/drop_material.tres" id="2_c4cym"]
+[ext_resource type="Texture2D" uid="uid://cnu1a6lo3482r" path="res://levels/cafe/togo_cup/TogoCup.png" id="3_knexp"]
+[ext_resource type="ArrayMesh" uid="uid://b1a3empq7ypg2" path="res://levels/cafe/togo_cup/TogoCup.obj" id="4_2iuro"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://shared/audio/sounds/misc.mp3" id="6_mu5q4"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://shared/fonts/JETBRAINSMONO[WGHT].TTF" id="7_6bqya"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_qcxun"]
 render_priority = 0

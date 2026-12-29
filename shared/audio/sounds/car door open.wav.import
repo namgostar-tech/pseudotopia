@@ -7,7 +7,7 @@ path="res://.godot/imported/car door open.wav-36a6e8a827d2edcea7752907d8c391bb.s
 
 [deps]
 
-source_file="res://Sounds/car door open.wav"
+source_file="res://shared/audio/sounds/car door open.wav"
 dest_files=["res://.godot/imported/car door open.wav-36a6e8a827d2edcea7752907d8c391bb.sample"]
 
 [params]

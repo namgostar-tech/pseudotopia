@@ -10,7 +10,7 @@ path="res://.godot/imported/UtilityShelf.obj-f1772e3dca1a8cb35cf48eb46cbfa8e5.me
 
 files=["res://.godot/imported/UtilityShelf.obj-f1772e3dca1a8cb35cf48eb46cbfa8e5.mesh"]
 
-source_file="res://Models/UtilityShelf/UtilityShelf.obj"
+source_file="res://props/utility_shelf/UtilityShelf.obj"
 dest_files=["res://.godot/imported/UtilityShelf.obj-f1772e3dca1a8cb35cf48eb46cbfa8e5.mesh", "res://.godot/imported/UtilityShelf.obj-f1772e3dca1a8cb35cf48eb46cbfa8e5.mesh"]
 
 [params]

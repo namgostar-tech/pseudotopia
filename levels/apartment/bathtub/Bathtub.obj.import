@@ -10,7 +10,7 @@ path="res://.godot/imported/Bathtub.obj-e8f95b536f158d4ccc05d7544bb3e2cc.mesh"
 
 files=["res://.godot/imported/Bathtub.obj-e8f95b536f158d4ccc05d7544bb3e2cc.mesh"]
 
-source_file="res://Scenes/Apartment/Bathtub/Bathtub.obj"
+source_file="res://levels/apartment/bathtub/Bathtub.obj"
 dest_files=["res://.godot/imported/Bathtub.obj-e8f95b536f158d4ccc05d7544bb3e2cc.mesh", "res://.godot/imported/Bathtub.obj-e8f95b536f158d4ccc05d7544bb3e2cc.mesh"]
 
 [params]

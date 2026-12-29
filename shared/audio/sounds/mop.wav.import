@@ -7,7 +7,7 @@ path="res://.godot/imported/mop.wav-e7c5cdcb764ab4f44e79a98d0b46a2d2.sample"
 
 [deps]
 
-source_file="res://Sounds/mop.wav"
+source_file="res://shared/audio/sounds/mop.wav"
 dest_files=["res://.godot/imported/mop.wav-e7c5cdcb764ab4f44e79a98d0b46a2d2.sample"]
 
 [params]

@@ -1,11 +1,11 @@
 [gd_scene load_steps=9 format=3 uid="uid://dh6ja65qqh1ha"]
 
-[ext_resource type="Script" uid="uid://cydpwinxoig4x" path="res://Scripts/Door.gd" id="1_8cab0"]
-[ext_resource type="Texture2D" uid="uid://5vyhryr4f7pv" path="res://Scenes/Apartment/MetalPushDoor/MetalPushDoor.png" id="2_43qqt"]
-[ext_resource type="ArrayMesh" uid="uid://bqdiaoiv0x1xm" path="res://Scenes/Apartment/MetalPushDoor/MetalPushDoor.obj" id="3_ed1rl"]
-[ext_resource type="AudioStream" uid="uid://bkxgxd6kqy1un" path="res://Sounds/push door open.wav" id="4_rp7t5"]
-[ext_resource type="AudioStream" uid="uid://ckrqoj31ppkub" path="res://Sounds/push door close.wav" id="5_hay4m"]
-[ext_resource type="AudioStream" uid="uid://bmhhu2ukvpjt4" path="res://Sounds/locked door.wav" id="6_hay4m"]
+[ext_resource type="Script" uid="uid://cydpwinxoig4x" path="res://core/door.gd" id="1_8cab0"]
+[ext_resource type="Texture2D" uid="uid://5vyhryr4f7pv" path="res://levels/apartment/metal_push_door/MetalPushDoor.png" id="2_43qqt"]
+[ext_resource type="ArrayMesh" uid="uid://bqdiaoiv0x1xm" path="res://levels/apartment/metal_push_door/MetalPushDoor.obj" id="3_ed1rl"]
+[ext_resource type="AudioStream" uid="uid://bkxgxd6kqy1un" path="res://shared/audio/sounds/push door open.wav" id="4_rp7t5"]
+[ext_resource type="AudioStream" uid="uid://ckrqoj31ppkub" path="res://shared/audio/sounds/push door close.wav" id="5_hay4m"]
+[ext_resource type="AudioStream" uid="uid://bmhhu2ukvpjt4" path="res://shared/audio/sounds/locked door.wav" id="6_hay4m"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uaear"]
 transparency = 4

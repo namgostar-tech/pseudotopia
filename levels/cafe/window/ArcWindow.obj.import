@@ -10,7 +10,7 @@ path="res://.godot/imported/ArcWindow.obj-f11d4ce769683e59d19ca763642267fc.mesh"
 
 files=["res://.godot/imported/ArcWindow.obj-f11d4ce769683e59d19ca763642267fc.mesh"]
 
-source_file="res://Scenes/Cafe/Window/ArcWindow.obj"
+source_file="res://levels/cafe/window/ArcWindow.obj"
 dest_files=["res://.godot/imported/ArcWindow.obj-f11d4ce769683e59d19ca763642267fc.mesh", "res://.godot/imported/ArcWindow.obj-f11d4ce769683e59d19ca763642267fc.mesh"]
 
 [params]

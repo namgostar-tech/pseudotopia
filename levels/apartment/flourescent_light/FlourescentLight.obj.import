@@ -10,7 +10,7 @@ path="res://.godot/imported/FlourescentLight.obj-50e144cdc5c53c594b153e9287021c7
 
 files=["res://.godot/imported/FlourescentLight.obj-50e144cdc5c53c594b153e9287021c79.mesh"]
 
-source_file="res://Scenes/Apartment/FlourescentLight/FlourescentLight.obj"
+source_file="res://levels/apartment/flourescent_light/FlourescentLight.obj"
 dest_files=["res://.godot/imported/FlourescentLight.obj-50e144cdc5c53c594b153e9287021c79.mesh", "res://.godot/imported/FlourescentLight.obj-50e144cdc5c53c594b153e9287021c79.mesh"]
 
 [params]

@@ -10,7 +10,7 @@ path="res://.godot/imported/FloorMat.obj-d9a9867b16c1c2e6b6ace277d68ec0b4.mesh"
 
 files=["res://.godot/imported/FloorMat.obj-d9a9867b16c1c2e6b6ace277d68ec0b4.mesh"]
 
-source_file="res://Scenes/Cafe/FloorMat/FloorMat.obj"
+source_file="res://levels/cafe/floor_mat/FloorMat.obj"
 dest_files=["res://.godot/imported/FloorMat.obj-d9a9867b16c1c2e6b6ace277d68ec0b4.mesh", "res://.godot/imported/FloorMat.obj-d9a9867b16c1c2e6b6ace277d68ec0b4.mesh"]
 
 [params]

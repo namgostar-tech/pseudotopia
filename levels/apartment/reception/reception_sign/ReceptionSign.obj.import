@@ -10,7 +10,7 @@ path="res://.godot/imported/ReceptionSign.obj-df36c8209e8fee297b1d42a010217b68.m
 
 files=["res://.godot/imported/ReceptionSign.obj-df36c8209e8fee297b1d42a010217b68.mesh"]
 
-source_file="res://Scenes/Apartment/Reception/ReceptionSign/ReceptionSign.obj"
+source_file="res://levels/apartment/reception/reception_sign/ReceptionSign.obj"
 dest_files=["res://.godot/imported/ReceptionSign.obj-df36c8209e8fee297b1d42a010217b68.mesh", "res://.godot/imported/ReceptionSign.obj-df36c8209e8fee297b1d42a010217b68.mesh"]
 
 [params]

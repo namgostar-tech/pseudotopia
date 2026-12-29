@@ -10,7 +10,7 @@ path="res://.godot/imported/Leaves.obj-e24917d9db9ab4264b5586b191237dc1.mesh"
 
 files=["res://.godot/imported/Leaves.obj-e24917d9db9ab4264b5586b191237dc1.mesh"]
 
-source_file="res://Models/Fir/Leaves.obj"
+source_file="res://props/fir/Leaves.obj"
 dest_files=["res://.godot/imported/Leaves.obj-e24917d9db9ab4264b5586b191237dc1.mesh", "res://.godot/imported/Leaves.obj-e24917d9db9ab4264b5586b191237dc1.mesh"]
 
 [params]

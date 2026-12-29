@@ -10,7 +10,7 @@ metadata={
 
 [deps]
 
-source_file="res://Models/YumChips/YumChips.png"
+source_file="res://props/yum_chips/YumChips.png"
 dest_files=["res://.godot/imported/YumChips.png-bdad98e65c792a63daee8fa3d698f151.ctex"]
 
 [params]
@@ -26,7 +26,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=1
-roughness/src_normal="res://Models/Fir/FirNormal.png"
+roughness/src_normal="res://props/fir/FirNormal.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

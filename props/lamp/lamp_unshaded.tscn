@@ -1,10 +1,10 @@
 [gd_scene load_steps=8 format=3 uid="uid://erojb668yg5e"]
 
-[ext_resource type="Script" uid="uid://y1rfax5kwyff" path="res://Models/Lamp/Lamp.gd" id="1_6kna7"]
-[ext_resource type="Texture2D" uid="uid://cuk8bcy3hgkmp" path="res://Models/Lamp/Diffuse.png" id="2_i6rgh"]
-[ext_resource type="Texture2D" uid="uid://qq4qgvbh012k" path="res://Models/Lamp/Emission.png" id="3_owa6f"]
-[ext_resource type="Texture2D" uid="uid://dxyqxnckru6fq" path="res://Models/Lamp/Normal.png" id="5_rk2p1"]
-[ext_resource type="ArrayMesh" uid="uid://b5reo1jyrakdk" path="res://Models/Lamp/Lamp.obj" id="7_2glxi"]
+[ext_resource type="Script" uid="uid://y1rfax5kwyff" path="res://props/lamp/lamp.gd" id="1_6kna7"]
+[ext_resource type="Texture2D" uid="uid://cuk8bcy3hgkmp" path="res://props/lamp/Diffuse.png" id="2_i6rgh"]
+[ext_resource type="Texture2D" uid="uid://qq4qgvbh012k" path="res://props/lamp/Emission.png" id="3_owa6f"]
+[ext_resource type="Texture2D" uid="uid://dxyqxnckru6fq" path="res://props/lamp/Normal.png" id="5_rk2p1"]
+[ext_resource type="ArrayMesh" uid="uid://b5reo1jyrakdk" path="res://props/lamp/Lamp.obj" id="7_2glxi"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_niwy4"]
 diffuse_mode = 2

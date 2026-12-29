@@ -10,7 +10,7 @@ path="res://.godot/imported/Gobot.obj-f965492ca841b9faf350ca2363a00fd0.mesh"
 
 files=["res://.godot/imported/Gobot.obj-f965492ca841b9faf350ca2363a00fd0.mesh"]
 
-source_file="res://Models/Gobot/Gobot.obj"
+source_file="res://props/gobot/Gobot.obj"
 dest_files=["res://.godot/imported/Gobot.obj-f965492ca841b9faf350ca2363a00fd0.mesh", "res://.godot/imported/Gobot.obj-f965492ca841b9faf350ca2363a00fd0.mesh"]
 
 [params]

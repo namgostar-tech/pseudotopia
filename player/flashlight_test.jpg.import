@@ -10,7 +10,7 @@ metadata={
 
 [deps]
 
-source_file="res://Player/flashlight_test.jpg"
+source_file="res://player/flashlight_test.jpg"
 dest_files=["res://.godot/imported/flashlight_test.jpg-0479ac5902057fee593c5c8a2390612f.ctex"]
 
 [params]
@@ -26,7 +26,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=1
-roughness/src_normal="res://Models/Fir/FirNormal.png"
+roughness/src_normal="res://props/fir/FirNormal.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

@@ -10,7 +10,7 @@ path="res://.godot/imported/Stuff.obj-706d4e10873432392f99a9df7ea4415f.mesh"
 
 files=["res://.godot/imported/Stuff.obj-706d4e10873432392f99a9df7ea4415f.mesh"]
 
-source_file="res://Scenes/Apartment/Outdoors/Entrance/Stuff.obj"
+source_file="res://levels/apartment/outdoors/entrance/Stuff.obj"
 dest_files=["res://.godot/imported/Stuff.obj-706d4e10873432392f99a9df7ea4415f.mesh", "res://.godot/imported/Stuff.obj-706d4e10873432392f99a9df7ea4415f.mesh"]
 
 [params]

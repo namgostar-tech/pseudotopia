@@ -21,17 +21,17 @@ func _ready() -> void:
 			Global.DAYS.SUNDAY:
 				day.text = "Sunday"
 		match Global.global_save_dict["current_scene"]:
-			"res://Scenes/Apartment/Apartment.tscn":
+			"res://levels/apartment/apartment.tscn":
 				if Global.night:
 					time.text = "9:00pm"
 				else:
 					time.text = "7:30am"
-			"res://Scenes/Cafe/Cafe.tscn":
+			"res://levels/cafe/cafe.tscn":
 				if Global.night:
 					time.text = "6:08pm"
 				else:
 					time.text = "7:50am"
-			"res://Scenes/DataCenter/DataCenter.tscn":
+			"res://levels/data_center/data_center.tscn":
 				time.text = "7:58am"
 	day.modulate = Color(1.0, 1.0, 1.0, 0.0)
 	var tween = get_tree().create_tween().set_trans(Tween.TRANS_LINEAR).set_ease(Tween.EASE_OUT)
@@ -43,4 +43,4 @@ func _ready() -> void:
 	if Global.load_global():
 		get_tree().change_scene_to_file(Global.load_global()["current_scene"])
 	else:
-		get_tree().change_scene_to_file("res://Scenes/Apartment/Apartment.tscn")
+		get_tree().change_scene_to_file("res://levels/apartment/apartment.tscn")

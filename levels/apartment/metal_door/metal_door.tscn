@@ -1,11 +1,11 @@
 [gd_scene load_steps=9 format=3 uid="uid://cycrpfufhivsw"]
 
-[ext_resource type="Script" uid="uid://cydpwinxoig4x" path="res://Scripts/Door.gd" id="1_3jflu"]
-[ext_resource type="Texture2D" uid="uid://rf18x7qd8a6p" path="res://Scenes/Apartment/MetalDoor/MetalDoor.png" id="2_p8a83"]
-[ext_resource type="ArrayMesh" uid="uid://cktk0adve4jil" path="res://Scenes/Apartment/MetalDoor/MetalDoor.obj" id="3_bvvqm"]
-[ext_resource type="AudioStream" uid="uid://ibcybf6bnufk" path="res://Sounds/door open.wav" id="4_gulyt"]
-[ext_resource type="AudioStream" uid="uid://bmnsxsq5xblr5" path="res://Sounds/door close.wav" id="5_bitul"]
-[ext_resource type="AudioStream" uid="uid://bmhhu2ukvpjt4" path="res://Sounds/locked door.wav" id="6_bitul"]
+[ext_resource type="Script" uid="uid://cydpwinxoig4x" path="res://core/door.gd" id="1_3jflu"]
+[ext_resource type="Texture2D" uid="uid://rf18x7qd8a6p" path="res://levels/apartment/metal_door/MetalDoor.png" id="2_p8a83"]
+[ext_resource type="ArrayMesh" uid="uid://cktk0adve4jil" path="res://levels/apartment/metal_door/MetalDoor.obj" id="3_bvvqm"]
+[ext_resource type="AudioStream" uid="uid://ibcybf6bnufk" path="res://shared/audio/sounds/door open.wav" id="4_gulyt"]
+[ext_resource type="AudioStream" uid="uid://bmnsxsq5xblr5" path="res://shared/audio/sounds/door close.wav" id="5_bitul"]
+[ext_resource type="AudioStream" uid="uid://bmhhu2ukvpjt4" path="res://shared/audio/sounds/locked door.wav" id="6_bitul"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_orm5h"]
 diffuse_mode = 2

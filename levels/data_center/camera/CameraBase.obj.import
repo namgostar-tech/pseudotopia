@@ -10,7 +10,7 @@ path="res://.godot/imported/CameraBase.obj-b7391727abf09108b20abfbd61089210.mesh
 
 files=["res://.godot/imported/CameraBase.obj-b7391727abf09108b20abfbd61089210.mesh"]
 
-source_file="res://Scenes/DataCenter/Camera/CameraBase.obj"
+source_file="res://levels/data_center/camera/CameraBase.obj"
 dest_files=["res://.godot/imported/CameraBase.obj-b7391727abf09108b20abfbd61089210.mesh", "res://.godot/imported/CameraBase.obj-b7391727abf09108b20abfbd61089210.mesh"]
 
 [params]

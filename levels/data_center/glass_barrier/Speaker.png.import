@@ -10,7 +10,7 @@ metadata={
 
 [deps]
 
-source_file="res://Scenes/DataCenter/GlassBarrier/Speaker.png"
+source_file="res://levels/data_center/glass_barrier/Speaker.png"
 dest_files=["res://.godot/imported/Speaker.png-b571f2e52fdb8a993a35e722ab25f7fa.ctex"]
 
 [params]
@@ -26,7 +26,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=1
-roughness/src_normal="res://Models/Fir/FirNormal.png"
+roughness/src_normal="res://props/fir/FirNormal.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

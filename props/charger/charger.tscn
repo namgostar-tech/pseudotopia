@@ -1,9 +1,9 @@
 [gd_scene load_steps=7 format=3 uid="uid://wwng0jbmob26"]
 
-[ext_resource type="Script" uid="uid://c5u3yv21ogh35" path="res://Models/Charger/Charger.gd" id="1_qpjlg"]
-[ext_resource type="Texture2D" uid="uid://cb2tkkspiu2rq" path="res://Models/Charger/Diffuse.png" id="2_2y5tt"]
-[ext_resource type="Texture2D" uid="uid://cdnakdxo7t03e" path="res://Models/Charger/Roughness.png" id="3_i73sv"]
-[ext_resource type="ArrayMesh" uid="uid://tb1g1n3tyt7x" path="res://Models/Charger/Charger.obj" id="4_xusrl"]
+[ext_resource type="Script" uid="uid://c5u3yv21ogh35" path="res://props/charger/charger.gd" id="1_qpjlg"]
+[ext_resource type="Texture2D" uid="uid://cb2tkkspiu2rq" path="res://props/charger/Diffuse.png" id="2_2y5tt"]
+[ext_resource type="Texture2D" uid="uid://cdnakdxo7t03e" path="res://props/charger/Roughness.png" id="3_i73sv"]
+[ext_resource type="ArrayMesh" uid="uid://tb1g1n3tyt7x" path="res://props/charger/Charger.obj" id="4_xusrl"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_sudfj"]
 albedo_texture = ExtResource("2_2y5tt")

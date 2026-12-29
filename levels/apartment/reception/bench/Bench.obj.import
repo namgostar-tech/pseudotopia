@@ -10,7 +10,7 @@ path="res://.godot/imported/Bench.obj-03d54297665a00a42a7356fa572148ae.mesh"
 
 files=["res://.godot/imported/Bench.obj-03d54297665a00a42a7356fa572148ae.mesh"]
 
-source_file="res://Scenes/Apartment/Reception/Bench/Bench.obj"
+source_file="res://levels/apartment/reception/bench/Bench.obj"
 dest_files=["res://.godot/imported/Bench.obj-03d54297665a00a42a7356fa572148ae.mesh", "res://.godot/imported/Bench.obj-03d54297665a00a42a7356fa572148ae.mesh"]
 
 [params]

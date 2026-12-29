@@ -10,7 +10,7 @@ path="res://.godot/imported/Advertisement.obj-6339c1503b4865f1d6ef330ca1cc8e3b.m
 
 files=["res://.godot/imported/Advertisement.obj-6339c1503b4865f1d6ef330ca1cc8e3b.mesh"]
 
-source_file="res://Scenes/Apartment/Advertisement/Advertisement.obj"
+source_file="res://levels/apartment/advertisement/Advertisement.obj"
 dest_files=["res://.godot/imported/Advertisement.obj-6339c1503b4865f1d6ef330ca1cc8e3b.mesh", "res://.godot/imported/Advertisement.obj-6339c1503b4865f1d6ef330ca1cc8e3b.mesh"]
 
 [params]

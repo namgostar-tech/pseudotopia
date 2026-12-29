@@ -1,7 +1,7 @@
 [gd_scene load_steps=6 format=3 uid="uid://dfe8kps2531v1"]
 
-[ext_resource type="Script" uid="uid://dmlh0orcric3e" path="res://PhoneOS/Maps/maps.gd" id="1_vn8g6"]
-[ext_resource type="Texture2D" uid="uid://d36snjp8buq74" path="res://PhoneOS/Maps/MapsBackground.png" id="2_le4vd"]
+[ext_resource type="Script" uid="uid://dmlh0orcric3e" path="res://phone_os/apps/maps/maps.gd" id="1_vn8g6"]
+[ext_resource type="Texture2D" uid="uid://d36snjp8buq74" path="res://phone_os/apps/maps/MapsBackground.png" id="2_le4vd"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3aa1m"]
 bg_color = Color(0.20571, 0.358709, 0.517594, 1)

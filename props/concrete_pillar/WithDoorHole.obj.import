@@ -10,7 +10,7 @@ path="res://.godot/imported/WithDoorHole.obj-06747af22082633b63b46a6eef5e547a.me
 
 files=["res://.godot/imported/WithDoorHole.obj-06747af22082633b63b46a6eef5e547a.mesh"]
 
-source_file="res://Models/ConcretePillar/WithDoorHole.obj"
+source_file="res://props/concrete_pillar/WithDoorHole.obj"
 dest_files=["res://.godot/imported/WithDoorHole.obj-06747af22082633b63b46a6eef5e547a.mesh", "res://.godot/imported/WithDoorHole.obj-06747af22082633b63b46a6eef5e547a.mesh"]
 
 [params]

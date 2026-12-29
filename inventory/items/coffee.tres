@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cgtinw1u76orq"]
 
-[ext_resource type="PackedScene" uid="uid://54anjbqogjf1" path="res://Scenes/Cafe/TogoCup/Coffee.tscn" id="1_cfs8s"]
-[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="2_f0inl"]
+[ext_resource type="PackedScene" uid="uid://54anjbqogjf1" path="res://levels/cafe/togo_cup/coffee.tscn" id="1_cfs8s"]
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://inventory/item.gd" id="2_f0inl"]
 
 [resource]
 script = ExtResource("2_f0inl")

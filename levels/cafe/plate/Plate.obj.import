@@ -10,7 +10,7 @@ path="res://.godot/imported/Plate.obj-c16d56aa8a145f6381f775ccd839252c.mesh"
 
 files=["res://.godot/imported/Plate.obj-c16d56aa8a145f6381f775ccd839252c.mesh"]
 
-source_file="res://Scenes/Cafe/Plate/Plate.obj"
+source_file="res://levels/cafe/plate/Plate.obj"
 dest_files=["res://.godot/imported/Plate.obj-c16d56aa8a145f6381f775ccd839252c.mesh", "res://.godot/imported/Plate.obj-c16d56aa8a145f6381f775ccd839252c.mesh"]
 
 [params]

@@ -8,7 +8,7 @@ path="res://.godot/imported/Abdul.gltf-7ea87f2def47651bb8b59c5263c71aa1.scn"
 
 [deps]
 
-source_file="res://Models/Abdul/Abdul.gltf"
+source_file="res://props/abdul/Abdul.gltf"
 dest_files=["res://.godot/imported/Abdul.gltf-7ea87f2def47651bb8b59c5263c71aa1.scn"]
 
 [params]

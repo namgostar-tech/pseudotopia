@@ -7,7 +7,7 @@ path="res://.godot/imported/JETBRAINSMONO[WGHT].TTF-d2e8034e4fbf177e4f9d9dd88b50
 
 [deps]
 
-source_file="res://Models/Abdul/JETBRAINSMONO[WGHT].TTF"
+source_file="res://props/abdul/JETBRAINSMONO[WGHT].TTF"
 dest_files=["res://.godot/imported/JETBRAINSMONO[WGHT].TTF-d2e8034e4fbf177e4f9d9dd88b501d26.fontdata"]
 
 [params]

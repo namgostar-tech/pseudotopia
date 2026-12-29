@@ -1,9 +1,9 @@
 [gd_scene load_steps=9 format=3 uid="uid://bwtctbh02edg"]
 
-[ext_resource type="Script" uid="uid://bbgyehijonhdw" path="res://Scenes/DataCenter/DesktopOS/application_container.gd" id="1_vnp8t"]
-[ext_resource type="Texture2D" uid="uid://dhxslcsyvak30" path="res://Scenes/DataCenter/DesktopOS/min.png" id="2_rr2s5"]
-[ext_resource type="Texture2D" uid="uid://dobbyd8su7ixg" path="res://Scenes/DataCenter/DesktopOS/max.png" id="3_cyvkj"]
-[ext_resource type="Texture2D" uid="uid://bhwyin7yatw4j" path="res://Scenes/DataCenter/DesktopOS/x.png" id="4_mv24v"]
+[ext_resource type="Script" uid="uid://bbgyehijonhdw" path="res://desktop_os/application_container.gd" id="1_vnp8t"]
+[ext_resource type="Texture2D" uid="uid://dhxslcsyvak30" path="res://desktop_os/min.png" id="2_rr2s5"]
+[ext_resource type="Texture2D" uid="uid://dobbyd8su7ixg" path="res://desktop_os/max.png" id="3_cyvkj"]
+[ext_resource type="Texture2D" uid="uid://bhwyin7yatw4j" path="res://desktop_os/x.png" id="4_mv24v"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_n7mcq"]
 bg_color = Color(0.1005, 0.12195, 0.15, 0.843137)

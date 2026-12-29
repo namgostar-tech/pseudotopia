@@ -1,6 +1,6 @@
 [gd_scene load_steps=2 format=3 uid="uid://coflrtrqmur0o"]
 
-[ext_resource type="Script" uid="uid://c1d67oht5022" path="res://Scenes/DataCenter/DesktopOS/Applications/Security/security.gd" id="1_tkeom"]
+[ext_resource type="Script" uid="uid://c1d67oht5022" path="res://desktop_os/applications/security/security.gd" id="1_tkeom"]
 
 [node name="Security" type="Control"]
 layout_mode = 3

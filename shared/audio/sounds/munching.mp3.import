@@ -7,7 +7,7 @@ path="res://.godot/imported/munching.mp3-ae3fa8cb0fd11fe272f33dcaf81304f2.mp3str
 
 [deps]
 
-source_file="res://Sounds/munching.mp3"
+source_file="res://shared/audio/sounds/munching.mp3"
 dest_files=["res://.godot/imported/munching.mp3-ae3fa8cb0fd11fe272f33dcaf81304f2.mp3str"]
 
 [params]

@@ -1,8 +1,8 @@
 [gd_resource type="Resource" script_class="WorkerIdentity" load_steps=4 format=3 uid="uid://bnhpkq8w1vmq0"]
 
-[ext_resource type="PackedScene" uid="uid://dwi4w4du54bv5" path="res://Models/Human/WesleyShaw/WesleyShaw.tscn" id="1_ej62x"]
-[ext_resource type="Texture2D" uid="uid://dqubx2hthygw7" path="res://Entities/Human/Worker/Profiles/WesleyShaw.png" id="2_k2krt"]
-[ext_resource type="Script" uid="uid://w4xov3e2ko5q" path="res://Entities/Human/Worker/Identities/WorkerIdentity.gd" id="3_fh8tu"]
+[ext_resource type="PackedScene" uid="uid://dwi4w4du54bv5" path="res://entities/human/wesley_shaw/wesley_shaw.tscn" id="1_ej62x"]
+[ext_resource type="Texture2D" uid="uid://dqubx2hthygw7" path="res://entities/human/worker/profiles/WesleyShaw.png" id="2_k2krt"]
+[ext_resource type="Script" uid="uid://w4xov3e2ko5q" path="res://entities/human/worker/identities/worker_identity.gd" id="3_fh8tu"]
 
 [resource]
 script = ExtResource("3_fh8tu")

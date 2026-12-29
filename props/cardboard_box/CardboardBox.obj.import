@@ -10,7 +10,7 @@ path="res://.godot/imported/CardboardBox.obj-7891c1561def15d78ca9b3e99a4455bd.me
 
 files=["res://.godot/imported/CardboardBox.obj-7891c1561def15d78ca9b3e99a4455bd.mesh"]
 
-source_file="res://Models/CardboardBox/CardboardBox.obj"
+source_file="res://props/cardboard_box/CardboardBox.obj"
 dest_files=["res://.godot/imported/CardboardBox.obj-7891c1561def15d78ca9b3e99a4455bd.mesh", "res://.godot/imported/CardboardBox.obj-7891c1561def15d78ca9b3e99a4455bd.mesh"]
 
 [params]

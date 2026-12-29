@@ -10,7 +10,7 @@ path="res://.godot/imported/Boarded.obj-0fb4c5c5b1d0d187e2f707d7efae846c.mesh"
 
 files=["res://.godot/imported/Boarded.obj-0fb4c5c5b1d0d187e2f707d7efae846c.mesh"]
 
-source_file="res://Scenes/Cafe/Boarded.obj"
+source_file="res://levels/cafe/Boarded.obj"
 dest_files=["res://.godot/imported/Boarded.obj-0fb4c5c5b1d0d187e2f707d7efae846c.mesh", "res://.godot/imported/Boarded.obj-0fb4c5c5b1d0d187e2f707d7efae846c.mesh"]
 
 [params]

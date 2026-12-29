@@ -1,11 +1,11 @@
 [gd_scene load_steps=9 format=3 uid="uid://bwdy2gkc5f6rr"]
 
-[ext_resource type="Script" uid="uid://cydpwinxoig4x" path="res://Scripts/Door.gd" id="1_a0si5"]
-[ext_resource type="Texture2D" uid="uid://cvgreif3vqfqd" path="res://Models/641A/WoodenDoor.png" id="2_xv0gj"]
-[ext_resource type="ArrayMesh" uid="uid://cpjqyqlswoc4o" path="res://Scenes/Apartment/WoodenDoor/WoodenDoor.obj" id="3_as52f"]
-[ext_resource type="AudioStream" uid="uid://ibcybf6bnufk" path="res://Sounds/door open.wav" id="4_as52f"]
-[ext_resource type="AudioStream" uid="uid://bmnsxsq5xblr5" path="res://Sounds/door close.wav" id="5_iosld"]
-[ext_resource type="AudioStream" uid="uid://bmhhu2ukvpjt4" path="res://Sounds/locked door.wav" id="6_iosld"]
+[ext_resource type="Script" uid="uid://cydpwinxoig4x" path="res://core/door.gd" id="1_a0si5"]
+[ext_resource type="Texture2D" uid="uid://cvgreif3vqfqd" path="res://props/641_a/WoodenDoor.png" id="2_xv0gj"]
+[ext_resource type="ArrayMesh" uid="uid://cpjqyqlswoc4o" path="res://levels/apartment/wooden_door/WoodenDoor.obj" id="3_as52f"]
+[ext_resource type="AudioStream" uid="uid://ibcybf6bnufk" path="res://shared/audio/sounds/door open.wav" id="4_as52f"]
+[ext_resource type="AudioStream" uid="uid://bmnsxsq5xblr5" path="res://shared/audio/sounds/door close.wav" id="5_iosld"]
+[ext_resource type="AudioStream" uid="uid://bmhhu2ukvpjt4" path="res://shared/audio/sounds/locked door.wav" id="6_iosld"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_iosld"]
 diffuse_mode = 2

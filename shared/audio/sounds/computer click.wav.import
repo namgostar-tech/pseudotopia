@@ -7,7 +7,7 @@ path="res://.godot/imported/computer click.wav-b040333909110412a2ab97bb8accce64.
 
 [deps]
 
-source_file="res://Sounds/computer click.wav"
+source_file="res://shared/audio/sounds/computer click.wav"
 dest_files=["res://.godot/imported/computer click.wav-b040333909110412a2ab97bb8accce64.sample"]
 
 [params]

@@ -10,7 +10,7 @@ path="res://.godot/imported/Stove.obj-44f8064b0c28dbbab0b147c5928b3504.mesh"
 
 files=["res://.godot/imported/Stove.obj-44f8064b0c28dbbab0b147c5928b3504.mesh"]
 
-source_file="res://Scenes/Apartment/Stove/Stove.obj"
+source_file="res://levels/apartment/stove/Stove.obj"
 dest_files=["res://.godot/imported/Stove.obj-44f8064b0c28dbbab0b147c5928b3504.mesh", "res://.godot/imported/Stove.obj-44f8064b0c28dbbab0b147c5928b3504.mesh"]
 
 [params]

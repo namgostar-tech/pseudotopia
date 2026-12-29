@@ -10,7 +10,7 @@ path="res://.godot/imported/uep.obj-7c727e4256381ca6d8bb3fbe5a13080f.mesh"
 
 files=["res://.godot/imported/uep.obj-7c727e4256381ca6d8bb3fbe5a13080f.mesh"]
 
-source_file="res://Models/641A/uep.obj"
+source_file="res://props/641_a/uep.obj"
 dest_files=["res://.godot/imported/uep.obj-7c727e4256381ca6d8bb3fbe5a13080f.mesh", "res://.godot/imported/uep.obj-7c727e4256381ca6d8bb3fbe5a13080f.mesh"]
 
 [params]

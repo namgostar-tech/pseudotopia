@@ -7,7 +7,7 @@ path="res://.godot/imported/stock market chaching.wav-9b4556abe0e7e0a25e651e72ef
 
 [deps]
 
-source_file="res://Sounds/stock market chaching.wav"
+source_file="res://shared/audio/sounds/stock market chaching.wav"
 dest_files=["res://.godot/imported/stock market chaching.wav-9b4556abe0e7e0a25e651e72ef534056.sample"]
 
 [params]

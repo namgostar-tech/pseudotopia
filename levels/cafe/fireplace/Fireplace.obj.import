@@ -10,7 +10,7 @@ path="res://.godot/imported/Fireplace.obj-58a80f60020bcd0912ac504dfa0f239b.mesh"
 
 files=["res://.godot/imported/Fireplace.obj-58a80f60020bcd0912ac504dfa0f239b.mesh"]
 
-source_file="res://Scenes/Cafe/Fireplace/Fireplace.obj"
+source_file="res://levels/cafe/fireplace/Fireplace.obj"
 dest_files=["res://.godot/imported/Fireplace.obj-58a80f60020bcd0912ac504dfa0f239b.mesh", "res://.godot/imported/Fireplace.obj-58a80f60020bcd0912ac504dfa0f239b.mesh"]
 
 [params]

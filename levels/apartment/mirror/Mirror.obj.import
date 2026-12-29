@@ -10,7 +10,7 @@ path="res://.godot/imported/Mirror.obj-00fd64746be64718e3d03cdbead68239.mesh"
 
 files=["res://.godot/imported/Mirror.obj-00fd64746be64718e3d03cdbead68239.mesh"]
 
-source_file="res://Scenes/Apartment/Mirror/Mirror.obj"
+source_file="res://levels/apartment/mirror/Mirror.obj"
 dest_files=["res://.godot/imported/Mirror.obj-00fd64746be64718e3d03cdbead68239.mesh", "res://.godot/imported/Mirror.obj-00fd64746be64718e3d03cdbead68239.mesh"]
 
 [params]

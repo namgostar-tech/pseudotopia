@@ -10,7 +10,7 @@ path="res://.godot/imported/Crushed.obj-ae5b09d7c35d9d485c3f4e4fe8652892.mesh"
 
 files=["res://.godot/imported/Crushed.obj-ae5b09d7c35d9d485c3f4e4fe8652892.mesh"]
 
-source_file="res://Models/SillyDrink/Crushed.obj"
+source_file="res://props/silly_drink/Crushed.obj"
 dest_files=["res://.godot/imported/Crushed.obj-ae5b09d7c35d9d485c3f4e4fe8652892.mesh", "res://.godot/imported/Crushed.obj-ae5b09d7c35d9d485c3f4e4fe8652892.mesh"]
 
 [params]

@@ -1,11 +1,11 @@
 [gd_scene load_steps=11 format=3 uid="uid://c31jn2osf83fb"]
 
-[ext_resource type="Script" uid="uid://cmfmaqgagklwk" path="res://Scenes/DataCenter/DesktopOS/desktop_os.gd" id="1_3q2tl"]
-[ext_resource type="PackedScene" uid="uid://otb3ttyr1nfl" path="res://Scenes/DataCenter/DesktopOS/home_screen.tscn" id="1_34hmo"]
-[ext_resource type="PackedScene" uid="uid://bwtctbh02edg" path="res://Scenes/DataCenter/DesktopOS/Applications/application_container.tscn" id="2_gy162"]
-[ext_resource type="PackedScene" uid="uid://dvv2a12aan56f" path="res://Scenes/DataCenter/DesktopOS/Applications/Clock/Clock.tscn" id="3_viixl"]
-[ext_resource type="Texture2D" uid="uid://bhwyin7yatw4j" path="res://Scenes/DataCenter/DesktopOS/x.png" id="6_cfudf"]
-[ext_resource type="AudioStream" uid="uid://cqywqqbsrsp24" path="res://Sounds/computer click.wav" id="7_0waog"]
+[ext_resource type="Script" uid="uid://cmfmaqgagklwk" path="res://desktop_os/desktop_os.gd" id="1_3q2tl"]
+[ext_resource type="PackedScene" uid="uid://otb3ttyr1nfl" path="res://desktop_os/home_screen.tscn" id="1_34hmo"]
+[ext_resource type="PackedScene" uid="uid://bwtctbh02edg" path="res://desktop_os/applications/application_container.tscn" id="2_gy162"]
+[ext_resource type="PackedScene" uid="uid://dvv2a12aan56f" path="res://desktop_os/applications/clock/clock.tscn" id="3_viixl"]
+[ext_resource type="Texture2D" uid="uid://bhwyin7yatw4j" path="res://desktop_os/x.png" id="6_cfudf"]
+[ext_resource type="AudioStream" uid="uid://cqywqqbsrsp24" path="res://shared/audio/sounds/computer click.wav" id="7_0waog"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_q1hid"]
 content_margin_left = 10.0

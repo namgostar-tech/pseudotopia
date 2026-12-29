@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://piq5ew4mewaq"]
 
-[ext_resource type="PackedScene" uid="uid://c750b412j5v6d" path="res://Models/GoopMax/GoopMax.tscn" id="1_pwmmi"]
-[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="2_duwm7"]
+[ext_resource type="PackedScene" uid="uid://c750b412j5v6d" path="res://props/goop_max/goop_max.tscn" id="1_pwmmi"]
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://inventory/item.gd" id="2_duwm7"]
 
 [resource]
 script = ExtResource("2_duwm7")

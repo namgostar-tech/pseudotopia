@@ -10,7 +10,7 @@ path="res://.godot/imported/UtilityCloset.obj-edb3cfe5001ef08d65b4641039f6ddc6.m
 
 files=["res://.godot/imported/UtilityCloset.obj-edb3cfe5001ef08d65b4641039f6ddc6.mesh"]
 
-source_file="res://Scenes/DataCenter/UtilityCloset.obj"
+source_file="res://levels/data_center/UtilityCloset.obj"
 dest_files=["res://.godot/imported/UtilityCloset.obj-edb3cfe5001ef08d65b4641039f6ddc6.mesh", "res://.godot/imported/UtilityCloset.obj-edb3cfe5001ef08d65b4641039f6ddc6.mesh"]
 
 [params]

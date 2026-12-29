@@ -87,23 +87,23 @@ pseudotopia/
 │   ├── ARCHITECTURE.md      # High-level architecture and class hierarchy
 │   ├── SYSTEMS.md           # Subsystems breakdown (PhoneOS, DesktopOS, TaskManager)
 │   └── DATA_FLOW.md         # Sequence diagrams for scene transitions & task flow
-├── Entities/                # NPC entities, AI behavior trees, and threat models
+├── entities/                # NPC entities, AI behavior trees, and threat models
 │   ├── Human/               # Worker and Barista character rigs & animations
 │   └── Sentinel/            # Threat detection & jumpscare state machine
-├── Menus/                   # Main menu, date/time transition screen, settings menu
+├── menus/                   # Main menu, date/time transition screen, settings menu
 ├── Models/                  # 3D assets, human models, furniture, and phone mesh
-├── PhoneOS/                 # In-game smartphone OS application suite
-├── Player/                  # First-person controller, state machine, and HUD
+├── phone_os/                 # In-game smartphone OS application suite
+├── player/                  # First-person controller, state machine, and HUD
 ├── Scenes/                  # Playable levels extending GameScene
 │   ├── Apartment/           # Morning/night apartment environment
 │   ├── Cafe/                # Cafe Sairas meeting location
 │   ├── DataCenter/          # Corporate data center workplace & DesktopOS
 │   └── Lundeen/             # Suburbia exploration level
 ├── Scripts/                 # Core engine base classes (GameScene, Interactable, Door, Drop)
-├── Tests/                   # GdUnit4 automated test suites and headless test runner
+├── tests/                   # GdUnit4 automated test suites and headless test runner
 ├── project.godot            # Godot Engine project configuration manifest
-├── TaskManager.gd           # Quest & objective manager singleton
-├── global.gd                # Global calendar & persistence singleton
+├── autoload/task_manager.gd           # Quest & objective manager singleton
+├── autoload/global.gd                # Global calendar & persistence singleton
 └── default_bus_layout.tres  # Audio bus routing (Master, Sound, Music, Ambient, Anxiety)
 ```
 
@@ -176,7 +176,7 @@ Pseudotopia includes an automated headless test harness verifying core singleton
 
 ```bash
 # Run headless automated test suite
-godot --headless --script Tests/test_runner.gd
+godot --headless --script tests/test_runner.gd
 ```
 
 ---

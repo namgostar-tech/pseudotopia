@@ -10,7 +10,7 @@ path="res://.godot/imported/Candle.obj-3b29683a6ef8f74223e8d72022a578c9.mesh"
 
 files=["res://.godot/imported/Candle.obj-3b29683a6ef8f74223e8d72022a578c9.mesh"]
 
-source_file="res://Scenes/Cafe/Candle/Candle.obj"
+source_file="res://levels/cafe/candle/Candle.obj"
 dest_files=["res://.godot/imported/Candle.obj-3b29683a6ef8f74223e8d72022a578c9.mesh", "res://.godot/imported/Candle.obj-3b29683a6ef8f74223e8d72022a578c9.mesh"]
 
 [params]

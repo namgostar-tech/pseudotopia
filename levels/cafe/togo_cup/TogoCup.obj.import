@@ -10,7 +10,7 @@ path="res://.godot/imported/TogoCup.obj-17dfeea8cdd007d871235253868a9940.mesh"
 
 files=["res://.godot/imported/TogoCup.obj-17dfeea8cdd007d871235253868a9940.mesh"]
 
-source_file="res://Scenes/Cafe/TogoCup/TogoCup.obj"
+source_file="res://levels/cafe/togo_cup/TogoCup.obj"
 dest_files=["res://.godot/imported/TogoCup.obj-17dfeea8cdd007d871235253868a9940.mesh", "res://.godot/imported/TogoCup.obj-17dfeea8cdd007d871235253868a9940.mesh"]
 
 [params]

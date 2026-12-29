@@ -10,7 +10,7 @@ path="res://.godot/imported/Switchboard.obj-630c9b70ad8ba594d8bc37c8b23bf789.mes
 
 files=["res://.godot/imported/Switchboard.obj-630c9b70ad8ba594d8bc37c8b23bf789.mesh"]
 
-source_file="res://Models/641A/Switchboard.obj"
+source_file="res://props/641_a/Switchboard.obj"
 dest_files=["res://.godot/imported/Switchboard.obj-630c9b70ad8ba594d8bc37c8b23bf789.mesh", "res://.godot/imported/Switchboard.obj-630c9b70ad8ba594d8bc37c8b23bf789.mesh"]
 
 [params]

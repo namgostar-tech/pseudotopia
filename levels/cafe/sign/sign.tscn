@@ -1,8 +1,8 @@
 [gd_scene load_steps=8 format=3 uid="uid://bym5yhshakugr"]
 
-[ext_resource type="Texture2D" uid="uid://djec27xwtjsn5" path="res://Scenes/Cafe/Sign/Sign.png" id="1_uduqw"]
-[ext_resource type="ArrayMesh" uid="uid://6es6mapsfhx" path="res://Scenes/Cafe/Sign/Sign.obj" id="2_fhnul"]
-[ext_resource type="Texture2D" uid="uid://whg1vrol1hp1" path="res://Scenes/Cafe/Sign/CafeSairas.png" id="3_55pu8"]
+[ext_resource type="Texture2D" uid="uid://djec27xwtjsn5" path="res://levels/cafe/sign/Sign.png" id="1_uduqw"]
+[ext_resource type="ArrayMesh" uid="uid://6es6mapsfhx" path="res://levels/cafe/sign/Sign.obj" id="2_fhnul"]
+[ext_resource type="Texture2D" uid="uid://whg1vrol1hp1" path="res://levels/cafe/sign/CafeSairas.png" id="3_55pu8"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ggq6h"]
 diffuse_mode = 2

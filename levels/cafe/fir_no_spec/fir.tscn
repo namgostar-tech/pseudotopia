@@ -1,10 +1,10 @@
 [gd_scene load_steps=12 format=3 uid="uid://i0f661a2qwy2"]
 
-[ext_resource type="Texture2D" uid="uid://p2qwpr8g872h" path="res://Models/Fir/FirDiffuse.png" id="1_r1rl4"]
-[ext_resource type="Texture2D" uid="uid://mklv8htv65et" path="res://Models/Fir/FirNormal.png" id="2_wrixr"]
-[ext_resource type="ArrayMesh" uid="uid://2cbgg2rsj6wi" path="res://Models/Fir/Trunk.obj" id="4_6cfwy"]
-[ext_resource type="Texture2D" uid="uid://ccp7804gupu8c" path="res://Models/Fir/Leaves1.png" id="5_ktmtl"]
-[ext_resource type="ArrayMesh" uid="uid://bcsr2vrj7xgj1" path="res://Models/Fir/Leaves.obj" id="6_q6wws"]
+[ext_resource type="Texture2D" uid="uid://p2qwpr8g872h" path="res://props/fir/FirDiffuse.png" id="1_r1rl4"]
+[ext_resource type="Texture2D" uid="uid://mklv8htv65et" path="res://props/fir/FirNormal.png" id="2_wrixr"]
+[ext_resource type="ArrayMesh" uid="uid://2cbgg2rsj6wi" path="res://props/fir/Trunk.obj" id="4_6cfwy"]
+[ext_resource type="Texture2D" uid="uid://ccp7804gupu8c" path="res://props/fir/Leaves1.png" id="5_ktmtl"]
+[ext_resource type="ArrayMesh" uid="uid://bcsr2vrj7xgj1" path="res://props/fir/Leaves.obj" id="6_q6wws"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_715ch"]
 diffuse_mode = 2

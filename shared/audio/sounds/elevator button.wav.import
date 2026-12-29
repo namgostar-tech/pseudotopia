@@ -7,7 +7,7 @@ path="res://.godot/imported/elevator button.wav-05310fe540c040b92e86e21e1fa8ba01
 
 [deps]
 
-source_file="res://Sounds/elevator button.wav"
+source_file="res://shared/audio/sounds/elevator button.wav"
 dest_files=["res://.godot/imported/elevator button.wav-05310fe540c040b92e86e21e1fa8ba01.sample"]
 
 [params]

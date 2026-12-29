@@ -10,7 +10,7 @@ path="res://.godot/imported/Patio.obj-1ce9e5c75a83eff3654b56f98cf96e73.mesh"
 
 files=["res://.godot/imported/Patio.obj-1ce9e5c75a83eff3654b56f98cf96e73.mesh"]
 
-source_file="res://Scenes/Apartment/Outdoors/Entrance/Patio/Patio.obj"
+source_file="res://levels/apartment/outdoors/entrance/patio/Patio.obj"
 dest_files=["res://.godot/imported/Patio.obj-1ce9e5c75a83eff3654b56f98cf96e73.mesh", "res://.godot/imported/Patio.obj-1ce9e5c75a83eff3654b56f98cf96e73.mesh"]
 
 [params]

@@ -1,7 +1,7 @@
 [gd_scene load_steps=3 format=3 uid="uid://ygomswwe7frp"]
 
-[ext_resource type="Script" uid="uid://cb2c6t1smx4yu" path="res://Scenes/DataCenter/DesktopOS/Applications/Sloppr/sloppr.gd" id="1_t8x6b"]
-[ext_resource type="PackedScene" uid="uid://d08khv2f1oo3j" path="res://PhoneOS/Sloppr/Sloppr.tscn" id="2_uelqd"]
+[ext_resource type="Script" uid="uid://cb2c6t1smx4yu" path="res://desktop_os/applications/sloppr/sloppr.gd" id="1_t8x6b"]
+[ext_resource type="PackedScene" uid="uid://d08khv2f1oo3j" path="res://phone_os/apps/sloppr/sloppr.tscn" id="2_uelqd"]
 
 [node name="Sloppr" type="Control"]
 layout_mode = 3

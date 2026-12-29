@@ -17,29 +17,29 @@ func _process(delta):
 	if visible and TaskManager.can_travel():
 		if Global.night:
 			match get_tree().current_scene.scene_file_path:
-				"res://Scenes/Apartment/Apartment.tscn":
+				"res://levels/apartment/apartment.tscn":
 					utopi_apartments.disabled = true
 					utopi_data_center.disabled = true
 					cafe_sairas.disabled = true
-				"res://Scenes/DataCenter/DataCenter.tscn":
+				"res://levels/data_center/data_center.tscn":
 					utopi_apartments.disabled = true
 					utopi_data_center.disabled = true
 					cafe_sairas.disabled = false
-				"res://Scenes/Cafe/Cafe.tscn":
+				"res://levels/cafe/cafe.tscn":
 					utopi_apartments.disabled = false
 					utopi_data_center.disabled = true
 					cafe_sairas.disabled = true
 		else:
 			match get_tree().current_scene.scene_file_path:
-				"res://Scenes/Apartment/Apartment.tscn":
+				"res://levels/apartment/apartment.tscn":
 					utopi_apartments.disabled = true
 					utopi_data_center.disabled = true
 					cafe_sairas.disabled = false
-				"res://Scenes/DataCenter/DataCenter.tscn":
+				"res://levels/data_center/data_center.tscn":
 					utopi_apartments.disabled = true
 					utopi_data_center.disabled = true
 					cafe_sairas.disabled = true
-				"res://Scenes/Cafe/Cafe.tscn":
+				"res://levels/cafe/cafe.tscn":
 					utopi_apartments.disabled = true
 					utopi_data_center.disabled = false
 					cafe_sairas.disabled = true
@@ -49,10 +49,10 @@ func _process(delta):
 		cafe_sairas.disabled = true
 
 func _on_utopi_apartments_pressed() -> void:
-	Global.change_to_scene("res://Scenes/Apartment/Apartment.tscn")
+	Global.change_to_scene("res://levels/apartment/apartment.tscn")
 
 func _on_utopi_data_center_pressed() -> void:
-	Global.change_to_scene("res://Scenes/DataCenter/DataCenter.tscn")
+	Global.change_to_scene("res://levels/data_center/data_center.tscn")
 
 func _on_cafe_sairas_pressed() -> void:
-	Global.change_to_scene("res://Scenes/Cafe/Cafe.tscn")
+	Global.change_to_scene("res://levels/cafe/cafe.tscn")

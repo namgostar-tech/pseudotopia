@@ -10,7 +10,7 @@ path="res://.godot/imported/Bottle.obj-a3b5d2c2ef56c0c4ddeb43c605a2ef30.mesh"
 
 files=["res://.godot/imported/Bottle.obj-a3b5d2c2ef56c0c4ddeb43c605a2ef30.mesh"]
 
-source_file="res://Scenes/Cafe/Bottle/Bottle.obj"
+source_file="res://levels/cafe/bottle/Bottle.obj"
 dest_files=["res://.godot/imported/Bottle.obj-a3b5d2c2ef56c0c4ddeb43c605a2ef30.mesh", "res://.godot/imported/Bottle.obj-a3b5d2c2ef56c0c4ddeb43c605a2ef30.mesh"]
 
 [params]

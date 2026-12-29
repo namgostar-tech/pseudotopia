@@ -7,7 +7,7 @@ path="res://.godot/imported/Vaping.mp3-adb2330b8ca7becd748a6631a0e4f219.mp3str"
 
 [deps]
 
-source_file="res://Sounds/Vaping.mp3"
+source_file="res://shared/audio/sounds/Vaping.mp3"
 dest_files=["res://.godot/imported/Vaping.mp3-adb2330b8ca7becd748a6631a0e4f219.mp3str"]
 
 [params]

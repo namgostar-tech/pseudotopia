@@ -10,7 +10,7 @@ path="res://.godot/imported/BasementElevatorContainer.obj-9e9175050fb72acb936788
 
 files=["res://.godot/imported/BasementElevatorContainer.obj-9e9175050fb72acb936788fde7bbe412.mesh"]
 
-source_file="res://Scenes/DataCenter/BasementElevatorContainer.obj"
+source_file="res://levels/data_center/BasementElevatorContainer.obj"
 dest_files=["res://.godot/imported/BasementElevatorContainer.obj-9e9175050fb72acb936788fde7bbe412.mesh", "res://.godot/imported/BasementElevatorContainer.obj-9e9175050fb72acb936788fde7bbe412.mesh"]
 
 [params]

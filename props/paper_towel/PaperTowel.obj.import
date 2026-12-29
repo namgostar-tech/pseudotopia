@@ -10,7 +10,7 @@ path="res://.godot/imported/PaperTowel.obj-811459476f43645e4256c9e461b8fb8d.mesh
 
 files=["res://.godot/imported/PaperTowel.obj-811459476f43645e4256c9e461b8fb8d.mesh"]
 
-source_file="res://Models/PaperTowel/PaperTowel.obj"
+source_file="res://props/paper_towel/PaperTowel.obj"
 dest_files=["res://.godot/imported/PaperTowel.obj-811459476f43645e4256c9e461b8fb8d.mesh", "res://.godot/imported/PaperTowel.obj-811459476f43645e4256c9e461b8fb8d.mesh"]
 
 [params]

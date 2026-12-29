@@ -10,7 +10,7 @@ path="res://.godot/imported/YumChips.obj-0d81c9caf080ccfa55735dd901fec79e.mesh"
 
 files=["res://.godot/imported/YumChips.obj-0d81c9caf080ccfa55735dd901fec79e.mesh"]
 
-source_file="res://Models/YumChips/YumChips.obj"
+source_file="res://props/yum_chips/YumChips.obj"
 dest_files=["res://.godot/imported/YumChips.obj-0d81c9caf080ccfa55735dd901fec79e.mesh", "res://.godot/imported/YumChips.obj-0d81c9caf080ccfa55735dd901fec79e.mesh"]
 
 [params]

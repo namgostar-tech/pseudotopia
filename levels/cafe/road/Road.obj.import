@@ -10,7 +10,7 @@ path="res://.godot/imported/Road.obj-f924cc79dadb79606bf8ed5a35df44b6.mesh"
 
 files=["res://.godot/imported/Road.obj-f924cc79dadb79606bf8ed5a35df44b6.mesh"]
 
-source_file="res://Scenes/Cafe/Road/Road.obj"
+source_file="res://levels/cafe/road/Road.obj"
 dest_files=["res://.godot/imported/Road.obj-f924cc79dadb79606bf8ed5a35df44b6.mesh", "res://.godot/imported/Road.obj-f924cc79dadb79606bf8ed5a35df44b6.mesh"]
 
 [params]

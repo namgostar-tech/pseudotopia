@@ -10,7 +10,7 @@ path="res://.godot/imported/Wall.obj-5888f78a3d7118005850facc924fdbf2.mesh"
 
 files=["res://.godot/imported/Wall.obj-5888f78a3d7118005850facc924fdbf2.mesh"]
 
-source_file="res://Scenes/Cafe/Houses/Wall.obj"
+source_file="res://levels/cafe/houses/Wall.obj"
 dest_files=["res://.godot/imported/Wall.obj-5888f78a3d7118005850facc924fdbf2.mesh", "res://.godot/imported/Wall.obj-5888f78a3d7118005850facc924fdbf2.mesh"]
 
 [params]

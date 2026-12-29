@@ -10,7 +10,7 @@ path="res://.godot/imported/Barstool.obj-a28cd4cac2817fe95773f6363f766458.mesh"
 
 files=["res://.godot/imported/Barstool.obj-a28cd4cac2817fe95773f6363f766458.mesh"]
 
-source_file="res://Scenes/Cafe/Barstool/Barstool.obj"
+source_file="res://levels/cafe/barstool/Barstool.obj"
 dest_files=["res://.godot/imported/Barstool.obj-a28cd4cac2817fe95773f6363f766458.mesh", "res://.godot/imported/Barstool.obj-a28cd4cac2817fe95773f6363f766458.mesh"]
 
 [params]

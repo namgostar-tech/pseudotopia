@@ -65,9 +65,9 @@ graph TD
 
 | Singleton | Script Path | Architectural Responsibility |
 | :--- | :--- | :--- |
-| **`Global`** | `res://global.gd` | Manages day-of-week calendar (`DAYS` enum), `day` / `night` state phases, global persistence (`user://global_save.tres`), level transitions with eye-closing fade animations, and inventory hand stowing before level unloads. |
-| **`TaskManager`** | `res://TaskManager.gd` | Master catalog of quest templates, runtime instantiation with parameter payloads, task completion events, travel prerequisites, and time dilation metadata. |
-| **`SettingsManager`** | `res://Scripts/SettingsManager.gd` | Hardware video settings manager with resolution scaling, VSync modes, display server integration, and a 10-second countdown revert mechanism. |
+| **`Global`** | `res://autoload/global.gd` | Manages day-of-week calendar (`DAYS` enum), `day` / `night` state phases, global persistence (`user://global_save.tres`), level transitions with eye-closing fade animations, and inventory hand stowing before level unloads. |
+| **`TaskManager`** | `res://autoload/task_manager.gd` | Master catalog of quest templates, runtime instantiation with parameter payloads, task completion events, travel prerequisites, and time dilation metadata. |
+| **`SettingsManager`** | `res://autoload/settings_manager.gd` | Hardware video settings manager with resolution scaling, VSync modes, display server integration, and a 10-second countdown revert mechanism. |
 | **`Dialogic`** | `res://addons/dialogic/...` | Branching narrative subsystem handling visual novel timelines, character text boxes, layout overrides, and timeline signal events. |
 | **`Beehave`** | `res://addons/beehave/...` | Global debugger and execution metrics engine for Behavior Tree nodes. |
 
@@ -75,7 +75,7 @@ graph TD
 
 ## 3. GameScene Level Lifecycle Contract
 
-Every playable level inherits from `GameScene` (`res://Scripts/GameScene.gd`). Non-playable screens (such as `MainMenu.tscn`, `DateTime.tscn`, `Disclaimer.tscn`, and `TheEnd.tscn`) do not extend `GameScene`.
+Every playable level inherits from `GameScene` (`res://core/game_scene.gd`). Non-playable screens (such as `MainMenu.tscn`, `DateTime.tscn`, `Disclaimer.tscn`, and `TheEnd.tscn`) do not extend `GameScene`.
 
 ### Contract Requirements & Exports
 1. **Player Reference (`@export var player: Player`)**: Direct node pointer to the local player CharacterBody3D.
@@ -118,7 +118,7 @@ sequenceDiagram
 
 ## 4. Player Controller & Finite State Machine
 
-The player character (`Player/player.gd`) uses a child `StateMachine` (`Player/state_machine.gd`) to encapsulate movement modes and user interactions.
+The player character (`player/player.gd`) uses a child `StateMachine` (`player/states/state_machine.gd`) to encapsulate movement modes and user interactions.
 
 ```mermaid
 stateDiagram-v2
@@ -156,7 +156,7 @@ stateDiagram-v2
 
 ## 5. Interaction & World Object Hierarchy
 
-All interactable entities extend from `Interactable` (`res://Scripts/Interactable.gd`), providing unified physics and crosshair raycasting support.
+All interactable entities extend from `Interactable` (`res://core/interactable.gd`), providing unified physics and crosshair raycasting support.
 
 ```mermaid
 classDiagram
@@ -225,4 +225,4 @@ classDiagram
    - NPC entities (e.g. `Worker`, `Barista`) execute Beehave behavior trees evaluating player proximity, work assignments, and idle routines.
    - Dialogue leaves trigger `Dialogic.start(timeline_id)` and suspend tree execution until `Dialogic.timeline_ended` fires.
 2. **Sentinel Threat Model**:
-   - Dedicated threat entity (`Entities/Sentinel/`) using sensory raycasting, dynamic pursuit pathfinding (`NavigationAgent3D`), and state-driven jumpscare events.
+   - Dedicated threat entity (`entities/sentinel/`) using sensory raycasting, dynamic pursuit pathfinding (`NavigationAgent3D`), and state-driven jumpscare events.

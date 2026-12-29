@@ -8,7 +8,7 @@ path="res://.godot/imported/WesleyShaw.blend-e6bff2596f7e39ab171de138e5c5c4a6.sc
 
 [deps]
 
-source_file="res://Models/Human/WesleyShaw/WesleyShaw.blend"
+source_file="res://entities/human/wesley_shaw/WesleyShaw.blend"
 dest_files=["res://.godot/imported/WesleyShaw.blend-e6bff2596f7e39ab171de138e5c5c4a6.scn"]
 
 [params]

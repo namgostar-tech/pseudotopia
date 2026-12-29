@@ -10,7 +10,7 @@ path="res://.godot/imported/Phone.obj-dc27f976586e8f04bf7c2e65d246a195.mesh"
 
 files=["res://.godot/imported/Phone.obj-dc27f976586e8f04bf7c2e65d246a195.mesh"]
 
-source_file="res://Models/Phone/Phone.obj"
+source_file="res://props/phone/Phone.obj"
 dest_files=["res://.godot/imported/Phone.obj-dc27f976586e8f04bf7c2e65d246a195.mesh", "res://.godot/imported/Phone.obj-dc27f976586e8f04bf7c2e65d246a195.mesh"]
 
 [params]

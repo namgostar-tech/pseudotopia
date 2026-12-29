@@ -1,11 +1,11 @@
 [gd_scene load_steps=10 format=3 uid="uid://dy3ot63vrbul5"]
 
-[ext_resource type="Script" uid="uid://pdhts7cbt4m3" path="res://Models/Lever/Lever.gd" id="1_y1co5"]
-[ext_resource type="Texture2D" uid="uid://ce6il5luydvrr" path="res://Models/Lever/Lever.png" id="2_wfuee"]
-[ext_resource type="ArrayMesh" uid="uid://df1vxqd1tdvr1" path="res://Models/Lever/Lever.obj" id="3_q5xvk"]
-[ext_resource type="FontFile" uid="uid://j3idhf5dr12r" path="res://PhoneOS/Sloppr/Font/Sublima-ExtraBold.otf" id="4_pr80k"]
-[ext_resource type="ArrayMesh" uid="uid://bp01xt1ksywe2" path="res://Models/Lever/Switch.obj" id="4_wfuee"]
-[ext_resource type="AudioStream" uid="uid://dfvv772plupnf" path="res://Sounds/power config switch.wav" id="6_q5xvk"]
+[ext_resource type="Script" uid="uid://pdhts7cbt4m3" path="res://props/lever/lever.gd" id="1_y1co5"]
+[ext_resource type="Texture2D" uid="uid://ce6il5luydvrr" path="res://props/lever/Lever.png" id="2_wfuee"]
+[ext_resource type="ArrayMesh" uid="uid://df1vxqd1tdvr1" path="res://props/lever/Lever.obj" id="3_q5xvk"]
+[ext_resource type="FontFile" uid="uid://j3idhf5dr12r" path="res://phone_os/apps/sloppr/font/Sublima-ExtraBold.otf" id="4_pr80k"]
+[ext_resource type="ArrayMesh" uid="uid://bp01xt1ksywe2" path="res://props/lever/Switch.obj" id="4_wfuee"]
+[ext_resource type="AudioStream" uid="uid://dfvv772plupnf" path="res://shared/audio/sounds/power config switch.wav" id="6_q5xvk"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_qm0rg"]
 diffuse_mode = 2

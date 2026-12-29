@@ -10,7 +10,7 @@ path="res://.godot/imported/ToiletLid.obj-ce82768bf694c9ef8efdcccc2794bb12.mesh"
 
 files=["res://.godot/imported/ToiletLid.obj-ce82768bf694c9ef8efdcccc2794bb12.mesh"]
 
-source_file="res://Scenes/Apartment/Toilet/ToiletLid.obj"
+source_file="res://levels/apartment/toilet/ToiletLid.obj"
 dest_files=["res://.godot/imported/ToiletLid.obj-ce82768bf694c9ef8efdcccc2794bb12.mesh", "res://.godot/imported/ToiletLid.obj-ce82768bf694c9ef8efdcccc2794bb12.mesh"]
 
 [params]

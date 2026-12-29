@@ -10,7 +10,7 @@ path="res://.godot/imported/GoopBar.obj-a32e4d89e205e034655bf9fbe4a9b686.mesh"
 
 files=["res://.godot/imported/GoopBar.obj-a32e4d89e205e034655bf9fbe4a9b686.mesh"]
 
-source_file="res://Models/GoopBar/GoopBar.obj"
+source_file="res://props/goop_bar/GoopBar.obj"
 dest_files=["res://.godot/imported/GoopBar.obj-a32e4d89e205e034655bf9fbe4a9b686.mesh", "res://.godot/imported/GoopBar.obj-a32e4d89e205e034655bf9fbe4a9b686.mesh"]
 
 [params]

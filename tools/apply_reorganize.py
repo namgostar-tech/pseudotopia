@@ -486,16 +486,45 @@ def apply_moves() -> None:
     print(f"moved {len(moves)} files")
 
 
-def replacement_pairs(mapping: dict[str, str]) -> list[tuple[str, str]]:
+def directory_prefix_map(mapping: dict[str, str]) -> dict[str, str]:
+    """Map an old directory to a new one only when every child lands under it."""
+    children: dict[str, list[str]] = {}
+    for src, dest in mapping.items():
+        parts = src.split("/")
+        for i in range(1, len(parts)):
+            old_dir = "/".join(parts[:i])
+            children.setdefault(old_dir, []).append(dest)
+    prefixes: dict[str, str] = {}
+    for old_dir, dests in children.items():
+        split_dests = [d.split("/") for d in dests]
+        common: list[str] = []
+        for pieces in zip(*split_dests):
+            if len(set(pieces)) == 1:
+                common.append(pieces[0])
+            else:
+                break
+        if not common:
+            continue
+        new_dir = "/".join(common)
+        if new_dir != old_dir:
+            prefixes[old_dir] = new_dir
+    return prefixes
+
+
+def replacement_pairs(mapping: dict[str, str], *, include_bare_paths: bool) -> list[tuple[str, str]]:
     pairs = []
     for src, dest in mapping.items():
         if src == dest:
             continue
-        pairs.append((src, dest))
         pairs.append(("res://" + src, "res://" + dest))
-    # Longest first so Scenes/Apartment/Apartment.tscn wins over Scenes/Apartment.
+        if include_bare_paths and not dest.endswith("/" + src) and dest != src:
+            pairs.append((src, dest))
+    for old_dir, new_dir in directory_prefix_map(mapping).items():
+        pairs.append(("res://" + old_dir + "/", "res://" + new_dir + "/"))
+        if include_bare_paths:
+            pairs.append((old_dir + "/", new_dir + "/"))
+    # Longest first so a file path wins over its directory prefix.
     pairs.sort(key=lambda item: len(item[0]), reverse=True)
-    # Deduplicate while preserving order.
     seen = set()
     unique = []
     for old, new in pairs:
@@ -523,7 +552,8 @@ def should_rewrite(rel: str) -> bool:
 
 def apply_rewrites() -> None:
     mapping = load_map()
-    pairs = replacement_pairs(mapping)
+    godot_pairs = replacement_pairs(mapping, include_bare_paths=False)
+    doc_pairs = replacement_pairs(mapping, include_bare_paths=True)
     changed = 0
     for dirpath, dirnames, filenames in os.walk(ROOT):
         dirnames[:] = [d for d in dirnames if d not in {".git", ".godot", "__reorg_stage"}]
@@ -536,6 +566,7 @@ def apply_rewrites() -> None:
                 text = path.read_text(encoding="utf-8")
             except UnicodeDecodeError:
                 continue
+            pairs = doc_pairs if rel.endswith((".md", ".yml", ".yaml")) or rel.startswith(".github/") else godot_pairs
             new = text
             for old, dest in pairs:
                 if old in new:

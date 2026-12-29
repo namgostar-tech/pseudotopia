@@ -10,7 +10,7 @@ path="res://.godot/imported/Roof.obj-d6fd364e2d19f9d5a8681ec6a2d6cd6b.mesh"
 
 files=["res://.godot/imported/Roof.obj-d6fd364e2d19f9d5a8681ec6a2d6cd6b.mesh"]
 
-source_file="res://Scenes/Cafe/Roof/Roof.obj"
+source_file="res://levels/cafe/roof/Roof.obj"
 dest_files=["res://.godot/imported/Roof.obj-d6fd364e2d19f9d5a8681ec6a2d6cd6b.mesh", "res://.godot/imported/Roof.obj-d6fd364e2d19f9d5a8681ec6a2d6cd6b.mesh"]
 
 [params]

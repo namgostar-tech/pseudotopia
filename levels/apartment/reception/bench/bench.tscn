@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://ox7l37ymqcxx"]
 
-[ext_resource type="Texture2D" uid="uid://t2gyeq1210hp" path="res://Scenes/Apartment/Reception/Bench/Bench.png" id="1_s43tk"]
-[ext_resource type="ArrayMesh" uid="uid://dhfnrdvt0apjl" path="res://Scenes/Apartment/Reception/Bench/Bench.obj" id="2_yhqxd"]
+[ext_resource type="Texture2D" uid="uid://t2gyeq1210hp" path="res://levels/apartment/reception/bench/Bench.png" id="1_s43tk"]
+[ext_resource type="ArrayMesh" uid="uid://dhfnrdvt0apjl" path="res://levels/apartment/reception/bench/Bench.obj" id="2_yhqxd"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_esp1t"]
 diffuse_mode = 2

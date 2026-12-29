@@ -1,6 +1,6 @@
 [gd_resource type="StandardMaterial3D" load_steps=2 format=3 uid="uid://letqyvnv4e3i"]
 
-[ext_resource type="Texture2D" uid="uid://blb1lwnk675fy" path="res://Entities/Sentinel/Sentinel.png" id="1_hmrbk"]
+[ext_resource type="Texture2D" uid="uid://blb1lwnk675fy" path="res://entities/sentinel/Sentinel.png" id="1_hmrbk"]
 
 [resource]
 diffuse_mode = 2

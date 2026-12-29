@@ -1,11 +1,11 @@
 [gd_scene load_steps=12 format=3 uid="uid://b7i7060ta1o0v"]
 
-[ext_resource type="Script" uid="uid://2qrvemawrc40" path="res://Scripts/Drop.gd" id="1_m1vck"]
-[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_otdjg"]
-[ext_resource type="Texture2D" uid="uid://b2o3sppukkbaq" path="res://Models/WetFloorSign/WetFloorSign.png" id="3_sfp5a"]
-[ext_resource type="ArrayMesh" uid="uid://x1vx1ooqlbth" path="res://Models/WetFloorSign/WetFloorSign.obj" id="4_wdfmo"]
-[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="5_xlmin"]
-[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="6_wdfmo"]
+[ext_resource type="Script" uid="uid://2qrvemawrc40" path="res://core/drop.gd" id="1_m1vck"]
+[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://shared/materials/drop_material.tres" id="2_otdjg"]
+[ext_resource type="Texture2D" uid="uid://b2o3sppukkbaq" path="res://props/wet_floor_sign/WetFloorSign.png" id="3_sfp5a"]
+[ext_resource type="ArrayMesh" uid="uid://x1vx1ooqlbth" path="res://props/wet_floor_sign/WetFloorSign.obj" id="4_wdfmo"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://shared/fonts/JETBRAINSMONO[WGHT].TTF" id="5_xlmin"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://shared/audio/sounds/misc.mp3" id="6_wdfmo"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_0lk7r"]
 render_priority = 0

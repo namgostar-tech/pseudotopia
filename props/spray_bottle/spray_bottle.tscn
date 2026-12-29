@@ -1,11 +1,11 @@
 [gd_scene load_steps=12 format=3 uid="uid://d2ibqcy2je3ba"]
 
-[ext_resource type="Script" uid="uid://2qrvemawrc40" path="res://Scripts/Drop.gd" id="1_4hqxi"]
-[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_cya8y"]
-[ext_resource type="Texture2D" uid="uid://cv0vkowkt2s68" path="res://Models/SprayBottle/SprayBottle.png" id="3_g2pqo"]
-[ext_resource type="ArrayMesh" uid="uid://cl20btatvsfh7" path="res://Models/SprayBottle/SprayBottle.obj" id="4_rlk2f"]
-[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="5_g2pqo"]
-[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="6_rlk2f"]
+[ext_resource type="Script" uid="uid://2qrvemawrc40" path="res://core/drop.gd" id="1_4hqxi"]
+[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://shared/materials/drop_material.tres" id="2_cya8y"]
+[ext_resource type="Texture2D" uid="uid://cv0vkowkt2s68" path="res://props/spray_bottle/SprayBottle.png" id="3_g2pqo"]
+[ext_resource type="ArrayMesh" uid="uid://cl20btatvsfh7" path="res://props/spray_bottle/SprayBottle.obj" id="4_rlk2f"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://shared/fonts/JETBRAINSMONO[WGHT].TTF" id="5_g2pqo"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://shared/audio/sounds/misc.mp3" id="6_rlk2f"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_5coav"]
 render_priority = 0

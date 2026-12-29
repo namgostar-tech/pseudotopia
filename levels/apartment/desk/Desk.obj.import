@@ -10,7 +10,7 @@ path="res://.godot/imported/Desk.obj-2b2ee4588f14a2bd7b58508f8011a352.mesh"
 
 files=["res://.godot/imported/Desk.obj-2b2ee4588f14a2bd7b58508f8011a352.mesh"]
 
-source_file="res://Scenes/Apartment/Desk/Desk.obj"
+source_file="res://levels/apartment/desk/Desk.obj"
 dest_files=["res://.godot/imported/Desk.obj-2b2ee4588f14a2bd7b58508f8011a352.mesh", "res://.godot/imported/Desk.obj-2b2ee4588f14a2bd7b58508f8011a352.mesh"]
 
 [params]

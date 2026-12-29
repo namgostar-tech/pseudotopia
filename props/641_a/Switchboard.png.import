@@ -10,7 +10,7 @@ metadata={
 
 [deps]
 
-source_file="res://Models/641A/Switchboard.png"
+source_file="res://props/641_a/Switchboard.png"
 dest_files=["res://.godot/imported/Switchboard.png-dd1c787a9ca652417978f87a3e47a7c6.ctex"]
 
 [params]
@@ -26,7 +26,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=1
-roughness/src_normal="res://Models/Fir/FirNormal.png"
+roughness/src_normal="res://props/fir/FirNormal.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

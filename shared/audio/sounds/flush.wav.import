@@ -7,7 +7,7 @@ path="res://.godot/imported/flush.wav-ee133341b55954754d5796d980d4d7bf.sample"
 
 [deps]
 
-source_file="res://Sounds/flush.wav"
+source_file="res://shared/audio/sounds/flush.wav"
 dest_files=["res://.godot/imported/flush.wav-ee133341b55954754d5796d980d4d7bf.sample"]
 
 [params]

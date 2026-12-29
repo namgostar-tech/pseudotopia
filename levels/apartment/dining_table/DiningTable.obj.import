@@ -10,7 +10,7 @@ path="res://.godot/imported/DiningTable.obj-389a0d46db87fa3d8d1a20b92f66d8c5.mes
 
 files=["res://.godot/imported/DiningTable.obj-389a0d46db87fa3d8d1a20b92f66d8c5.mesh"]
 
-source_file="res://Scenes/Apartment/DiningTable/DiningTable.obj"
+source_file="res://levels/apartment/dining_table/DiningTable.obj"
 dest_files=["res://.godot/imported/DiningTable.obj-389a0d46db87fa3d8d1a20b92f66d8c5.mesh", "res://.godot/imported/DiningTable.obj-389a0d46db87fa3d8d1a20b92f66d8c5.mesh"]
 
 [params]

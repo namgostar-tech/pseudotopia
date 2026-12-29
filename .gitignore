@@ -63,3 +63,5 @@ crash*.log
 !Scenes/DataCenter/DesktopOS/Applications/DailyBriefing/Placeholders/*.ogv
 !Videos/*.ogv
 !videos/*.ogv
+!shared/videos/*.ogv
+!desktop_os/applications/daily_briefing/placeholders/*.ogv

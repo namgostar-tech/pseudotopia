@@ -24,9 +24,9 @@ func _init() -> void:
 	print("Isolated user data root: %s" % UserDataPaths.TEST_ROOT)
 	print("Real user data dir: %s" % OS.get_user_data_dir())
 	
-	var global_res = load("res://global.gd")
-	var task_mgr_res = load("res://TaskManager.gd")
-	var settings_mgr_res = load("res://Scripts/SettingsManager.gd")
+	var global_res = load("res://autoload/global.gd")
+	var task_mgr_res = load("res://autoload/task_manager.gd")
+	var settings_mgr_res = load("res://autoload/settings_manager.gd")
 	
 	global_inst = global_res.new()
 	task_manager_inst = task_mgr_res.new()

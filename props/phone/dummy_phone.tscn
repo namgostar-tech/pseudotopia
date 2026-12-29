@@ -1,9 +1,9 @@
 [gd_scene load_steps=11 format=3 uid="uid://4knudugs2gg1"]
 
-[ext_resource type="Texture2D" uid="uid://bsj1iqppx8n7n" path="res://Models/Phone/Diffuse.png" id="1_w8h6m"]
-[ext_resource type="Texture2D" uid="uid://g7f4b1sblc0" path="res://Models/Phone/dummyphonescreen.png" id="3_gtqi5"]
-[ext_resource type="ArrayMesh" uid="uid://dbpwlngerflw2" path="res://Models/Phone/Phone.obj" id="4_yjfbk"]
-[ext_resource type="ArrayMesh" uid="uid://8qrewifgyg32" path="res://Models/Phone/Screen.obj" id="5_5w1cn"]
+[ext_resource type="Texture2D" uid="uid://bsj1iqppx8n7n" path="res://props/phone/Diffuse.png" id="1_w8h6m"]
+[ext_resource type="Texture2D" uid="uid://g7f4b1sblc0" path="res://props/phone/dummyphonescreen.png" id="3_gtqi5"]
+[ext_resource type="ArrayMesh" uid="uid://dbpwlngerflw2" path="res://props/phone/Phone.obj" id="4_yjfbk"]
+[ext_resource type="ArrayMesh" uid="uid://8qrewifgyg32" path="res://props/phone/Screen.obj" id="5_5w1cn"]
 [ext_resource type="Texture2D" uid="uid://d3ue213b7r0m2" path="res://tinyutopi.png" id="6_8sf32"]
 
 [sub_resource type="Gradient" id="Gradient_71mry"]

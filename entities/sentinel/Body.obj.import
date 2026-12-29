@@ -10,7 +10,7 @@ path="res://.godot/imported/Body.obj-c5bf79bc200f975b08e122fbb6be54bc.mesh"
 
 files=["res://.godot/imported/Body.obj-c5bf79bc200f975b08e122fbb6be54bc.mesh"]
 
-source_file="res://Entities/Sentinel/Body.obj"
+source_file="res://entities/sentinel/Body.obj"
 dest_files=["res://.godot/imported/Body.obj-c5bf79bc200f975b08e122fbb6be54bc.mesh", "res://.godot/imported/Body.obj-c5bf79bc200f975b08e122fbb6be54bc.mesh"]
 
 [params]

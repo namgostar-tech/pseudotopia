@@ -10,7 +10,7 @@ path="res://.godot/imported/Speaker.obj-2db0ebf7558eea711b12498aaff98a82.mesh"
 
 files=["res://.godot/imported/Speaker.obj-2db0ebf7558eea711b12498aaff98a82.mesh"]
 
-source_file="res://Scenes/DataCenter/GlassBarrier/Speaker.obj"
+source_file="res://levels/data_center/glass_barrier/Speaker.obj"
 dest_files=["res://.godot/imported/Speaker.obj-2db0ebf7558eea711b12498aaff98a82.mesh", "res://.godot/imported/Speaker.obj-2db0ebf7558eea711b12498aaff98a82.mesh"]
 
 [params]

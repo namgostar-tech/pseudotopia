@@ -10,7 +10,7 @@ path="res://.godot/imported/Photo.obj-537cbed065ef4f17f813d1c656fec331.mesh"
 
 files=["res://.godot/imported/Photo.obj-537cbed065ef4f17f813d1c656fec331.mesh"]
 
-source_file="res://Scenes/Cafe/Photo/Photo.obj"
+source_file="res://levels/cafe/photo/Photo.obj"
 dest_files=["res://.godot/imported/Photo.obj-537cbed065ef4f17f813d1c656fec331.mesh", "res://.godot/imported/Photo.obj-537cbed065ef4f17f813d1c656fec331.mesh"]
 
 [params]

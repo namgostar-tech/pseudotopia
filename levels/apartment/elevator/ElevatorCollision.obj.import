@@ -10,7 +10,7 @@ path="res://.godot/imported/ElevatorCollision.obj-6a44dc2fb0742ad8bd62b847804659
 
 files=["res://.godot/imported/ElevatorCollision.obj-6a44dc2fb0742ad8bd62b84780465932.mesh"]
 
-source_file="res://Scenes/Apartment/Elevator/ElevatorCollision.obj"
+source_file="res://levels/apartment/elevator/ElevatorCollision.obj"
 dest_files=["res://.godot/imported/ElevatorCollision.obj-6a44dc2fb0742ad8bd62b84780465932.mesh", "res://.godot/imported/ElevatorCollision.obj-6a44dc2fb0742ad8bd62b84780465932.mesh"]
 
 [params]

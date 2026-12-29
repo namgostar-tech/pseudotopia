@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://bc0q8vmri74ps"]
 
-[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="1_4s4i6"]
-[ext_resource type="PackedScene" uid="uid://co6u3kbsxpbny" path="res://Models/CardboardBox/CardboardBox.tscn" id="1_gnsxu"]
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://inventory/item.gd" id="1_4s4i6"]
+[ext_resource type="PackedScene" uid="uid://co6u3kbsxpbny" path="res://props/cardboard_box/cardboard_box.tscn" id="1_gnsxu"]
 
 [resource]
 script = ExtResource("1_4s4i6")

@@ -10,7 +10,7 @@ path="res://.godot/imported/ConcretePillar.obj-d9cafeab0093b9db26f6b4b929b1eb1e.
 
 files=["res://.godot/imported/ConcretePillar.obj-d9cafeab0093b9db26f6b4b929b1eb1e.mesh"]
 
-source_file="res://Models/ConcretePillar/ConcretePillar.obj"
+source_file="res://props/concrete_pillar/ConcretePillar.obj"
 dest_files=["res://.godot/imported/ConcretePillar.obj-d9cafeab0093b9db26f6b4b929b1eb1e.mesh", "res://.godot/imported/ConcretePillar.obj-d9cafeab0093b9db26f6b4b929b1eb1e.mesh"]
 
 [params]

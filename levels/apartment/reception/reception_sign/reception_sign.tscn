@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://by32drx806ph3"]
 
-[ext_resource type="Texture2D" uid="uid://b56i87h2rgrvv" path="res://Scenes/Apartment/Reception/ReceptionSign/ReceptionSign.png" id="1_j7kuw"]
-[ext_resource type="ArrayMesh" uid="uid://ue64cio3us4l" path="res://Scenes/Apartment/Reception/ReceptionSign/ReceptionSign.obj" id="2_xorl7"]
+[ext_resource type="Texture2D" uid="uid://b56i87h2rgrvv" path="res://levels/apartment/reception/reception_sign/ReceptionSign.png" id="1_j7kuw"]
+[ext_resource type="ArrayMesh" uid="uid://ue64cio3us4l" path="res://levels/apartment/reception/reception_sign/ReceptionSign.obj" id="2_xorl7"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kvcq1"]
 diffuse_mode = 2

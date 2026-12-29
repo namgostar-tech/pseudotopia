@@ -1,9 +1,9 @@
 [gd_scene load_steps=8 format=3 uid="uid://dxliosypxg2oa"]
 
-[ext_resource type="Texture2D" uid="uid://d2yg553x2hqxk" path="res://Models/Catwalk/Grating.png" id="1_71a35"]
-[ext_resource type="ArrayMesh" uid="uid://3cko1m1tokv0" path="res://Models/Catwalk/Grating.obj" id="2_t6fa1"]
-[ext_resource type="Texture2D" uid="uid://btvno56f7dkv3" path="res://Models/Catwalk/Steel.png" id="3_emph0"]
-[ext_resource type="ArrayMesh" uid="uid://bg1h4y8f0bs22" path="res://Models/Catwalk/Steel.obj" id="4_eu546"]
+[ext_resource type="Texture2D" uid="uid://d2yg553x2hqxk" path="res://props/catwalk/Grating.png" id="1_71a35"]
+[ext_resource type="ArrayMesh" uid="uid://3cko1m1tokv0" path="res://props/catwalk/Grating.obj" id="2_t6fa1"]
+[ext_resource type="Texture2D" uid="uid://btvno56f7dkv3" path="res://props/catwalk/Steel.png" id="3_emph0"]
+[ext_resource type="ArrayMesh" uid="uid://bg1h4y8f0bs22" path="res://props/catwalk/Steel.obj" id="4_eu546"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ea1ya"]
 transparency = 4

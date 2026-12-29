@@ -10,7 +10,7 @@ path="res://.godot/imported/IndustrialLight.obj-e93d3183aeabd40339a75f33a5f85abf
 
 files=["res://.godot/imported/IndustrialLight.obj-e93d3183aeabd40339a75f33a5f85abf.mesh"]
 
-source_file="res://Models/IndustrialLight/IndustrialLight.obj"
+source_file="res://props/industrial_light/IndustrialLight.obj"
 dest_files=["res://.godot/imported/IndustrialLight.obj-e93d3183aeabd40339a75f33a5f85abf.mesh", "res://.godot/imported/IndustrialLight.obj-e93d3183aeabd40339a75f33a5f85abf.mesh"]
 
 [params]

@@ -10,7 +10,7 @@ path="res://.godot/imported/MetalPushDoor.obj-b4284e210284f8297186dfcaf2fcdec7.m
 
 files=["res://.godot/imported/MetalPushDoor.obj-b4284e210284f8297186dfcaf2fcdec7.mesh"]
 
-source_file="res://Scenes/Apartment/MetalPushDoor/MetalPushDoor.obj"
+source_file="res://levels/apartment/metal_push_door/MetalPushDoor.obj"
 dest_files=["res://.godot/imported/MetalPushDoor.obj-b4284e210284f8297186dfcaf2fcdec7.mesh", "res://.godot/imported/MetalPushDoor.obj-b4284e210284f8297186dfcaf2fcdec7.mesh"]
 
 [params]

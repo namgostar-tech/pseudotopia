@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://ceyhwhiog0tww"]
 
-[ext_resource type="PackedScene" uid="uid://cbw31sjyiq1xu" path="res://Models/Plunger/Plunger.tscn" id="1_fdy4c"]
-[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="1_pto8g"]
+[ext_resource type="PackedScene" uid="uid://cbw31sjyiq1xu" path="res://props/plunger/plunger.tscn" id="1_fdy4c"]
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://inventory/item.gd" id="1_pto8g"]
 
 [resource]
 script = ExtResource("1_pto8g")

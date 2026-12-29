@@ -10,7 +10,7 @@ path="res://.godot/imported/VanagonWheels.obj-4a0ab288fbb4b1300a05b4d199ad6da3.m
 
 files=["res://.godot/imported/VanagonWheels.obj-4a0ab288fbb4b1300a05b4d199ad6da3.mesh"]
 
-source_file="res://Models/Vanagon/VanagonWheels.obj"
+source_file="res://props/vanagon/VanagonWheels.obj"
 dest_files=["res://.godot/imported/VanagonWheels.obj-4a0ab288fbb4b1300a05b4d199ad6da3.mesh", "res://.godot/imported/VanagonWheels.obj-4a0ab288fbb4b1300a05b4d199ad6da3.mesh"]
 
 [params]

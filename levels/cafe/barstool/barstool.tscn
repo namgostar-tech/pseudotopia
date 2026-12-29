@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://c7r24pyh0a4og"]
 
-[ext_resource type="Texture2D" uid="uid://bs3n4xc4mvqlh" path="res://Scenes/Cafe/Barstool/Barstool.png" id="1_rns43"]
-[ext_resource type="ArrayMesh" uid="uid://bqbe5me0wuqkl" path="res://Scenes/Cafe/Barstool/Barstool.obj" id="2_twkf2"]
+[ext_resource type="Texture2D" uid="uid://bs3n4xc4mvqlh" path="res://levels/cafe/barstool/Barstool.png" id="1_rns43"]
+[ext_resource type="ArrayMesh" uid="uid://bqbe5me0wuqkl" path="res://levels/cafe/barstool/Barstool.obj" id="2_twkf2"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_l5rw7"]
 diffuse_mode = 2

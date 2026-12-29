@@ -10,7 +10,7 @@ path="res://.godot/imported/cone.obj-0e5c31faa31ba1effdc4c737ffcaa2cd.mesh"
 
 files=["res://.godot/imported/cone.obj-0e5c31faa31ba1effdc4c737ffcaa2cd.mesh"]
 
-source_file="res://Models/Cone/cone.obj"
+source_file="res://props/cone/cone.obj"
 dest_files=["res://.godot/imported/cone.obj-0e5c31faa31ba1effdc4c737ffcaa2cd.mesh", "res://.godot/imported/cone.obj-0e5c31faa31ba1effdc4c737ffcaa2cd.mesh"]
 
 [params]

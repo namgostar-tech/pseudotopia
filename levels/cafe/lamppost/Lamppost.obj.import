@@ -10,7 +10,7 @@ path="res://.godot/imported/Lamppost.obj-d9a18c22e8474d6ed9c74f606c47a214.mesh"
 
 files=["res://.godot/imported/Lamppost.obj-d9a18c22e8474d6ed9c74f606c47a214.mesh"]
 
-source_file="res://Scenes/Cafe/Lamppost/Lamppost.obj"
+source_file="res://levels/cafe/lamppost/Lamppost.obj"
 dest_files=["res://.godot/imported/Lamppost.obj-d9a18c22e8474d6ed9c74f606c47a214.mesh", "res://.godot/imported/Lamppost.obj-d9a18c22e8474d6ed9c74f606c47a214.mesh"]
 
 [params]

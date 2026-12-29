@@ -1,7 +1,7 @@
 [gd_scene load_steps=9 format=3 uid="uid://bj3h51w1usams"]
 
-[ext_resource type="Script" uid="uid://yuyamb4aneqv" path="res://Scenes/DataCenter/DesktopOS/application_button.gd" id="1_36lvx"]
-[ext_resource type="Texture2D" uid="uid://cqfe0jxwi0au6" path="res://Scenes/DataCenter/DesktopOS/Trash.png" id="1_mh53e"]
+[ext_resource type="Script" uid="uid://yuyamb4aneqv" path="res://desktop_os/application_button.gd" id="1_36lvx"]
+[ext_resource type="Texture2D" uid="uid://cqfe0jxwi0au6" path="res://desktop_os/Trash.png" id="1_mh53e"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7qg34"]
 bg_color = Color(1, 1, 1, 0)

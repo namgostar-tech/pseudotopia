@@ -1,9 +1,9 @@
 [gd_scene load_steps=6 format=3 uid="uid://l0mxe77xulmr"]
 
-[ext_resource type="Script" uid="uid://celn3soedm685" path="res://Scenes/Apartment/FlourescentLight/flourescent_light.gd" id="1_owgvt"]
-[ext_resource type="Texture2D" uid="uid://cudg7840lsvws" path="res://Scenes/Apartment/FlourescentLight/FlourescentLight.png" id="1_xs222"]
-[ext_resource type="Texture2D" uid="uid://b33uv50o6pxyu" path="res://Scenes/Apartment/FlourescentLight/Emission.png" id="2_0vqoy"]
-[ext_resource type="ArrayMesh" uid="uid://cmkk3xdp4ihj1" path="res://Scenes/Apartment/FlourescentLight/FlourescentLight.obj" id="3_lcvel"]
+[ext_resource type="Script" uid="uid://celn3soedm685" path="res://levels/apartment/flourescent_light/flourescent_light.gd" id="1_owgvt"]
+[ext_resource type="Texture2D" uid="uid://cudg7840lsvws" path="res://levels/apartment/flourescent_light/FlourescentLight.png" id="1_xs222"]
+[ext_resource type="Texture2D" uid="uid://b33uv50o6pxyu" path="res://levels/apartment/flourescent_light/Emission.png" id="2_0vqoy"]
+[ext_resource type="ArrayMesh" uid="uid://cmkk3xdp4ihj1" path="res://levels/apartment/flourescent_light/FlourescentLight.obj" id="3_lcvel"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_xorux"]
 diffuse_mode = 2

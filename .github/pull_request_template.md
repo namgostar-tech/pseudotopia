@@ -14,7 +14,7 @@ Closes #
 ## Verification & Testing
 Describe the tests and checks you conducted to verify your changes:
 - [ ] Headless Godot validation passed (`godot --headless --quit`)
-- [ ] Automated unit test runner passed (`godot --headless --script Tests/test_runner.gd`)
+- [ ] Automated unit test runner passed (`godot --headless --script tests/test_runner.gd`)
 - [ ] Manual in-game verification conducted
 
 ## Checklist

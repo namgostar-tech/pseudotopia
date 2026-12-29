@@ -10,7 +10,7 @@ path="res://.godot/imported/BlueChair.obj-da957be702a1d7406bbcfa7ccd451ee0.mesh"
 
 files=["res://.godot/imported/BlueChair.obj-da957be702a1d7406bbcfa7ccd451ee0.mesh"]
 
-source_file="res://Scenes/Apartment/BlueChair/BlueChair.obj"
+source_file="res://levels/apartment/blue_chair/BlueChair.obj"
 dest_files=["res://.godot/imported/BlueChair.obj-da957be702a1d7406bbcfa7ccd451ee0.mesh", "res://.godot/imported/BlueChair.obj-da957be702a1d7406bbcfa7ccd451ee0.mesh"]
 
 [params]

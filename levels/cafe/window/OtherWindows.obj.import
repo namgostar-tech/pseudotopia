@@ -10,7 +10,7 @@ path="res://.godot/imported/OtherWindows.obj-d8fc48c1e4eb18f0b276abf56b242341.me
 
 files=["res://.godot/imported/OtherWindows.obj-d8fc48c1e4eb18f0b276abf56b242341.mesh"]
 
-source_file="res://Scenes/Cafe/Window/OtherWindows.obj"
+source_file="res://levels/cafe/window/OtherWindows.obj"
 dest_files=["res://.godot/imported/OtherWindows.obj-d8fc48c1e4eb18f0b276abf56b242341.mesh", "res://.godot/imported/OtherWindows.obj-d8fc48c1e4eb18f0b276abf56b242341.mesh"]
 
 [params]

@@ -10,7 +10,7 @@ path="res://.godot/imported/Grinder.obj-b3cb279f2c8597e762c5738718203ce9.mesh"
 
 files=["res://.godot/imported/Grinder.obj-b3cb279f2c8597e762c5738718203ce9.mesh"]
 
-source_file="res://Scenes/Cafe/Grinder/Grinder.obj"
+source_file="res://levels/cafe/grinder/Grinder.obj"
 dest_files=["res://.godot/imported/Grinder.obj-b3cb279f2c8597e762c5738718203ce9.mesh", "res://.godot/imported/Grinder.obj-b3cb279f2c8597e762c5738718203ce9.mesh"]
 
 [params]

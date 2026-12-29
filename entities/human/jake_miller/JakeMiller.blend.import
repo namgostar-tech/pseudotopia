@@ -8,7 +8,7 @@ path="res://.godot/imported/JakeMiller.blend-20270ccf20039a9ba581db8064099733.sc
 
 [deps]
 
-source_file="res://Models/Human/JakeMiller/JakeMiller.blend"
+source_file="res://entities/human/jake_miller/JakeMiller.blend"
 dest_files=["res://.godot/imported/JakeMiller.blend-20270ccf20039a9ba581db8064099733.scn"]
 
 [params]

@@ -7,7 +7,7 @@ path="res://.godot/imported/misc.mp3-064244a7653e949976ce8ab6fa52cd74.mp3str"
 
 [deps]
 
-source_file="res://Sounds/misc.mp3"
+source_file="res://shared/audio/sounds/misc.mp3"
 dest_files=["res://.godot/imported/misc.mp3-064244a7653e949976ce8ab6fa52cd74.mp3str"]
 
 [params]

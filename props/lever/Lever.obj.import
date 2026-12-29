@@ -10,7 +10,7 @@ path="res://.godot/imported/Lever.obj-51d523857fbdb79f06c95b674ce529de.mesh"
 
 files=["res://.godot/imported/Lever.obj-51d523857fbdb79f06c95b674ce529de.mesh"]
 
-source_file="res://Models/Lever/Lever.obj"
+source_file="res://props/lever/Lever.obj"
 dest_files=["res://.godot/imported/Lever.obj-51d523857fbdb79f06c95b674ce529de.mesh", "res://.godot/imported/Lever.obj-51d523857fbdb79f06c95b674ce529de.mesh"]
 
 [params]

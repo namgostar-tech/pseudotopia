@@ -1,7 +1,7 @@
 [gd_scene load_steps=5 format=3 uid="uid://ce6f5ksn47trf"]
 
-[ext_resource type="Script" uid="uid://bv1xg15etw2qb" path="res://PhoneOS/Flashlight/flashlight.gd" id="1_os6xx"]
-[ext_resource type="Texture2D" uid="uid://b44cdga60r6vc" path="res://PhoneOS/Flashlight/BigFlashlight.png" id="1_rc7kr"]
+[ext_resource type="Script" uid="uid://bv1xg15etw2qb" path="res://phone_os/apps/flashlight/flashlight.gd" id="1_os6xx"]
+[ext_resource type="Texture2D" uid="uid://b44cdga60r6vc" path="res://phone_os/apps/flashlight/BigFlashlight.png" id="1_rc7kr"]
 
 [sub_resource type="Gradient" id="Gradient_x1sgm"]
 colors = PackedColorArray(0.0234375, 0.0234375, 0.0234375, 1, 0.164706, 0.164706, 0.164706, 1)

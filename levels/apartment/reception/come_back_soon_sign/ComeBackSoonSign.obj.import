@@ -10,7 +10,7 @@ path="res://.godot/imported/ComeBackSoonSign.obj-add1e6c16f20a433d37f762a19dc6e4
 
 files=["res://.godot/imported/ComeBackSoonSign.obj-add1e6c16f20a433d37f762a19dc6e45.mesh"]
 
-source_file="res://Scenes/Apartment/Reception/ComeBackSoonSign/ComeBackSoonSign.obj"
+source_file="res://levels/apartment/reception/come_back_soon_sign/ComeBackSoonSign.obj"
 dest_files=["res://.godot/imported/ComeBackSoonSign.obj-add1e6c16f20a433d37f762a19dc6e45.mesh", "res://.godot/imported/ComeBackSoonSign.obj-add1e6c16f20a433d37f762a19dc6e45.mesh"]
 
 [params]

@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://budij4y04pxxs"]
 
-[ext_resource type="PackedScene" uid="uid://dahvmt3mgvcs1" path="res://Models/Mop/Mop.tscn" id="1_5nwo1"]
-[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="1_n48yo"]
+[ext_resource type="PackedScene" uid="uid://dahvmt3mgvcs1" path="res://props/mop/mop.tscn" id="1_5nwo1"]
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://inventory/item.gd" id="1_n48yo"]
 
 [resource]
 script = ExtResource("1_n48yo")

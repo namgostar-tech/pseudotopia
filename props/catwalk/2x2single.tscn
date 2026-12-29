@@ -1,11 +1,11 @@
 [gd_scene load_steps=12 format=3 uid="uid://bl7tsgilsfw7u"]
 
-[ext_resource type="Texture2D" uid="uid://d2yg553x2hqxk" path="res://Models/Catwalk/Grating.png" id="1_ronyc"]
-[ext_resource type="ArrayMesh" uid="uid://3cko1m1tokv0" path="res://Models/Catwalk/Grating.obj" id="2_65374"]
-[ext_resource type="Texture2D" uid="uid://gei6hyh5ek3x" path="res://Models/Catwalk/Railing.png" id="3_juyre"]
-[ext_resource type="ArrayMesh" uid="uid://d3us5m4rw60mh" path="res://Models/Catwalk/Railing.obj" id="4_wkxqc"]
-[ext_resource type="Texture2D" uid="uid://btvno56f7dkv3" path="res://Models/Catwalk/Steel.png" id="5_sppv8"]
-[ext_resource type="ArrayMesh" uid="uid://bg1h4y8f0bs22" path="res://Models/Catwalk/Steel.obj" id="6_k1yke"]
+[ext_resource type="Texture2D" uid="uid://d2yg553x2hqxk" path="res://props/catwalk/Grating.png" id="1_ronyc"]
+[ext_resource type="ArrayMesh" uid="uid://3cko1m1tokv0" path="res://props/catwalk/Grating.obj" id="2_65374"]
+[ext_resource type="Texture2D" uid="uid://gei6hyh5ek3x" path="res://props/catwalk/Railing.png" id="3_juyre"]
+[ext_resource type="ArrayMesh" uid="uid://d3us5m4rw60mh" path="res://props/catwalk/Railing.obj" id="4_wkxqc"]
+[ext_resource type="Texture2D" uid="uid://btvno56f7dkv3" path="res://props/catwalk/Steel.png" id="5_sppv8"]
+[ext_resource type="ArrayMesh" uid="uid://bg1h4y8f0bs22" path="res://props/catwalk/Steel.obj" id="6_k1yke"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ea1ya"]
 transparency = 4

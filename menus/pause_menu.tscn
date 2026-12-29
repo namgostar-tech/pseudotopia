@@ -1,9 +1,9 @@
 [gd_scene load_steps=13 format=3 uid="uid://djpirppul2m27"]
 
-[ext_resource type="StyleBox" uid="uid://f1u6pltddv6r" path="res://Dialogue/PseudoPanel.tres" id="1_hnfxo"]
-[ext_resource type="Script" uid="uid://177nvdjvt8v0" path="res://Player/PauseMenu.gd" id="1_xrbtq"]
-[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="2_hnfxo"]
-[ext_resource type="PackedScene" path="res://Menus/SettingsMenu.tscn" id="3_settings"]
+[ext_resource type="StyleBox" uid="uid://f1u6pltddv6r" path="res://shared/dialogue/pseudo_panel.tres" id="1_hnfxo"]
+[ext_resource type="Script" uid="uid://177nvdjvt8v0" path="res://player/hud/pause_menu.gd" id="1_xrbtq"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://shared/fonts/JETBRAINSMONO[WGHT].TTF" id="2_hnfxo"]
+[ext_resource type="PackedScene" path="res://menus/settings_menu.tscn" id="3_settings"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_wpn1c"]
 

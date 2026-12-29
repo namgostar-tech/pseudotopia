@@ -1,11 +1,11 @@
 [gd_scene load_steps=13 format=3 uid="uid://cbw31sjyiq1xu"]
 
-[ext_resource type="Script" uid="uid://d21s8tro3p24y" path="res://Models/Plunger/plunger.gd" id="1_836v4"]
-[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_836v4"]
-[ext_resource type="Texture2D" uid="uid://cs285pll3827d" path="res://Models/Plunger/Plunger.png" id="3_y0b3i"]
-[ext_resource type="ArrayMesh" uid="uid://bdmifmfov4ral" path="res://Models/Plunger/Plunger.obj" id="4_dttgm"]
-[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="5_wurti"]
-[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="6_y0b3i"]
+[ext_resource type="Script" uid="uid://d21s8tro3p24y" path="res://props/plunger/plunger.gd" id="1_836v4"]
+[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://shared/materials/drop_material.tres" id="2_836v4"]
+[ext_resource type="Texture2D" uid="uid://cs285pll3827d" path="res://props/plunger/Plunger.png" id="3_y0b3i"]
+[ext_resource type="ArrayMesh" uid="uid://bdmifmfov4ral" path="res://props/plunger/Plunger.obj" id="4_dttgm"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://shared/fonts/JETBRAINSMONO[WGHT].TTF" id="5_wurti"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://shared/audio/sounds/misc.mp3" id="6_y0b3i"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_rw2pl"]
 render_priority = 0

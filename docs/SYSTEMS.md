@@ -6,7 +6,7 @@ This document provides detailed technical breakdowns of the specialized subsyste
 
 ## 1. TaskManager & Objective Engine
 
-The `TaskManager` singleton (`TaskManager.gd`) acts as the central coordinator for quest tracking, objective notifications, travel gates, and narrative pacing.
+The `TaskManager` singleton (`autoload/task_manager.gd`) acts as the central coordinator for quest tracking, objective notifications, travel gates, and narrative pacing.
 
 ### 1.1 Task Template Schema
 Static templates are defined in `TaskManager.task_templates`:
@@ -28,7 +28,7 @@ When a quest triggers, `TaskManager.create_task_instance(template_id, custom_dat
 - If no prior incomplete tasks exist, a notification popup is triggered on the player HUD via `player.NOTIFICATION.task_notify()`.
 
 ### 1.3 UI Presentation (`TaskPresenter`)
-[`Scripts/TaskPresenter.gd`](../Scripts/TaskPresenter.gd) handles string interpolation for tasks that require runtime context (e.g. appending target floor numbers or employee IDs to `name` without mutating base template schemas).
+[`core/task_presenter.gd`](../core/task_presenter.gd) handles string interpolation for tasks that require runtime context (e.g. appending target floor numbers or employee IDs to `name` without mutating base template schemas).
 
 ---
 
@@ -38,10 +38,10 @@ When a quest triggers, `TaskManager.create_task_instance(template_id, custom_dat
 
 ```mermaid
 graph TD
-    PhoneModel["3D Phone Model (Models/Phone/Phone.tscn)"] --> Viewport["Phone SubViewport (192 x 336)"]
-    Viewport --> OS["OperatingSystem (PhoneOS/OperatingSystem.gd)"]
-    OS --> Lock["LockScreen (PhoneOS/LockScreen/)"]
-    OS --> Home["HomeScreen (PhoneOS/HomeScreen/)"]
+    PhoneModel["3D Phone Model (props/phone/phone.tscn)"] --> Viewport["Phone SubViewport (192 x 336)"]
+    Viewport --> OS["OperatingSystem (phone_os/operating_system.gd)"]
+    OS --> Lock["LockScreen (phone_os/apps/lock_screen/)"]
+    OS --> Home["HomeScreen (phone_os/apps/home_screen/)"]
     OS --> AppsContainer["App Container"]
     AppsContainer --> MapsApp["Maps App (Destination Travel)"]
     AppsContainer --> SlopprApp["Sloppr App (Relaxation & Social Feed)"]
@@ -53,7 +53,7 @@ graph TD
 ### Key Technical Properties:
 - **Viewport Resolution**: 192 × 336 px native rendering.
 - **Input Routing**: Mouse and touch interactions on the phone screen are translated from player raycasts directly into 2D UI coordinates.
-- **App Lifecycle (`PhoneOS/App.gd`)**: Apps implement `open()` and `close()` lifecycle methods and are instantiated on demand within `AppContainer`.
+- **App Lifecycle (`phone_os/app.gd`)**: Apps implement `open()` and `close()` lifecycle methods and are instantiated on demand within `AppContainer`.
 
 ---
 

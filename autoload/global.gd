@@ -98,7 +98,7 @@ func save_global() -> void:
 	var file := FileAccess.open(UserDataPaths.resolve(global_save_path), FileAccess.WRITE)
 	if not file:
 		return
-	var current_scene_path := "res://Scenes/Apartment/Apartment.tscn"
+	var current_scene_path := "res://levels/apartment/apartment.tscn"
 	if is_inside_tree():
 		var tree := get_tree()
 		if tree and tree.current_scene:
@@ -133,7 +133,7 @@ func change_to_scene(to_scene: String, show_date_time: bool = false) -> void:
 	if get_tree().current_scene and get_tree().current_scene.has_method("save_data"):
 		get_tree().current_scene.save_data()
 	if show_date_time:
-		get_tree().change_scene_to_file("res://Menus/DateTime.tscn")
+		get_tree().change_scene_to_file("res://menus/date_time.tscn")
 	else:
 		get_tree().change_scene_to_file(to_scene)
 

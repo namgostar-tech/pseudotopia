@@ -27,4 +27,4 @@ jobs:
       - name: Run gdlint on GDScript files
         run: |
           # Lint all project GDScripts (excluding addons)
-          gdlint Scripts/ Player/ PhoneOS/ Entities/ Menus/ Tests/ global.gd TaskManager.gd || true
+          gdlint autoload/ core/ player/ entities/ inventory/ levels/ desktop_os/ phone_os/ props/ menus/ shared/ tests/ || true

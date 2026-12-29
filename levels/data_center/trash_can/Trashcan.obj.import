@@ -10,7 +10,7 @@ path="res://.godot/imported/Trashcan.obj-dd8a78f2bede7f8cca87f6582e7e3986.mesh"
 
 files=["res://.godot/imported/Trashcan.obj-dd8a78f2bede7f8cca87f6582e7e3986.mesh"]
 
-source_file="res://Scenes/DataCenter/TrashCan/Trashcan.obj"
+source_file="res://levels/data_center/trash_can/Trashcan.obj"
 dest_files=["res://.godot/imported/Trashcan.obj-dd8a78f2bede7f8cca87f6582e7e3986.mesh", "res://.godot/imported/Trashcan.obj-dd8a78f2bede7f8cca87f6582e7e3986.mesh"]
 
 [params]

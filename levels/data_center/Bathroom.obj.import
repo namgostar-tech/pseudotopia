@@ -10,7 +10,7 @@ path="res://.godot/imported/Bathroom.obj-394a3c1e44f977f39b4cc5a260c85946.mesh"
 
 files=["res://.godot/imported/Bathroom.obj-394a3c1e44f977f39b4cc5a260c85946.mesh"]
 
-source_file="res://Scenes/DataCenter/Bathroom.obj"
+source_file="res://levels/data_center/Bathroom.obj"
 dest_files=["res://.godot/imported/Bathroom.obj-394a3c1e44f977f39b4cc5a260c85946.mesh", "res://.godot/imported/Bathroom.obj-394a3c1e44f977f39b4cc5a260c85946.mesh"]
 
 [params]

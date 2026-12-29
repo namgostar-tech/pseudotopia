@@ -10,7 +10,7 @@ path="res://.godot/imported/HallwayCeiling.obj-89159680b6aece918da25c6aaf0e447b.
 
 files=["res://.godot/imported/HallwayCeiling.obj-89159680b6aece918da25c6aaf0e447b.mesh"]
 
-source_file="res://Models/641A/HallwayCeiling.obj"
+source_file="res://props/641_a/HallwayCeiling.obj"
 dest_files=["res://.godot/imported/HallwayCeiling.obj-89159680b6aece918da25c6aaf0e447b.mesh", "res://.godot/imported/HallwayCeiling.obj-89159680b6aece918da25c6aaf0e447b.mesh"]
 
 [params]

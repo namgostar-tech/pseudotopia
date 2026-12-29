@@ -1,15 +1,15 @@
 [gd_scene load_steps=21 format=4 uid="uid://jgx0m150xdbr"]
 
-[ext_resource type="Script" uid="uid://0qq27qw1ajct" path="res://Models/Phone/Phone.gd" id="1_ar57e"]
-[ext_resource type="Texture2D" uid="uid://bsj1iqppx8n7n" path="res://Models/Phone/Diffuse.png" id="2_5vv4h"]
-[ext_resource type="ArrayMesh" uid="uid://dbpwlngerflw2" path="res://Models/Phone/Phone.obj" id="2_8103q"]
-[ext_resource type="Texture2D" uid="uid://dg56aue334lbp" path="res://Models/Phone/Metallic.png" id="3_8pj4c"]
-[ext_resource type="Texture2D" uid="uid://b6ko5rptw0a8" path="res://Models/Phone/Roughness.png" id="4_mdwkj"]
-[ext_resource type="ArrayMesh" uid="uid://8qrewifgyg32" path="res://Models/Phone/Screen.obj" id="6_uf27k"]
-[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="7_no32h"]
+[ext_resource type="Script" uid="uid://0qq27qw1ajct" path="res://props/phone/phone.gd" id="1_ar57e"]
+[ext_resource type="Texture2D" uid="uid://bsj1iqppx8n7n" path="res://props/phone/Diffuse.png" id="2_5vv4h"]
+[ext_resource type="ArrayMesh" uid="uid://dbpwlngerflw2" path="res://props/phone/Phone.obj" id="2_8103q"]
+[ext_resource type="Texture2D" uid="uid://dg56aue334lbp" path="res://props/phone/Metallic.png" id="3_8pj4c"]
+[ext_resource type="Texture2D" uid="uid://b6ko5rptw0a8" path="res://props/phone/Roughness.png" id="4_mdwkj"]
+[ext_resource type="ArrayMesh" uid="uid://8qrewifgyg32" path="res://props/phone/Screen.obj" id="6_uf27k"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://shared/fonts/JETBRAINSMONO[WGHT].TTF" id="7_no32h"]
 [ext_resource type="Texture2D" uid="uid://d3ue213b7r0m2" path="res://tinyutopi.png" id="8_oudsj"]
 [ext_resource type="Script" uid="uid://dkb8ltjc6067n" path="res://addons/raytraced_audio/raytraced_audio_player_3d.gd" id="9_noip2"]
-[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="10_e3s3w"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://shared/audio/sounds/misc.mp3" id="10_e3s3w"]
 
 [sub_resource type="Shader" id="Shader_gqry4"]
 code = "// NOTE: Shader automatically converted from Godot Engine 4.2.1.stable's StandardMaterial3D.

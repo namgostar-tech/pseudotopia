@@ -400,7 +400,7 @@ func close_eyes(dying : bool = false):
 	tween.tween_property(EYES_CLOSED, "modulate", Color(1.0, 1.0, 1.0, 1.0), 1)
 	await tween.finished
 	if current_state == JUMPSCARE:
-		get_tree().change_scene_to_file("res://Menus/DeathMenu.tscn")
+		get_tree().change_scene_to_file("res://menus/death_menu.tscn")
 
 func update_gravity(delta) -> void:
 	velocity.y -= gravity * delta

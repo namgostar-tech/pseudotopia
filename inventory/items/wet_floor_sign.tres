@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://cnch56c6cpaq4"]
 
-[ext_resource type="PackedScene" uid="uid://b7i7060ta1o0v" path="res://Models/WetFloorSign/WetFloorSign.tscn" id="1_a1bgi"]
-[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="2_nus18"]
+[ext_resource type="PackedScene" uid="uid://b7i7060ta1o0v" path="res://props/wet_floor_sign/wet_floor_sign.tscn" id="1_a1bgi"]
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://inventory/item.gd" id="2_nus18"]
 
 [resource]
 script = ExtResource("2_nus18")

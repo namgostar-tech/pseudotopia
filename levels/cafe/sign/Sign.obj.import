@@ -10,7 +10,7 @@ path="res://.godot/imported/Sign.obj-98edf263897d601d2dcb673433012acb.mesh"
 
 files=["res://.godot/imported/Sign.obj-98edf263897d601d2dcb673433012acb.mesh"]
 
-source_file="res://Scenes/Cafe/Sign/Sign.obj"
+source_file="res://levels/cafe/sign/Sign.obj"
 dest_files=["res://.godot/imported/Sign.obj-98edf263897d601d2dcb673433012acb.mesh", "res://.godot/imported/Sign.obj-98edf263897d601d2dcb673433012acb.mesh"]
 
 [params]

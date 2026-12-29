@@ -10,7 +10,7 @@ path="res://.godot/imported/FloppyDisk.obj-71128d30beaa1fa56a52e5d245831643.mesh
 
 files=["res://.godot/imported/FloppyDisk.obj-71128d30beaa1fa56a52e5d245831643.mesh"]
 
-source_file="res://Models/FloppyDisk/FloppyDisk.obj"
+source_file="res://props/floppy_disk/FloppyDisk.obj"
 dest_files=["res://.godot/imported/FloppyDisk.obj-71128d30beaa1fa56a52e5d245831643.mesh", "res://.godot/imported/FloppyDisk.obj-71128d30beaa1fa56a52e5d245831643.mesh"]
 
 [params]

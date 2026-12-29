@@ -10,7 +10,7 @@ path="res://.godot/imported/Fridge.obj-3c35df34e598321c42129553846e3df6.mesh"
 
 files=["res://.godot/imported/Fridge.obj-3c35df34e598321c42129553846e3df6.mesh"]
 
-source_file="res://Scenes/Apartment/Fridge/Fridge.obj"
+source_file="res://levels/apartment/fridge/Fridge.obj"
 dest_files=["res://.godot/imported/Fridge.obj-3c35df34e598321c42129553846e3df6.mesh", "res://.godot/imported/Fridge.obj-3c35df34e598321c42129553846e3df6.mesh"]
 
 [params]

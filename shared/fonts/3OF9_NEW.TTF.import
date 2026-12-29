@@ -7,7 +7,7 @@ path="res://.godot/imported/3OF9_NEW.TTF-3dc4b6ec0ead0845c5cd981b53b4e76d.fontda
 
 [deps]
 
-source_file="res://JustForFun/3OF9_NEW.TTF"
+source_file="res://shared/fonts/3OF9_NEW.TTF"
 dest_files=["res://.godot/imported/3OF9_NEW.TTF-3dc4b6ec0ead0845c5cd981b53b4e76d.fontdata"]
 
 [params]

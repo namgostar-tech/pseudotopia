@@ -1,7 +1,7 @@
 [gd_resource type="Resource" script_class="Item" load_steps=3 format=3 uid="uid://dged06c8had4w"]
 
-[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://Inventory/Item.gd" id="1_i4g0w"]
-[ext_resource type="PackedScene" uid="uid://dy76rjqb03jyx" path="res://Models/FloppyDisk/FloppyDisk.tscn" id="1_r844f"]
+[ext_resource type="Script" uid="uid://dhkwk4mddovli" path="res://inventory/item.gd" id="1_i4g0w"]
+[ext_resource type="PackedScene" uid="uid://dy76rjqb03jyx" path="res://props/floppy_disk/floppy_disk.tscn" id="1_r844f"]
 
 [resource]
 script = ExtResource("1_i4g0w")

@@ -10,7 +10,7 @@ metadata={
 
 [deps]
 
-source_file="res://Models/Fir/Leaves1.png"
+source_file="res://props/fir/Leaves1.png"
 dest_files=["res://.godot/imported/Leaves1.png-d62271dbb0094c9d59c309c24d778428.ctex"]
 
 [params]
@@ -26,7 +26,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=1
-roughness/src_normal="res://Models/Fir/FirNormal.png"
+roughness/src_normal="res://props/fir/FirNormal.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

@@ -10,7 +10,7 @@ path="res://.godot/imported/Sinks.obj-28adb553aca58eb0a45c1f97774c9c84.mesh"
 
 files=["res://.godot/imported/Sinks.obj-28adb553aca58eb0a45c1f97774c9c84.mesh"]
 
-source_file="res://Scenes/Cafe/Sinks/Sinks.obj"
+source_file="res://levels/cafe/sinks/Sinks.obj"
 dest_files=["res://.godot/imported/Sinks.obj-28adb553aca58eb0a45c1f97774c9c84.mesh", "res://.godot/imported/Sinks.obj-28adb553aca58eb0a45c1f97774c9c84.mesh"]
 
 [params]

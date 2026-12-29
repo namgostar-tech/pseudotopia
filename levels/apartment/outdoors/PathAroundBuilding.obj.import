@@ -10,7 +10,7 @@ path="res://.godot/imported/PathAroundBuilding.obj-fd2611792978a22b7ad7ab8417208
 
 files=["res://.godot/imported/PathAroundBuilding.obj-fd2611792978a22b7ad7ab84172086b0.mesh"]
 
-source_file="res://Scenes/Apartment/Outdoors/PathAroundBuilding.obj"
+source_file="res://levels/apartment/outdoors/PathAroundBuilding.obj"
 dest_files=["res://.godot/imported/PathAroundBuilding.obj-fd2611792978a22b7ad7ab84172086b0.mesh", "res://.godot/imported/PathAroundBuilding.obj-fd2611792978a22b7ad7ab84172086b0.mesh"]
 
 [params]

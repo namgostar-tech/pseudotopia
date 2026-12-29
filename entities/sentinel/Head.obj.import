@@ -10,7 +10,7 @@ path="res://.godot/imported/Head.obj-21e36330a46710e612464880e23f54f9.mesh"
 
 files=["res://.godot/imported/Head.obj-21e36330a46710e612464880e23f54f9.mesh"]
 
-source_file="res://Entities/Sentinel/Head.obj"
+source_file="res://entities/sentinel/Head.obj"
 dest_files=["res://.godot/imported/Head.obj-21e36330a46710e612464880e23f54f9.mesh", "res://.godot/imported/Head.obj-21e36330a46710e612464880e23f54f9.mesh"]
 
 [params]

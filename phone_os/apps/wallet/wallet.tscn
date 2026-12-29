@@ -1,7 +1,7 @@
 [gd_scene load_steps=8 format=3 uid="uid://b7fqvp4b3q5gg"]
 
-[ext_resource type="Script" uid="uid://dk840gxqk6n46" path="res://PhoneOS/Wallet/wallet.gd" id="1_wu8ub"]
-[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="2_wu8ub"]
+[ext_resource type="Script" uid="uid://dk840gxqk6n46" path="res://phone_os/apps/wallet/wallet.gd" id="1_wu8ub"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://shared/fonts/JETBRAINSMONO[WGHT].TTF" id="2_wu8ub"]
 
 [sub_resource type="Gradient" id="Gradient_x1sgm"]
 colors = PackedColorArray(0.0234375, 0.0234375, 0.0234375, 1, 0.164706, 0.164706, 0.164706, 1)

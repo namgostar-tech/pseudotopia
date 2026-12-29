@@ -14,12 +14,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 #### Structural & Hygiene Overhaul
 - **Pruned Dead Artifacts**: Removed 30+ tracked `.tmp` editor autosave files and 15+ redundant `.blend1` Blender backup files, reclaiming over 40MB of repository size.
 - **Removed Deprecated Modules**: Cleaned up legacy `PhoneOSDeprecated/` tree and obsolete root test relics (`Ball.gd`, `CSGBall.gd`, `test.tscn`, duplicate `demo/`).
-- **Resource Path Normalization**: Updated `PhoneOS/LockScreen/LockScreen.tscn` to reference active local assets (`PhoneOS/LockScreen/desertnight.png`).
+- **Resource Path Normalization**: Updated `phone_os/apps/lock_screen/lock_screen.tscn` to reference active local assets (`phone_os/apps/lock_screen/desertnight.png`).
 - **Path Sanitization**: Removed hardcoded Windows OneDrive and machine-specific local paths from `project.godot` and Material Maker terrain files.
 - **Git & Environment Configuration**: Standardized `.gitignore` with comprehensive rules for Godot 4.x, Blender backups, temporary files, IDE configs, and OS artifacts. Added `.env.example`.
 
 #### Code Refactoring & Quality
-- **Docstrings & Type Annotations**: Added comprehensive documentation comments (`##`) and GDScript static type annotations across core singletons and base classes (`global.gd`, `TaskManager.gd`, `GameScene.gd`, `Interactable.gd`, `Operable.gd`, `Door.gd`, `SettingsManager.gd`, `StateMachine.gd`, `State.gd`).
+- **Docstrings & Type Annotations**: Added comprehensive documentation comments (`##`) and GDScript static type annotations across core singletons and base classes (`autoload/global.gd`, `autoload/task_manager.gd`, `GameScene.gd`, `Interactable.gd`, `Operable.gd`, `Door.gd`, `SettingsManager.gd`, `StateMachine.gd`, `State.gd`).
 - **Clean Logging**: Eliminated raw debug `print()` statements from gameplay and UI loops in favor of intentional developer console commands.
 - **Null Safety**: Hardened tree queries, node lookups, and inventory stowing operations against null references during scene transitions and headless execution.
 
@@ -34,4 +34,4 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Community Standards**: Added `CONTRIBUTING.md`, `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), and `SECURITY.md`.
 - **GitHub Templates**: Created bug report and feature request templates in `.github/ISSUE_TEMPLATE/` and a comprehensive `.github/pull_request_template.md`.
 - **Automated Workflows**: Implemented `.github/workflows/ci.yml` (Godot headless validation and test execution) and `.github/workflows/linter.yml` (GDScript syntax checking).
-- **Automated Test Runner**: Built `Tests/test_runner.gd` covering `GameTime`, `TaskManager`, `TaskPresenter`, `Global`, and `SettingsManager` with 100% test pass rate.
+- **Automated Test Runner**: Built `tests/test_runner.gd` covering `GameTime`, `TaskManager`, `TaskPresenter`, `Global`, and `SettingsManager` with 100% test pass rate.

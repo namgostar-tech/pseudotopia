@@ -10,7 +10,7 @@ path="res://.godot/imported/UtopiBack.obj-1beba1a74cd7006f80eaa240fc22b6fd.mesh"
 
 files=["res://.godot/imported/UtopiBack.obj-1beba1a74cd7006f80eaa240fc22b6fd.mesh"]
 
-source_file="res://Scenes/DataCenter/UtopiBack/UtopiBack.obj"
+source_file="res://levels/data_center/utopi_back/UtopiBack.obj"
 dest_files=["res://.godot/imported/UtopiBack.obj-1beba1a74cd7006f80eaa240fc22b6fd.mesh", "res://.godot/imported/UtopiBack.obj-1beba1a74cd7006f80eaa240fc22b6fd.mesh"]
 
 [params]

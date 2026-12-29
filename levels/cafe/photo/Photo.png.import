@@ -10,7 +10,7 @@ metadata={
 
 [deps]
 
-source_file="res://Scenes/Cafe/Photo/Photo.png"
+source_file="res://levels/cafe/photo/Photo.png"
 dest_files=["res://.godot/imported/Photo.png-39b09a99db123477498d95c172be2f4c.ctex"]
 
 [params]
@@ -26,7 +26,7 @@ compress/channel_pack=0
 mipmaps/generate=true
 mipmaps/limit=-1
 roughness/mode=1
-roughness/src_normal="res://Models/Fir/FirNormal.png"
+roughness/src_normal="res://props/fir/FirNormal.png"
 process/channel_remap/red=0
 process/channel_remap/green=1
 process/channel_remap/blue=2

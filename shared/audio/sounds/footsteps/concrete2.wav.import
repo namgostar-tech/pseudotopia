@@ -7,7 +7,7 @@ path="res://.godot/imported/concrete2.wav-93f6ad00a2aefcd885cd7f9bb573365d.sampl
 
 [deps]
 
-source_file="res://Sounds/footsteps/concrete2.wav"
+source_file="res://shared/audio/sounds/footsteps/concrete2.wav"
 dest_files=["res://.godot/imported/concrete2.wav-93f6ad00a2aefcd885cd7f9bb573365d.sample"]
 
 [params]

@@ -10,7 +10,7 @@ path="res://.godot/imported/Wires.obj-55389d5a84d493694ed7572aa320e8fa.mesh"
 
 files=["res://.godot/imported/Wires.obj-55389d5a84d493694ed7572aa320e8fa.mesh"]
 
-source_file="res://Entities/Sentinel/Wires.obj"
+source_file="res://entities/sentinel/Wires.obj"
 dest_files=["res://.godot/imported/Wires.obj-55389d5a84d493694ed7572aa320e8fa.mesh", "res://.godot/imported/Wires.obj-55389d5a84d493694ed7572aa320e8fa.mesh"]
 
 [params]

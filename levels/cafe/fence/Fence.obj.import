@@ -10,7 +10,7 @@ path="res://.godot/imported/Fence.obj-938fcf396c20fe97c10e8bb6d114482c.mesh"
 
 files=["res://.godot/imported/Fence.obj-938fcf396c20fe97c10e8bb6d114482c.mesh"]
 
-source_file="res://Scenes/Cafe/Fence/Fence.obj"
+source_file="res://levels/cafe/fence/Fence.obj"
 dest_files=["res://.godot/imported/Fence.obj-938fcf396c20fe97c10e8bb6d114482c.mesh", "res://.godot/imported/Fence.obj-938fcf396c20fe97c10e8bb6d114482c.mesh"]
 
 [params]

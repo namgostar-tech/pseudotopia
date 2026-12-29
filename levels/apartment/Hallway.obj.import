@@ -10,7 +10,7 @@ path="res://.godot/imported/Hallway.obj-ac6dcac04b7de46cb2abe25486b112db.mesh"
 
 files=["res://.godot/imported/Hallway.obj-ac6dcac04b7de46cb2abe25486b112db.mesh"]
 
-source_file="res://Scenes/Apartment/Hallway.obj"
+source_file="res://levels/apartment/Hallway.obj"
 dest_files=["res://.godot/imported/Hallway.obj-ac6dcac04b7de46cb2abe25486b112db.mesh", "res://.godot/imported/Hallway.obj-ac6dcac04b7de46cb2abe25486b112db.mesh"]
 
 [params]

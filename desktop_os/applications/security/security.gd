@@ -1,6 +1,6 @@
 extends Application
 
-const CAMERA_VIEW = preload("res://Scenes/DataCenter/DesktopOS/Applications/Security/CameraView.tscn")
+const CAMERA_VIEW = preload("res://desktop_os/applications/security/camera_view.tscn")
 
 var security_cameras : Array
 

@@ -10,7 +10,7 @@ path="res://.godot/imported/Railing.obj-a262d9aaea7fcba9cfce7092b7893c38.mesh"
 
 files=["res://.godot/imported/Railing.obj-a262d9aaea7fcba9cfce7092b7893c38.mesh"]
 
-source_file="res://Models/Catwalk/Railing.obj"
+source_file="res://props/catwalk/Railing.obj"
 dest_files=["res://.godot/imported/Railing.obj-a262d9aaea7fcba9cfce7092b7893c38.mesh", "res://.godot/imported/Railing.obj-a262d9aaea7fcba9cfce7092b7893c38.mesh"]
 
 [params]

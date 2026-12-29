@@ -1,11 +1,11 @@
 [gd_scene load_steps=10 format=3 uid="uid://dy76rjqb03jyx"]
 
-[ext_resource type="Script" uid="uid://2qrvemawrc40" path="res://Scripts/Drop.gd" id="1_mp2at"]
-[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://Models/DropMaterial.tres" id="2_60k5d"]
-[ext_resource type="Texture2D" uid="uid://clbhs68owgnug" path="res://Models/FloppyDisk/FloppyDisk.png" id="3_inwwv"]
-[ext_resource type="ArrayMesh" uid="uid://c3jbikb5rhuf3" path="res://Models/FloppyDisk/FloppyDisk.obj" id="4_3wa3f"]
-[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://JustForFun/JETBRAINSMONO[WGHT].TTF" id="5_60k5d"]
-[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://Sounds/misc.mp3" id="6_inwwv"]
+[ext_resource type="Script" uid="uid://2qrvemawrc40" path="res://core/drop.gd" id="1_mp2at"]
+[ext_resource type="Shader" uid="uid://cjq422spdqxdn" path="res://shared/materials/drop_material.tres" id="2_60k5d"]
+[ext_resource type="Texture2D" uid="uid://clbhs68owgnug" path="res://props/floppy_disk/FloppyDisk.png" id="3_inwwv"]
+[ext_resource type="ArrayMesh" uid="uid://c3jbikb5rhuf3" path="res://props/floppy_disk/FloppyDisk.obj" id="4_3wa3f"]
+[ext_resource type="FontFile" uid="uid://b03t6aoxg1u5y" path="res://shared/fonts/JETBRAINSMONO[WGHT].TTF" id="5_60k5d"]
+[ext_resource type="AudioStream" uid="uid://bjgff3j2fbcrg" path="res://shared/audio/sounds/misc.mp3" id="6_inwwv"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_vhbgw"]
 render_priority = 0

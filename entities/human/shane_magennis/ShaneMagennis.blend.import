@@ -8,7 +8,7 @@ path="res://.godot/imported/ShaneMagennis.blend-b08cfbbd18c20fe2a37c8a23851487ac
 
 [deps]
 
-source_file="res://Models/Human/ShaneMagennis/ShaneMagennis.blend"
+source_file="res://entities/human/shane_magennis/ShaneMagennis.blend"
 dest_files=["res://.godot/imported/ShaneMagennis.blend-b08cfbbd18c20fe2a37c8a23851487ac.scn"]
 
 [params]

@@ -10,7 +10,7 @@ path="res://.godot/imported/BikeRack.obj-991efc82659b6bd47d832c28773cb578.mesh"
 
 files=["res://.godot/imported/BikeRack.obj-991efc82659b6bd47d832c28773cb578.mesh"]
 
-source_file="res://Scenes/Apartment/Outdoors/Entrance/BikeRack/BikeRack.obj"
+source_file="res://levels/apartment/outdoors/entrance/bike_rack/BikeRack.obj"
 dest_files=["res://.godot/imported/BikeRack.obj-991efc82659b6bd47d832c28773cb578.mesh", "res://.godot/imported/BikeRack.obj-991efc82659b6bd47d832c28773cb578.mesh"]
 
 [params]

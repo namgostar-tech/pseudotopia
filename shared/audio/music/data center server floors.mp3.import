@@ -7,7 +7,7 @@ path="res://.godot/imported/data center server floors.mp3-ad84bdf4f5c4f9c9457a41
 
 [deps]
 
-source_file="res://Music/data center server floors.mp3"
+source_file="res://shared/audio/music/data center server floors.mp3"
 dest_files=["res://.godot/imported/data center server floors.mp3-ad84bdf4f5c4f9c9457a414accdeb907.mp3str"]
 
 [params]

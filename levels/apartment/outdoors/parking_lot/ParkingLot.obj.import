@@ -10,7 +10,7 @@ path="res://.godot/imported/ParkingLot.obj-e40f7a765a3113bb4740db453aabff61.mesh
 
 files=["res://.godot/imported/ParkingLot.obj-e40f7a765a3113bb4740db453aabff61.mesh"]
 
-source_file="res://Scenes/Apartment/Outdoors/ParkingLot/ParkingLot.obj"
+source_file="res://levels/apartment/outdoors/parking_lot/ParkingLot.obj"
 dest_files=["res://.godot/imported/ParkingLot.obj-e40f7a765a3113bb4740db453aabff61.mesh", "res://.godot/imported/ParkingLot.obj-e40f7a765a3113bb4740db453aabff61.mesh"]
 
 [params]

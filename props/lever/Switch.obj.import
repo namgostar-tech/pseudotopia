@@ -10,7 +10,7 @@ path="res://.godot/imported/Switch.obj-f0525f02472e637663bd9b0198d1db4b.mesh"
 
 files=["res://.godot/imported/Switch.obj-f0525f02472e637663bd9b0198d1db4b.mesh"]
 
-source_file="res://Models/Lever/Switch.obj"
+source_file="res://props/lever/Switch.obj"
 dest_files=["res://.godot/imported/Switch.obj-f0525f02472e637663bd9b0198d1db4b.mesh", "res://.godot/imported/Switch.obj-f0525f02472e637663bd9b0198d1db4b.mesh"]
 
 [params]

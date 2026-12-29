@@ -10,7 +10,7 @@ path="res://.godot/imported/Counter.obj-5589445b5dee8f0bd19a2ed956ea8ab9.mesh"
 
 files=["res://.godot/imported/Counter.obj-5589445b5dee8f0bd19a2ed956ea8ab9.mesh"]
 
-source_file="res://Scenes/Cafe/Counter/Counter.obj"
+source_file="res://levels/cafe/counter/Counter.obj"
 dest_files=["res://.godot/imported/Counter.obj-5589445b5dee8f0bd19a2ed956ea8ab9.mesh", "res://.godot/imported/Counter.obj-5589445b5dee8f0bd19a2ed956ea8ab9.mesh"]
 
 [params]

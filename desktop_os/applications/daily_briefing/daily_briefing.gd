@@ -5,13 +5,13 @@ extends Application
 @onready var skip_button: Button = $Background/Skip
 @onready var replay_button: Button = $Background/Replay
 
-const MONDAY_PATH := "res://Videos/monday.ogv"
-const TUESDAY_PATH := "res://Videos/tuesday.ogv"
-const WEDNESDAY_PATH := "res://Videos/wednesday.ogv"
-const THURSDAY_PATH := "res://Videos/thursday.ogv"
-const FRIDAY_PATH := "res://Videos/friday.ogv"
+const MONDAY_PATH := "res://shared/videos/monday.ogv"
+const TUESDAY_PATH := "res://shared/videos/tuesday.ogv"
+const WEDNESDAY_PATH := "res://shared/videos/wednesday.ogv"
+const THURSDAY_PATH := "res://shared/videos/thursday.ogv"
+const FRIDAY_PATH := "res://shared/videos/friday.ogv"
 
-const PLACEHOLDER_DIR := "res://Scenes/DataCenter/DesktopOS/Applications/DailyBriefing/Placeholders/"
+const PLACEHOLDER_DIR := "res://desktop_os/applications/daily_briefing/placeholders/"
 
 func _ready():
 	video_stream_player.finished.connect(finished_briefing)

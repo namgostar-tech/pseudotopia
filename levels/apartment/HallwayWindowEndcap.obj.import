@@ -10,7 +10,7 @@ path="res://.godot/imported/HallwayWindowEndcap.obj-d15c5adc9f453d81db56ca5b2424
 
 files=["res://.godot/imported/HallwayWindowEndcap.obj-d15c5adc9f453d81db56ca5b2424aa0d.mesh"]
 
-source_file="res://Scenes/Apartment/HallwayWindowEndcap.obj"
+source_file="res://levels/apartment/HallwayWindowEndcap.obj"
 dest_files=["res://.godot/imported/HallwayWindowEndcap.obj-d15c5adc9f453d81db56ca5b2424aa0d.mesh", "res://.godot/imported/HallwayWindowEndcap.obj-d15c5adc9f453d81db56ca5b2424aa0d.mesh"]
 
 [params]
