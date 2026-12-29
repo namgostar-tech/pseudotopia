@@ -15,6 +15,9 @@ var selection : VendingSelection
 
 func _ready():
 	super._ready()
+	var template_viewer := selection_button.get_node_or_null("ItemViewer") as SubViewportContainer
+	if template_viewer:
+		template_viewer.stretch = false
 	selection = selection_button.duplicate()
 	selection_button.queue_free()
 	stock_shelves()
@@ -49,6 +52,9 @@ func stock_menu():
 	for item in unique_array(available_items):
 		if item:
 			var new_selection : VendingSelection = selection.duplicate()
+			var new_viewer := new_selection.get_node_or_null("ItemViewer") as SubViewportContainer
+			if new_viewer:
+				new_viewer.stretch = true
 			var mesh = unique_array(available_items)[index].drop.instantiate().mesh.duplicate()
 			new_selection.item = item
 			selection_container.add_child(new_selection)

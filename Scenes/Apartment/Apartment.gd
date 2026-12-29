@@ -87,7 +87,7 @@ func _process(delta: float) -> void:
 	var building_fade_max_distance : float = 75
 	buildings.global_position = player.global_position
 	if Global.night and player.operable == foldout and player.anxiety < 0.02:
-		Global.day += 1
+		Global.day = (Global.day + 1) as Global.DAYS
 		Global.night = false
 		Global.change_to_scene("res://Scenes/Apartment/Apartment.tscn", true)
 	if player in your_floor_area.get_overlapping_bodies():

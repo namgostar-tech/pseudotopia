@@ -29,7 +29,7 @@ var player_holds : float = 0.0
 var points: Array[Vector2] = []
 var time_since_last_step := 0.0
 var current_price := start_price
-var last_bought_at := -100
+var last_bought_at := -100.0
 
 # Track value bounds
 var min_visible_price := start_price

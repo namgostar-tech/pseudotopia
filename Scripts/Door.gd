@@ -6,7 +6,7 @@ extends Interactable
 @onready var collision: CollisionShape3D = $CollisionShape3D
 @onready var door_close: AudioStreamPlayer3D = $DoorClose
 @onready var door_open: AudioStreamPlayer3D = $DoorOpen
-@onready var door_locked: AudioStreamPlayer3D = $DoorLocked
+@onready var door_locked: AudioStreamPlayer3D = get_node_or_null("DoorLocked")
 
 ## If true, door swings away from the player when interacted with.
 @export var opens_away: bool = true

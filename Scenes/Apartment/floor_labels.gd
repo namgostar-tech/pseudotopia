@@ -1,7 +1,7 @@
 class_name FloorLabels
 extends Node3D
 
-@onready var floor: Label3D = $Floor
+@onready var floor_label: Label3D = $Floor
 @onready var floor_number: Label3D = $FloorNumber
 @onready var west: Label3D = $West
 @onready var east: Label3D = $East

@@ -8,18 +8,23 @@
 
 config_version=5
 
+[animation]
+
+compatibility/default_parent_skeleton_in_mesh_instance_3d=true
+
 [application]
 
 config/name="Pseudotopia"
 config/version="1.0.0"
 run/main_scene="uid://blvcwy0lt6pgx"
-config/features=PackedStringArray("4.5", "Forward Plus")
+config/features=PackedStringArray("4.6", "Forward Plus")
 boot_splash/show_image=false
 config/icon="uid://d3ue213b7r0m2"
 config/windows_native_icon="res://utopi.ico"
 
 [audio]
 
+buses/default_bus_layout="uid://cf0k2woxmreid"
 manager/sound/bus="Sound"
 manager/sound/pool_1D_size=16
 manager/sound/pool_2D_size=16
@@ -30,12 +35,12 @@ manager/music/bus="Music"
 [autoload]
 
 Global="*res://global.gd"
-BeehaveGlobalMetrics="*res://addons/beehave/metrics/beehave_global_metrics.gd"
-BeehaveGlobalDebugger="*res://addons/beehave/debug/global_debugger.gd"
+BeehaveGlobalMetrics="*uid://bo4srjh2i20fg"
+BeehaveGlobalDebugger="*uid://bsqd0quf8ppjj"
 TaskManager="*res://TaskManager.gd"
 Dialogic="*res://addons/dialogic/Core/DialogicGameHandler.gd"
-SoundManager="*res://addons/resonate/sound_manager/sound_manager.gd"
-MusicManager="*res://addons/resonate/music_manager/music_manager.gd"
+SoundManager="*uid://lpt61ihnik6c"
+MusicManager="*uid://dwrjb2bpxbilm"
 SettingsManager="*res://Scripts/SettingsManager.gd"
 
 [debug]
@@ -116,7 +121,7 @@ movie_writer/mjpeg_quality=1.0
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/anthonyec.camera_preview/plugin.cfg", "res://addons/beehave/plugin.cfg", "res://addons/dialogic/plugin.cfg", "res://addons/raytraced_audio/plugin.cfg", "res://addons/resonate/plugin.cfg")
+enabled=PackedStringArray("res://addons/anthonyec.camera_preview/plugin.cfg", "res://addons/beehave/plugin.cfg", "res://addons/copy_errors/plugin.cfg", "res://addons/dialogic/plugin.cfg", "res://addons/raytraced_audio/plugin.cfg", "res://addons/resonate/plugin.cfg")
 
 [global_group]
 
@@ -355,7 +360,6 @@ ambient_bus=&"RaytracedAmbient"
 [rendering]
 
 textures/canvas_textures/default_texture_filter=0
-anti_aliasing/quality/msaa_2d=3
 anti_aliasing/quality/msaa_3d=3
 textures/decals/filter=0
 textures/light_projectors/filter=0

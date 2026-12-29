@@ -12,11 +12,22 @@ var item_containers : Array[ItemContainer]
 func _ready():
 	#await get_tree().create_timer(0.02).timeout
 	item_containers.append(ITEM_CONTAINER)
+	var template_viewer := ITEM_CONTAINER.get_node_or_null("ItemViewer") as SubViewportContainer
+	var restore_stretch := false
+	if template_viewer and template_viewer.stretch:
+		template_viewer.stretch = false
+		restore_stretch = true
 	for container in ITEM_CONTAINER_COUNT - 1:
 		var new_container = ITEM_CONTAINER.duplicate()
 		new_container.name = "ItemContainer" + str(container + 2)
+		if restore_stretch:
+			var new_viewer := new_container.get_node_or_null("ItemViewer") as SubViewportContainer
+			if new_viewer:
+				new_viewer.stretch = true
 		add_child(new_container)
 		item_containers.append(new_container)
+	if restore_stretch:
+		template_viewer.stretch = true
 	load_inv_array()
 	#for i in ITEM_CONTAINER_COUNT:
 		#if slot_array[i]:

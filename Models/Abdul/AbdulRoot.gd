@@ -17,5 +17,5 @@ func open_door():
 
 func close_door():
 	animation_player.play("close_door", -1, 2.0)
-	await get_tree().create_timer(0.5)
+	await get_tree().create_timer(0.5).timeout
 	door_close.play()

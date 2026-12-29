@@ -413,10 +413,10 @@ func shuffle_no_adjacent_duplicates(input_array: Array) -> Array:
 	for c in counts.values():
 		if c > max_count:
 			max_count = c
-	if max_count > int((n + 1) / 2):
-		var fallback := input_array.duplicate()
-		fallback.shuffle()
-		return fallback
+	if max_count > ceili(n / 2.0):
+		var early_fallback := input_array.duplicate()
+		early_fallback.shuffle()
+		return early_fallback
 	
 	# Greedy build with a hard cap on attempts to avoid infinite loops
 	var values := counts.keys()

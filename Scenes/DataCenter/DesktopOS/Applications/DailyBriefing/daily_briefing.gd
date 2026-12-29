@@ -5,11 +5,13 @@ extends Application
 @onready var skip_button: Button = $Background/Skip
 @onready var replay_button: Button = $Background/Replay
 
-const MONDAY = preload("res://Videos/monday.ogv")
-const TUESDAY = preload("res://Videos/tuesday.ogv")
-const WEDNESDAY = preload("res://Videos/wednesday.ogv")
-const THURSDAY = preload("res://Videos/thursday.ogv")
-const FRIDAY = preload("res://Videos/friday.ogv")
+const MONDAY_PATH := "res://Videos/monday.ogv"
+const TUESDAY_PATH := "res://Videos/tuesday.ogv"
+const WEDNESDAY_PATH := "res://Videos/wednesday.ogv"
+const THURSDAY_PATH := "res://Videos/thursday.ogv"
+const FRIDAY_PATH := "res://Videos/friday.ogv"
+
+const PLACEHOLDER_DIR := "res://Scenes/DataCenter/DesktopOS/Applications/DailyBriefing/Placeholders/"
 
 func _ready():
 	video_stream_player.finished.connect(finished_briefing)
@@ -17,16 +19,31 @@ func _ready():
 	replay_button.pressed.connect(replay)
 	match Global.day:
 		Global.DAYS.MONDAY:
-			video_stream_player.stream = MONDAY
+			video_stream_player.stream = _load_briefing_video(MONDAY_PATH, "monday.ogv")
 		Global.DAYS.TUESDAY:
-			video_stream_player.stream = TUESDAY
+			video_stream_player.stream = _load_briefing_video(TUESDAY_PATH, "tuesday.ogv")
 		Global.DAYS.WEDNESDAY:
-			video_stream_player.stream = WEDNESDAY
+			video_stream_player.stream = _load_briefing_video(WEDNESDAY_PATH, "wednesday.ogv")
 		Global.DAYS.THURSDAY:
-			video_stream_player.stream = THURSDAY
+			video_stream_player.stream = _load_briefing_video(THURSDAY_PATH, "thursday.ogv")
 		Global.DAYS.FRIDAY:
-			video_stream_player.stream = FRIDAY
-	video_stream_player.play()
+			video_stream_player.stream = _load_briefing_video(FRIDAY_PATH, "friday.ogv")
+	if video_stream_player.stream:
+		video_stream_player.play()
+	else:
+		finished_briefing()
+
+func _load_briefing_video(primary_path: String, placeholder_filename: String) -> VideoStream:
+	if ResourceLoader.exists(primary_path):
+		var primary_stream := load(primary_path) as VideoStream
+		if primary_stream:
+			return primary_stream
+	var placeholder_path := PLACEHOLDER_DIR + placeholder_filename
+	if ResourceLoader.exists(placeholder_path):
+		push_warning("DailyBriefing: '%s' not found; using placeholder '%s'." % [primary_path, placeholder_path])
+		return load(placeholder_path) as VideoStream
+	push_warning("DailyBriefing: Neither '%s' nor placeholder '%s' found." % [primary_path, placeholder_path])
+	return null
 	
 func _process(delta):
 	var scale_x = background.size.x / video_stream_player.size.x
@@ -49,7 +66,8 @@ func finished_briefing():
 func replay():
 	replay_button.hide()
 	skip_button.show()
-	video_stream_player.play()
+	if video_stream_player.stream:
+		video_stream_player.play()
 
 func skipped():
 	video_stream_player.stop()

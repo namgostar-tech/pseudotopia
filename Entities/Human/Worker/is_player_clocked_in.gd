@@ -1,3 +1,4 @@
+@tool
 extends ConditionLeaf
 
 @onready var worker: Worker = $"../../.."

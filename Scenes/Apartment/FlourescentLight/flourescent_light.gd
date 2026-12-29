@@ -1,6 +1,7 @@
 class_name FlourescentLight
 extends Node3D
 
+@warning_ignore("shadowed_global_identifier")
 @export var range : float = 5.0
 @export var flicker_factor : float = 1.0
 @export var max_bright : float = 5.0
