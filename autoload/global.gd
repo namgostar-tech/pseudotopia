@@ -113,13 +113,46 @@ func save_global() -> void:
 	file.store_var(global_dict_to_save)
 	global_save_dict = global_dict_to_save
 
+## Old level scene paths stored in pre-reorganize global saves.
+const OLD_LEVEL_SCENE_PATHS := {
+	"res://Scenes/Apartment/Apartment.tscn": "res://levels/apartment/apartment.tscn",
+	"res://Scenes/Cafe/Cafe.tscn": "res://levels/cafe/cafe.tscn",
+	"res://Scenes/DataCenter/DataCenter.tscn": "res://levels/data_center/data_center.tscn",
+}
+
+## Maps a saved res:// path from the old layout to the current layout.
+func translate_saved_res_path(path: String) -> String:
+	if OLD_LEVEL_SCENE_PATHS.has(path):
+		return OLD_LEVEL_SCENE_PATHS[path]
+	return path
+
+## Recursively rewrite old res:// paths inside a loaded save value.
+func translate_save_value(value: Variant) -> Variant:
+	if value is String:
+		return translate_saved_res_path(value)
+	if value is Dictionary:
+		var translated := {}
+		for key in value.keys():
+			translated[key] = translate_save_value(value[key])
+		return translated
+	if value is Array:
+		var translated_array: Array = []
+		for item in value:
+			translated_array.append(translate_save_value(item))
+		return translated_array
+	return value
+
 ## Loads global state dictionary from disk, or returns null if not found.
+## Old level paths are translated so continue-game never falls back to a reset.
 func load_global() -> Variant:
 	var path := UserDataPaths.resolve(global_save_path)
 	if FileAccess.file_exists(path):
 		var file := FileAccess.open(path, FileAccess.READ)
 		if file:
-			return file.get_var()
+			var loaded = file.get_var()
+			if loaded is Dictionary:
+				return translate_save_value(loaded)
+			return loaded
 	return null
 
 ## Handles cinematic player transition to a new scene with inventory stowage and state persistence.

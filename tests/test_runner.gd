@@ -61,6 +61,7 @@ func run_all_tests() -> void:
 	test_task_presenter()
 	test_global_calendar_and_persistence()
 	test_settings_manager_defaults()
+	test_pre_move_save_fixtures()
 
 func assert_test(condition: bool, test_name: String) -> void:
 	total_tests += 1
@@ -191,4 +192,60 @@ func test_settings_manager_defaults() -> void:
 	assert_test(defaults.has("window_height") and defaults["window_height"] == 648, "Default window height is 648")
 	assert_test(defaults.has("gui_scale") and defaults["gui_scale"] == 1.0, "Default GUI scale is 1.0")
 	assert_test(defaults.has("vsync_mode"), "Default settings contains vsync_mode")
+
+# -----------------------------------------------------------------------------
+# 6. Pre-move save fixtures
+# -----------------------------------------------------------------------------
+func _copy_fixture(name: String, dest_name: String = "") -> void:
+	var src := "res://tests/fixtures/saves/pre_move/%s" % name
+	var dest := UserDataPaths.resolve("user://%s" % (dest_name if dest_name else name))
+	var bytes := FileAccess.get_file_as_bytes(src)
+	var file := FileAccess.open(dest, FileAccess.WRITE)
+	file.store_buffer(bytes)
+
+func test_pre_move_save_fixtures() -> void:
+	print("\nRunning Pre-move Save Fixture Suite...")
+	assert_test(FileAccess.file_exists("res://tests/fixtures/saves/pre_move/global_save.tres"), "Pre-move global save fixture exists")
+
+	_copy_fixture("game_settings.tres")
+	var game_settings = global_inst.load_game_settings()
+	assert_test(game_settings is Dictionary, "Old game settings load as a Dictionary")
+	assert_test(game_settings.get("fov") == 82.0, "Old game settings keep fov")
+	assert_test(game_settings.get("sensitivity") == 0.42, "Old game settings keep sensitivity")
+	assert_test(game_settings.get("fixture_marker") == "pre-move-game-settings", "Old game settings keep fixture marker")
+
+	_copy_fixture("video_settings.tres")
+	var video_settings = global_inst.load_video_settings()
+	assert_test(video_settings is Dictionary, "Old video settings load as a Dictionary")
+	assert_test(video_settings.get("window_width") == 1280, "Old video settings keep window width")
+	assert_test(video_settings.get("gui_scale") == 1.25, "Old video settings keep GUI scale")
+
+	var expected := {
+		"global_save_apartment.tres": ["res://levels/apartment/apartment.tscn", 0, false],
+		"global_save_cafe.tres": ["res://levels/cafe/cafe.tscn", 2, true],
+		"global_save_data_center.tres": ["res://levels/data_center/data_center.tscn", 3, false],
+	}
+	for fixture_name in expected.keys():
+		_copy_fixture(fixture_name, "global_save.tres")
+		var loaded = global_inst.load_global()
+		assert_test(loaded is Dictionary and not loaded.is_empty(), "%s loads without reset" % fixture_name)
+		assert_test(loaded.get("current_scene") == expected[fixture_name][0], "%s translates current_scene" % fixture_name)
+		assert_test(loaded.get("day") == expected[fixture_name][1], "%s keeps day" % fixture_name)
+		assert_test(loaded.get("night") == expected[fixture_name][2], "%s keeps night" % fixture_name)
+
+	for level_save in ["apartment_save.tres", "cafe_save.tres", "data_center_save.tres"]:
+		var fixture_path := "res://tests/fixtures/saves/pre_move/%s" % level_save
+		var file := FileAccess.open(fixture_path, FileAccess.READ)
+		var raw = file.get_var()
+		var translated = global_inst.translate_save_value(raw)
+		assert_test(translated is Dictionary, "%s loads as a Dictionary" % level_save)
+		assert_test(translated.get("player_balance") == raw.get("player_balance"), "%s keeps player balance" % level_save)
+		assert_test(translated.get("player_inventory") == raw.get("player_inventory"), "%s keeps inventory titles and quantities" % level_save)
+		assert_test(translated.get("employees_terminated") == raw.get("employees_terminated"), "%s keeps terminated employees" % level_save)
+		var marker := str(translated.get("fixture_marker"))
+		assert_test(marker.begins_with("res://levels/"), "%s translates embedded scene path" % level_save)
+		var inventory: Array = translated.get("player_inventory")
+		assert_test(inventory.size() > 0 and inventory[0] is Dictionary and inventory[0].get("item") == "Apple", "%s keeps first inventory item title" % level_save)
+		var goop = inventory[6]
+		assert_test(goop is Dictionary and goop.get("item") == "Goop Bar" and goop.get("item_custom_data").get("level") == 0.5, "%s keeps Goop Bar custom data" % level_save)
 

@@ -180,6 +180,8 @@ func load_data(load_from_path: String) -> void:
 	if FileAccess.file_exists(load_from_path):
 		var file = FileAccess.open(load_from_path, FileAccess.READ)
 		var load_dictionary : Dictionary = file.get_var()
+		if load_dictionary is Dictionary:
+			load_dictionary = Global.translate_save_value(load_dictionary)
 		if load_dictionary.has("player_inventory"):
 			player.INVENTORY_INTERFACE.PRIMARY_INVENTORY.load_inv_array(load_dictionary["player_inventory"])
 		if load_dictionary.has("player_balance"):
