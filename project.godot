@@ -147,7 +147,7 @@ texture={
 "process/premult_alpha": false,
 "process/size_limit": 0,
 "roughness/mode": 1,
-"roughness/src_normal": "res://Scenes/Lundeen/BathroomSink/Normal.png"
+"roughness/src_normal": "res://Models/Fir/FirNormal.png"
 }
 animation_library={
 "blender/animation/always_sample": false
