@@ -37,32 +37,39 @@ func _process(delta: float) -> void:
 			collision_shape_3d.disabled = false
 			show()
 
+func _copy_drop_mesh(item: Item) -> MeshInstance3D:
+	var temp_drop := item.drop.instantiate()
+	var copied := temp_drop.mesh.duplicate() as MeshInstance3D
+	temp_drop.free()
+	return copied
+
 func stock_shelves():
 	for child in shelves.get_children():
-		if available_items[child.get_index()]:
-			var mesh = available_items[child.get_index()].drop.instantiate().mesh.duplicate()
+		var item: Item = available_items[child.get_index()]
+		if item:
+			var mesh := _copy_drop_mesh(item)
 			var mesh_scale = 1.0
-			if available_items[child.get_index()].custom_data.has("vending_machine_scale"):
-				mesh_scale = available_items[child.get_index()].custom_data["vending_machine_scale"]
+			if item.custom_data.has("vending_machine_scale"):
+				mesh_scale = item.custom_data["vending_machine_scale"]
+			mesh.scale = Vector3.ONE * mesh_scale
 			for spot in child.get_children():
-				mesh.scale = Vector3.ONE * mesh_scale
 				spot.add_child(mesh.duplicate())
+			mesh.free()
 
 func stock_menu():
-	var index : int = 0
-	for item in unique_array(available_items):
+	var unique_items := unique_array(available_items)
+	for item in unique_items:
 		if item:
 			var new_selection : VendingSelection = selection.duplicate()
 			var new_viewer := new_selection.get_node_or_null("ItemViewer") as SubViewportContainer
 			if new_viewer:
 				new_viewer.stretch = true
-			var mesh = unique_array(available_items)[index].drop.instantiate().mesh.duplicate()
+			var mesh := _copy_drop_mesh(item)
 			new_selection.item = item
 			new_selection.setup(self, sound)
 			selection_container.add_child(new_selection)
-			new_selection.item_holder.add_child(mesh.duplicate())
+			new_selection.item_holder.add_child(mesh)
 			new_selection.label.text = item.title
-		index += 1
 
 func unique_array(arr: Array) -> Array:
 	var dict := {}

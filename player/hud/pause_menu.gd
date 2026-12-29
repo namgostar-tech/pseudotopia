@@ -19,9 +19,17 @@ var sensitivity : float
 var menus
 var current_menu
 
+func _set_current_menu(menu: Control) -> void:
+	current_menu = menu
+	for m in menus:
+		if m == current_menu:
+			m.show()
+		else:
+			m.hide()
+
 func _ready() -> void:
 	menus = [main_menu, settings_menu, game_settings_menu]
-	current_menu = main_menu
+	_set_current_menu(main_menu)
 	
 	settings_menu.back_pressed.connect(_on_back_pressed)
 	SettingsManager.settings_changed.connect(_on_settings_changed)
@@ -39,13 +47,6 @@ func _ready() -> void:
 			sensitivity = 1.0
 		await get_tree().create_timer(0.1).timeout
 		apply_game_settings()
-	
-func _process(delta: float) -> void:
-	for menu in menus:
-		if menu == current_menu:
-			menu.show()
-		else:
-			menu.hide()
 	
 func pause():
 	resume_button.grab_focus()
@@ -82,17 +83,17 @@ func _on_exit_pressed():
 	get_tree().quit()
 
 func _on_video_settings_pressed():
-	current_menu = settings_menu
+	_set_current_menu(settings_menu)
 
 func _on_game_settings_pressed() -> void:
-	current_menu = game_settings_menu
+	_set_current_menu(game_settings_menu)
 	fov_slider.value = fov
 	fov_label.text = "Field of View: " + str(fov)
 	sensitivity_slider.value = sensitivity
 	sensitivity_label.text = "Sensitivity: " + str(sensitivity)
 
 func _on_back_pressed() -> void:
-	current_menu = main_menu
+	_set_current_menu(main_menu)
 
 func _on_settings_changed(new_settings: Dictionary) -> void:
 	_update_gui_scale(new_settings)

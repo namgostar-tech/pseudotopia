@@ -35,6 +35,7 @@ var last_bought_at := -100.0
 # Track value bounds
 var min_visible_price := start_price
 var max_visible_price := start_price
+var _visual_dirty := true
 
 func _ready():
 	randomize()
@@ -42,18 +43,8 @@ func _ready():
 		_add_new_point(i * STEP_X)
 
 func _physics_process(delta):
-	adjust_horizontal_scale()
-	
 	player_holds = stocks.player.stock_balances[index_char]
-	
-	if panel.visible:
-		balance.text = "%.2f" % player_holds
-		stock_balance_title.text = " Bal. Index " + index_char + ":"
-	max_label.text = "%.2f" % max_visible_price
-	min_label.text = "%.2f" % min_visible_price
-	mid_label.text = "%.2f" % ((max_visible_price + min_visible_price) / 2.0)
 	time_since_last_step += delta
-	value_label.text = "%.2f" % current_price
 
 	for i in range(points.size()):
 		points[i].x -= SCROLL_SPEED * delta
@@ -68,8 +59,22 @@ func _physics_process(delta):
 	if points.size() > MAX_POINTS:
 		points = points.slice(points.size() - MAX_POINTS, points.size())
 
+	if not is_visible_in_tree():
+		_visual_dirty = true
+		return
+
+	_visual_dirty = false
 	_update_price_bounds()
 	_update_line_points()
+	adjust_horizontal_scale()
+
+	if panel.visible:
+		balance.text = "%.2f" % player_holds
+		stock_balance_title.text = " Bal. Index " + index_char + ":"
+	max_label.text = "%.2f" % max_visible_price
+	min_label.text = "%.2f" % min_visible_price
+	mid_label.text = "%.2f" % ((max_visible_price + min_visible_price) / 2.0)
+	value_label.text = "%.2f" % current_price
 
 func add_player_holds(amount : float):
 	stocks.player.stock_balances[index_char] += amount
@@ -94,9 +99,16 @@ func _add_new_point(x_position: float):
 	points.append(point)
 
 func _update_price_bounds():
-	var prices = points.map(func(p): return p.y)
-	min_visible_price = prices.min()
-	max_visible_price = prices.max()
+	if points.is_empty():
+		return
+	min_visible_price = points[0].y
+	max_visible_price = points[0].y
+	for i in range(1, points.size()):
+		var y := points[i].y
+		if y < min_visible_price:
+			min_visible_price = y
+		if y > max_visible_price:
+			max_visible_price = y
 
 	# Keep some vertical padding
 	var padding := (max_visible_price - min_visible_price) * 0.1
@@ -111,21 +123,25 @@ func _update_price_bounds():
 func _update_line_points():
 	var panel_rect := panel.get_rect()
 	var panel_height := panel_rect.size.y
-	var panel_width := panel_rect.size.x
 
-	var new_line_points := []
+	var count := points.size()
+	var new_line_points := PackedVector2Array()
+	new_line_points.resize(count)
+	var price_span := max_visible_price - min_visible_price
+	var inv_span := (1.0 / price_span) if price_span != 0.0 else 0.0
 
-	for point in points:
-		var norm_price = inverse_lerp(min_visible_price, max_visible_price, point.y)
-		var y_pixel = lerp(panel_height, 0.0, norm_price)  # flip vertically
-		new_line_points.append(Vector2(point.x, y_pixel))
+	for i in range(count):
+		var point := points[i]
+		var norm_price := (point.y - min_visible_price) * inv_span
+		var y_pixel := lerp(panel_height, 0.0, norm_price)  # flip vertically
+		new_line_points[i] = Vector2(point.x, y_pixel)
 
 	position = panel_rect.position
 	line.points = new_line_points
 	
-	if last_bought_at >= min_visible_price and last_bought_at <= max_visible_price:
-		var norm_bought = inverse_lerp(min_visible_price, max_visible_price, last_bought_at)
-		var bought_y = lerp(panel_height, 0.0, norm_bought)
+	if count > 0 and last_bought_at >= min_visible_price and last_bought_at <= max_visible_price:
+		var norm_bought := (last_bought_at - min_visible_price) * inv_span
+		var bought_y := lerp(panel_height, 0.0, norm_bought)
 
 		bought_at_line.clear_points()
 		bought_at_line.add_point(Vector2(0, bought_y))
@@ -135,11 +151,13 @@ func _update_line_points():
 		bought_at_line.visible = false
 
 func adjust_horizontal_scale():
-	var first_value = line.points[0].x
-	var last_value = line.points[-1].x
-	var horizontal_size = last_value - first_value
-	
-	scale.x = ((panel.size.x - 50) / horizontal_size)
+	if line.points.size() < 2:
+		return
+	var first_value: float = line.points[0].x
+	var last_value: float = line.points[-1].x
+	var horizontal_size := last_value - first_value
+	if horizontal_size != 0.0:
+		scale.x = ((panel.size.x - 50) / horizontal_size)
 
 func biased_randf_range(min_val: float, max_val: float) -> float:
 	var a = randf_range(min_val, max_val)
