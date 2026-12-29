@@ -9,7 +9,6 @@ export_presets.cfg
 
 # Mono / C# specific ignores
 .mono/
-data_*/
 mono_crash.*.json
 
 # Temporary, scratch and swap files
@@ -59,6 +58,8 @@ crash*.log
 *.mkv
 *.webm
 *.ogv
+# Authored briefing videos must stay trackable in the current and target layouts.
+# videos/ is the post-reorganize folder; keep Videos/ too for case-insensitive Macs.
 !Scenes/DataCenter/DesktopOS/Applications/DailyBriefing/Placeholders/*.ogv
-Videos/
-
+!Videos/*.ogv
+!videos/*.ogv
